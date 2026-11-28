@@ -95,6 +95,30 @@ const ALLIANCE_DATA = {
         zh: "聯賽信息已更新。"
       }
 
+    },
+
+
+    {
+      id: "notice-004",
+      date: "2026-11-29",
+
+      published: true,
+
+      title: {
+        ja: "AHBA公式サイトを更新しました",
+        ko: "AHBA 공식 사이트를 업데이트했습니다",
+        en: "AHBA Official Website Updated",
+        zh: "AHBA 官方網站已更新"
+      },
+
+      body: {
+        ja: "AHBA公式サイトを更新しました。\n今後も各種情報を発信していきます。",
+        ko: "AHBA 공식 사이트를 업데이트했습니다.",
+        en: "The AHBA official website has been updated.",
+        zh: "AHBA 官方網站已更新。"
+      },
+
+      image: "./images/news/notice-004.jpg"
     }
 
   ],
