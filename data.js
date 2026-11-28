@@ -118,7 +118,7 @@ const ALLIANCE_DATA = {
         zh: "AHBA 官方網站已更新。"
       },
 
-      image: "./images/news/notice-004.jpg"
+      image: "E54D2CD1-606D-43CA-8438-216137170723.png"
     }
 
   ],
