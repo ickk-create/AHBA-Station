@@ -213,3 +213,45 @@
     gap: 8px 12px;
   }
 }
+
+/* ========================================
+   HOME NEWS METADATA
+======================================== */
+
+.home-news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 18px;
+  margin-bottom: 13px;
+}
+
+.home-news-date,
+.home-news-issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(210, 225, 240, .55);
+  font-size: 11px;
+}
+
+.home-news-date strong,
+.home-news-issuer strong {
+  color: rgba(235, 245, 255, .88);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.home-news-meta .news-category {
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .home-news-meta {
+    gap: 8px 12px;
+  }
+
+  .home-news-meta .news-category {
+    margin-left: 0;
+  }
+}
