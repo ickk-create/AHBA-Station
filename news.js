@@ -2,7 +2,10 @@
 (() => {
   "use strict";
 
-  const D = window.ALLIANCE_DATA || {};
+  const D =
+  typeof ALLIANCE_DATA !== "undefined"
+    ? ALLIANCE_DATA
+    : {};
   const params = new URLSearchParams(location.search);
   const noticeId = params.get("id");
 
