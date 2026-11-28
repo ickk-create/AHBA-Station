@@ -860,37 +860,30 @@
      BATTING LINEUP
      ======================================================= */
 
+  
   function renderLineups(game) {
 
     const section = $("#lineupSection");
     const container = $("#lineupResults");
     const toggleButton = $("#togglePositions");
 
-    if (!section || !container) {
-      return;
-    }
+    if (!section || !container) return;
 
     const lineups = game?.detail?.lineups;
-
     const home = lineups?.home || {};
     const away = lineups?.away || {};
 
     const teams = [
-      {
-        side: "home",
-        name: game.home,
-        data: home
-      },
-      {
-        side: "away",
-        name: game.away,
-        data: away
-      }
+      { name: game.home, data: home },
+      { name: game.away, data: away }
     ];
 
+    const getPlayers = (data, key) =>
+      Array.isArray(data?.[key]) ? data[key] : [];
+
     const hasPlayers = teams.some(team =>
-      [...(Array.isArray(team.data.starters) ? team.data.starters : []),
-       ...(Array.isArray(team.data.bench) ? team.data.bench : [])]
+      [...getPlayers(team.data, "starters"),
+       ...getPlayers(team.data, "bench")]
         .some(player => player?.player)
     );
 
@@ -903,61 +896,28 @@
     section.hidden = false;
 
     const hasPositions = teams.some(team =>
-      [...(Array.isArray(team.data.starters) ? team.data.starters : []),
-       ...(Array.isArray(team.data.bench) ? team.data.bench : [])]
+      [...getPlayers(team.data, "starters"),
+       ...getPlayers(team.data, "bench")]
         .some(player => player?.player && player.position)
     );
 
-    const renderPlayerList = (
-      players,
-      isBench = false,
-      dh = false
-    ) => {
+    const renderPlayerRow = (player, order, className = "") => `
+      <div class="lineup-player ${className}">
+        <span class="lineup-order">${order}</span>
 
-      if (!Array.isArray(players) || !players.length) {
-        return "";
-      }
+        <span class="lineup-player-name">
+          ${escapeHTML(player.player)}
+        </span>
 
-      return players
-        .filter(player => {
-          if (!player?.player) {
-            return false;
-          }
-
-          // DH制ありの場合、投手は打順から除外
-          if (
-            !isBench &&
-            dh &&
-            String(player.position || "").toUpperCase() === "P"
-          ) {
-            return false;
-          }
-
-          return true;
-        })
-        .map((player, index) => `
-          <div class="lineup-player ${isBench ? "lineup-bench" : ""}">
-
-            <span class="lineup-order">
-              ${isBench ? "—" : index + 1}
-            </span>
-
-            <span class="lineup-player-name">
-              ${escapeHTML(player.player)}
-            </span>
-
-            ${
-              player.position
-                ? `<span class="lineup-position">
-                    ${escapeHTML(player.position)}
-                  </span>`
-                : ""
-            }
-
-          </div>
-        `)
-        .join("");
-    };
+        ${
+          player.position
+            ? `<span class="lineup-position">
+                ${escapeHTML(player.position)}
+              </span>`
+            : ""
+        }
+      </div>
+    `;
 
     container.classList.toggle(
       "positions-hidden",
@@ -968,39 +928,35 @@
 
       const dhEnabled = team.data.dh === true;
 
-      const starters = Array.isArray(team.data.starters)
-        ? team.data.starters
+      const starters = getPlayers(team.data, "starters")
+        .filter(player => player?.player);
+
+      const bench = getPlayers(team.data, "bench")
+        .filter(player => player?.player);
+
+      // DH制の場合、投手を打順から分離
+      const pitchers = dhEnabled
+        ? starters.filter(player =>
+            String(player.position || "").trim().toUpperCase() === "P"
+          )
         : [];
 
-      const bench = Array.isArray(team.data.bench)
-        ? team.data.bench
-        : [];
+      // DH制あり：投手以外を打順にする
+      // DH制なし：全選手を打順にする
+      const battingOrder = dhEnabled
+        ? starters.filter(player =>
+            String(player.position || "").trim().toUpperCase() !== "P"
+          )
+        : starters;
 
       const dhLabel = dhEnabled
         ? t("game.dh")
         : t("game.noDh");
 
-      // DH制ありなら投手を除外した打順を作成
-      const battingOrder = starters.filter(player => {
-        if (!player?.player) {
-          return false;
-        }
-
-        if (
-          dhEnabled &&
-          String(player.position || "").toUpperCase() === "P"
-        ) {
-          return false;
-        }
-
-        return true;
-      });
-
       return `
         <article class="lineup-card">
 
           <div class="lineup-card-header">
-
             <div class="lineup-team-name">
               ${escapeHTML(team.name || "--")}
             </div>
@@ -1008,7 +964,6 @@
             <span class="lineup-dh">
               ${escapeHTML(dhLabel)}
             </span>
-
           </div>
 
           <h3 class="lineup-subheading">
@@ -1018,8 +973,15 @@
           <div class="lineup-list">
             ${
               battingOrder.length
-                ? renderPlayerList(battingOrder)
-                : `<div class="empty-result">${escapeHTML(t("game.noData"))}</div>`
+                ? battingOrder.map((player, index) =>
+                    renderPlayerRow(player, index + 1)
+                  ).join("") +
+                  pitchers.map(player =>
+                    renderPlayerRow(player, "", "lineup-pitcher")
+                  ).join("")
+                : `<div class="empty-result">
+                    ${escapeHTML(t("game.noData"))}
+                  </div>`
             }
           </div>
 
@@ -1030,8 +992,12 @@
           <div class="lineup-list">
             ${
               bench.length
-                ? renderPlayerList(bench, true)
-                : `<div class="empty-result">${escapeHTML(t("game.noData"))}</div>`
+                ? bench.map(player =>
+                    renderPlayerRow(player, "—", "lineup-bench")
+                  ).join("")
+                : `<div class="empty-result">
+                    ${escapeHTML(t("game.noData"))}
+                  </div>`
             }
           </div>
 
@@ -1049,6 +1015,7 @@
         : t("game.showPositions");
     }
   }
+
 
 
   /* =======================================================
