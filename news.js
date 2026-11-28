@@ -24,7 +24,7 @@
       notFound: "お知らせが見つかりません",
       date: "掲載日",
       category: "種類",
-      department: "発信部署",
+      issuer: "発信元",
       imageError: "画像を表示できませんでした"
     },
     ko: {
@@ -35,7 +35,7 @@
       notFound: "공지사항을 찾을 수 없습니다",
       date: "게시일",
       category: "종류",
-      department: "발신 부서",
+      issuer: "발신처",
       imageError: "이미지를 표시할 수 없습니다"
     },
     en: {
@@ -46,7 +46,7 @@
       notFound: "Notice not found",
       date: "Published",
       category: "Category",
-      department: "Issued by",
+      issuer: "Issued by",
       imageError: "Image could not be displayed"
     },
     zh: {
@@ -57,7 +57,7 @@
       notFound: "找不到公告",
       date: "發布日期",
       category: "類別",
-      department: "發布部門",
+      issuer: "發布方",
       imageError: "無法顯示圖片"
     }
   };
@@ -102,8 +102,10 @@
   function metadata(notice, detailed = false) {
     const date = formatDate(notice.date);
     const category = localized(notice.category) || "INFO";
-    const department =
-      localized(notice.department) || "AHBA事務局";
+
+    const issuer = localized(
+      notice.issuer?.name ?? notice.department
+    ) || "AHBA";
 
     return `
       <div class="news-meta">
@@ -117,8 +119,8 @@
         </span>
 
         <span class="news-meta-item">
-          ${escapeHTML(t().department)}：
-          ${escapeHTML(department)}
+          ${escapeHTML(t().issuer)}：
+          ${escapeHTML(issuer)}
         </span>
       </div>
     `;
