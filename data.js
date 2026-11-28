@@ -23,11 +23,9 @@ const ALLIANCE_DATA = {
         zh: "NEWS"
       },
 
-      department: {
-        ja: "AHBA事務局",
-        ko: "AHBA 사무국",
-        en: "AHBA Secretariat",
-        zh: "AHBA 秘書處"
+      issuer: {
+        id: "ahba",
+        name: "AHBA"
       },
 
       title: {
@@ -60,11 +58,9 @@ const ALLIANCE_DATA = {
         zh: "INFO"
       },
 
-      department: {
-        ja: "AHBA事務局",
-        ko: "AHBA 사무국",
-        en: "AHBA Secretariat",
-        zh: "AHBA 秘書處"
+      issuer: {
+        id: "ahba",
+        name: "AHBA"
       },
 
       title: {
@@ -97,11 +93,9 @@ const ALLIANCE_DATA = {
         zh: "UPDATE"
       },
 
-      department: {
-        ja: "AHBA事務局",
-        ko: "AHBA 사무국",
-        en: "AHBA Secretariat",
-        zh: "AHBA 秘書處"
+      issuer: {
+        id: "ahba",
+        name: "AHBA"
       },
 
       title: {
@@ -134,11 +128,9 @@ const ALLIANCE_DATA = {
         zh: "UPDATE"
       },
 
-      department: {
-        ja: "AHBA事務局",
-        ko: "AHBA 사무국",
-        en: "AHBA Secretariat",
-        zh: "AHBA 秘書處"
+      issuer: {
+        id: "ahba",
+        name: "AHBA"
       },
 
       title: {
