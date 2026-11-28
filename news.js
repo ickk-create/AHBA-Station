@@ -3,18 +3,17 @@
   "use strict";
 
   const D =
-  typeof ALLIANCE_DATA !== "undefined"
-    ? ALLIANCE_DATA
-    : {};
+    typeof ALLIANCE_DATA !== "undefined"
+      ? ALLIANCE_DATA
+      : {};
+
   const params = new URLSearchParams(location.search);
   const noticeId = params.get("id");
 
-  const language =
-    localStorage.getItem("asiaHCBBLanguage") || "ja";
+  const supportedLanguages = ["ja", "ko", "en", "zh"];
 
-  const lang = ["ja", "ko", "en", "zh"].includes(language)
-    ? language
-    : "ja";
+  let lang = localStorage.getItem("asiaHCBBLanguage") || "ja";
+  if (!supportedLanguages.includes(lang)) lang = "ja";
 
   const labels = {
     ja: {
@@ -23,7 +22,10 @@
       back: "お知らせ一覧へ戻る",
       empty: "現在、お知らせはありません",
       notFound: "お知らせが見つかりません",
-      date: "掲載日"
+      date: "掲載日",
+      category: "種類",
+      department: "発信部署",
+      imageError: "画像を表示できませんでした"
     },
     ko: {
       list: "AHBA 공지사항",
@@ -31,7 +33,10 @@
       back: "공지사항 목록으로 돌아가기",
       empty: "현재 공지사항이 없습니다",
       notFound: "공지사항을 찾을 수 없습니다",
-      date: "게시일"
+      date: "게시일",
+      category: "종류",
+      department: "발신 부서",
+      imageError: "이미지를 표시할 수 없습니다"
     },
     en: {
       list: "AHBA News",
@@ -39,7 +44,10 @@
       back: "Back to News",
       empty: "There are currently no notices",
       notFound: "Notice not found",
-      date: "Published"
+      date: "Published",
+      category: "Category",
+      department: "Issued by",
+      imageError: "Image could not be displayed"
     },
     zh: {
       list: "AHBA 公告",
@@ -47,11 +55,14 @@
       back: "返回公告列表",
       empty: "目前沒有公告",
       notFound: "找不到公告",
-      date: "發布日期"
+      date: "發布日期",
+      category: "類別",
+      department: "發布部門",
+      imageError: "無法顯示圖片"
     }
   };
 
-  const t = labels[lang];
+  const t = () => labels[lang];
 
   function localized(value) {
     if (value && typeof value === "object") {
@@ -79,6 +90,108 @@
       : [];
   }
 
+  function formatDate(date) {
+    if (!date) return "-";
+
+    const parts = String(date).split("-");
+    if (parts.length !== 3) return escapeHTML(date);
+
+    return `${parts[0]}.${parts[1]}.${parts[2]}`;
+  }
+
+  function metadata(notice, detailed = false) {
+    const date = formatDate(notice.date);
+    const category = localized(notice.category) || "INFO";
+    const department =
+      localized(notice.department) || "AHBA事務局";
+
+    return `
+      <div class="news-meta">
+        <span class="news-category">
+          ${escapeHTML(category)}
+        </span>
+
+        <span class="news-meta-item">
+          ${escapeHTML(t().date)}：
+          ${date}
+        </span>
+
+        <span class="news-meta-item">
+          ${escapeHTML(t().department)}：
+          ${escapeHTML(department)}
+        </span>
+      </div>
+    `;
+  }
+
+  function getImageList(notice) {
+    const source = notice.images ?? notice.image ?? [];
+
+    const list = Array.isArray(source) ? source : [source];
+
+    return list
+      .filter(Boolean)
+      .map(item => {
+        if (typeof item === "string") return item;
+        return item.url || item.src || "";
+      })
+      .filter(Boolean);
+  }
+
+  function resolveImagePath(path) {
+    const value = String(path).trim();
+
+    if (/^https?:\/\//i.test(value)) {
+      // GitHubのファイル閲覧URLを画像用URLに変換
+      if (value.includes("github.com/") && value.includes("/blob/")) {
+        return value
+          .replace("https://github.com/", "https://raw.githubusercontent.com/")
+          .replace("/blob/", "/");
+      }
+      return value;
+    }
+
+    if (/^(javascript:|data:|file:)/i.test(value)) return "";
+
+    // ファイル名だけの場合は images/news 内を参照
+    if (!value.includes("/") && !value.startsWith("./")) {
+      return `./images/news/${value}`;
+    }
+
+    return value;
+  }
+
+  function renderImages(notice) {
+    const images = getImageList(notice);
+    if (!images.length) return "";
+
+    return `
+      <div class="news-image-gallery">
+        ${images.map(path => {
+          const src = resolveImagePath(path);
+          if (!src) return "";
+
+          return `
+            <figure class="news-image-item">
+              <img
+                src="${escapeHTML(src)}"
+                alt="${escapeHTML(localized(notice.title))}"
+                loading="lazy"
+                onerror="
+                  this.style.display='none';
+                  this.nextElementSibling.style.display='block';
+                "
+              >
+              <figcaption style="display:none">
+                ${escapeHTML(t().imageError)}
+              </figcaption>
+            </figure>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
   function renderList() {
     const container = document.getElementById("newsList");
     if (!container) return;
@@ -88,16 +201,19 @@
     container.innerHTML = notices.length
       ? notices.map(notice => `
           <article class="notice-item notice-title-only">
-            <a
-              class="notice-title-link"
-              href="./notice.html?id=${encodeURIComponent(notice.id)}"
-            >
-              ${escapeHTML(localized(notice.title))}
-              <span aria-hidden="true">→</span>
-            </a>
+            <div class="notice-list-content">
+              ${metadata(notice)}
+              <a
+                class="notice-title-link"
+                href="./notice.html?id=${encodeURIComponent(notice.id)}"
+              >
+                ${escapeHTML(localized(notice.title))}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </article>
         `).join("")
-      : `<p class="empty-state">${escapeHTML(t.empty)}</p>`;
+      : `<p class="empty-state">${escapeHTML(t().empty)}</p>`;
   }
 
   function renderDetail() {
@@ -110,66 +226,82 @@
 
     if (!notice) {
       container.innerHTML = `
-        <div class="detail-card">
-          <h2>${escapeHTML(t.notFound)}</h2>
-          <a href="./news.html">${escapeHTML(t.back)}</a>
+        <div class="news-detail-card">
+          <h2>${escapeHTML(t().notFound)}</h2>
+          <a href="./news.html">${escapeHTML(t().back)}</a>
         </div>
       `;
       return;
     }
 
-    const image = notice.image
-      ? String(notice.image)
-      : "";
-
-    const safeImage =
-      /^https?:\/\//i.test(image) || image.startsWith("./") || image.startsWith("../")
-        ? image
-        : "";
-
-    const body = localized(notice.body);
-
     container.innerHTML = `
       <article class="news-detail-card">
-        <div class="eyebrow">${escapeHTML(t.detail)}</div>
+        <div class="eyebrow">${escapeHTML(t().detail)}</div>
 
         <h1>${escapeHTML(localized(notice.title))}</h1>
 
-        <div class="news-detail-date">
-          ${escapeHTML(t.date)}：
-          <time>${escapeHTML(notice.date || "")}</time>
-        </div>
+        ${metadata(notice, true)}
 
-        ${
-          safeImage
-            ? `<img
-                class="news-detail-image"
-                src="${escapeHTML(safeImage)}"
-                alt="${escapeHTML(localized(notice.title))}"
-              >`
-            : ""
-        }
+        ${renderImages(notice)}
 
-        <div class="news-detail-body">${escapeHTML(body)}</div>
+        <div class="news-detail-body">${escapeHTML(localized(notice.body))}</div>
 
         <a class="btn news-back" href="./news.html">
-          ← ${escapeHTML(t.back)}
+          ← ${escapeHTML(t().back)}
         </a>
       </article>
     `;
 
-    document.title =
-      `${localized(notice.title)} | AHBA`;
+    document.title = `${localized(notice.title)} | AHBA`;
   }
 
-  document.documentElement.lang = lang;
+  function updateHeader() {
+    const clock = document.getElementById("clock");
+    const tz = document.getElementById("tz");
 
-  const listTitle = document.getElementById("newsPageTitle");
-  if (listTitle) listTitle.textContent = t.list;
+    if (clock) {
+      clock.textContent = new Intl.DateTimeFormat("ja-JP", {
+        timeZone: "Asia/Tokyo",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(new Date());
+    }
 
-  const backLink = document.getElementById("newsBack");
-  if (backLink) backLink.textContent = t.back;
+    if (tz) tz.textContent = "JST";
 
-  renderList();
-  renderDetail();
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.classList.toggle("active", button.dataset.lang === lang);
+    });
+  }
+
+  function renderPage() {
+    document.documentElement.lang = lang;
+
+    const listTitle = document.getElementById("newsPageTitle");
+    if (listTitle) listTitle.textContent = t().list;
+
+    const backLink = document.getElementById("newsBack");
+    if (backLink) backLink.textContent = `← ${t().back}`;
+
+    renderList();
+    renderDetail();
+    updateHeader();
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.addEventListener("click", () => {
+      const next = button.dataset.lang;
+      if (!supportedLanguages.includes(next)) return;
+
+      lang = next;
+      localStorage.setItem("asiaHCBBLanguage", lang);
+      renderPage();
+    });
+  });
+
+  renderPage();
+  updateHeader();
+  setInterval(updateHeader, 1000);
 })();
