@@ -511,3 +511,13 @@
   }
 }
 
+/* DH制：打順とは別に表示する投手 */
+.lineup-pitcher {
+  margin-top: 3px;
+  border-color: rgba(85, 216, 255, .25);
+  background: rgba(85, 216, 255, .045);
+}
+
+.lineup-pitcher .lineup-order {
+  color: transparent;
+}
