@@ -156,9 +156,11 @@
       },
 
       notices: {
-        eyebrow: "AHBA NEWS",
+　　　　  eyebrow: "AHBA NEWS",
         title: "AHBAからのお知らせ",
-        noNotices: "現在、お知らせはありません"
+　　　　  noNotices: "現在、お知らせはありません",
+        date: "掲載日",
+        issuer: "発信元"
       },
 
     },
@@ -285,7 +287,9 @@
       notices: {
         eyebrow: "AHBA NEWS",
         title: "AHBA 공지사항",
-        noNotices: "현재 공지사항이 없습니다"
+        noNotices: "현재 공지사항이 없습니다",
+        date: "게시일",
+        issuer: "발신처"
       },
 
     },
@@ -412,7 +416,9 @@
       notices: {
         eyebrow: "AHBA NEWS",
         title: "AHBA News",
-        noNotices: "There are currently no notices"
+        noNotices: "There are currently no notices",
+        date: "DATE",
+        issuer: "ISSUED BY"
       },
 
     },
@@ -539,7 +545,9 @@
       notices: {
         eyebrow: "AHBA NEWS",
         title: "AHBA 公告",
-        noNotices: "目前沒有公告"
+        noNotices: "目前沒有公告",
+        date: "發布日期",
+        issuer: "發布方"
       },
 
     }
@@ -2466,25 +2474,34 @@ function renderNotices() {
 function createNoticeCard(notice) {
   const title = displayText(notice.title, "");
   const category = displayText(notice.category, "INFO");
-  const department = displayText(notice.department, "AHBA事務局");
-  const date = notice.date || "";
+
+  const issuer = displayText(
+    notice.issuer?.name ?? notice.department,
+    "AHBA"
+  );
+
+  const date = String(notice.date || "").replace(/-/g, ".");
 
   return `
     <article class="notice-item notice-title-only">
       <div class="notice-list-content">
 
-        <div class="news-meta">
+        <div class="home-news-meta">
+
+          <span class="home-news-date">
+            ${escapeHTML(t("notices.date"))}
+            <strong>${escapeHTML(date)}</strong>
+          </span>
+
+          <span class="home-news-issuer">
+            ${escapeHTML(t("notices.issuer"))}
+            <strong>${escapeHTML(issuer)}</strong>
+          </span>
+
           <span class="news-category">
             ${escapeHTML(category)}
           </span>
 
-          <span class="news-meta-item">
-            ${escapeHTML(date)}
-          </span>
-
-          <span class="news-meta-item">
-            発信：${escapeHTML(department)}
-          </span>
         </div>
 
         <a
