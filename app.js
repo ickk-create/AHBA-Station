@@ -2436,128 +2436,51 @@
    AHBA NOTICES
    --------------------------------------------------------- */
 
+
 function renderNotices() {
+  const container = $("#noticesList");
 
-  const container =
-    $("#noticesList");
+  if (!container) return;
 
-  if (!container) {
-    return;
-  }
-
-
-  const notices =
-    Array.isArray(D.notices)
-      ? [...D.notices]
-      : [];
-
+  const notices = Array.isArray(D.notices)
+    ? [...D.notices]
+        .filter(notice => notice && notice.id && notice.title)
+        .sort((a, b) =>
+          String(b.date || "").localeCompare(String(a.date || ""))
+        )
+        .slice(0, 3)
+    : [];
 
   if (!notices.length) {
-
     container.innerHTML = `
       <div class="empty-state">
-        ${escapeHTML(
-          t("notices.noNotices")
-        )}
+        ${escapeHTML(t("notices.noNotices"))}
       </div>
     `;
-
     return;
-
   }
 
-
-  /*
-   * 新しいお知らせを上に表示
-   */
-
-  notices.sort(
-    (a, b) =>
-      String(b.date || "")
-        .localeCompare(
-          String(a.date || "")
-        )
-  );
-
-
-  container.innerHTML =
-    notices
-      .map(
-        notice =>
-          createNoticeCard(
-            notice
-          )
-      )
-      .join("");
-
+  container.innerHTML = notices
+    .map(createNoticeCard)
+    .join("");
 }
-
 
 function createNoticeCard(notice) {
-
-  const date =
-    notice.date || "";
-
-
-  const category =
-    displayText(
-      notice.category,
-      "INFO"
-    );
-
-
-  const title =
-    displayText(
-      notice.title,
-      ""
-    );
-
-
-  const body =
-    displayText(
-      notice.body,
-      ""
-    );
-
+  const title = displayText(notice.title, "");
 
   return `
-    <article class="notice-item">
-
-      <div class="notice-meta">
-
-        <time>
-          ${escapeHTML(date)}
-        </time>
-
-        <span class="notice-category">
-          ${escapeHTML(category)}
-        </span>
-
-      </div>
-
-
-      <div class="notice-content">
-
-        <h3>
-          ${escapeHTML(title)}
-        </h3>
-
-        ${
-          body
-            ? `
-              <p>
-                ${escapeHTML(body)}
-              </p>
-            `
-            : ""
-        }
-
-      </div>
-
+    <article class="notice-item notice-title-only">
+      <a
+        class="notice-title-link"
+        href="./notice.html?id=${encodeURIComponent(notice.id)}"
+      >
+        ${escapeHTML(title)}
+        <span aria-hidden="true">→</span>
+      </a>
     </article>
   `;
-
 }
+
    
   /* ---------------------------------------------------------
      LEAGUES
