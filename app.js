@@ -2436,15 +2436,13 @@
    AHBA NOTICES
    --------------------------------------------------------- */
 
-
 function renderNotices() {
   const container = $("#noticesList");
-
   if (!container) return;
 
   const notices = Array.isArray(D.notices)
     ? [...D.notices]
-        .filter(notice => notice && notice.id && notice.title)
+        .filter(n => n && n.id && n.title && n.published !== false)
         .sort((a, b) =>
           String(b.date || "").localeCompare(String(a.date || ""))
         )
@@ -2467,16 +2465,37 @@ function renderNotices() {
 
 function createNoticeCard(notice) {
   const title = displayText(notice.title, "");
+  const category = displayText(notice.category, "INFO");
+  const department = displayText(notice.department, "AHBA事務局");
+  const date = notice.date || "";
 
   return `
     <article class="notice-item notice-title-only">
-      <a
-        class="notice-title-link"
-        href="./notice.html?id=${encodeURIComponent(notice.id)}"
-      >
-        ${escapeHTML(title)}
-        <span aria-hidden="true">→</span>
-      </a>
+      <div class="notice-list-content">
+
+        <div class="news-meta">
+          <span class="news-category">
+            ${escapeHTML(category)}
+          </span>
+
+          <span class="news-meta-item">
+            ${escapeHTML(date)}
+          </span>
+
+          <span class="news-meta-item">
+            発信：${escapeHTML(department)}
+          </span>
+        </div>
+
+        <a
+          class="notice-title-link"
+          href="./notice.html?id=${encodeURIComponent(notice.id)}"
+        >
+          ${escapeHTML(title)}
+          <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
     </article>
   `;
 }
