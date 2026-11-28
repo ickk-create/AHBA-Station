@@ -23,6 +23,13 @@ const ALLIANCE_DATA = {
         zh: "NEWS"
       },
 
+      department: {
+        ja: "AHBA事務局",
+        ko: "AHBA 사무국",
+        en: "AHBA Secretariat",
+        zh: "AHBA 秘書處"
+      },
+
       title: {
         ja: "AHBA Stationを更新しました",
         ko: "AHBA Station을 업데이트했습니다",
@@ -35,8 +42,9 @@ const ALLIANCE_DATA = {
         ko: "경기 정보·일정·리그 소개 등의 페이지를 업데이트했습니다.",
         en: "Game information, schedules, and league information have been updated.",
         zh: "比賽信息、日程和聯賽介紹等頁面已更新。"
-      }
+      },
 
+      published: true
     },
 
 
@@ -52,6 +60,13 @@ const ALLIANCE_DATA = {
         zh: "INFO"
       },
 
+      department: {
+        ja: "AHBA事務局",
+        ko: "AHBA 사무국",
+        en: "AHBA Secretariat",
+        zh: "AHBA 秘書處"
+      },
+
       title: {
         ja: "国際親善試合の試合情報を掲載しました",
         ko: "국제 친선 경기 정보를 게시했습니다",
@@ -64,8 +79,9 @@ const ALLIANCE_DATA = {
         ko: "AHBA에서 개최된 국제 친선 경기 결과를 확인할 수 있습니다.",
         en: "Results from the AHBA International Friendly are now available.",
         zh: "現在可以查看AHBA國際友誼賽的比賽結果。"
-      }
+      },
 
+      published: true
     },
 
 
@@ -81,6 +97,13 @@ const ALLIANCE_DATA = {
         zh: "UPDATE"
       },
 
+      department: {
+        ja: "AHBA事務局",
+        ko: "AHBA 사무국",
+        en: "AHBA Secretariat",
+        zh: "AHBA 秘書處"
+      },
+
       title: {
         ja: "リーグ情報を更新しました",
         ko: "리그 정보를 업데이트했습니다",
@@ -93,16 +116,30 @@ const ALLIANCE_DATA = {
         ko: "리그 정보를 업데이트했습니다.",
         en: "League information has been updated.",
         zh: "聯賽信息已更新。"
-      }
+      },
 
+      published: true
     },
 
 
     {
       id: "notice-004",
+       
       date: "2026-11-29",
 
-      published: true,
+      category: {
+        ja: "UPDATE",
+        ko: "UPDATE",
+        en: "UPDATE",
+        zh: "UPDATE"
+      },
+
+      department: {
+        ja: "AHBA事務局",
+        ko: "AHBA 사무국",
+        en: "AHBA Secretariat",
+        zh: "AHBA 秘書處"
+      },
 
       title: {
         ja: "AHBA公式サイトを更新しました",
@@ -118,7 +155,9 @@ const ALLIANCE_DATA = {
         zh: "AHBA 官方網站已更新。"
       },
 
-      image: "E54D2CD1-606D-43CA-8438-216137170723.png"
+      image: "./images/news/notice-001.jpg",
+
+      published: true
     }
 
   ],
