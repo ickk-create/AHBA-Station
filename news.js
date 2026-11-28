@@ -72,7 +72,7 @@
   function getNotices() {
     return Array.isArray(D.notices)
       ? [...D.notices]
-          .filter(n => n && n.id && n.title)
+          .filter(n => n && n.id && n.title && n.published !== false)
           .sort((a, b) =>
             String(b.date || "").localeCompare(String(a.date || ""))
           )
