@@ -675,6 +675,17 @@ const ALLIANCE_DATA = {
 
       detail: {
 
+        probableStarters: {
+          home: {
+            player: "PLAYER_A",
+            hand: "RHP"
+          },
+          away: {
+            player: "PLAYER_B",
+            hand: "LHP"
+          }
+        },
+         
         innings: {
           home: [],
           away: []
