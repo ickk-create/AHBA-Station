@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>AHBA ADMIN SETUP</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="admin-container">
+    <section class="login-card">
+      <div class="admin-brand">
+        <span class="brand-mark">AHBA</span>
+        <span class="brand-subtitle">ADMINISTRATION</span>
+      </div>
+
+      <h1>INITIAL ACCOUNT SETUP</h1>
+      <p>AHBA管理者アカウントの初期パスワードを設定します。</p>
+
+      <form id="setupForm">
+        <label for="password">新しいパスワード</label>
+        <input
+          id="password"
+          type="password"
+          minlength="12"
+          autocomplete="new-password"
+          required
+          placeholder="12文字以上"
+        >
+
+        <label for="passwordConfirm">パスワード（確認）</label>
+        <input
+          id="passwordConfirm"
+          type="password"
+          minlength="12"
+          autocomplete="new-password"
+          required
+          placeholder="もう一度入力"
+        >
+
+        <button type="submit" id="setupButton">
+          パスワードを設定
+        </button>
+      </form>
+
+      <div id="setupNotice" class="module-notice" role="status" hidden></div>
+    </section>
+  </main>
+
+  <script>
+    const SUPABASE_URL =
+      "https://lirtzfvxyejztnqtojor.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const form = document.getElementById("setupForm");
+    const notice = document.getElementById("setupNotice");
+    const button = document.getElementById("setupButton");
+
+    async function checkRecoverySession() {
+      const { data, error } = await client.auth.getSession();
+
+      if (error || !data.session) {
+        form.hidden = true;
+        notice.hidden = false;
+        notice.textContent =
+          "設定リンクが無効、または有効期限が切れています。SUPER ADMINに再発行を依頼してください。";
+        return;
+      }
+
+      const recoveryType =
+        new URLSearchParams(window.location.hash.substring(1))
+          .get("type");
+
+      if (recoveryType !== "recovery") {
+        form.hidden = true;
+        notice.hidden = false;
+        notice.textContent =
+          "初期設定用リンクからアクセスしてください。";
+      }
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const password =
+        document.getElementById("password").value;
+
+      const confirmation =
+        document.getElementById("passwordConfirm").value;
+
+      if (password.length < 12) {
+        notice.hidden = false;
+        notice.textContent =
+          "パスワードは12文字以上にしてください。";
+        return;
+      }
+
+      if (password !== confirmation) {
+        notice.hidden = false;
+        notice.textContent =
+          "2つのパスワードが一致しません。";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "設定しています...";
+      notice.hidden = true;
+
+      const { error } = await client.auth.updateUser({
+        password: password
+      });
+
+      if (error) {
+        notice.hidden = false;
+        notice.textContent =
+          "設定に失敗しました。リンクの有効期限を確認してください。";
+        button.disabled = false;
+        button.textContent = "パスワードを設定";
+        return;
+      }
+
+      await client.auth.signOut();
+
+      form.hidden = true;
+      notice.hidden = false;
+      notice.textContent =
+        "初期設定が完了しました。管理者ログインページからログインしてください。";
+    });
+
+    checkRecoverySession();
+  </script>
+</body>
+</html>
