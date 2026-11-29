@@ -2512,6 +2512,7 @@ function renderNotices() {
     .join("");
 }
 
+
 function createNoticeCard(notice) {
   const title = displayText(notice.title, "");
   const category = displayText(notice.category, "INFO");
@@ -2521,7 +2522,11 @@ function createNoticeCard(notice) {
     "AHBA"
   );
 
-  const date = String(notice.date || "").replace(/-/g, ".");
+  const date = String(notice.date || "-").replace(/-/g, ".");
+
+  const categoryClass = String(category)
+    .toLowerCase()
+    .replace(/[^a-z0-9_-]/g, "");
 
   return `
     <article class="notice-item notice-title-only">
@@ -2529,18 +2534,22 @@ function createNoticeCard(notice) {
 
         <div class="home-news-meta">
 
+          <span class="news-category category-${escapeHTML(categoryClass)}">
+            ${escapeHTML(category)}
+          </span>
+
           <span class="home-news-date">
-            ${escapeHTML(t("notices.date"))}
+            <span class="news-meta-label">
+              ${escapeHTML(t("notices.date"))}
+            </span>
             <strong>${escapeHTML(date)}</strong>
           </span>
 
           <span class="home-news-issuer">
-            ${escapeHTML(t("notices.issuer"))}
+            <span class="news-meta-label">
+              ${escapeHTML(t("notices.issuer"))}
+            </span>
             <strong>${escapeHTML(issuer)}</strong>
-          </span>
-
-          <span class="news-category">
-            ${escapeHTML(category)}
           </span>
 
         </div>
