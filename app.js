@@ -2630,13 +2630,6 @@ function createNoticeCard(notice) {
       );
 
 
-    const matchTime =
-      displayText(
-        league.matchTime,
-        "-"
-      );
-
-
     const teams =
       Array.isArray(
         league.teams
