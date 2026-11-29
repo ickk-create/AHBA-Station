@@ -80,7 +80,8 @@
       nextGame: {
         eyebrow: "NEXT GAME",
         noGame: "現在予定されている試合はありません",
-        tbd: "対戦カード未定"
+        tbd: "対戦カード未定",
+        probable: "予告先発"
       },
 
       matchCenter: {
@@ -209,7 +210,8 @@
       nextGame: {
         eyebrow: "NEXT GAME",
         noGame: "현재 예정된 경기가 없습니다",
-        tbd: "대진 미정"
+        tbd: "대진 미정",
+        probable: "예고 선발"
       },
 
       matchCenter: {
@@ -338,7 +340,8 @@
       nextGame: {
         eyebrow: "NEXT GAME",
         noGame: "There are currently no scheduled games.",
-        tbd: "TBD"
+        tbd: "TBD",
+        probable: "Probable Pitchers"
       },
 
       matchCenter: {
@@ -467,7 +470,8 @@
       nextGame: {
         eyebrow: "NEXT GAME",
         noGame: "目前沒有安排中的比賽",
-        tbd: "待定"
+        tbd: "待定",
+        probable: "預告先發"
       },
 
       matchCenter: {
@@ -1315,6 +1319,48 @@
      NEXT GAME
      --------------------------------------------------------- */
 
+  function renderProbableStarters(game) {
+    const data = game?.detail?.probableStarters;
+
+    if (!data) return "";
+
+    const pitchers = [
+      { label: t("common.home"), player: data.home },
+      { label: t("common.away"), player: data.away }
+    ].filter(item => item.player?.player);
+
+    if (!pitchers.length) return "";
+
+    return `
+      <div class="probable-starters">
+        <div class="probable-starters-title">
+          ${escapeHTML(t("nextGame.probable"))}
+        </div>
+
+        <div class="probable-starters-list">
+          ${pitchers.map(item => `
+            <div class="probable-starter">
+              <span class="probable-starter-side">
+                ${escapeHTML(item.label)}
+              </span>
+
+              <strong>
+                ${escapeHTML(item.player.player)}
+              </strong>
+
+              ${item.player.hand ? `
+                <span class="probable-starter-hand">
+                  ${escapeHTML(item.player.hand)}
+                </span>
+              ` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+   
   function renderNextGame() {
 
     const container =
@@ -1330,19 +1376,16 @@
         ? D.games
         : [];
 
+    const now = Date.now();
 
     const upcoming =
       games
-        .filter(
-          game => !isFinished(game)
-        )
-        .filter(
-          game => getGameTime(game)
-        )
-        .sort(
-          sortByTimeAscending
-        );
-
+        .filter(game => !isFinished(game))
+        .filter(game => {
+          const time = new Date(getGameTime(game)).getTime();
+          return Number.isFinite(time) && time >= now;
+        })
+        .sort(sortByTimeAscending);
 
     if (!upcoming.length) {
 
@@ -1407,6 +1450,8 @@
             )
           )}
         </div>
+
+      ${renderProbableStarters(game)}
 
       </div>
     `;
