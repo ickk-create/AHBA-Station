@@ -798,8 +798,7 @@ const ALLIANCE_DATA = {
 
       detail: {
 
-        probableStarters: null
-        },
+        probableStarters: null,
          
         innings: {
           home: [],
