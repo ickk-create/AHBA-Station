@@ -2697,21 +2697,6 @@ function createNoticeCard(notice) {
           <div>
             <span>
               ${escapeHTML(
-                t(
-                  "leagues.matchTime"
-                )
-              )}
-            </span>
-
-            <strong>
-              ${escapeHTML(matchTime)}
-            </strong>
-          </div>
-
-
-          <div>
-            <span>
-              ${escapeHTML(
                 t("leagues.teams")
               )}
             </span>
