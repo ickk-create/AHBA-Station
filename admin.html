@@ -231,6 +231,57 @@
 
       <div id="moduleNotice" class="module-notice" role="status" hidden></div>
 
+      <section id="adminCreatePanel" class="admin-create-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SUPER ADMIN ONLY</p>
+            <h2>管理者アカウントの新規登録</h2>
+            <p class="muted">登録後、初期設定リンクを本人へDiscordのDMで送信してください。</p>
+          </div>
+          <button type="button" id="closeAdminCreate" class="outline-button">閉じる</button>
+        </div>
+
+        <form id="adminCreateForm" class="admin-create-form">
+          <label for="newLoginId">AHBAログインID</label>
+          <input id="newLoginId" type="text" required
+            pattern="admin[0-9]{3,}@auth\.ahba\.invalid"
+            placeholder="admin001@auth.ahba.invalid" autocomplete="off">
+
+          <label for="newDisplayName">表示名（Robloxユーザー名）</label>
+          <input id="newDisplayName" type="text" maxlength="50"
+            required placeholder="Roblox username">
+
+          <label for="newAdminRole">管理者権限</label>
+          <select id="newAdminRole" required>
+            <option value="league_admin">LEAGUE ADMIN</option>
+            <option value="ahba_admin">AHBA ADMIN</option>
+            <option value="super_admin">SUPER ADMIN</option>
+          </select>
+
+          <fieldset id="leagueAssignmentField">
+            <legend>担当リーグ（LEAGUE ADMINのみ）</legend>
+            <label><input type="checkbox" name="leagueIds" value="KBO"> KBO</label>
+            <label><input type="checkbox" name="leagueIds" value="KFB"> KFB</label>
+            <label><input type="checkbox" name="leagueIds" value="KNL"> KNL</label>
+            <label><input type="checkbox" name="leagueIds" value="JCL"> JCL</label>
+          </fieldset>
+
+          <button class="primary-button" id="createAdminButton" type="submit">
+            管理者アカウントを作成
+          </button>
+        </form>
+
+        <div id="adminCreateResult" class="module-notice" role="status" hidden>
+          <strong id="adminCreateResultTitle"></strong>
+          <p id="adminCreateResultText"></p>
+          <label for="setupLinkOutput">初期設定リンク（本人にのみ共有）</label>
+          <textarea id="setupLinkOutput" rows="3" readonly></textarea>
+          <button type="button" id="copySetupLink" class="outline-button">リンクをコピー</button>
+          <p class="muted">リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。</p>
+        </div>
+      </section>
+
+
       <footer class="dashboard-footer">
         ASIA HCBB BASEBALL ALLIANCE
         <span>ADMINISTRATION PORTAL</span>
