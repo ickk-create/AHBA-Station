@@ -763,6 +763,122 @@ const ALLIANCE_DATA = {
 
       }
 
+    },
+
+    {
+　　   id: "game-002",
+
+      eventId: "international-friendly-2026",
+
+      type: "international",
+
+      title: {
+        ja: "AHBA vs BTBL",
+        ko: "AHBA vs BTBL",
+        en: "AHBA vs BTBL",
+        zh: "AHBA vs BTBL"
+      },
+
+      time: "2027-03-31T21:00:00+09:00",
+
+      home: "AHBA",
+      away: "BTBL",
+
+      homeScore: null,
+      awayScore: null,
+
+      status: "upcoming",
+
+      round: {
+        ja: "国際親善試合",
+        ko: "국제 친선 경기",
+        en: "International Friendly",
+        zh: "國際友誼賽"
+      },
+
+      detail: {
+
+        probableStarters: null
+        },
+         
+        innings: {
+          home: [],
+          away: []
+        },
+
+        pitching: {
+          win: null,
+          loss: null,
+          save: null,
+
+          holds: [
+          ]
+        },
+
+        homeRuns: [
+        ],
+
+        lineups: {
+
+          home: {
+            dh: true,
+
+            starters: [
+              { player: "NARUSE", position: "2B" },
+              { player: "HATTORI", position: "SS" },
+              { player: "HIRYU", position: "LF" },
+              { player: "OHKA", position: "CF" },
+              { player: "KAKUMA", position: "RF" },
+              { player: "GODA", position: "C" },
+              { player: "NAGUMO", position: "DH" },
+              { player: "ITAYA", position: "1B" },
+              { player: "MURASE", position: "3B" },
+              { player: "KATSUKI", position: "P" }
+            ],
+
+            bench: [
+              { player: "KAMIYA" },
+              { player: "TAKAMIYA" },
+              { player: "JINGUJI" },
+              { player: "K.HATTORI" },
+              { player: "NISHIMAKI" },
+              { player: "SHIMABARA" },
+              { player: "HINASE" },
+              { player: "RAMOS" },
+              { player: "OHTSUKI" },
+              { player: "INADA" },
+              { player: "TSUNODA" },
+              { player: "TABEI" },
+              { player: "KOSEMURA" },
+              { player: "ISHIMORI" },
+              { player: "MARINO" },
+              { player: "KIRYU" },
+              { player: "AMADA" },
+            ]
+          },
+
+          away: {
+            dh: false,
+
+            starters: [
+              { player: "Player F", position: "CF" },
+              { player: "Player G", position: "SS" }
+            ],
+
+            bench: []
+          }
+
+        },
+
+        notes: {
+          ja: "AHBA公式掲載の国際親善試合。",
+          ko: "AHBA 공식 국제 친선 경기.",
+          en: "An AHBA officially published international friendly.",
+          zh: "AHBA官方發佈的國際友誼賽。"
+        }
+
+      }
+
     }
 
   ],
