@@ -345,58 +345,127 @@
 
     
     document.querySelectorAll("[data-module]").forEach(card => {
-      card.addEventListener("click", async event => {
+      card.addEventListener("click", event => {
         event.preventDefault();
-
         const notice = $("moduleNotice");
 
-        if (
-          card.dataset.module === "admins" &&
-          currentProfile?.role !== "super_admin"
-        ) {
-          notice.textContent = t("adminAccountsRestricted");
-          notice.hidden = false;
-          return;
-        }
-
         if (card.dataset.module === "admins") {
-          notice.textContent = "SUPER ADMIN認証を確認しています...";
-          notice.hidden = false;
-
-          try {
-            const { data, error } =
-              await client.functions.invoke("admin-create-user", {
-                body: {}
-              });
-
-            if (error) {
-              console.error("Edge Function test error:", error);
-              notice.textContent =
-                "認証テスト失敗: " + error.message;
-              return;
-            }
-
-            if (data?.success) {
-              notice.textContent =
-                "認証テスト成功：SUPER ADMINの権限を確認しました。";
-            } else {
-              notice.textContent =
-                "認証テスト失敗：予期しない応答です。";
-            }
-          } catch (error) {
-            console.error("Edge Function test error:", error);
-            notice.textContent =
-              "通信エラー：" + error.message;
+          if (currentProfile?.role !== "super_admin") {
+            notice.textContent = t("adminAccountsRestricted");
+            notice.hidden = false;
+            return;
           }
 
+          notice.hidden = true;
+          $("adminCreatePanel").hidden = false;
+          $("adminCreatePanel").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
           return;
         }
 
+        $("adminCreatePanel").hidden = true;
         notice.textContent = t("modulePending");
         notice.hidden = false;
       });
     });
 
+    $("closeAdminCreate").addEventListener("click", () => {
+      $("adminCreatePanel").hidden = true;
+    });
+
+    $("newAdminRole").addEventListener("change", () => {
+      const isLeagueAdmin =
+        $("newAdminRole").value === "league_admin";
+
+      $("leagueAssignmentField").disabled = !isLeagueAdmin;
+
+      if (!isLeagueAdmin) {
+        document.querySelectorAll('input[name="leagueIds"]')
+          .forEach(input => input.checked = false);
+      }
+    });
+
+    $("adminCreateForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const button = $("createAdminButton");
+      const result = $("adminCreateResult");
+      const title = $("adminCreateResultTitle");
+      const resultText = $("adminCreateResultText");
+      const linkOutput = $("setupLinkOutput");
+
+      result.hidden = true;
+      button.disabled = true;
+      button.textContent = "作成しています...";
+
+      const role = $("newAdminRole").value;
+      const leagueIds = role === "league_admin"
+        ? Array.from(
+            document.querySelectorAll('input[name="leagueIds"]:checked')
+          ).map(input => input.value)
+        : [];
+
+      try {
+        const { data, error } =
+          await client.functions.invoke("admin-create-user", {
+            body: {
+              login_id: $("newLoginId").value.trim(),
+              display_name: $("newDisplayName").value.trim(),
+              role,
+              league_ids: leagueIds
+            }
+          });
+
+        if (error || !data?.success || !data?.setup_link) {
+          title.textContent = "アカウントを作成できませんでした";
+          resultText.textContent =
+            data?.error || error?.message ||
+            "有効な初期設定リンクが返されませんでした。";
+          linkOutput.value = "";
+          result.hidden = false;
+          return;
+        }
+
+        title.textContent = "管理者アカウントを作成しました";
+        resultText.textContent =
+          data.login_id + " / " + data.display_name +
+          " (" + data.role + ")";
+
+        linkOutput.value = data.setup_link;
+        result.hidden = false;
+
+        $("adminCreateForm").reset();
+        $("leagueAssignmentField").disabled = false;
+
+      } catch (_error) {
+        title.textContent = "通信エラー";
+        resultText.textContent =
+          "処理に失敗しました。時間をおいて再度お試しください。";
+        linkOutput.value = "";
+        result.hidden = false;
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "管理者アカウントを作成";
+      }
+    });
+
+    $("copySetupLink").addEventListener("click", async () => {
+      const link = $("setupLinkOutput").value;
+      if (!link) return;
+
+      try {
+        await navigator.clipboard.writeText(link);
+        $("copySetupLink").textContent = "コピーしました";
+      } catch (_error) {
+        $("setupLinkOutput").focus();
+        $("setupLinkOutput").select();
+        $("copySetupLink").textContent =
+          "リンクを選択しました。手動でコピーしてください。";
+      }
+    });
 
 
     const configured =
