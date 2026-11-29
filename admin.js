@@ -343,8 +343,9 @@
     });
 
 
+    
     document.querySelectorAll("[data-module]").forEach(card => {
-      card.addEventListener("click", event => {
+      card.addEventListener("click", async event => {
         event.preventDefault();
 
         const notice = $("moduleNotice");
@@ -354,13 +355,48 @@
           currentProfile?.role !== "super_admin"
         ) {
           notice.textContent = t("adminAccountsRestricted");
-        } else {
-          notice.textContent = t("modulePending");
+          notice.hidden = false;
+          return;
         }
 
+        if (card.dataset.module === "admins") {
+          notice.textContent = "SUPER ADMIN認証を確認しています...";
+          notice.hidden = false;
+
+          try {
+            const { data, error } =
+              await client.functions.invoke("admin-create-user", {
+                body: {}
+              });
+
+            if (error) {
+              console.error("Edge Function test error:", error);
+              notice.textContent =
+                "認証テスト失敗: " + error.message;
+              return;
+            }
+
+            if (data?.success) {
+              notice.textContent =
+                "認証テスト成功：SUPER ADMINの権限を確認しました。";
+            } else {
+              notice.textContent =
+                "認証テスト失敗：予期しない応答です。";
+            }
+          } catch (error) {
+            console.error("Edge Function test error:", error);
+            notice.textContent =
+              "通信エラー：" + error.message;
+          }
+
+          return;
+        }
+
+        notice.textContent = t("modulePending");
         notice.hidden = false;
       });
     });
+
 
 
     const configured =
