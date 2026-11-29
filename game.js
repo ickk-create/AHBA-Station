@@ -17,7 +17,7 @@
     ja: {
 
       nav: {
-        games: "試合",
+        games: "試合結果",
         standings: "順位表",
         schedule: "試合日程",
         leagues: "参加リーグ",
