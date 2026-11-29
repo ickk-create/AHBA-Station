@@ -140,10 +140,6 @@
         順位表
       </a>
 
-      <a href="#schedule" data-i18n="nav.schedule">
-        時間表
-      </a>
-
       <a href="#leagues" data-i18n="nav.leagues">
         リーグ
       </a>
@@ -243,14 +239,6 @@
       data-i18n="hero.games"
     >
       試合を見る
-    </a>
-
-    <a
-      class="btn"
-      href="#schedule"
-      data-i18n="hero.schedule"
-    >
-      時間表
     </a>
 
   </div>
@@ -449,121 +437,7 @@
 
 </section>
 
-
-<!-- SCHEDULE -->
-
-<section id="schedule" class="section">
-
-  <div class="section-head">
-
-    <div>
-
-      <div
-        class="eyebrow"
-        data-i18n="schedule.eyebrow"
-      >
-        TIME TABLE
-      </div>
-
-      <h2 data-i18n="schedule.title">
-        リーグ時間表
-      </h2>
-
-    </div>
-
-    <span class="zone-readout">
-
-      <span data-i18n="schedule.timezone">
-        表示タイムゾーン：
-      </span>
-
-      <b id="zoneLabel">
-        Asia/Tokyo
-      </b>
-
-    </span>
-
-  </div>
-
-
-  <div class="timezone-tabs">
-
-    <button
-      class="active"
-      data-zone="Asia/Tokyo"
-    >
-      🇯🇵 <span data-i18n="country.japan">日本</span>
-    </button>
-
-    <button data-zone="Asia/Seoul">
-      🇰🇷 <span data-i18n="country.korea">韓国</span>
-    </button>
-
-    <button data-zone="Asia/Taipei">
-      🇹🇼 <span data-i18n="country.taiwan">台湾</span>
-    </button>
-
-    <button data-zone="America/New_York">
-      🇺🇸 <span data-i18n="country.newYork">アメリカ</span>
-    </button>
-
-  </div>
-
-
-  <div class="schedule-status-tabs">
-
-  <button
-    id="scheduleUpcomingTab"
-    class="active"
-    data-schedule-status="upcoming"
-    type="button"
-  >
-
-    <span class="status-dot upcoming-dot"></span>
-
-    <span data-i18n="scheduleStatus.upcoming">
-      予定
-    </span>
-
-    <span
-      id="scheduleUpcomingCount"
-      class="schedule-count"
-    >
-      0
-    </span>
-
-  </button>
-
-
-  <button
-    id="scheduleFinishedTab"
-    data-schedule-status="finished"
-    type="button"
-  >
-
-    <span class="status-dot finished-dot"></span>
-
-    <span data-i18n="scheduleStatus.finished">
-      終了
-    </span>
-
-    <span
-      id="scheduleFinishedCount"
-      class="schedule-count"
-    >
-      0
-    </span>
-
-  </button>
-
-</div>
-
-      
-  <div id="scheduleList" class="schedule-list"></div>
-
-</section>
-
-
+  
 <!-- LEAGUES -->
 
 <section id="leagues" class="section">
