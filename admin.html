@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>AHBA Station | Administration</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./admin.css">
+</head>
+
+<body>
+<div class="admin-shell">
+
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">A</span>
+      <span class="brand-copy">
+        <strong>AHBA STATION</strong>
+        <small>ADMINISTRATION</small>
+      </span>
+    </a>
+
+    <div class="topbar-right">
+      <select id="languageSelect" aria-label="Language">
+        <option value="ja">日本語</option>
+        <option value="en">English</option>
+        <option value="ko">한국어</option>
+        <option value="zh">中文</option>
+      </select>
+
+      <a class="site-link" href="./index.html" data-i18n="publicSite">
+        公式サイト
+      </a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- LOGIN -->
+    <section id="loginView" class="login-layout">
+
+      <div class="login-intro">
+        <p class="eyebrow">ASIA HCBB BASEBALL ALLIANCE</p>
+
+        <h1 data-i18n="welcome">
+          リーグ運営を、<br>
+          <span>ひとつの司令室から。</span>
+        </h1>
+
+        <p class="intro-copy" data-i18n="intro">
+          AHBAおよび各リーグの情報を、安全に管理するための運営者専用ポータルです。
+        </p>
+
+        <div class="intro-rule">
+          <span></span>
+          <small>OFFICIAL ADMIN PORTAL</small>
+        </div>
+      </div>
+
+      <div class="login-card">
+
+        <div class="card-kicker">SECURE ACCESS</div>
+
+        <h2 data-i18n="signIn">管理者ログイン</h2>
+
+        <p class="muted" data-i18n="signInDescription">
+          登録済みの管理者アカウントでログインしてください。
+        </p>
+
+        <form id="loginForm">
+
+          <label for="email" data-i18n="email">
+            メールアドレス
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            required
+            placeholder="admin@example.com"
+          >
+
+          <label for="password" data-i18n="password">
+            パスワード
+          </label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button
+            class="primary-button"
+            id="loginButton"
+            type="submit"
+            data-i18n="login"
+          >
+            ログイン
+          </button>
+
+          <p id="loginMessage" class="message" role="alert"></p>
+
+        </form>
+
+        <div class="login-foot">
+          <span class="lock-icon">◆</span>
+          <span data-i18n="authorizedOnly">
+            許可された管理者のみアクセスできます。
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardView" class="dashboard-view" hidden>
+
+      <div class="dashboard-heading">
+
+        <div>
+          <p class="eyebrow">AHBA CONTROL CENTER</p>
+          <h1 data-i18n="dashboard">ダッシュボード</h1>
+          <p class="muted" data-i18n="dashboardIntro">
+            リーグ運営に関する管理機能へアクセスできます。
+          </p>
+        </div>
+
+        <div class="user-panel">
+          <span class="user-avatar" id="userInitial">A</span>
+
+          <span class="user-details">
+            <strong id="userName">Administrator</strong>
+            <small id="userRole">ADMIN</small>
+          </span>
+
+          <button
+            id="logoutButton"
+            class="outline-button"
+            type="button"
+            data-i18n="logout"
+          >
+            ログアウト
+          </button>
+        </div>
+
+      </div>
+
+      <div class="welcome-strip">
+        <div>
+          <span class="live-indicator"></span>
+          <span data-i18n="systemReady">
+            管理システムに接続しています
+          </span>
+        </div>
+
+        <span id="assignedScope" class="scope-label">AHBA</span>
+      </div>
+
+      <div class="section-label" data-i18n="managementMenu">
+        MANAGEMENT MENU
+      </div>
+
+      <div class="module-grid">
+
+        <a class="module-card" href="#" data-module="overview">
+          <span class="module-icon">▦</span>
+          <span class="module-text">
+            <strong data-i18n="overview">運営概要</strong>
+            <small data-i18n="overviewDesc">リーグ・シーズンの状況</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="leagues">
+          <span class="module-icon">♜</span>
+          <span class="module-text">
+            <strong data-i18n="leagues">リーグ管理</strong>
+            <small data-i18n="leaguesDesc">リーグ・チーム・シーズン</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="games">
+          <span class="module-icon">▤</span>
+          <span class="module-text">
+            <strong data-i18n="games">試合管理</strong>
+            <small data-i18n="gamesDesc">試合日程・結果の登録</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="rankings">
+          <span class="module-icon">♛</span>
+          <span class="module-text">
+            <strong data-i18n="rankings">順位・個人成績</strong>
+            <small data-i18n="rankingsDesc">自動順位表・手入力ランキング</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="news">
+          <span class="module-icon">▧</span>
+          <span class="module-text">
+            <strong data-i18n="news">ニュース管理</strong>
+            <small data-i18n="newsDesc">お知らせ・記事の管理</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="admins" id="adminAccountsCard">
+          <span class="module-icon">♙</span>
+          <span class="module-text">
+            <strong data-i18n="adminAccounts">管理者アカウント</strong>
+            <small data-i18n="adminAccountsDesc">アカウント・担当リーグ・権限</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+      </div>
+
+      <div id="moduleNotice" class="module-notice" role="status" hidden></div>
+
+      <footer class="dashboard-footer">
+        ASIA HCBB BASEBALL ALLIANCE
+        <span>ADMINISTRATION PORTAL</span>
+      </footer>
+
+    </section>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./admin.js"></script>
+
+</body>
+</html>
