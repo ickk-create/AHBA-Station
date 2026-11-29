@@ -2432,3 +2432,58 @@ footer {
   }
 
 }
+
+/* =========================================
+   PROBABLE STARTERS - NEXT GAME
+========================================= */
+
+.probable-starters {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.09);
+}
+
+.probable-starters-title {
+  margin-bottom: 12px;
+  color: #6fdcff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.probable-starters-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.probable-starter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.045);
+}
+
+.probable-starter-side {
+  color: #8497ad;
+  font-size: 10px;
+}
+
+.probable-starter strong {
+  color: #fff;
+  font-size: 14px;
+}
+
+.probable-starter-hand {
+  color: #6fdcff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .probable-starters-list {
+    grid-template-columns: 1fr;
+  }
+}
