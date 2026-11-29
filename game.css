@@ -521,3 +521,61 @@
 .lineup-pitcher .lineup-order {
   color: transparent;
 }
+
+
+/* =========================================
+   PROBABLE STARTERS - GAME DETAILS
+========================================= */
+
+.game-probable-starters {
+  width: min(720px, 100%);
+  margin: 24px auto 0;
+  padding: 20px;
+  border: 1px solid rgba(85,216,255,.2);
+  border-radius: 14px;
+  background: rgba(85,216,255,.045);
+}
+
+.probable-detail-title {
+  margin-bottom: 14px;
+  color: #55d8ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.probable-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.probable-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(0,0,0,.2);
+}
+
+.probable-detail-item span,
+.probable-detail-item small {
+  color: rgba(255,255,255,.5);
+  font-size: 11px;
+}
+
+.probable-detail-item strong {
+  color: #fff;
+}
+
+.probable-detail-item b {
+  color: #55d8ff;
+  font-size: 17px;
+}
+
+@media (max-width: 600px) {
+  .probable-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
