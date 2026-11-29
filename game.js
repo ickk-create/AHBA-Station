@@ -69,7 +69,9 @@
         international: "国際試合",
         friendly: "親善試合",
         tournament: "大会",
-        ahba: "AHBA公式試合"
+        ahba: "AHBA公式試合",
+
+        probableStarters: "予告先発"
       },
 
       footer: {
@@ -135,7 +137,9 @@
         international: "국제 경기",
         friendly: "친선 경기",
         tournament: "대회",
-        ahba: "AHBA 공식 경기"
+        ahba: "AHBA 공식 경기",
+
+        probableStarters: "예고 선발"
       },
 
       footer: {
@@ -201,7 +205,9 @@
         international: "International",
         friendly: "Friendly",
         tournament: "Tournament",
-        ahba: "AHBA Official Game"
+        ahba: "AHBA Official Game",
+
+        probableStarters: "Probable Pitchers"
       },
 
       footer: {
@@ -267,7 +273,9 @@
         international: "國際比賽",
         friendly: "友誼賽",
         tournament: "賽事",
-        ahba: "AHBA官方比賽"
+        ahba: "AHBA官方比賽",
+
+        probableStarters: "預告先發"
       },
 
       footer: {
@@ -860,7 +868,6 @@
      BATTING LINEUP
      ======================================================= */
 
-  
   function renderLineups(game) {
 
     const section = $("#lineupSection");
@@ -1321,6 +1328,55 @@
      MAIN RENDER
      ======================================================= */
 
+  function renderProbableStarters(game) {
+    const container = $("#probableStarters");
+
+    if (!container) return;
+
+    const data = game?.detail?.probableStarters;
+
+    const pitchers = [
+      {
+        label: t("game.home"),
+        team: game.home,
+        pitcher: data?.home
+      },
+      {
+        label: t("game.away"),
+        team: game.away,
+        pitcher: data?.away
+      }
+    ].filter(item => item.pitcher?.player);
+
+    if (!pitchers.length) {
+      container.hidden = true;
+      container.innerHTML = "";
+      return;
+    }
+
+    container.hidden = false;
+
+    container.innerHTML = `
+      <div class="probable-detail-title">
+        ${escapeHTML(t("game.probableStarters"))}
+      </div>
+
+      <div class="probable-detail-grid">
+        ${pitchers.map(item => `
+          <div class="probable-detail-item">
+            <span>${escapeHTML(item.label)}</span>
+            <strong>${escapeHTML(item.team || "--")}</strong>
+            <b>${escapeHTML(item.pitcher.player)}</b>
+
+            ${item.pitcher.hand ? `
+              <small>${escapeHTML(item.pitcher.hand)}</small>
+            ` : ""}
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+   
   function renderGame() {
 
     const game =
@@ -1469,6 +1525,7 @@
 
     renderNotes(game);
 
+    renderProbableStarters(game);
   }
 
 
