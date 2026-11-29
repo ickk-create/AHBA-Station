@@ -28,8 +28,6 @@
 
   let currentZone = "Asia/Tokyo";
 
-  let currentScheduleStatus = "upcoming";
-
 
   /* ---------------------------------------------------------
      TRANSLATIONS
@@ -1115,8 +1113,6 @@
     renderGames();
 
     renderStandings();
-
-    renderSchedule();
 
     renderLeagues();
 
@@ -2842,10 +2838,6 @@ function createNoticeCard(notice) {
 
     setupStandingsFilter();
 
-    setupScheduleTabs();
-
-    setupTimezoneTabs();
-
 
     /*
      * 初回描画
@@ -2859,8 +2851,6 @@ function createNoticeCard(notice) {
     renderGames();
 
     renderStandings();
-
-    renderSchedule();
 
     renderLeagues();
 
