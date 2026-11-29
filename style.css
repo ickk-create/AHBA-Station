@@ -2782,3 +2782,14 @@ footer {
     font-size: 14px;
   }
 }
+
+
+/* NEXT GAME section heading */
+.next-card > .section-mini {
+  color: var(--accent);
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
