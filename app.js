@@ -128,7 +128,6 @@
         eyebrow: "LEAGUES",
         title: "リーグ紹介",
         region: "地域",
-        matchTime: "基本試合時間",
         teams: "参加チーム",
         view: "リーグ詳細を見る →",
         noLeagues: "リーグ情報がありません"
@@ -258,7 +257,6 @@
         eyebrow: "LEAGUES",
         title: "리그 소개",
         region: "지역",
-        matchTime: "기본 경기 시간",
         teams: "참가 팀",
         view: "리그 상세 보기 →",
         noLeagues: "리그 정보가 없습니다"
@@ -388,7 +386,6 @@
         eyebrow: "LEAGUES",
         title: "League Introduction",
         region: "Region",
-        matchTime: "Regular Match Time",
         teams: "Teams",
         view: "VIEW LEAGUE →",
         noLeagues: "No league information available."
@@ -518,7 +515,6 @@
         eyebrow: "LEAGUES",
         title: "聯賽介紹",
         region: "地區",
-        matchTime: "例行比賽時間",
         teams: "參賽球隊",
         view: "查看聯賽詳情 →",
         noLeagues: "暫無聯賽資訊"
