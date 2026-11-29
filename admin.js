@@ -238,6 +238,7 @@
       return;
     }
 
+    
     const { data, error } = await client
       .from("profiles")
       .select("id, display_name, role, is_active")
@@ -245,8 +246,17 @@
       .maybeSingle();
 
     if (error) {
+      console.error("Profile fetch error:", error);
       showLogin();
-      showMessage(t("loadFailed"));
+      showMessage("管理者情報取得エラー: " + error.message);
+      return;
+    }
+
+    if (!data) {
+      console.error("Profile not found:", session.user.id);
+      await client.auth.signOut();
+      showLogin();
+      showMessage(t("profileMissing"));
       return;
     }
 
