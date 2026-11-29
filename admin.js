@@ -1,0 +1,386 @@
+(() => {
+  "use strict";
+
+  // ======================================
+  // SUPABASE CONFIGURATION
+  // ======================================
+
+  const SUPABASE_URL =
+    "https://lirtzfvxyejztnqtojor.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+
+
+  // ======================================
+  // TRANSLATIONS
+  // ======================================
+
+  const dictionaries = {
+    ja: {
+      publicSite:"公式サイト",
+      welcome:"リーグ運営を、<br><span>ひとつの司令室から。</span>",
+      intro:"AHBAおよび各リーグの情報を、安全に管理するための運営者専用ポータルです。",
+      signIn:"管理者ログイン",
+      signInDescription:"登録済みの管理者アカウントでログインしてください。",
+      email:"メールアドレス",
+      password:"パスワード",
+      login:"ログイン",
+      authorizedOnly:"許可された管理者のみアクセスできます。",
+      dashboard:"ダッシュボード",
+      dashboardIntro:"リーグ運営に関する管理機能へアクセスできます。",
+      logout:"ログアウト",
+      systemReady:"管理システムに接続しています",
+      managementMenu:"MANAGEMENT MENU",
+      overview:"運営概要",
+      overviewDesc:"リーグ・シーズンの状況",
+      leagues:"リーグ管理",
+      leaguesDesc:"リーグ・チーム・シーズン",
+      games:"試合管理",
+      gamesDesc:"試合日程・結果の登録",
+      rankings:"順位・個人成績",
+      rankingsDesc:"自動順位表・手入力ランキング",
+      news:"ニュース管理",
+      newsDesc:"お知らせ・記事の管理",
+      adminAccounts:"管理者アカウント",
+      adminAccountsDesc:"アカウント・担当リーグ・権限",
+      loginFailed:"ログインできませんでした。メールアドレスとパスワードを確認してください。",
+      notConfigured:"SupabaseのPublishable Keyが設定されていません。",
+      profileMissing:"このアカウントには管理者権限が登録されていません。",
+      inactive:"この管理者アカウントは現在無効です。",
+      loadFailed:"管理者情報を読み込めませんでした。",
+      modulePending:"この管理機能は次の制作段階で接続します。",
+      adminAccountsRestricted:"管理者アカウントの管理はSUPER ADMINのみ利用できます。"
+    },
+
+    en: {
+      publicSite:"Public Site",
+      welcome:"League operations,<br><span>from one command center.</span>",
+      intro:"A secure administration portal for AHBA and its member leagues.",
+      signIn:"Administrator Sign In",
+      signInDescription:"Sign in with your registered administrator account.",
+      email:"Email address",
+      password:"Password",
+      login:"Sign In",
+      authorizedOnly:"Access is restricted to authorized administrators.",
+      dashboard:"Dashboard",
+      dashboardIntro:"Access tools for league operations.",
+      logout:"Sign Out",
+      systemReady:"Administration system connected",
+      managementMenu:"MANAGEMENT MENU",
+      overview:"Overview",
+      overviewDesc:"League and season status",
+      leagues:"League Management",
+      leaguesDesc:"Leagues, teams and seasons",
+      games:"Game Management",
+      gamesDesc:"Schedules and game results",
+      rankings:"Standings & Rankings",
+      rankingsDesc:"Automatic standings and manual player rankings",
+      news:"News Management",
+      newsDesc:"Notices and articles",
+      adminAccounts:"Admin Accounts",
+      adminAccountsDesc:"Accounts, league assignments and roles",
+      loginFailed:"Sign-in failed. Check your email and password.",
+      notConfigured:"Supabase Publishable Key is not configured.",
+      profileMissing:"No administrator role is assigned to this account.",
+      inactive:"This administrator account is inactive.",
+      loadFailed:"Could not load administrator details.",
+      modulePending:"This module will be connected in a later development step.",
+      adminAccountsRestricted:"Only the SUPER ADMIN can manage administrator accounts."
+    },
+
+    ko: {
+      publicSite:"공식 사이트",
+      welcome:"리그 운영을,<br><span>하나의 컨트롤 센터에서.</span>",
+      intro:"AHBA 및 각 리그 정보를 안전하게 관리하는 운영자 전용 포털입니다.",
+      signIn:"관리자 로그인",
+      signInDescription:"등록된 관리자 계정으로 로그인하세요.",
+      email:"이메일 주소",
+      password:"비밀번호",
+      login:"로그인",
+      authorizedOnly:"승인된 관리자만 접근할 수 있습니다.",
+      dashboard:"대시보드",
+      dashboardIntro:"리그 운영 관리 기능에 접근할 수 있습니다.",
+      logout:"로그아웃",
+      systemReady:"관리 시스템에 연결되었습니다",
+      managementMenu:"MANAGEMENT MENU",
+      overview:"운영 개요",
+      overviewDesc:"리그 및 시즌 현황",
+      leagues:"리그 관리",
+      leaguesDesc:"리그·팀·시즌",
+      games:"경기 관리",
+      gamesDesc:"경기 일정 및 결과 등록",
+      rankings:"순위 및 개인 기록",
+      rankingsDesc:"자동 순위표 및 수동 선수 랭킹",
+      news:"뉴스 관리",
+      newsDesc:"공지 및 기사 관리",
+      adminAccounts:"관리자 계정",
+      adminAccountsDesc:"계정·담당 리그·권한",
+      loginFailed:"로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.",
+      notConfigured:"Supabase Publishable Key가 설정되지 않았습니다.",
+      profileMissing:"이 계정에 관리자 권한이 등록되어 있지 않습니다.",
+      inactive:"이 관리자 계정은 비활성 상태입니다.",
+      loadFailed:"관리자 정보를 불러오지 못했습니다.",
+      modulePending:"이 기능은 다음 개발 단계에서 연결됩니다.",
+      adminAccountsRestricted:"관리자 계정 관리는 SUPER ADMIN만 사용할 수 있습니다."
+    },
+
+    zh: {
+      publicSite:"官方網站",
+      welcome:"聯盟營運，<br><span>從單一指揮中心開始。</span>",
+      intro:"安全管理 AHBA 及各聯盟資訊的專用管理入口。",
+      signIn:"管理員登入",
+      signInDescription:"請使用已註冊的管理員帳戶登入。",
+      email:"電子郵件",
+      password:"密碼",
+      login:"登入",
+      authorizedOnly:"僅限獲授權的管理員存取。",
+      dashboard:"管理總覽",
+      dashboardIntro:"進入聯盟營運管理功能。",
+      logout:"登出",
+      systemReady:"管理系統已連線",
+      managementMenu:"MANAGEMENT MENU",
+      overview:"營運概況",
+      overviewDesc:"聯盟與賽季狀態",
+      leagues:"聯盟管理",
+      leaguesDesc:"聯盟、球隊與賽季",
+      games:"比賽管理",
+      gamesDesc:"賽程與比賽結果登錄",
+      rankings:"排名與個人成績",
+      rankingsDesc:"自動積分榜與手動球員排名",
+      news:"新聞管理",
+      newsDesc:"公告與文章管理",
+      adminAccounts:"管理員帳戶",
+      adminAccountsDesc:"帳戶、負責聯盟與權限",
+      loginFailed:"登入失敗。請確認電子郵件與密碼。",
+      notConfigured:"尚未設定 Supabase Publishable Key。",
+      profileMissing:"此帳戶尚未設定管理員權限。",
+      inactive:"此管理員帳戶目前已停用。",
+      loadFailed:"無法讀取管理員資料。",
+      modulePending:"此管理功能將於後續開發階段連接。",
+      adminAccountsRestricted:"只有 SUPER ADMIN 可以管理管理員帳戶。"
+    }
+  };
+
+
+  // ======================================
+  // APPLICATION
+  // ======================================
+
+  let lang = localStorage.getItem("ahbaAdminLanguage") || "ja";
+  let client = null;
+  let currentProfile = null;
+
+  const $ = (id) => document.getElementById(id);
+
+  const t = (key) =>
+    dictionaries[lang][key] || dictionaries.ja[key] || key;
+
+
+  function applyLanguage() {
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+      const key = node.dataset.i18n;
+      const value = t(key);
+
+      if (key === "welcome") {
+        node.innerHTML = value;
+      } else {
+        node.textContent = value;
+      }
+    });
+
+    $("languageSelect").value = lang;
+  }
+
+
+  function showMessage(message) {
+    $("loginMessage").textContent = message;
+  }
+
+
+  function showLogin() {
+    $("loginView").hidden = false;
+    $("dashboardView").hidden = true;
+  }
+
+
+  function showDashboard(profile, user) {
+    currentProfile = profile;
+
+    $("loginView").hidden = true;
+    $("dashboardView").hidden = false;
+
+    const displayName =
+      profile.display_name || user.email || "Administrator";
+
+    $("userName").textContent = displayName;
+
+    $("userInitial").textContent =
+      displayName.trim().charAt(0).toUpperCase();
+
+    $("userRole").textContent =
+      profile.role.replaceAll("_", " ").toUpperCase();
+
+    $("assignedScope").textContent =
+      profile.role === "league_admin" ? "LEAGUE ADMIN" : "AHBA";
+
+    $("adminAccountsCard").hidden =
+      profile.role !== "super_admin";
+  }
+
+
+  async function verifySession(session) {
+    if (!session || !session.user) {
+      currentProfile = null;
+      showLogin();
+      return;
+    }
+
+    const { data, error } = await client
+      .from("profiles")
+      .select("id, display_name, role, is_active")
+      .eq("id", session.user.id)
+      .maybeSingle();
+
+    if (error) {
+      showLogin();
+      showMessage(t("loadFailed"));
+      return;
+    }
+
+    if (!data) {
+      await client.auth.signOut();
+      showLogin();
+      showMessage(t("profileMissing"));
+      return;
+    }
+
+    if (!data.is_active) {
+      await client.auth.signOut();
+      showLogin();
+      showMessage(t("inactive"));
+      return;
+    }
+
+    if (![
+      "super_admin",
+      "ahba_admin",
+      "league_admin"
+    ].includes(data.role)) {
+      await client.auth.signOut();
+      showLogin();
+      showMessage(t("profileMissing"));
+      return;
+    }
+
+    showDashboard(data, session.user);
+  }
+
+
+  async function init() {
+
+    applyLanguage();
+
+    $("languageSelect").addEventListener("change", event => {
+      lang = event.target.value;
+      localStorage.setItem("ahbaAdminLanguage", lang);
+      applyLanguage();
+    });
+
+
+    $("loginForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!client) {
+        showMessage(t("notConfigured"));
+        return;
+      }
+
+      const button = $("loginButton");
+      button.disabled = true;
+
+      const email = $("email").value.trim();
+      const password = $("password").value;
+
+      const { data, error } =
+        await client.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      button.disabled = false;
+
+      if (error) {
+        showMessage(t("loginFailed"));
+        return;
+      }
+
+      await verifySession(data.session);
+    });
+
+
+    $("logoutButton").addEventListener("click", async () => {
+      if (client) {
+        await client.auth.signOut();
+      }
+
+      currentProfile = null;
+      $("password").value = "";
+      showMessage("");
+      showLogin();
+    });
+
+
+    document.querySelectorAll("[data-module]").forEach(card => {
+      card.addEventListener("click", event => {
+        event.preventDefault();
+
+        const notice = $("moduleNotice");
+
+        if (
+          card.dataset.module === "admins" &&
+          currentProfile?.role !== "super_admin"
+        ) {
+          notice.textContent = t("adminAccountsRestricted");
+        } else {
+          notice.textContent = t("modulePending");
+        }
+
+        notice.hidden = false;
+      });
+    });
+
+
+    const configured =
+      SUPABASE_URL.startsWith("https://") &&
+      SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
+
+    if (!window.supabase || !configured) {
+      showLogin();
+      showMessage(t("notConfigured"));
+      return;
+    }
+
+    client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const { data } = await client.auth.getSession();
+
+    await verifySession(data.session);
+
+    client.auth.onAuthStateChange((_event, session) => {
+      if (session) {
+        setTimeout(() => verifySession(session), 0);
+      } else {
+        showLogin();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+
+})();
