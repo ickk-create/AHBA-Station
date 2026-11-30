@@ -603,10 +603,13 @@
           }
 
           notice.hidden = true;
+          
           $("adminListPanel").hidden = false;
           $("adminCreatePanel").hidden = false;
+          $("adminAuditPanel").hidden = false;
 
           loadAdminList();
+          loadAuditLogs();
 
           $("adminListPanel").scrollIntoView({
             behavior: "smooth",
@@ -626,6 +629,7 @@
     });
 
     $("refreshAdminList").addEventListener("click", loadAdminList);
+    $("refreshAuditLogs").addEventListener("click", loadAuditLogs);
 
         // 管理者編集フォームを閉じる
     $("closeAdminEdit").addEventListener("click", () => {
