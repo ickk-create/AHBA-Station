@@ -354,6 +354,100 @@
     }
   }
 
+
+  async function loadAuditLogs() {
+    const message = $("auditLogMessage");
+    const body = $("auditLogBody");
+
+    message.textContent = "操作履歴を読み込んでいます...";
+    body.replaceChildren();
+
+    try {
+      const { data, error } =
+        await client.functions.invoke("admin-list-audit-logs", {
+          body: {}
+        });
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error || error?.message || "履歴の取得に失敗しました。"
+        );
+      }
+
+      const logs = data.logs || [];
+
+      if (logs.length === 0) {
+        message.textContent = "操作履歴はありません。";
+        return;
+      }
+
+      const actionNames = {
+        user_created: "管理者作成",
+        user_updated: "管理者情報編集",
+        user_disabled: "アカウント停止",
+        user_enabled: "アカウント再有効化"
+      };
+
+      for (const log of logs) {
+        const tr = document.createElement("tr");
+
+        const date = new Date(log.created_at);
+        const dateText = date.toLocaleString("ja-JP");
+
+        const action = actionNames[log.action] || log.action;
+
+        let details = "";
+
+        if (log.action === "user_updated") {
+          const oldData = log.details?.previous || {};
+          const newData = log.details?.new || {};
+
+          details =
+            `表示名: ${oldData.display_name || "—"} → ${newData.display_name || "—"} / ` +
+            `権限: ${oldData.role || "—"} → ${newData.role || "—"} / ` +
+            `リーグ: ${(oldData.league_ids || []).join(", ") || "なし"} → ` +
+            `${(newData.league_ids || []).join(", ") || "なし"}`;
+        } else if (log.action === "user_created") {
+          details =
+            `表示名: ${log.details?.target_display_name || "—"} / ` +
+            `権限: ${log.details?.target_role || "—"} / ` +
+            `リーグ: ${(log.details?.league_ids || []).join(", ") || "なし"}`;
+        } else if (
+          log.action === "user_disabled" ||
+          log.action === "user_enabled"
+        ) {
+          details =
+            `状態: ${log.details?.previous_is_active ? "有効" : "停止"} → ` +
+            `${log.details?.new_is_active ? "有効" : "停止"}`;
+        }
+
+        const values = [
+          dateText,
+          log.actor_display_name || "不明",
+          action,
+          log.target_display_name || "不明",
+          details
+        ];
+
+        for (const value of values) {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        }
+
+        body.appendChild(tr);
+      }
+
+      message.textContent = `${logs.length} 件の操作履歴`;
+
+    } catch (error) {
+      console.error("Audit log error:", error);
+      message.textContent =
+        "操作履歴を取得できませんでした。";
+    }
+  }
+
+  
     function openAdminEdit(admin) {
     $("editAdminUserId").value = admin.id;
     $("editLoginId").value = admin.login_id || "";
