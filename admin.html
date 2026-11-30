@@ -281,7 +281,36 @@
         </div>
       </section>
 
+            <section id="adminListPanel" class="admin-list-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SUPER ADMIN ONLY</p>
+            <h2>管理者一覧</h2>
+            <p class="muted">登録されている管理者アカウントと担当リーグを確認できます。</p>
+          </div>
+          <button type="button" id="refreshAdminList" class="outline-button">
+            再読み込み
+          </button>
+        </div>
 
+        <p id="adminListMessage" class="muted" role="status"></p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ログインID</th>
+                <th>表示名</th>
+                <th>権限</th>
+                <th>担当リーグ</th>
+                <th>状態</th>
+              </tr>
+            </thead>
+            <tbody id="adminListBody"></tbody>
+          </table>
+        </div>
+      </section>
+      
       <footer class="dashboard-footer">
         ASIA HCBB BASEBALL ALLIANCE
         <span>ADMINISTRATION PORTAL</span>
