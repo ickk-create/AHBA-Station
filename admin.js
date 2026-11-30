@@ -417,8 +417,12 @@
           }
 
           notice.hidden = true;
+          $("adminListPanel").hidden = false;
           $("adminCreatePanel").hidden = false;
-          $("adminCreatePanel").scrollIntoView({
+
+          loadAdminList();
+
+          $("adminListPanel").scrollIntoView({
             behavior: "smooth",
             block: "start"
           });
@@ -434,6 +438,8 @@
     $("closeAdminCreate").addEventListener("click", () => {
       $("adminCreatePanel").hidden = true;
     });
+
+    $("refreshAdminList").addEventListener("click", loadAdminList);
 
     $("newAdminRole").addEventListener("change", () => {
       const isLeagueAdmin =
