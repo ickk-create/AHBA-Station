@@ -644,3 +644,21 @@ main {
   color: #ff9999 !important;
   font-weight: 700;
 }
+
+/* Administrator account editing */
+.admin-edit-panel {
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(215,181,109,.28);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#10243a,#0b1929);
+}
+
+.admin-edit-panel input:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.admin-edit-panel .admin-create-form {
+  max-width: 760px;
+}
