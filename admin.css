@@ -594,3 +594,53 @@ main {
     flex-direction: column;
   }
 }
+
+/* Administrator account list */
+.admin-list-panel {
+  margin-top: 26px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid rgba(215,181,109,.28);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#10243a,#0b1929);
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.admin-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-table th {
+  color: var(--gold2);
+  font-weight: 700;
+  background: rgba(215,181,109,.06);
+}
+
+.admin-table td {
+  color: #d4deea;
+}
+
+.admin-status-active {
+  color: #65d6a1 !important;
+  font-weight: 700;
+}
+
+.admin-status-inactive {
+  color: #ff9999 !important;
+  font-weight: 700;
+}
