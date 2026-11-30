@@ -230,7 +230,67 @@
       profile.role !== "super_admin";
   }
 
+    async function loadAdminList() {
+    const message = $("adminListMessage");
+    const body = $("adminListBody");
 
+    message.textContent = "管理者一覧を読み込んでいます...";
+    body.replaceChildren();
+
+    try {
+      const { data, error } = await client.functions.invoke(
+        "admin-list-users",
+        { body: {} }
+      );
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error || error?.message || "読み込みに失敗しました。"
+        );
+      }
+
+      const admins = data.admins || [];
+
+      if (admins.length === 0) {
+        message.textContent = "登録されている管理者はいません。";
+        return;
+      }
+
+      for (const admin of admins) {
+        const tr = document.createElement("tr");
+
+        const values = [
+          admin.login_id || "取得できません",
+          admin.display_name || "—",
+          (admin.role || "").replaceAll("_", " ").toUpperCase(),
+          (admin.leagues || [])
+            .map(league => league.short_name || league.name)
+            .join(", ") || "—",
+          admin.is_active ? "有効" : "停止中"
+        ];
+
+        for (const value of values) {
+          const td = document.createElement("td");
+          td.textContent = value;
+          tr.appendChild(td);
+        }
+
+        const statusCell = tr.lastElementChild;
+        statusCell.className = admin.is_active
+          ? "admin-status-active"
+          : "admin-status-inactive";
+
+        body.appendChild(tr);
+      }
+
+      message.textContent = `${admins.length} 件の管理者アカウント`;
+    } catch (error) {
+      console.error("Admin list error:", error);
+      message.textContent =
+        "一覧を取得できませんでした。時間をおいて再度お試しください。";
+    }
+  }
+  
   async function verifySession(session) {
     if (!session || !session.user) {
       currentProfile = null;
