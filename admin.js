@@ -281,14 +281,67 @@
           : "admin-status-inactive";
 
         const actionCell = document.createElement("td");
-        const editButton = document.createElement("button");
 
+        // 編集ボタン
+        const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.className = "outline-button";
         editButton.textContent = "編集";
         editButton.addEventListener("click", () => openAdminEdit(admin));
 
         actionCell.appendChild(editButton);
+
+        // 有効・停止切り替えボタン
+        const statusButton = document.createElement("button");
+        statusButton.type = "button";
+        statusButton.className = "outline-button";
+        statusButton.style.marginLeft = "6px";
+        statusButton.textContent = admin.is_active ? "停止" : "有効化";
+
+        // 自分自身は変更不可。SUPER ADMINの停止も不可。
+        statusButton.disabled =
+          admin.id === currentProfile.id ||
+          (admin.role === "super_admin" && admin.is_active);
+
+        statusButton.addEventListener("click", async () => {
+          const nextStatus = !admin.is_active;
+          const actionName = nextStatus ? "有効化" : "停止";
+
+          if (!window.confirm(
+            `${admin.display_name || admin.login_id} を${actionName}しますか？`
+          )) {
+            return;
+          }
+
+          statusButton.disabled = true;
+          statusButton.textContent = "処理中...";
+
+          try {
+            const { data, error } =
+              await client.functions.invoke("admin-set-user-status", {
+                body: {
+                  user_id: admin.id,
+                  is_active: nextStatus
+                }
+              });
+
+            if (error || !data?.success) {
+              throw new Error(
+                data?.error || error?.message || "状態の変更に失敗しました。"
+              );
+            }
+
+            await loadAdminList();
+
+          } catch (error) {
+            console.error("Admin status update error:", error);
+            alert(error.message || "状態を変更できませんでした。");
+            statusButton.disabled = false;
+            statusButton.textContent = admin.is_active ? "停止" : "有効化";
+          }
+        });
+
+        actionCell.appendChild(statusButton);
         tr.appendChild(actionCell);
         body.appendChild(tr);
       }
