@@ -304,12 +304,57 @@
                 <th>権限</th>
                 <th>担当リーグ</th>
                 <th>状態</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody id="adminListBody"></tbody>
           </table>
         </div>
       </section>
+
+        <section id="adminEditPanel" class="admin-edit-panel" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">SUPER ADMIN ONLY</p>
+              <h2>管理者情報の編集</h2>
+              <p class="muted">ログインIDは変更できません。</p>
+            </div>
+            <button type="button" id="closeAdminEdit" class="outline-button">
+              キャンセル
+            </button>
+          </div>
+
+          <form id="adminEditForm" class="admin-create-form">
+            <input type="hidden" id="editAdminUserId">
+
+            <label for="editLoginId">AHBAログインID（変更不可）</label>
+            <input id="editLoginId" type="text" disabled>
+
+            <label for="editDisplayName">表示名（Robloxユーザー名）</label>
+            <input id="editDisplayName" type="text" maxlength="50" required>
+
+            <label for="editAdminRole">管理者権限</label>
+            <select id="editAdminRole" required>
+              <option value="league_admin">LEAGUE ADMIN</option>
+              <option value="ahba_admin">AHBA ADMIN</option>
+              <option value="super_admin">SUPER ADMIN</option>
+            </select>
+
+            <fieldset id="editLeagueAssignmentField">
+              <legend>担当リーグ（LEAGUE ADMINのみ）</legend>
+              <label><input type="checkbox" name="editLeagueIds" value="KBO"> KBO</label>
+              <label><input type="checkbox" name="editLeagueIds" value="KFB"> KFB</label>
+              <label><input type="checkbox" name="editLeagueIds" value="KNL"> KNL</label>
+              <label><input type="checkbox" name="editLeagueIds" value="JCL"> JCL</label>
+            </fieldset>
+
+            <p id="adminEditMessage" class="muted" role="status"></p>
+
+            <button class="primary-button" id="saveAdminEdit" type="submit">
+              変更を保存
+            </button>
+          </form>
+        </section>
       
       <footer class="dashboard-footer">
         ASIA HCBB BASEBALL ALLIANCE
