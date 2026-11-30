@@ -167,7 +167,7 @@
   // APPLICATION
   // ======================================
 
-  let lang = localStorage.getItem("ahbaAdminLanguage") || "ja";
+  let lang = localStorage.getItem("ahbaAdminLanguage") || "en";
   let client = null;
   let currentProfile = null;
 
