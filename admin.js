@@ -480,6 +480,75 @@
 
     $("refreshAdminList").addEventListener("click", loadAdminList);
 
+        // 管理者編集フォームを閉じる
+    $("closeAdminEdit").addEventListener("click", () => {
+      $("adminEditPanel").hidden = true;
+    });
+
+    // 権限に応じて担当リーグ欄を切り替える
+    $("editAdminRole").addEventListener("change", () => {
+      const isLeagueAdmin =
+        $("editAdminRole").value === "league_admin";
+
+      $("editLeagueAssignmentField").disabled = !isLeagueAdmin;
+
+      if (!isLeagueAdmin) {
+        document.querySelectorAll('input[name="editLeagueIds"]')
+          .forEach(input => input.checked = false);
+      }
+    });
+
+    // 管理者情報を保存
+    $("adminEditForm").addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const button = $("saveAdminEdit");
+      const message = $("adminEditMessage");
+
+      button.disabled = true;
+      button.textContent = "保存しています...";
+      message.textContent = "";
+
+      const role = $("editAdminRole").value;
+
+      const leagueIds = role === "league_admin"
+        ? Array.from(
+            document.querySelectorAll('input[name="editLeagueIds"]:checked')
+          ).map(input => input.value)
+        : [];
+
+      try {
+        const { data, error } =
+          await client.functions.invoke("admin-update-user", {
+            body: {
+              user_id: $("editAdminUserId").value,
+              display_name: $("editDisplayName").value.trim(),
+              role,
+              league_ids: leagueIds
+            }
+          });
+
+        if (error || !data?.success) {
+          throw new Error(
+            data?.error || error?.message || "保存に失敗しました。"
+          );
+        }
+
+        message.textContent = "変更を保存しました。";
+        $("adminEditPanel").hidden = true;
+
+        await loadAdminList();
+
+      } catch (error) {
+        console.error("Admin update error:", error);
+        message.textContent =
+          error.message || "保存できませんでした。";
+      } finally {
+        button.disabled = false;
+        button.textContent = "変更を保存";
+      }
+    });
+
     $("newAdminRole").addEventListener("change", () => {
       const isLeagueAdmin =
         $("newAdminRole").value === "league_admin";
