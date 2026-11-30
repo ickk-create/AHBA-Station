@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,49 +7,108 @@
   <title>AHBA ADMIN SETUP</title>
   <link rel="stylesheet" href="admin.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .language-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+    .language-bar select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #888;
+      background: #fff;
+      color: #111;
+    }
+    .setup-description {
+      line-height: 1.7;
+    }
+    .setup-status {
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+  </style>
 </head>
 <body>
   <main class="admin-container">
     <section class="login-card">
+
+      <div class="language-bar">
+        <label for="languageSelect" style="position:absolute;left:-9999px;">
+          Language
+        </label>
+        <select id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+
       <div class="admin-brand">
         <span class="brand-mark">AHBA</span>
         <span class="brand-subtitle">ADMINISTRATION</span>
       </div>
 
-      <h1>INITIAL ACCOUNT SETUP</h1>
-      <p>AHBA管理者アカウントの初期パスワードを設定します。</p>
+      <h1 data-i18n="title">INITIAL ACCOUNT SETUP</h1>
 
-      <form id="setupForm">
-        <label for="password">新しいパスワード</label>
+      <p class="setup-description" data-i18n="description">
+        Set your initial password for your AHBA administrator account.
+      </p>
+
+      <form id="setupForm" hidden>
+        <label for="password" data-i18n="passwordLabel">
+          New password
+        </label>
         <input
           id="password"
           type="password"
           minlength="12"
           autocomplete="new-password"
           required
-          placeholder="12文字以上"
+          data-i18n-placeholder="passwordPlaceholder"
+          placeholder="At least 12 characters"
         >
 
-        <label for="passwordConfirm">パスワード（確認）</label>
+        <label for="passwordConfirm" data-i18n="confirmLabel">
+          Confirm password
+        </label>
         <input
           id="passwordConfirm"
           type="password"
           minlength="12"
           autocomplete="new-password"
           required
-          placeholder="もう一度入力"
+          data-i18n-placeholder="confirmPlaceholder"
+          placeholder="Enter your password again"
         >
 
-        <button type="submit" id="setupButton">
-          パスワードを設定
+        <button type="submit" id="setupButton" data-i18n="submit">
+          Set password
         </button>
       </form>
 
-      <div id="setupNotice" class="module-notice" role="status" hidden></div>
+      <div
+        id="setupNotice"
+        class="module-notice setup-status"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
     </section>
   </main>
 
   <script>
+    "use strict";
+
+    // =====================================
+    // SUPABASE CONFIGURATION
+    // =====================================
+
     const SUPABASE_URL =
       "https://lirtzfvxyejztnqtojor.supabase.co";
 
@@ -61,35 +120,252 @@
       SUPABASE_PUBLISHABLE_KEY
     );
 
+
+    // =====================================
+    // LANGUAGE SETTINGS
+    // =====================================
+
+    const translations = {
+      en: {
+        title: "INITIAL ACCOUNT SETUP",
+        description:
+          "Set your initial password for your AHBA administrator account.",
+        passwordLabel: "New password",
+        passwordPlaceholder: "At least 12 characters",
+        confirmLabel: "Confirm password",
+        confirmPlaceholder: "Enter your password again",
+        submit: "Set password",
+        processing: "Setting password...",
+        invalid:
+          "This setup link is invalid or has expired. Please ask the SUPER ADMIN to issue a new link.",
+        mismatch:
+          "The passwords do not match.",
+        tooShort:
+          "Your password must be at least 12 characters long.",
+        failed:
+          "Password setup failed. The link may have expired. Please request a new link.",
+        success:
+          "Your initial setup is complete. You can now sign in through the AHBA Administration Portal.",
+        noSession:
+          "No valid recovery session was found. Please open the setup link provided by the SUPER ADMIN.",
+        signOutFailed:
+          "Your password was updated, but sign-out failed. Please close this page and sign in through the administration portal."
+      },
+
+      ja: {
+        title: "管理者アカウント初期設定",
+        description:
+          "AHBA管理者アカウントの初期パスワードを設定します。",
+        passwordLabel: "新しいパスワード",
+        passwordPlaceholder: "12文字以上",
+        confirmLabel: "パスワード（確認）",
+        confirmPlaceholder: "もう一度入力してください",
+        submit: "パスワードを設定",
+        processing: "設定しています...",
+        invalid:
+          "設定リンクが無効、または有効期限が切れています。SUPER ADMINに再発行を依頼してください。",
+        mismatch:
+          "2つのパスワードが一致しません。",
+        tooShort:
+          "パスワードは12文字以上にしてください。",
+        failed:
+          "パスワードの設定に失敗しました。リンクの有効期限を確認してください。",
+        success:
+          "初期設定が完了しました。AHBA管理者ログインページからログインしてください。",
+        noSession:
+          "有効な認証セッションが確認できません。SUPER ADMINから送られた初期設定リンクを開いてください。",
+        signOutFailed:
+          "パスワードは更新されましたが、ログアウトに失敗しました。このページを閉じて管理者ログインページからログインしてください。"
+      },
+
+      ko: {
+        title: "관리자 계정 초기 설정",
+        description:
+          "AHBA 관리자 계정의 초기 비밀번호를 설정합니다.",
+        passwordLabel: "새 비밀번호",
+        passwordPlaceholder: "12자 이상",
+        confirmLabel: "비밀번호 확인",
+        confirmPlaceholder: "비밀번호를 다시 입력하세요",
+        submit: "비밀번호 설정",
+        processing: "설정 중...",
+        invalid:
+          "설정 링크가 유효하지 않거나 만료되었습니다. SUPER ADMIN에게 새 링크를 요청하세요.",
+        mismatch:
+          "두 비밀번호가 일치하지 않습니다.",
+        tooShort:
+          "비밀번호는 12자 이상이어야 합니다.",
+        failed:
+          "비밀번호 설정에 실패했습니다. 링크가 만료되었을 수 있습니다.",
+        success:
+          "초기 설정이 완료되었습니다. AHBA 관리자 로그인 페이지에서 로그인할 수 있습니다.",
+        noSession:
+          "유효한 인증 세션을 찾을 수 없습니다. SUPER ADMIN이 제공한 설정 링크를 열어 주세요.",
+        signOutFailed:
+          "비밀번호는 변경되었지만 로그아웃에 실패했습니다. 이 페이지를 닫고 관리자 로그인 페이지에서 로그인하세요."
+      },
+
+      zh: {
+        title: "管理員帳戶初始設定",
+        description:
+          "請設定 AHBA 管理員帳戶的初始密碼。",
+        passwordLabel: "新密碼",
+        passwordPlaceholder: "至少 12 個字元",
+        confirmLabel: "確認密碼",
+        confirmPlaceholder: "請再次輸入密碼",
+        submit: "設定密碼",
+        processing: "正在設定...",
+        invalid:
+          "設定連結無效或已過期。請聯絡 SUPER ADMIN 重新發送連結。",
+        mismatch:
+          "兩次輸入的密碼不一致。",
+        tooShort:
+          "密碼至少需要 12 個字元。",
+        failed:
+          "密碼設定失敗。連結可能已過期，請重新申請。",
+        success:
+          "初始設定已完成。您現在可以透過 AHBA 管理入口登入。",
+        noSession:
+          "找不到有效的驗證工作階段。請開啟 SUPER ADMIN 提供的設定連結。",
+        signOutFailed:
+          "密碼已更新，但登出失敗。請關閉此頁面，並從管理入口登入。"
+      }
+    };
+
+
+    // =====================================
+    // LANGUAGE INITIALIZATION
+    // =====================================
+
+    const languageSelect =
+      document.getElementById("languageSelect");
+
+    const savedLanguage =
+      localStorage.getItem("ahbaAdminSetupLanguage");
+
+    let currentLanguage =
+      translations[savedLanguage] ? savedLanguage : "en";
+
+    function translate(key) {
+      return translations[currentLanguage][key];
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLanguage;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        element.textContent = translate(key);
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        element.placeholder = translate(key);
+      });
+
+      languageSelect.value = currentLanguage;
+    }
+
+    languageSelect.addEventListener("change", event => {
+      currentLanguage = event.target.value;
+
+      localStorage.setItem(
+        "ahbaAdminSetupLanguage",
+        currentLanguage
+      );
+
+      applyLanguage();
+    });
+
+    applyLanguage();
+
+
+    // =====================================
+    // ELEMENTS
+    // =====================================
+
     const form = document.getElementById("setupForm");
     const notice = document.getElementById("setupNotice");
     const button = document.getElementById("setupButton");
 
-    async function checkRecoverySession() {
-      const { data, error } = await client.auth.getSession();
+    let recoverySessionVerified = false;
+    let setupCompleted = false;
 
-      if (error || !data.session) {
-        form.hidden = true;
-        notice.hidden = false;
-        notice.textContent =
-          "設定リンクが無効、または有効期限が切れています。SUPER ADMINに再発行を依頼してください。";
-        return;
-      }
+    function showNotice(message) {
+      notice.textContent = message;
+      notice.hidden = false;
+    }
 
-      const recoveryType =
-        new URLSearchParams(window.location.hash.substring(1))
-          .get("type");
 
-      if (recoveryType !== "recovery") {
-        form.hidden = true;
-        notice.hidden = false;
-        notice.textContent =
-          "初期設定用リンクからアクセスしてください。";
+    // =====================================
+    // AUTHENTICATION RECOVERY CHECK
+    // =====================================
+
+    function handleRecoveryEvent(event, session) {
+      if (event === "PASSWORD_RECOVERY" && session) {
+        recoverySessionVerified = true;
+        form.hidden = false;
+        notice.hidden = true;
       }
     }
 
-    form.addEventListener("submit", async (event) => {
+    const {
+      data: { subscription }
+    } = client.auth.onAuthStateChange((event, session) => {
+      handleRecoveryEvent(event, session);
+
+      if (
+        event === "SIGNED_OUT" &&
+        !setupCompleted
+      ) {
+        recoverySessionVerified = false;
+        form.hidden = true;
+        showNotice(translate("invalid"));
+      }
+    });
+
+
+    // =====================================
+    // INITIAL SESSION CHECK
+    // =====================================
+
+    async function initializeSetup() {
+      try {
+        const { data, error } =
+          await client.auth.getSession();
+
+        if (error || !data.session) {
+          form.hidden = true;
+          showNotice(translate("noSession"));
+          return;
+        }
+
+        // A normal existing login session is not enough.
+        // Only PASSWORD_RECOVERY can unlock the setup form.
+        if (!recoverySessionVerified) {
+          form.hidden = true;
+          showNotice(translate("invalid"));
+        }
+
+      } catch (error) {
+        console.error(error);
+        form.hidden = true;
+        showNotice(translate("invalid"));
+      }
+    }
+
+
+    // =====================================
+    // PASSWORD SETUP
+    // =====================================
+
+    form.addEventListener("submit", async event => {
       event.preventDefault();
+
+      if (!recoverySessionVerified) {
+        showNotice(translate("invalid"));
+        form.hidden = true;
+        return;
+      }
 
       const password =
         document.getElementById("password").value;
@@ -98,45 +374,65 @@
         document.getElementById("passwordConfirm").value;
 
       if (password.length < 12) {
-        notice.hidden = false;
-        notice.textContent =
-          "パスワードは12文字以上にしてください。";
+        showNotice(translate("tooShort"));
         return;
       }
 
       if (password !== confirmation) {
-        notice.hidden = false;
-        notice.textContent =
-          "2つのパスワードが一致しません。";
+        showNotice(translate("mismatch"));
         return;
       }
 
       button.disabled = true;
-      button.textContent = "設定しています...";
+      button.textContent = translate("processing");
       notice.hidden = true;
 
-      const { error } = await client.auth.updateUser({
-        password: password
-      });
+      try {
+        const { error } = await client.auth.updateUser({
+          password: password
+        });
 
-      if (error) {
-        notice.hidden = false;
-        notice.textContent =
-          "設定に失敗しました。リンクの有効期限を確認してください。";
+        if (error) {
+          console.error(error);
+          showNotice(translate("failed"));
+          button.disabled = false;
+          button.textContent = translate("submit");
+          return;
+        }
+
+        setupCompleted = true;
+
+        const { error: signOutError } =
+          await client.auth.signOut();
+
+        form.hidden = true;
+
+        if (signOutError) {
+          showNotice(translate("signOutFailed"));
+          return;
+        }
+
+        showNotice(translate("success"));
+
+      } catch (error) {
+        console.error(error);
+        showNotice(translate("failed"));
         button.disabled = false;
-        button.textContent = "パスワードを設定";
-        return;
+        button.textContent = translate("submit");
       }
-
-      await client.auth.signOut();
-
-      form.hidden = true;
-      notice.hidden = false;
-      notice.textContent =
-        "初期設定が完了しました。管理者ログインページからログインしてください。";
     });
 
-    checkRecoverySession();
+
+    // =====================================
+    // START
+    // =====================================
+
+    initializeSetup();
+
+    window.addEventListener("beforeunload", () => {
+      subscription.unsubscribe();
+    });
+
   </script>
 </body>
 </html>
