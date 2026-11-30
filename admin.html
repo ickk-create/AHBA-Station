@@ -244,7 +244,7 @@
         <form id="adminCreateForm" class="admin-create-form">
           <label for="newLoginId">AHBAログインID</label>
           <input id="newLoginId" type="text" required
-            pattern="admin[0-9]{3,}@auth\.ahba\.invalid"
+            pattern="[a-z0-9](?:[a-z0-9._-]{0,62}[a-z0-9])?@auth\.ahba\.invalid"
             placeholder="admin001@auth.ahba.invalid" autocomplete="off">
 
           <label for="newDisplayName">表示名（Robloxユーザー名）</label>
