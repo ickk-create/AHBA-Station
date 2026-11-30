@@ -275,11 +275,21 @@
           tr.appendChild(td);
         }
 
-        const statusCell = tr.lastElementChild;
+        const statusCell = tr.children[4];
         statusCell.className = admin.is_active
           ? "admin-status-active"
           : "admin-status-inactive";
 
+        const actionCell = document.createElement("td");
+        const editButton = document.createElement("button");
+
+        editButton.type = "button";
+        editButton.className = "outline-button";
+        editButton.textContent = "編集";
+        editButton.addEventListener("click", () => openAdminEdit(admin));
+
+        actionCell.appendChild(editButton);
+        tr.appendChild(actionCell);
         body.appendChild(tr);
       }
 
@@ -289,6 +299,35 @@
       message.textContent =
         "一覧を取得できませんでした。時間をおいて再度お試しください。";
     }
+  }
+
+    function openAdminEdit(admin) {
+    $("editAdminUserId").value = admin.id;
+    $("editLoginId").value = admin.login_id || "";
+    $("editDisplayName").value = admin.display_name || "";
+    $("editAdminRole").value = admin.role;
+
+    document.querySelectorAll('input[name="editLeagueIds"]')
+      .forEach(input => {
+        input.checked = (admin.leagues || []).some(
+          league => league.short_name === input.value
+        );
+      });
+
+    // 自分自身の権限変更を防止
+    $("editAdminRole").disabled =
+      admin.id === currentProfile.id;
+
+    const isLeagueAdmin = admin.role === "league_admin";
+    $("editLeagueAssignmentField").disabled = !isLeagueAdmin;
+
+    $("adminEditMessage").textContent = "";
+    $("adminEditPanel").hidden = false;
+
+    $("adminEditPanel").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   }
   
   async function verifySession(session) {
