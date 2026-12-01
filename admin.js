@@ -1210,7 +1210,45 @@ async function openCommunication() {
         event.preventDefault();
         const notice = $("moduleNotice");
 
-// ======================================
+        if (card.dataset.module === "communication") {
+          openCommunication();
+          return;
+        }
+
+        $("communicationPanel").hidden = true;
+        
+        if (card.dataset.module === "admins") {
+          if (currentProfile?.role !== "super_admin") {
+            notice.textContent = t("adminAccountsRestricted");
+            notice.hidden = false;
+            return;
+          }
+
+          notice.hidden = true;
+          
+          $("adminListPanel").hidden = false;
+          $("adminCreatePanel").hidden = false;
+          $("adminAuditPanel").hidden = false;
+          $("adminAuthAuditPanel").hidden = false;
+
+          loadAdminList();
+          loadAuditLogs();
+          loadAuthAuditLogs();
+
+          $("adminListPanel").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+          return;
+        }
+
+        $("adminCreatePanel").hidden = true;
+        notice.textContent = t("modulePending");
+        notice.hidden = false;
+      });
+    });
+
+    // ======================================
 // AHBA COMMUNICATION EVENTS
 // ======================================
 
@@ -1278,44 +1316,6 @@ $("messageForm").addEventListener(
   "submit",
   sendCommunicationMessage
 );
-
-        if (card.dataset.module === "communication") {
-          openCommunication();
-          return;
-        }
-
-        $("communicationPanel").hidden = true;
-        
-        if (card.dataset.module === "admins") {
-          if (currentProfile?.role !== "super_admin") {
-            notice.textContent = t("adminAccountsRestricted");
-            notice.hidden = false;
-            return;
-          }
-
-          notice.hidden = true;
-          
-          $("adminListPanel").hidden = false;
-          $("adminCreatePanel").hidden = false;
-          $("adminAuditPanel").hidden = false;
-          $("adminAuthAuditPanel").hidden = false;
-
-          loadAdminList();
-          loadAuditLogs();
-          loadAuthAuditLogs();
-
-          $("adminListPanel").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-          return;
-        }
-
-        $("adminCreatePanel").hidden = true;
-        notice.textContent = t("modulePending");
-        notice.hidden = false;
-      });
-    });
 
     $("closeAdminCreate").addEventListener("click", () => {
       $("adminCreatePanel").hidden = true;
