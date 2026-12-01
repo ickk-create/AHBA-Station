@@ -486,7 +486,10 @@
     const body = $("authAuditLogBody");
     const message = $("authAuditLogMessage");
 
-    body.replaceChildren();
+    const keyword = $("authAuditKeyword").value.trim().toLowerCase();
+    const action = $("authAuditActionFilter").value;
+    const dateFrom = $("authAuditDateFrom").value;
+    const dateTo = $("authAuditDateTo").value;
 
     const actionNames = {
       login: "ログイン",
@@ -496,7 +499,42 @@
       token_revoked: "トークン失効"
     };
 
-    for (const log of authAuditLogs) {
+    // 検索条件による絞り込み
+    const filteredLogs = authAuditLogs.filter(log => {
+      const loginId = (log.actor_username || "").toLowerCase();
+      const displayName = (log.actor_display_name || "").toLowerCase();
+
+      const matchesKeyword =
+        !keyword ||
+        loginId.includes(keyword) ||
+        displayName.includes(keyword);
+
+      const matchesAction =
+        !action || log.action === action;
+
+      const date = new Date(log.created_at);
+
+      const localDate = [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+      ].join("-");
+
+      const matchesFrom = !dateFrom || localDate >= dateFrom;
+      const matchesTo = !dateTo || localDate <= dateTo;
+
+      return (
+        matchesKeyword &&
+        matchesAction &&
+        matchesFrom &&
+        matchesTo
+      );
+    });
+
+    body.replaceChildren();
+
+    // 履歴表示
+    for (const log of filteredLogs) {
       const tr = document.createElement("tr");
 
       const values = [
@@ -517,15 +555,8 @@
       body.appendChild(tr);
     }
 
-    // 認証記録の件数
-    let statusText =
-      `${authAuditLogs.length} 件の認証記録`;
-
-    if (authAuditLogs.length === 0) {
-      statusText = "認証記録はありません。";
-    }
-
-    // 直近5分間のログイン失敗を集計
+    // 不審なログイン試行の検出
+    // 直近5分以内に同じIDで5回以上失敗した場合
     const now = Date.now();
     const fiveMinutes = 5 * 60 * 1000;
 
@@ -546,7 +577,6 @@
       );
     });
 
-    // ログインIDごとに失敗回数を集計
     const failureCounts = new Map();
 
     for (const log of recentFailures) {
@@ -558,26 +588,29 @@
       );
     }
 
-    // 5回以上の失敗を検知
-    const suspiciousAttempts = [
-      ...failureCounts.entries()
-    ].filter(([loginId, count]) => count >= 5);
+    const suspiciousAttempts = [...failureCounts.entries()]
+      .filter(([, count]) => count >= 5);
+
+    message.classList.toggle(
+      "auth-warning",
+      suspiciousAttempts.length > 0
+    );
+
+    const countText = filteredLogs.length === 0
+      ? "条件に一致する認証記録はありません。"
+      : `${filteredLogs.length} 件 / 全 ${authAuditLogs.length} 件`;
 
     if (suspiciousAttempts.length > 0) {
       const warningText = suspiciousAttempts
-        .map(([loginId, count]) =>
-          `${loginId}（${count}回）`
-        )
+        .map(([loginId, count]) => `${loginId}（${count}回）`)
         .join(" / ");
 
       message.textContent =
-        `${statusText} ｜ ⚠ 不審なログイン試行を検知！ ` +
-        `直近5分以内に5回以上の失敗：${warningText}`;
+        `${countText} ｜ ⚠ 不審なログイン試行：直近5分以内に5回以上の失敗（${warningText}）`;
     } else {
-      message.textContent = statusText;
+      message.textContent = countText;
     }
   }
-
 
   async function loadAuthAuditLogs() {
     const message = $("authAuditLogMessage");
@@ -825,6 +858,37 @@
       $("auditActionFilter").value = "";
       $("auditDateFrom").value = "";
       $("auditDateTo").value = "";
+
+    // 認証履歴フィルター
+    $("authAuditKeyword").addEventListener(
+      "input",
+      renderAuthAuditLogs
+    );
+
+    $("authAuditActionFilter").addEventListener(
+      "change",
+      renderAuthAuditLogs
+    );
+
+    $("authAuditDateFrom").addEventListener(
+      "change",
+      renderAuthAuditLogs
+    );
+
+    $("authAuditDateTo").addEventListener(
+      "change",
+      renderAuthAuditLogs
+    );
+
+    // 認証履歴フィルターのリセット
+    $("resetAuthAuditFilters").addEventListener("click", () => {
+      $("authAuditKeyword").value = "";
+      $("authAuditActionFilter").value = "";
+      $("authAuditDateFrom").value = "";
+      $("authAuditDateTo").value = "";
+
+      renderAuthAuditLogs();
+    });
 
       renderAuditLogs();
     });
