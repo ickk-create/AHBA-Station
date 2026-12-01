@@ -517,13 +517,66 @@
       body.appendChild(tr);
     }
 
-    message.textContent =
+    // 認証記録の件数
+    let statusText =
       `${authAuditLogs.length} 件の認証記録`;
 
     if (authAuditLogs.length === 0) {
-      message.textContent = "認証記録はありません。";
+      statusText = "認証記録はありません。";
     }
-  }
+
+    // 直近5分間のログイン失敗を集計
+    const now = Date.now();
+    const fiveMinutes = 5 * 60 * 1000;
+
+    const recentFailures = authAuditLogs.filter(log => {
+      if (
+        log.action !== "login_failed" ||
+        !log.actor_username
+      ) {
+        return false;
+      }
+
+      const time = new Date(log.created_at).getTime();
+
+      return (
+        Number.isFinite(time) &&
+        time >= now - fiveMinutes &&
+        time <= now
+      );
+    });
+
+    // ログインIDごとに失敗回数を集計
+    const failureCounts = new Map();
+
+    for (const log of recentFailures) {
+      const loginId = log.actor_username;
+
+      failureCounts.set(
+        loginId,
+        (failureCounts.get(loginId) || 0) + 1
+      );
+    }
+
+    // 5回以上の失敗を検知
+    const suspiciousAttempts = [
+      ...failureCounts.entries()
+    ].filter(([loginId, count]) => count >= 5);
+
+    if (suspiciousAttempts.length > 0) {
+      const warningText = suspiciousAttempts
+        .map(([loginId, count]) =>
+          `${loginId}（${count}回）`
+        )
+        .join(" / ");
+
+      message.textContent =
+        `${statusText} ｜ ⚠ 不審なログイン試行を検知！ ` +
+        `直近5分以内に5回以上の失敗：${warningText}`;
+    } else {
+      message.textContent = statusText;
+    }
+
 
   async function loadAuthAuditLogs() {
     const message = $("authAuditLogMessage");
