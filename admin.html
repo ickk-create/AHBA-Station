@@ -359,35 +359,6 @@
           </button>
         </div>
 
-        <div class="audit-filters">
-          <label for="authAuditKeyword">キーワード検索</label>
-          <input
-            type="search"
-            id="authAuditKeyword"
-            placeholder="ログインID・表示名"
-          >
-
-          <label for="authAuditActionFilter">イベント種別</label>
-          <select id="authAuditActionFilter">
-            <option value="">すべてのイベント</option>
-            <option value="login">ログイン</option>
-            <option value="login_failed">ログイン失敗</option>
-            <option value="logout">ログアウト</option>
-            <option value="token_refreshed">トークン更新</option>
-            <option value="token_revoked">トークン失効</option>
-          </select>
-
-          <label for="authAuditDateFrom">期間（開始日）</label>
-          <input type="date" id="authAuditDateFrom">
-
-          <label for="authAuditDateTo">期間（終了日）</label>
-          <input type="date" id="authAuditDateTo">
-
-          <button type="button" id="resetAuthAuditFilters" class="outline-button">
-            条件をリセット
-          </button>
-        </div>
-
         <div class="admin-table-wrap">
           <table class="admin-table">
             <thead>
@@ -422,6 +393,35 @@
           認証履歴を読み込んでいません。
         </p>
 
+        <div class="audit-filters">
+          <label for="authAuditKeyword">キーワード検索</label>
+          <input
+            type="search"
+            id="authAuditKeyword"
+            placeholder="ログインID・表示名"
+          >
+
+          <label for="authAuditActionFilter">イベント種別</label>
+          <select id="authAuditActionFilter">
+            <option value="">すべてのイベント</option>
+            <option value="login">ログイン</option>
+            <option value="login_failed">ログイン失敗</option>
+            <option value="logout">ログアウト</option>
+            <option value="token_refreshed">トークン更新</option>
+            <option value="token_revoked">トークン失効</option>
+          </select>
+
+          <label for="authAuditDateFrom">期間（開始日）</label>
+          <input type="date" id="authAuditDateFrom">
+
+          <label for="authAuditDateTo">期間（終了日）</label>
+          <input type="date" id="authAuditDateTo">
+
+          <button type="button" id="resetAuthAuditFilters" class="outline-button">
+            条件をリセット
+          </button>
+        </div>
+        
         <div class="admin-table-wrap">
           <table class="admin-table">
             <thead>
