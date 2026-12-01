@@ -711,9 +711,11 @@
           $("adminListPanel").hidden = false;
           $("adminCreatePanel").hidden = false;
           $("adminAuditPanel").hidden = false;
+          $("adminAuthAuditPanel").hidden = false;
 
           loadAdminList();
           loadAuditLogs();
+          loadAuthAuditLogs();
 
           $("adminListPanel").scrollIntoView({
             behavior: "smooth",
