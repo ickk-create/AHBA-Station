@@ -882,7 +882,7 @@ async function startDirectChat() {
 
   try {
     await communicationRequest("create_direct", {
-      member_id: recipientId
+      target_user_id: recipientId
     });
 
     $("directChatDialog").hidden = true;
@@ -997,7 +997,7 @@ async function addCommunicationMember() {
   try {
     await communicationRequest("add_member", {
       conversation_id: activeConversationId,
-      user_id: memberId
+      target_user_id: memberId
     });
 
     $("addMemberDialog").hidden = true;
