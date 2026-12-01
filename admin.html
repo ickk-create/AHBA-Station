@@ -218,6 +218,15 @@
           <span class="module-arrow">↗</span>
         </a>
 
+        <a class="module-card" href="#" data-module="communication">
+          <span class="module-icon">✉</span>
+          <span class="module-text">
+            <strong>AHBA COMMUNICATION</strong>
+            <small>管理者間メッセージ・グループ連絡</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
         <a class="module-card" href="#" data-module="admins" id="adminAccountsCard">
           <span class="module-icon">♙</span>
           <span class="module-text">
@@ -437,6 +446,119 @@
             <tbody id="authAuditLogBody"></tbody>
           </table>
         </div>
+      </section>
+
+      <!-- AHBA COMMUNICATION -->
+      <section id="communicationPanel" class="communication-panel" hidden>
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">AHBA COMMUNICATION</p>
+            <h2>管理者メッセージ</h2>
+            <p class="muted">AHBA管理者間の連絡・情報共有</p>
+          </div>
+          <button type="button" id="closeCommunication" class="outline-button">
+            閉じる
+          </button>
+        </div>
+
+        <div class="communication-layout">
+
+          <!-- 会話一覧 -->
+          <aside class="communication-sidebar">
+
+            <button type="button" id="refreshConversations" class="outline-button">
+              会話を更新
+            </button>
+
+            <button type="button" id="newDirectChat" class="primary-button">
+              ＋ 個人チャット
+            </button>
+
+            <button type="button" id="newGroupChat" class="outline-button">
+              ＋ グループ作成
+            </button>
+
+            <div id="conversationList" class="conversation-list">
+              <p class="muted">会話を読み込んでいません。</p>
+            </div>
+
+          </aside>
+
+          <!-- メッセージ領域 -->
+          <div class="communication-main">
+
+            <div class="communication-chat-heading">
+              <div>
+                <strong id="chatTitle">会話を選択してください</strong>
+                <p id="chatSubtitle" class="muted">メッセージがここに表示されます。</p>
+              </div>
+              <button type="button" id="addGroupMember" class="outline-button" hidden>
+                メンバー追加
+              </button>
+            </div>
+
+            <div id="messageList" class="message-list">
+              <p class="muted">左側から会話を選択してください。</p>
+            </div>
+
+            <form id="messageForm" class="message-form">
+              <textarea
+                id="messageInput"
+                rows="2"
+                maxlength="10000"
+                placeholder="メッセージを入力..."
+                required
+              ></textarea>
+              <button type="submit" id="sendMessageButton" class="primary-button" disabled>
+                送信
+              </button>
+            </form>
+
+            <p id="communicationMessage" class="muted" role="status"></p>
+
+          </div>
+        </div>
+
+        <!-- 個人チャット作成 -->
+        <div id="directChatDialog" class="communication-dialog" hidden>
+          <h3>個人チャットを開始</h3>
+          <label for="directRecipient">相手の管理者</label>
+          <select id="directRecipient"></select>
+          <div class="dialog-actions">
+            <button type="button" id="cancelDirectChat" class="outline-button">キャンセル</button>
+            <button type="button" id="createDirectChat" class="primary-button">開始</button>
+          </div>
+        </div>
+
+        <!-- グループ作成 -->
+        <div id="groupChatDialog" class="communication-dialog" hidden>
+          <h3>グループチャットを作成</h3>
+
+          <label for="groupTitle">グループ名</label>
+          <input id="groupTitle" type="text" maxlength="80" placeholder="例：AHBA運営本部">
+
+          <label for="groupRecipients">参加メンバー</label>
+          <select id="groupRecipients" multiple size="5"></select>
+          <p class="muted">複数の管理者を選択できます。</p>
+
+          <div class="dialog-actions">
+            <button type="button" id="cancelGroupChat" class="outline-button">キャンセル</button>
+            <button type="button" id="createGroupChat" class="primary-button">作成</button>
+          </div>
+        </div>
+
+        <!-- メンバー追加 -->
+        <div id="addMemberDialog" class="communication-dialog" hidden>
+          <h3>グループメンバーを追加</h3>
+          <label for="newGroupMember">追加する管理者</label>
+          <select id="newGroupMember"></select>
+          <div class="dialog-actions">
+            <button type="button" id="cancelAddMember" class="outline-button">キャンセル</button>
+            <button type="button" id="confirmAddMember" class="primary-button">追加</button>
+          </div>
+        </div>
+
       </section>
       
         <section id="adminEditPanel" class="admin-edit-panel" hidden>
