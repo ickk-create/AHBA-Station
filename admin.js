@@ -848,6 +848,7 @@
     $("refreshAuditLogs").addEventListener("click", loadAuditLogs);
     $("refreshAuthAuditLogs").addEventListener("click", loadAuthAuditLogs);
 
+    // 管理者操作履歴フィルター
     $("auditKeyword").addEventListener("input", renderAuditLogs);
     $("auditActionFilter").addEventListener("change", renderAuditLogs);
     $("auditDateFrom").addEventListener("change", renderAuditLogs);
@@ -858,6 +859,9 @@
       $("auditActionFilter").value = "";
       $("auditDateFrom").value = "";
       $("auditDateTo").value = "";
+
+      renderAuditLogs();
+    });
 
     // 認証履歴フィルター
     $("authAuditKeyword").addEventListener(
@@ -880,7 +884,6 @@
       renderAuthAuditLogs
     );
 
-    // 認証履歴フィルターのリセット
     $("resetAuthAuditFilters").addEventListener("click", () => {
       $("authAuditKeyword").value = "";
       $("authAuditActionFilter").value = "";
@@ -888,9 +891,6 @@
       $("authAuditDateTo").value = "";
 
       renderAuthAuditLogs();
-    });
-
-      renderAuditLogs();
     });
 
         // 管理者編集フォームを閉じる
