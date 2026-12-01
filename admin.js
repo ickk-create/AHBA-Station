@@ -490,6 +490,7 @@
 
     const actionNames = {
       login: "ログイン",
+      login_failed: "ログイン失敗",
       logout: "ログアウト",
       token_refreshed: "トークン更新",
       token_revoked: "トークン失効"
