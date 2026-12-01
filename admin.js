@@ -1437,7 +1437,7 @@ async function openCommunication() {
         $("communicationPanel").hidden = true;
         
         if (card.dataset.module === "admins") {
-          if (currentProfile?.role !== "super_admin") {
+          if (!getAdminRoles(currentProfile).includes("super_admin")) {
             notice.textContent = t("adminAccountsRestricted");
             notice.hidden = false;
             return;
@@ -1599,18 +1599,41 @@ $("messageForm").addEventListener(
       $("adminEditPanel").hidden = true;
     });
 
-    // 権限に応じて担当リーグ欄を切り替える
-    $("editAdminRole").addEventListener("change", () => {
-      const isLeagueAdmin =
-        $("editAdminRole").value === "league_admin";
+    // 複数権限の選択状態を取得
+    const selectedRoles = name =>
+      Array.from(
+        document.querySelectorAll(`input[name="${name}"]:checked`)
+      ).map(input => input.value);
 
-      $("editLeagueAssignmentField").disabled = !isLeagueAdmin;
+    // LEAGUE ADMINの有無に応じて担当リーグ欄を切り替える
+    const syncLeagueAssignmentField = (roleName, fieldId, leagueInputName) => {
+      const isLeagueAdmin = selectedRoles(roleName).includes("league_admin");
+      const field = $(fieldId);
+      field.disabled = !isLeagueAdmin;
 
       if (!isLeagueAdmin) {
-        document.querySelectorAll('input[name="editLeagueIds"]')
+        document.querySelectorAll(`input[name="${leagueInputName}"]`)
           .forEach(input => input.checked = false);
       }
-    });
+    };
+
+    document.querySelectorAll('input[name="editAdminRoles"]')
+      .forEach(input => input.addEventListener("change", () => {
+        syncLeagueAssignmentField(
+          "editAdminRoles",
+          "editLeagueAssignmentField",
+          "editLeagueIds"
+        );
+      }));
+
+    document.querySelectorAll('input[name="newAdminRoles"]')
+      .forEach(input => input.addEventListener("change", () => {
+        syncLeagueAssignmentField(
+          "newAdminRoles",
+          "leagueAssignmentField",
+          "leagueIds"
+        );
+      }));
 
     // 管理者情報を保存
     $("adminEditForm").addEventListener("submit", async event => {
@@ -1618,18 +1641,26 @@ $("messageForm").addEventListener(
 
       const button = $("saveAdminEdit");
       const message = $("adminEditMessage");
-
-      button.disabled = true;
-      button.textContent = "保存しています...";
-      message.textContent = "";
-
-      const role = $("editAdminRole").value;
-
-      const leagueIds = role === "league_admin"
+      const roles = selectedRoles("editAdminRoles");
+      const leagueIds = roles.includes("league_admin")
         ? Array.from(
             document.querySelectorAll('input[name="editLeagueIds"]:checked')
           ).map(input => input.value)
         : [];
+
+      if (roles.length === 0) {
+        message.textContent = "管理者権限を1つ以上選択してください。";
+        return;
+      }
+
+      if (roles.includes("league_admin") && leagueIds.length === 0) {
+        message.textContent = "LEAGUE ADMINには担当リーグを1つ以上選択してください。";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "保存しています...";
+      message.textContent = "";
 
       try {
         const { data, error } =
@@ -1637,7 +1668,7 @@ $("messageForm").addEventListener(
             body: {
               user_id: $("editAdminUserId").value,
               display_name: $("editDisplayName").value.trim(),
-              role,
+              roles,
               league_ids: leagueIds
             }
           });
@@ -1652,6 +1683,7 @@ $("messageForm").addEventListener(
         $("adminEditPanel").hidden = true;
 
         await loadAdminList();
+        await loadAuditLogs();
 
       } catch (error) {
         console.error("Admin update error:", error);
@@ -1663,18 +1695,6 @@ $("messageForm").addEventListener(
       }
     });
 
-    $("newAdminRole").addEventListener("change", () => {
-      const isLeagueAdmin =
-        $("newAdminRole").value === "league_admin";
-
-      $("leagueAssignmentField").disabled = !isLeagueAdmin;
-
-      if (!isLeagueAdmin) {
-        document.querySelectorAll('input[name="leagueIds"]')
-          .forEach(input => input.checked = false);
-      }
-    });
-
     $("adminCreateForm").addEventListener("submit", async event => {
       event.preventDefault();
 
@@ -1683,17 +1703,31 @@ $("messageForm").addEventListener(
       const title = $("adminCreateResultTitle");
       const resultText = $("adminCreateResultText");
       const linkOutput = $("setupLinkOutput");
-
-      result.hidden = true;
-      button.disabled = true;
-      button.textContent = "作成しています...";
-
-      const role = $("newAdminRole").value;
-      const leagueIds = role === "league_admin"
+      const roles = selectedRoles("newAdminRoles");
+      const leagueIds = roles.includes("league_admin")
         ? Array.from(
             document.querySelectorAll('input[name="leagueIds"]:checked')
           ).map(input => input.value)
         : [];
+
+      result.hidden = true;
+
+      if (roles.length === 0) {
+        title.textContent = "権限を選択してください";
+        resultText.textContent = "管理者権限を1つ以上選択してください。";
+        result.hidden = false;
+        return;
+      }
+
+      if (roles.includes("league_admin") && leagueIds.length === 0) {
+        title.textContent = "担当リーグを選択してください";
+        resultText.textContent = "LEAGUE ADMINには担当リーグを1つ以上選択してください。";
+        result.hidden = false;
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "作成しています...";
 
       try {
         const { data, error } =
@@ -1701,7 +1735,7 @@ $("messageForm").addEventListener(
             body: {
               login_id: $("newLoginId").value.trim(),
               display_name: $("newDisplayName").value.trim(),
-              role,
+              roles,
               league_ids: leagueIds
             }
           });
@@ -1719,13 +1753,20 @@ $("messageForm").addEventListener(
         title.textContent = "管理者アカウントを作成しました";
         resultText.textContent =
           data.login_id + " / " + data.display_name +
-          " (" + data.role + ")";
+          " (" + (Array.isArray(data.roles) ? data.roles.join(" + ") : data.role) + ")";
 
         linkOutput.value = data.setup_link;
         result.hidden = false;
 
         $("adminCreateForm").reset();
-        $("leagueAssignmentField").disabled = false;
+        syncLeagueAssignmentField(
+          "newAdminRoles",
+          "leagueAssignmentField",
+          "leagueIds"
+        );
+
+        await loadAdminList();
+        await loadAuditLogs();
 
       } catch (_error) {
         title.textContent = "通信エラー";
