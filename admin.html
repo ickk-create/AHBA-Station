@@ -260,12 +260,24 @@
           <input id="newDisplayName" type="text" maxlength="50"
             required placeholder="Roblox username">
 
-          <label for="newAdminRole">管理者権限</label>
-          <select id="newAdminRole" required>
-            <option value="league_admin">LEAGUE ADMIN</option>
-            <option value="ahba_admin">AHBA ADMIN</option>
-            <option value="super_admin">SUPER ADMIN</option>
-          </select>
+          <fieldset id="newAdminRolesField">
+            <legend>管理者権限（複数選択可）</legend>
+
+            <label>
+              <input type="checkbox" name="newAdminRoles" value="super_admin">
+              SUPER ADMIN
+            </label>
+
+            <label>
+              <input type="checkbox" name="newAdminRoles" value="ahba_admin">
+              AHBA ADMIN
+            </label>
+
+            <label>
+              <input type="checkbox" name="newAdminRoles" value="league_admin">
+              LEAGUE ADMIN
+            </label>
+          </fieldset>
 
           <fieldset id="leagueAssignmentField">
             <legend>担当リーグ（LEAGUE ADMINのみ）</legend>
@@ -589,12 +601,24 @@
             <label for="editDisplayName">表示名（Robloxユーザー名）</label>
             <input id="editDisplayName" type="text" maxlength="50" required>
 
-            <label for="editAdminRole">管理者権限</label>
-            <select id="editAdminRole" required>
-              <option value="league_admin">LEAGUE ADMIN</option>
-              <option value="ahba_admin">AHBA ADMIN</option>
-              <option value="super_admin">SUPER ADMIN</option>
-            </select>
+            <fieldset id="editAdminRolesField">
+              <legend>管理者権限（複数選択可）</legend>
+
+              <label>
+                <input type="checkbox" name="editAdminRoles" value="super_admin">
+                SUPER ADMIN
+              </label>
+
+              <label>
+                <input type="checkbox" name="editAdminRoles" value="ahba_admin">
+                AHBA ADMIN
+              </label>
+
+              <label>
+                <input type="checkbox" name="editAdminRoles" value="league_admin">
+                LEAGUE ADMIN
+              </label>
+            </fieldset>
 
             <fieldset id="editLeagueAssignmentField">
               <legend>担当リーグ（LEAGUE ADMINのみ）</legend>
