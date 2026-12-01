@@ -1255,7 +1255,51 @@ async function openCommunication() {
   });
 }
   
-      function openAdminEdit(admin) {
+      async function loadLeagueOptions() {
+    const createContainer = $("leagueOptions");
+    const editContainer = $("editLeagueOptions");
+    if (!createContainer || !editContainer) return;
+
+    createContainer.textContent = "リーグ一覧を読み込んでいます...";
+    editContainer.textContent = "リーグ一覧を読み込んでいます...";
+
+    try {
+      const { data: leagues, error } = await client
+        .from("leagues")
+        .select("id, name, short_name, status")
+        .order("name", { ascending: true });
+
+      if (error) throw error;
+
+      const renderOptions = (container, inputName) => {
+        container.replaceChildren();
+        if (!leagues || leagues.length === 0) {
+          container.textContent = "登録されているリーグはありません。";
+          return;
+        }
+
+        for (const league of leagues) {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "checkbox";
+          input.name = inputName;
+          input.value = league.id;
+          const name = league.short_name || league.name || league.id;
+          label.append(input, document.createTextNode(" " + name));
+          container.appendChild(label);
+        }
+      };
+
+      renderOptions(createContainer, "leagueIds");
+      renderOptions(editContainer, "editLeagueIds");
+    } catch (error) {
+      console.error("League options error:", error);
+      createContainer.textContent = "リーグ一覧を取得できませんでした。";
+      editContainer.textContent = "リーグ一覧を取得できませんでした。";
+    }
+  }
+
+  function openAdminEdit(admin) {
     const roles = getAdminRoles(admin);
 
     $("editAdminUserId").value = admin.id;
@@ -1271,7 +1315,7 @@ async function openCommunication() {
     document.querySelectorAll('input[name="editLeagueIds"]')
       .forEach(input => {
         input.checked = (admin.leagues || []).some(
-          league => league.short_name === input.value
+          league => league.id === input.value
         );
       });
 
@@ -1450,6 +1494,7 @@ async function openCommunication() {
           $("adminAuditPanel").hidden = false;
           $("adminAuthAuditPanel").hidden = false;
 
+          loadLeagueOptions();
           loadAdminList();
           loadAuditLogs();
           loadAuthAuditLogs();
