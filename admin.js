@@ -639,6 +639,407 @@
     }
   }
 
+// ======================================
+// AHBA COMMUNICATION
+// ======================================
+
+let communicationAdmins = [];
+let communicationConversations = [];
+let activeConversationId = null;
+let activeConversation = null;
+
+async function communicationRequest(action, params = {}) {
+  const { data, error } = await client.functions.invoke(
+    "communication-api",
+    {
+      body: {
+        action,
+        ...params
+      }
+    }
+  );
+
+  if (error || !data?.success) {
+    throw new Error(
+      data?.error || error?.message || "通信に失敗しました。"
+    );
+  }
+
+  return data;
+}
+
+function communicationStatus(message) {
+  $("communicationMessage").textContent = message;
+}
+
+function getConversationMembers(conversation) {
+  return conversation.members || [];
+}
+
+function getMemberName(member) {
+  return (
+    member.display_name ||
+    member.profile?.display_name ||
+    member.user?.display_name ||
+    "管理者"
+  );
+}
+
+function getConversationTitle(conversation) {
+  if (conversation.title) return conversation.title;
+
+  const otherMembers = getConversationMembers(conversation)
+    .filter(member =>
+      (member.user_id || member.id) !== currentProfile.id
+    );
+
+  return otherMembers.map(getMemberName).join("、") ||
+    "個人チャット";
+}
+
+function fillAdminSelect(selectId, excludeIds = []) {
+  const select = $(selectId);
+  select.replaceChildren();
+
+  const available = communicationAdmins.filter(admin =>
+    admin.id !== currentProfile.id &&
+    !excludeIds.includes(admin.id)
+  );
+
+  for (const admin of available) {
+    const option = document.createElement("option");
+    option.value = admin.id;
+    option.textContent =
+      `${admin.display_name} (${admin.role.replaceAll("_", " ")})`;
+    select.appendChild(option);
+  }
+}
+
+async function loadCommunicationAdmins() {
+  const data = await communicationRequest("list_admins");
+
+  communicationAdmins = data.admins || [];
+
+  fillAdminSelect("directRecipient");
+  fillAdminSelect("groupRecipients");
+}
+
+async function loadConversations() {
+  const list = $("conversationList");
+  list.replaceChildren();
+
+  const data = await communicationRequest("list_conversations");
+
+  communicationConversations = data.conversations || [];
+
+  if (communicationConversations.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "会話はまだありません。";
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const conversation of communicationConversations) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "conversation-item";
+
+    if (conversation.id === activeConversationId) {
+      button.classList.add("active");
+    }
+
+    const title = document.createElement("strong");
+    title.textContent = getConversationTitle(conversation);
+
+    const preview = document.createElement("small");
+    const latest =
+      conversation.latest_message ||
+      conversation.last_message ||
+      null;
+
+    preview.textContent = latest?.body || (
+      conversation.conversation_type === "group"
+        ? "グループチャット"
+        : "個人チャット"
+    );
+
+    button.append(title, preview);
+
+    button.addEventListener("click", () => {
+      openCommunicationConversation(conversation.id);
+    });
+
+    list.appendChild(button);
+  }
+}
+
+async function openCommunicationConversation(conversationId) {
+  try {
+    communicationStatus("メッセージを読み込んでいます...");
+
+    activeConversationId = conversationId;
+
+    activeConversation =
+      communicationConversations.find(item => item.id === conversationId);
+
+    if (!activeConversation) {
+      throw new Error("会話情報が見つかりません。");
+    }
+
+    $("chatTitle").textContent =
+      getConversationTitle(activeConversation);
+
+    $("chatSubtitle").textContent =
+      activeConversation.conversation_type === "group"
+        ? "グループチャット"
+        : "個人チャット";
+
+    const isGroup =
+      activeConversation.conversation_type === "group";
+
+    const isOwner =
+      activeConversation.created_by === currentProfile.id;
+
+    $("addGroupMember").hidden = !(isGroup && isOwner);
+    $("messageInput").disabled = false;
+    $("sendMessageButton").disabled = false;
+
+    await loadMessages(conversationId);
+    await communicationRequest("mark_read", {
+      conversation_id: conversationId
+    });
+
+    await loadConversations();
+
+    communicationStatus("");
+
+  } catch (error) {
+    console.error("Open conversation error:", error);
+    communicationStatus(error.message);
+  }
+}
+
+async function loadMessages(conversationId) {
+  const list = $("messageList");
+  list.replaceChildren();
+
+  const data = await communicationRequest("list_messages", {
+    conversation_id: conversationId
+  });
+
+  const messages = data.messages || [];
+
+  if (messages.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "メッセージはまだありません。";
+    list.appendChild(empty);
+    return;
+  }
+
+  for (const message of messages) {
+    const item = document.createElement("div");
+
+    const mine = message.sender_id === currentProfile.id;
+    item.className = mine
+      ? "message-item mine"
+      : "message-item";
+
+    const sender = document.createElement("div");
+    sender.className = "message-meta";
+
+    const senderName =
+      message.sender?.display_name ||
+      message.sender_display_name ||
+      (mine ? currentProfile.display_name : "管理者");
+
+    sender.textContent = senderName;
+
+    const bubble = document.createElement("div");
+    bubble.className = "message-bubble";
+    bubble.textContent = message.body;
+
+    const time = document.createElement("div");
+    time.className = "message-time";
+    time.textContent =
+      new Date(message.created_at).toLocaleString("ja-JP");
+
+    item.append(sender, bubble, time);
+    list.appendChild(item);
+  }
+
+  list.scrollTop = list.scrollHeight;
+}
+
+async function startDirectChat() {
+  const recipientId = $("directRecipient").value;
+
+  if (!recipientId) {
+    communicationStatus("相手の管理者を選択してください。");
+    return;
+  }
+
+  try {
+    await communicationRequest("create_direct", {
+      member_id: recipientId
+    });
+
+    $("directChatDialog").hidden = true;
+
+    await loadConversations();
+
+    const conversation = communicationConversations.find(item =>
+      item.conversation_type === "direct" &&
+      getConversationMembers(item).some(member =>
+        (member.user_id || member.id) === recipientId
+      )
+    );
+
+    if (conversation) {
+      await openCommunicationConversation(conversation.id);
+    }
+
+    communicationStatus("個人チャットを準備しました。");
+
+  } catch (error) {
+    communicationStatus(error.message);
+  }
+}
+
+async function startGroupChat() {
+  const title = $("groupTitle").value.trim();
+
+  const memberIds = Array.from(
+    $("groupRecipients").selectedOptions
+  ).map(option => option.value);
+
+  if (!title) {
+    communicationStatus("グループ名を入力してください。");
+    return;
+  }
+
+  if (memberIds.length < 1) {
+    communicationStatus("参加メンバーを1人以上選択してください。");
+    return;
+  }
+
+  try {
+    const data = await communicationRequest("create_group", {
+      title,
+      member_ids: memberIds
+    });
+
+    $("groupChatDialog").hidden = true;
+    $("groupTitle").value = "";
+
+    await loadConversations();
+
+    const conversationId =
+      data.conversation?.id ||
+      data.conversation_id;
+
+    if (conversationId) {
+      await openCommunicationConversation(conversationId);
+    }
+
+    communicationStatus("グループを作成しました。");
+
+  } catch (error) {
+    communicationStatus(error.message);
+  }
+}
+
+async function sendCommunicationMessage(event) {
+  event.preventDefault();
+
+  if (!activeConversationId) return;
+
+  const input = $("messageInput");
+  const body = input.value.trim();
+
+  if (!body) return;
+
+  const button = $("sendMessageButton");
+  button.disabled = true;
+
+  try {
+    await communicationRequest("send_message", {
+      conversation_id: activeConversationId,
+      body
+    });
+
+    input.value = "";
+
+    await loadMessages(activeConversationId);
+    await loadConversations();
+
+    communicationStatus("");
+
+  } catch (error) {
+    communicationStatus(error.message);
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function addCommunicationMember() {
+  if (!activeConversationId) return;
+
+  const memberId = $("newGroupMember").value;
+
+  if (!memberId) {
+    communicationStatus("追加する管理者を選択してください。");
+    return;
+  }
+
+  try {
+    await communicationRequest("add_member", {
+      conversation_id: activeConversationId,
+      user_id: memberId
+    });
+
+    $("addMemberDialog").hidden = true;
+
+    await loadConversations();
+    await openCommunicationConversation(activeConversationId);
+
+    communicationStatus("メンバーを追加しました。");
+
+  } catch (error) {
+    communicationStatus(error.message);
+  }
+}
+
+async function openCommunication() {
+  $("communicationPanel").hidden = false;
+  $("adminListPanel").hidden = true;
+  $("adminCreatePanel").hidden = true;
+  $("adminAuditPanel").hidden = true;
+  $("adminAuthAuditPanel").hidden = true;
+  $("adminEditPanel").hidden = true;
+
+  $("moduleNotice").hidden = true;
+
+  try {
+    communicationStatus("接続しています...");
+
+    await loadCommunicationAdmins();
+    await loadConversations();
+
+    communicationStatus("");
+
+  } catch (error) {
+    console.error("Communication initialization error:", error);
+    communicationStatus(error.message);
+  }
+
+  $("communicationPanel").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
   
     function openAdminEdit(admin) {
     $("editAdminUserId").value = admin.id;
@@ -809,6 +1210,82 @@
         event.preventDefault();
         const notice = $("moduleNotice");
 
+// ======================================
+// AHBA COMMUNICATION EVENTS
+// ======================================
+
+$("closeCommunication").addEventListener("click", () => {
+  $("communicationPanel").hidden = true;
+});
+
+$("refreshConversations").addEventListener("click", async () => {
+  try {
+    await loadConversations();
+
+    if (activeConversationId) {
+      await loadMessages(activeConversationId);
+    }
+
+    communicationStatus("会話を更新しました。");
+
+  } catch (error) {
+    communicationStatus(error.message);
+  }
+});
+
+$("newDirectChat").addEventListener("click", () => {
+  $("directChatDialog").hidden = false;
+  $("groupChatDialog").hidden = true;
+  $("addMemberDialog").hidden = true;
+});
+
+$("newGroupChat").addEventListener("click", () => {
+  $("groupChatDialog").hidden = false;
+  $("directChatDialog").hidden = true;
+  $("addMemberDialog").hidden = true;
+});
+
+$("createDirectChat").addEventListener("click", startDirectChat);
+$("createGroupChat").addEventListener("click", startGroupChat);
+
+$("cancelDirectChat").addEventListener("click", () => {
+  $("directChatDialog").hidden = true;
+});
+
+$("cancelGroupChat").addEventListener("click", () => {
+  $("groupChatDialog").hidden = true;
+});
+
+$("addGroupMember").addEventListener("click", () => {
+  const existingIds = getConversationMembers(activeConversation)
+    .map(member => member.user_id || member.id);
+
+  fillAdminSelect("newGroupMember", existingIds);
+
+  $("addMemberDialog").hidden = false;
+});
+
+$("confirmAddMember").addEventListener(
+  "click",
+  addCommunicationMember
+);
+
+$("cancelAddMember").addEventListener("click", () => {
+  $("addMemberDialog").hidden = true;
+});
+
+$("messageForm").addEventListener(
+  "submit",
+  sendCommunicationMessage
+);
+
+        if (card.dataset.module === "communication") {
+          openCommunication();
+          return;
+        }
+
+        $("communicationPanel").hidden = true;
+        
         if (card.dataset.module === "admins") {
           if (currentProfile?.role !== "super_admin") {
             notice.textContent = t("adminAccountsRestricted");
