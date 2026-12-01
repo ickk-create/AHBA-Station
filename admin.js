@@ -355,12 +355,109 @@
   }
 
 
+  let auditLogs = [];
+
+  function renderAuditLogs() {
+    const body = $("auditLogBody");
+    const message = $("auditLogMessage");
+
+    const keyword = $("auditKeyword").value.trim().toLowerCase();
+    const action = $("auditActionFilter").value;
+    const dateFrom = $("auditDateFrom").value;
+    const dateTo = $("auditDateTo").value;
+
+    const actionNames = {
+      user_created: "管理者作成",
+      user_updated: "管理者情報編集",
+      user_disabled: "アカウント停止",
+      user_enabled: "アカウント再有効化"
+    };
+
+    const filteredLogs = auditLogs.filter(log => {
+      const actor = (log.actor_display_name || "不明").toLowerCase();
+      const target = (log.target_display_name || "不明").toLowerCase();
+
+      const matchesKeyword =
+        !keyword ||
+        actor.includes(keyword) ||
+        target.includes(keyword);
+
+      const matchesAction = !action || log.action === action;
+
+      const date = new Date(log.created_at);
+      const localDate = [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+      ].join("-");
+
+      const matchesFrom = !dateFrom || localDate >= dateFrom;
+      const matchesTo = !dateTo || localDate <= dateTo;
+
+      return matchesKeyword && matchesAction && matchesFrom && matchesTo;
+    });
+
+    body.replaceChildren();
+
+    for (const log of filteredLogs) {
+      const tr = document.createElement("tr");
+      const dateText = new Date(log.created_at).toLocaleString("ja-JP");
+
+      let details = "";
+
+      if (log.action === "user_updated") {
+        const oldData = log.details?.previous || {};
+        const newData = log.details?.new || {};
+
+        details =
+          `表示名: ${oldData.display_name || "—"} → ${newData.display_name || "—"} / ` +
+          `権限: ${oldData.role || "—"} → ${newData.role || "—"} / ` +
+          `リーグ: ${(oldData.league_ids || []).join(", ") || "なし"} → ` +
+          `${(newData.league_ids || []).join(", ") || "なし"}`;
+      } else if (log.action === "user_created") {
+        details =
+          `表示名: ${log.details?.target_display_name || "—"} / ` +
+          `権限: ${log.details?.target_role || "—"} / ` +
+          `リーグ: ${(log.details?.league_ids || []).join(", ") || "なし"}`;
+      } else if (
+        log.action === "user_disabled" ||
+        log.action === "user_enabled"
+      ) {
+        details =
+          `状態: ${log.details?.previous_is_active ? "有効" : "停止"} → ` +
+          `${log.details?.new_is_active ? "有効" : "停止"}`;
+      }
+
+      const values = [
+        dateText,
+        log.actor_display_name || "不明",
+        actionNames[log.action] || log.action,
+        log.target_display_name || "不明",
+        details
+      ];
+
+      for (const value of values) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      }
+
+      body.appendChild(tr);
+    }
+
+    message.textContent =
+      `${filteredLogs.length} 件 / 全 ${auditLogs.length} 件`;
+
+    if (filteredLogs.length === 0) {
+      message.textContent = "条件に一致する操作履歴はありません。";
+    }
+  }
+
   async function loadAuditLogs() {
     const message = $("auditLogMessage");
-    const body = $("auditLogBody");
 
     message.textContent = "操作履歴を読み込んでいます...";
-    body.replaceChildren();
+    $("auditLogBody").replaceChildren();
 
     try {
       const { data, error } =
@@ -374,78 +471,15 @@
         );
       }
 
-      const logs = data.logs || [];
-
-      if (logs.length === 0) {
-        message.textContent = "操作履歴はありません。";
-        return;
-      }
-
-      const actionNames = {
-        user_created: "管理者作成",
-        user_updated: "管理者情報編集",
-        user_disabled: "アカウント停止",
-        user_enabled: "アカウント再有効化"
-      };
-
-      for (const log of logs) {
-        const tr = document.createElement("tr");
-
-        const date = new Date(log.created_at);
-        const dateText = date.toLocaleString("ja-JP");
-
-        const action = actionNames[log.action] || log.action;
-
-        let details = "";
-
-        if (log.action === "user_updated") {
-          const oldData = log.details?.previous || {};
-          const newData = log.details?.new || {};
-
-          details =
-            `表示名: ${oldData.display_name || "—"} → ${newData.display_name || "—"} / ` +
-            `権限: ${oldData.role || "—"} → ${newData.role || "—"} / ` +
-            `リーグ: ${(oldData.league_ids || []).join(", ") || "なし"} → ` +
-            `${(newData.league_ids || []).join(", ") || "なし"}`;
-        } else if (log.action === "user_created") {
-          details =
-            `表示名: ${log.details?.target_display_name || "—"} / ` +
-            `権限: ${log.details?.target_role || "—"} / ` +
-            `リーグ: ${(log.details?.league_ids || []).join(", ") || "なし"}`;
-        } else if (
-          log.action === "user_disabled" ||
-          log.action === "user_enabled"
-        ) {
-          details =
-            `状態: ${log.details?.previous_is_active ? "有効" : "停止"} → ` +
-            `${log.details?.new_is_active ? "有効" : "停止"}`;
-        }
-
-        const values = [
-          dateText,
-          log.actor_display_name || "不明",
-          action,
-          log.target_display_name || "不明",
-          details
-        ];
-
-        for (const value of values) {
-          const td = document.createElement("td");
-          td.textContent = value;
-          tr.appendChild(td);
-        }
-
-        body.appendChild(tr);
-      }
-
-      message.textContent = `${logs.length} 件の操作履歴`;
+      auditLogs = data.logs || [];
+      renderAuditLogs();
 
     } catch (error) {
       console.error("Audit log error:", error);
-      message.textContent =
-        "操作履歴を取得できませんでした。";
+      message.textContent = "操作履歴を取得できませんでした。";
     }
   }
+
 
   
     function openAdminEdit(admin) {
@@ -630,6 +664,20 @@
 
     $("refreshAdminList").addEventListener("click", loadAdminList);
     $("refreshAuditLogs").addEventListener("click", loadAuditLogs);
+
+    $("auditKeyword").addEventListener("input", renderAuditLogs);
+    $("auditActionFilter").addEventListener("change", renderAuditLogs);
+    $("auditDateFrom").addEventListener("change", renderAuditLogs);
+    $("auditDateTo").addEventListener("change", renderAuditLogs);
+
+    $("resetAuditFilters").addEventListener("click", () => {
+      $("auditKeyword").value = "";
+      $("auditActionFilter").value = "";
+      $("auditDateFrom").value = "";
+      $("auditDateTo").value = "";
+
+      renderAuditLogs();
+    });
 
         // 管理者編集フォームを閉じる
     $("closeAdminEdit").addEventListener("click", () => {
