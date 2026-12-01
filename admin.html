@@ -281,7 +281,7 @@
         </div>
       </section>
 
-            <section id="adminListPanel" class="admin-list-panel" hidden>
+      <section id="adminListPanel" class="admin-list-panel" hidden>
         <div class="panel-heading">
           <div>
             <p class="eyebrow">SUPER ADMIN ONLY</p>
@@ -375,6 +375,40 @@
         </div>
       </section>
 
+      <section id="adminAuthAuditPanel" class="admin-audit-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SUPER ADMIN ONLY</p>
+            <h2>ログイン履歴・認証記録</h2>
+            <p class="muted">
+              管理者のログイン・ログアウト・認証イベントを確認できます。
+            </p>
+          </div>
+          <button type="button" id="refreshAuthAuditLogs" class="outline-button">
+            再読み込み
+          </button>
+        </div>
+
+        <p id="authAuditLogMessage" class="muted" role="status">
+          認証履歴を読み込んでいません。
+        </p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>日時</th>
+                <th>ログインID</th>
+                <th>表示名</th>
+                <th>権限</th>
+                <th>イベント</th>
+                <th>認証方式</th>
+              </tr>
+            </thead>
+            <tbody id="authAuditLogBody"></tbody>
+          </table>
+        </div>
+      </section>
       
         <section id="adminEditPanel" class="admin-edit-panel" hidden>
           <div class="panel-heading">
