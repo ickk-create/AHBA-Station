@@ -294,34 +294,6 @@
         </div>
 
         <p id="adminListMessage" class="muted" role="status"></p>
-
-        <div class="audit-filters">
-          <label for="auditKeyword">キーワード検索</label>
-          <input
-            type="search"
-            id="auditKeyword"
-            placeholder="操作者・対象者の名前"
-          >
-
-          <label for="auditActionFilter">操作種別</label>
-          <select id="auditActionFilter">
-            <option value="">すべての操作</option>
-            <option value="user_created">管理者作成</option>
-            <option value="user_updated">管理者情報編集</option>
-            <option value="user_disabled">アカウント停止</option>
-            <option value="user_enabled">アカウント再有効化</option>
-          </select>
-
-          <label for="auditDateFrom">期間（開始日）</label>
-          <input type="date" id="auditDateFrom">
-
-          <label for="auditDateTo">期間（終了日）</label>
-          <input type="date" id="auditDateTo">
-
-          <button type="button" id="resetAuditFilters" class="outline-button">
-            条件をリセット
-          </button>
-        </div>
               
         <div class="admin-table-wrap">
           <table class="admin-table">
@@ -358,6 +330,63 @@
         <p id="auditLogMessage" class="muted" role="status">
           操作履歴を読み込んでいません。
         </p>
+
+        <div class="audit-filters">
+          <label for="auditKeyword">キーワード検索</label>
+          <input
+            type="search"
+            id="auditKeyword"
+            placeholder="操作者・対象者の名前"
+          >
+
+          <label for="auditActionFilter">操作種別</label>
+          <select id="auditActionFilter">
+            <option value="">すべての操作</option>
+            <option value="user_created">管理者作成</option>
+            <option value="user_updated">管理者情報編集</option>
+            <option value="user_disabled">アカウント停止</option>
+            <option value="user_enabled">アカウント再有効化</option>
+          </select>
+
+          <label for="auditDateFrom">期間（開始日）</label>
+          <input type="date" id="auditDateFrom">
+
+          <label for="auditDateTo">期間（終了日）</label>
+          <input type="date" id="auditDateTo">
+
+          <button type="button" id="resetAuditFilters" class="outline-button">
+            条件をリセット
+          </button>
+        </div>
+
+        <div class="audit-filters">
+          <label for="authAuditKeyword">キーワード検索</label>
+          <input
+            type="search"
+            id="authAuditKeyword"
+            placeholder="ログインID・表示名"
+          >
+
+          <label for="authAuditActionFilter">イベント種別</label>
+          <select id="authAuditActionFilter">
+            <option value="">すべてのイベント</option>
+            <option value="login">ログイン</option>
+            <option value="login_failed">ログイン失敗</option>
+            <option value="logout">ログアウト</option>
+            <option value="token_refreshed">トークン更新</option>
+            <option value="token_revoked">トークン失効</option>
+          </select>
+
+          <label for="authAuditDateFrom">期間（開始日）</label>
+          <input type="date" id="authAuditDateFrom">
+
+          <label for="authAuditDateTo">期間（終了日）</label>
+          <input type="date" id="authAuditDateTo">
+
+          <button type="button" id="resetAuthAuditFilters" class="outline-button">
+            条件をリセット
+          </button>
+        </div>
 
         <div class="admin-table-wrap">
           <table class="admin-table">
