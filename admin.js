@@ -736,6 +736,7 @@
 
     $("refreshAdminList").addEventListener("click", loadAdminList);
     $("refreshAuditLogs").addEventListener("click", loadAuditLogs);
+    $("refreshAuthAuditLogs").addEventListener("click", loadAuthAuditLogs);
 
     $("auditKeyword").addEventListener("input", renderAuditLogs);
     $("auditActionFilter").addEventListener("change", renderAuditLogs);
