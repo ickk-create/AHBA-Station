@@ -828,7 +828,12 @@ function showCommunicationNotification(conversation, message) {
 
   const panelIsOpen = !$("communicationPanel").hidden;
 
-  if (!document.hidden && panelIsOpen) {
+  const isViewingThisConversation =
+    panelIsOpen &&
+    !document.hidden &&
+    activeConversationId === conversation.id;
+
+  if (isViewingThisConversation) {
     return;
   }
 
@@ -1422,12 +1427,13 @@ async function openCommunication() {
 // ======================================
 
 $("closeCommunication").addEventListener("click", () => {
-  $("enableCommunicationNotifications").addEventListener(
-    "click",
-    requestCommunicationNotifications
-  );
   $("communicationPanel").hidden = true;
 });
+
+$("enableCommunicationNotifications").addEventListener(
+  "click",
+  requestCommunicationNotifications
+);
 
 $("refreshConversations").addEventListener("click", async () => {
   try {
