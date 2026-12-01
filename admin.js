@@ -664,20 +664,42 @@
       const email = $("email").value.trim();
       const password = $("password").value;
 
-      const { data, error } =
-        await client.auth.signInWithPassword({
-          email,
-          password
-        });
+      
+      try {
+        const { data: loginData, error: loginError } =
+          await client.functions.invoke("admin-login", {
+            body: { email, password }
+          });
 
-      button.disabled = false;
+        if (
+          loginError ||
+          !loginData?.success ||
+          !loginData?.session
+        ) {
+          showMessage(t("loginFailed"));
+          return;
+        }
 
-      if (error) {
+        const { data: sessionData, error: sessionError } =
+          await client.auth.setSession({
+            access_token: loginData.session.access_token,
+            refresh_token: loginData.session.refresh_token
+          });
+
+        if (sessionError || !sessionData.session) {
+          showMessage(t("loginFailed"));
+          return;
+        }
+
+        await verifySession(sessionData.session);
+
+      } catch (error) {
+        console.error("Admin login error:", error);
         showMessage(t("loginFailed"));
-        return;
-      }
 
-      await verifySession(data.session);
+      } finally {
+        button.disabled = false;
+      }
     });
 
 
