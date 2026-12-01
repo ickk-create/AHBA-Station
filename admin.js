@@ -480,6 +480,76 @@
     }
   }
 
+  let authAuditLogs = [];
+
+  function renderAuthAuditLogs() {
+    const body = $("authAuditLogBody");
+    const message = $("authAuditLogMessage");
+
+    body.replaceChildren();
+
+    const actionNames = {
+      login: "ログイン",
+      logout: "ログアウト",
+      token_refreshed: "トークン更新",
+      token_revoked: "トークン失効"
+    };
+
+    for (const log of authAuditLogs) {
+      const tr = document.createElement("tr");
+
+      const values = [
+        new Date(log.created_at).toLocaleString("ja-JP"),
+        log.actor_username || "不明",
+        log.actor_display_name || "不明",
+        (log.actor_role || "不明").replaceAll("_", " ").toUpperCase(),
+        actionNames[log.action] || log.action || "不明",
+        log.provider || "不明"
+      ];
+
+      for (const value of values) {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      }
+
+      body.appendChild(tr);
+    }
+
+    message.textContent =
+      `${authAuditLogs.length} 件の認証記録`;
+
+    if (authAuditLogs.length === 0) {
+      message.textContent = "認証記録はありません。";
+    }
+  }
+
+  async function loadAuthAuditLogs() {
+    const message = $("authAuditLogMessage");
+
+    message.textContent = "認証履歴を読み込んでいます...";
+    $("authAuditLogBody").replaceChildren();
+
+    try {
+      const { data, error } =
+        await client.functions.invoke("admin-list-auth-logs", {
+          body: {}
+        });
+
+      if (error || !data?.success) {
+        throw new Error(
+          data?.error || error?.message || "履歴の取得に失敗しました。"
+        );
+      }
+
+      authAuditLogs = data.logs || [];
+      renderAuthAuditLogs();
+
+    } catch (error) {
+      console.error("Auth audit log error:", error);
+      message.textContent = "認証履歴を取得できませんでした。";
+    }
+  }
 
   
     function openAdminEdit(admin) {
