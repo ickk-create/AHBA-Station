@@ -714,3 +714,247 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ======================================
+   AHBA COMMUNICATION
+====================================== */
+
+.communication-panel {
+  margin-top: 26px;
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid rgba(215,181,109,.28);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#10243a,#0b1929);
+}
+
+.communication-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0,1fr);
+  gap: 18px;
+  min-height: 520px;
+}
+
+.communication-sidebar,
+.communication-main {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(5,15,27,.55);
+  padding: 14px;
+}
+
+.communication-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.communication-sidebar .primary-button,
+.communication-sidebar .outline-button {
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+}
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.conversation-item {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #102239;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+  border-color: var(--gold);
+  background: #1a3049;
+}
+
+.conversation-item strong {
+  display: block;
+  font-size: 12px;
+}
+
+.conversation-item small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.communication-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.communication-chat-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.communication-chat-heading strong {
+  font-size: 15px;
+}
+
+.communication-chat-heading p {
+  margin: 5px 0 0;
+}
+
+.message-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 300px;
+  max-height: 480px;
+  overflow-y: auto;
+  padding: 18px 4px;
+}
+
+.message-item {
+  max-width: 82%;
+  align-self: flex-start;
+}
+
+.message-item.mine {
+  align-self: flex-end;
+}
+
+.message-meta {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.message-bubble {
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #142a42;
+  color: #edf3fa;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message-item.mine .message-bubble {
+  border-color: rgba(215,181,109,.4);
+  background: #27364a;
+}
+
+.message-time {
+  margin-top: 4px;
+  color: #71869d;
+  font-size: 9px;
+}
+
+.message-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 76px;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.message-form textarea,
+.communication-dialog input,
+.communication-dialog select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #31445a;
+  border-radius: 8px;
+  background: #081523;
+  color: white;
+  font: inherit;
+}
+
+.message-form textarea {
+  resize: vertical;
+}
+
+.message-form .primary-button {
+  margin: 0;
+  height: auto;
+}
+
+.communication-dialog {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(215,181,109,.35);
+  border-radius: 10px;
+  background: #0a192a;
+}
+
+.communication-dialog h3 {
+  margin-top: 0;
+  font-size: 16px;
+}
+
+.communication-dialog label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #c8d3df;
+  font-size: 12px;
+}
+
+.communication-dialog select[multiple] {
+  min-height: 120px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dialog-actions .primary-button {
+  margin: 0;
+  padding: 0 18px;
+}
+
+@media(max-width:760px) {
+  .communication-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .communication-sidebar {
+    max-height: 280px;
+    overflow-y: auto;
+  }
+
+  .message-list {
+    min-height: 260px;
+  }
+}
+
+@media(max-width:480px) {
+  .message-form {
+    grid-template-columns: 1fr;
+  }
+
+  .message-form .primary-button {
+    min-height: 42px;
+  }
+
+  .message-item {
+    max-width: 95%;
+  }
+}
