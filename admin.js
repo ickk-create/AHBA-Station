@@ -201,6 +201,7 @@
 
 
   function showLogin() {
+    stopCommunicationPolling();
     $("loginView").hidden = false;
     $("dashboardView").hidden = true;
   }
@@ -647,6 +648,9 @@ let communicationAdmins = [];
 let communicationConversations = [];
 let activeConversationId = null;
 let activeConversation = null;
+let communicationPollTimer = null;
+let communicationNotificationSnapshotReady = false;
+const lastKnownMessageIds = new Map();
 
 async function communicationRequest(action, params = {}) {
   const { data, error } = await client.functions.invoke(
@@ -724,13 +728,40 @@ async function loadCommunicationAdmins() {
   fillAdminSelect("groupRecipients");
 }
 
-async function loadConversations() {
+
+async function loadConversations({ checkNotifications = false } = {}) {
   const list = $("conversationList");
   list.replaceChildren();
 
+  const previousMessageIds = new Map(lastKnownMessageIds);
   const data = await communicationRequest("list_conversations");
 
   communicationConversations = data.conversations || [];
+
+  for (const conversation of communicationConversations) {
+    const latest =
+      conversation.latest_message ||
+      conversation.last_message ||
+      null;
+
+    if (latest?.id) {
+      const previousId = previousMessageIds.get(conversation.id);
+
+      if (
+        checkNotifications &&
+        communicationNotificationSnapshotReady &&
+        previousId &&
+        previousId !== latest.id &&
+        latest.sender_id !== currentProfile.id
+      ) {
+        showCommunicationNotification(conversation, latest);
+      }
+
+      lastKnownMessageIds.set(conversation.id, latest.id);
+    }
+  }
+
+  communicationNotificationSnapshotReady = true;
 
   if (communicationConversations.length === 0) {
     const empty = document.createElement("p");
@@ -749,8 +780,21 @@ async function loadConversations() {
       button.classList.add("active");
     }
 
+    const heading = document.createElement("span");
+    heading.className = "conversation-heading";
+
     const title = document.createElement("strong");
     title.textContent = getConversationTitle(conversation);
+    heading.appendChild(title);
+
+    const unreadCount = Number(conversation.unread_count || 0);
+
+    if (unreadCount > 0) {
+      const badge = document.createElement("span");
+      badge.className = "conversation-unread-badge";
+      badge.textContent = unreadCount > 99 ? "99+" : String(unreadCount);
+      heading.appendChild(badge);
+    }
 
     const preview = document.createElement("small");
     const latest =
@@ -764,7 +808,7 @@ async function loadConversations() {
         : "個人チャット"
     );
 
-    button.append(title, preview);
+    button.append(heading, preview);
 
     button.addEventListener("click", () => {
       openCommunicationConversation(conversation.id);
@@ -772,6 +816,118 @@ async function loadConversations() {
 
     list.appendChild(button);
   }
+}
+
+function showCommunicationNotification(conversation, message) {
+  if (
+    !("Notification" in window) ||
+    Notification.permission !== "granted"
+  ) {
+    return;
+  }
+
+  const panelIsOpen = !$("communicationPanel").hidden;
+
+  if (!document.hidden && panelIsOpen) {
+    return;
+  }
+
+  const senderName =
+    communicationAdmins.find(
+      admin => admin.id === message.sender_id
+    )?.display_name || "管理者";
+
+  const body = String(message.body || "新しいメッセージがあります。");
+
+  const notification = new Notification(
+    `新着メッセージ：${getConversationTitle(conversation)}`,
+    {
+      body: `${senderName}: ${body.slice(0, 120)}`,
+      tag: `ahba-communication-${conversation.id}`
+    }
+  );
+
+  notification.onclick = () => {
+    window.focus();
+
+    openCommunication().then(() =>
+      openCommunicationConversation(conversation.id)
+    );
+
+    notification.close();
+  };
+}
+
+async function requestCommunicationNotifications() {
+  const status = $("communicationNotificationStatus");
+  const button = $("enableCommunicationNotifications");
+
+  if (!("Notification" in window)) {
+    status.textContent = "このブラウザは通知に対応していません。";
+    return;
+  }
+
+  if (Notification.permission === "granted") {
+    status.textContent = "ブラウザ通知は有効です。";
+    button.textContent = "通知は有効です";
+    return;
+  }
+
+  if (Notification.permission === "denied") {
+    status.textContent =
+      "通知がブロックされています。ブラウザのサイト設定から許可してください。";
+    return;
+  }
+
+  try {
+    const permission = await Notification.requestPermission();
+
+    if (permission === "granted") {
+      status.textContent = "ブラウザ通知を有効にしました。";
+      button.textContent = "通知は有効です";
+    } else {
+      status.textContent = "通知は許可されませんでした。";
+    }
+  } catch (error) {
+    console.error("Notification permission error:", error);
+    status.textContent = "通知の設定に失敗しました。";
+  }
+}
+
+function startCommunicationPolling() {
+  if (communicationPollTimer !== null) return;
+
+  communicationPollTimer = window.setInterval(async () => {
+    try {
+      await loadConversations({ checkNotifications: true });
+
+      if (
+        activeConversationId &&
+        !document.hidden &&
+        !$("communicationPanel").hidden
+      ) {
+        await loadMessages(activeConversationId);
+
+        await communicationRequest("mark_read", {
+          conversation_id: activeConversationId
+        });
+
+        await loadConversations();
+      }
+    } catch (error) {
+      console.error("Communication polling error:", error);
+    }
+  }, 30000);
+}
+
+function stopCommunicationPolling() {
+  if (communicationPollTimer !== null) {
+    window.clearInterval(communicationPollTimer);
+    communicationPollTimer = null;
+  }
+
+  communicationNotificationSnapshotReady = false;
+  lastKnownMessageIds.clear();
 }
 
 async function openCommunicationConversation(conversationId) {
@@ -1027,8 +1183,21 @@ async function openCommunication() {
 
     await loadCommunicationAdmins();
     await loadConversations();
+    startCommunicationPolling();
+
+    const notificationButton = $("enableCommunicationNotifications");
+    const notificationStatus = $("communicationNotificationStatus");
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      notificationButton.textContent = "通知は有効です";
+      notificationStatus.textContent = "ブラウザ通知は有効です。";
+    } else if ("Notification" in window && Notification.permission === "denied") {
+      notificationStatus.textContent =
+        "通知がブロックされています。ブラウザのサイト設定から許可してください。";
+    }
 
     communicationStatus("");
+
 
   } catch (error) {
     console.error("Communication initialization error:", error);
@@ -1253,6 +1422,10 @@ async function openCommunication() {
 // ======================================
 
 $("closeCommunication").addEventListener("click", () => {
+  $("enableCommunicationNotifications").addEventListener(
+    "click",
+    requestCommunicationNotifications
+  );
   $("communicationPanel").hidden = true;
 });
 
