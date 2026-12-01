@@ -576,6 +576,7 @@
     } else {
       message.textContent = statusText;
     }
+  }
 
 
   async function loadAuthAuditLogs() {
