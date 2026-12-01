@@ -176,6 +176,39 @@
   const t = (key) =>
     dictionaries[lang][key] || dictionaries.ja[key] || key;
 
+    // ======================================
+  // ADMIN ROLE HELPERS
+  // ======================================
+
+  const VALID_ADMIN_ROLES = [
+    "super_admin",
+    "ahba_admin",
+    "league_admin"
+  ];
+
+  function getAdminRoles(admin) {
+    const roles = Array.isArray(admin?.roles)
+      ? admin.roles
+      : [admin?.role];
+
+    return [...new Set(
+      roles.filter(role => VALID_ADMIN_ROLES.includes(role))
+    )];
+  }
+
+  function getPrimaryRole(roles) {
+    if (roles.includes("super_admin")) return "super_admin";
+    if (roles.includes("ahba_admin")) return "ahba_admin";
+    if (roles.includes("league_admin")) return "league_admin";
+    return null;
+  }
+
+  function formatAdminRoles(roles) {
+    return roles
+      .map(role => role.replaceAll("_", " ").toUpperCase())
+      .join(" + ");
+  }
+
 
   function applyLanguage() {
     document.documentElement.lang = lang;
@@ -210,6 +243,8 @@
   function showDashboard(profile, user) {
     currentProfile = profile;
 
+    const roles = getAdminRoles(profile);
+
     $("loginView").hidden = true;
     $("dashboardView").hidden = false;
 
@@ -221,17 +256,20 @@
     $("userInitial").textContent =
       displayName.trim().charAt(0).toUpperCase();
 
-    $("userRole").textContent =
-      profile.role.replaceAll("_", " ").toUpperCase();
+    $("userRole").textContent = formatAdminRoles(roles);
 
     $("assignedScope").textContent =
-      profile.role === "league_admin" ? "LEAGUE ADMIN" : "AHBA";
+      roles.includes("super_admin")
+        ? "GLOBAL ACCESS"
+        : roles.includes("league_admin")
+          ? "LEAGUE ADMIN"
+          : "AHBA";
 
     $("adminAccountsCard").hidden =
-      profile.role !== "super_admin";
+      !roles.includes("super_admin");
   }
 
-    async function loadAdminList() {
+  async function loadAdminList() {
     const message = $("adminListMessage");
     const body = $("adminListBody");
 
@@ -263,7 +301,7 @@
         const values = [
           admin.login_id || "取得できません",
           admin.display_name || "—",
-          (admin.role || "").replaceAll("_", " ").toUpperCase(),
+          formatAdminRoles(getAdminRoles(admin)),
           (admin.leagues || [])
             .map(league => league.short_name || league.name)
             .join(", ") || "—",
@@ -300,9 +338,11 @@
         statusButton.textContent = admin.is_active ? "停止" : "有効化";
 
         // 自分自身は変更不可。SUPER ADMINの停止も不可。
+        const adminRoles = getAdminRoles(admin);
+
         statusButton.disabled =
           admin.id === currentProfile.id ||
-          (admin.role === "super_admin" && admin.is_active);
+          (adminRoles.includes("super_admin") && admin.is_active);
 
         statusButton.addEventListener("click", async () => {
           const nextStatus = !admin.is_active;
@@ -1215,11 +1255,18 @@ async function openCommunication() {
   });
 }
   
-    function openAdminEdit(admin) {
+      function openAdminEdit(admin) {
+    const roles = getAdminRoles(admin);
+
     $("editAdminUserId").value = admin.id;
     $("editLoginId").value = admin.login_id || "";
     $("editDisplayName").value = admin.display_name || "";
-    $("editAdminRole").value = admin.role;
+
+    document.querySelectorAll('input[name="editAdminRoles"]')
+      .forEach(input => {
+        input.checked = roles.includes(input.value);
+        input.disabled = admin.id === currentProfile.id;
+      });
 
     document.querySelectorAll('input[name="editLeagueIds"]')
       .forEach(input => {
@@ -1228,12 +1275,14 @@ async function openCommunication() {
         );
       });
 
-    // 自分自身の権限変更を防止
-    $("editAdminRole").disabled =
-      admin.id === currentProfile.id;
+    const isLeagueAdmin = roles.includes("league_admin");
 
-    const isLeagueAdmin = admin.role === "league_admin";
     $("editLeagueAssignmentField").disabled = !isLeagueAdmin;
+
+    if (!isLeagueAdmin) {
+      document.querySelectorAll('input[name="editLeagueIds"]')
+        .forEach(input => input.checked = false);
+    }
 
     $("adminEditMessage").textContent = "";
     $("adminEditPanel").hidden = false;
@@ -1254,7 +1303,7 @@ async function openCommunication() {
     
     const { data, error } = await client
       .from("profiles")
-      .select("id, display_name, role, is_active")
+      .select("id, display_name, role, roles, is_active")
       .eq("id", session.user.id)
       .maybeSingle();
 
@@ -1287,11 +1336,7 @@ async function openCommunication() {
       return;
     }
 
-    if (![
-      "super_admin",
-      "ahba_admin",
-      "league_admin"
-    ].includes(data.role)) {
+    if (getAdminRoles(data).length === 0) {
       await client.auth.signOut();
       showLogin();
       showMessage(t("profileMissing"));
