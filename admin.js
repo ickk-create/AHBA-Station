@@ -1486,6 +1486,102 @@ async function openCommunication() {
   }
 
 
+
+  let operationLeagues = [];
+  let editingTeamId = null;
+  let editingSeasonId = null;
+  function canManageLeagueOperations() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("league_admin");
+  }
+  function operationMessage(message, error = false) {
+    const node = $("leagueOperationsMessage");
+    node.textContent = message;
+    node.dataset.state = error ? "error" : "normal";
+  }
+  function resetTeamForm() {
+    editingTeamId = null; $("teamForm").reset(); $("teamActive").checked = true;
+    $("teamFormHeading").textContent = "チームを新規登録"; $("saveTeamButton").textContent = "チームを登録"; $("cancelTeamEdit").hidden = true;
+  }
+  function resetSeasonForm() {
+    editingSeasonId = null; $("seasonForm").reset();
+    $("seasonFormHeading").textContent = "シーズンを新規登録"; $("saveSeasonButton").textContent = "シーズンを登録"; $("cancelSeasonEdit").hidden = true;
+  }
+  async function loadLeagueOperations() {
+    if (!canManageLeagueOperations()) { operationMessage("担当リーグの運営管理権限がありません。", true); return; }
+    operationMessage("担当リーグを読み込んでいます...");
+    let query = client.from("leagues").select("id,name,short_name").order("name");
+    if (!getAdminRoles(currentProfile).includes("super_admin")) {
+      const { data: assignments, error } = await client.from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
+      if (error) { operationMessage("担当リーグを取得できませんでした: " + error.message, true); return; }
+      const ids = (assignments || []).map(x => x.league_id);
+      if (!ids.length) { $("operationLeagueSelect").replaceChildren(); operationMessage("担当リーグが割り当てられていません。", true); return; }
+      query = query.in("id", ids);
+    }
+    const { data, error } = await query;
+    if (error) { operationMessage("リーグ一覧を取得できませんでした: " + error.message, true); return; }
+    operationLeagues = data || [];
+    const select = $("operationLeagueSelect"), previous = select.value;
+    select.replaceChildren();
+    for (const league of operationLeagues) { const option = document.createElement("option"); option.value = league.id; option.textContent = league.name + " (" + league.id + ")"; select.appendChild(option); }
+    if (operationLeagues.some(x => x.id === previous)) select.value = previous;
+    if (!operationLeagues.length) { operationMessage("管理できるリーグがありません。", true); return; }
+    await loadLeagueOperationRecords();
+  }
+  async function loadLeagueOperationRecords() {
+    const leagueId = $("operationLeagueSelect").value; if (!leagueId) return;
+    operationMessage("チーム・シーズン情報を読み込んでいます...");
+    const [tr, sr] = await Promise.all([
+      client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id", leagueId).order("name"),
+      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published").eq("league_id", leagueId).order("start_date", {ascending:false})
+    ]);
+    if (tr.error || sr.error) { operationMessage("情報を取得できませんでした: " + (tr.error || sr.error).message, true); return; }
+    const tb = $("teamManagementBody"); tb.replaceChildren();
+    for (const team of tr.data || []) {
+      const row = document.createElement("tr");
+      [team.name, team.short_name || "—", team.is_active ? "有効" : "無効"].forEach(v => { const td=document.createElement("td"); td.textContent=v; row.appendChild(td); });
+      const td=document.createElement("td"), btn=document.createElement("button"); btn.type="button"; btn.className="outline-button"; btn.textContent="編集";
+      btn.addEventListener("click",()=>{ editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; $("teamActive").checked=!!team.is_active; $("teamFormHeading").textContent="チーム情報を編集"; $("saveTeamButton").textContent="変更を保存"; $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"}); });
+      td.appendChild(btn); row.appendChild(td); tb.appendChild(row);
+    }
+    const sb=$("seasonManagementBody"); sb.replaceChildren();
+    for (const season of sr.data || []) {
+      const row=document.createElement("tr"), period=(season.start_date||"未設定")+" ～ "+(season.end_date||"未設定");
+      [season.name,period,season.is_current?"現行":"—",season.is_published?"公開":"非公開"].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});
+      const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="outline-button";btn.textContent="編集";
+      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonFormHeading").textContent="シーズン情報を編集";$("saveSeasonButton").textContent="変更を保存";$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      td.appendChild(btn);row.appendChild(td);sb.appendChild(row);
+    }
+    operationMessage("チーム "+(tr.data||[]).length+"件・シーズン "+(sr.data||[]).length+"件を表示しています。");
+  }
+  async function saveTeamRecord(event) {
+    event.preventDefault(); const leagueId=$("operationLeagueSelect").value;
+    if(!leagueId||!canManageLeagueOperations()) return;
+    const payload={league_id:leagueId,name:$("teamName").value.trim(),short_name:$("teamShortName").value.trim()||null,is_active:$("teamActive").checked};
+    if(!payload.name)return; const button=$("saveTeamButton");button.disabled=true;
+    try {
+      const result=editingTeamId
+        ? await client.from("teams").update({name:payload.name,short_name:payload.short_name,is_active:payload.is_active}).eq("id",editingTeamId).eq("league_id",leagueId)
+        : await client.from("teams").insert(payload);
+      if(result.error)throw result.error;resetTeamForm();await loadLeagueOperationRecords();
+    } catch(error){operationMessage("チームを保存できませんでした: "+error.message,true);} finally{button.disabled=false;}
+  }
+  async function saveSeasonRecord(event) {
+    event.preventDefault();const leagueId=$("operationLeagueSelect").value;
+    if(!leagueId||!canManageLeagueOperations())return;
+    const start=$("seasonStartDate").value||null,end=$("seasonEndDate").value||null;
+    if(start&&end&&start>end){operationMessage("終了日は開始日以降にしてください。",true);return;}
+    const payload={league_id:leagueId,name:$("seasonName").value.trim(),start_date:start,end_date:end,is_current:$("seasonCurrent").checked,is_published:$("seasonPublished").checked};
+    if(!payload.name)return;const button=$("saveSeasonButton");button.disabled=true;
+    try{
+      if(payload.is_current){const clear=await client.from("seasons").update({is_current:false}).eq("league_id",leagueId);if(clear.error)throw clear.error;}
+      const result=editingSeasonId
+        ? await client.from("seasons").update({name:payload.name,start_date:start,end_date:end,is_current:payload.is_current,is_published:payload.is_published}).eq("id",editingSeasonId).eq("league_id",leagueId)
+        : await client.from("seasons").insert(payload);
+      if(result.error)throw result.error;resetSeasonForm();await loadLeagueOperationRecords();
+    }catch(error){operationMessage("シーズンを保存できませんでした: "+error.message,true);}finally{button.disabled=false;}
+  }
+
   async function verifySession(session) {
     if (!session || !session.user) {
       currentProfile = null;
@@ -1621,7 +1717,7 @@ async function openCommunication() {
       card.addEventListener("click", event => {
         event.preventDefault();
         const notice = $("moduleNotice");
-        if (card.dataset.module !== "leagues") $("leagueManagementPanel").hidden = true;
+        if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
 
         if (card.dataset.module === "communication") {
           openCommunication();
@@ -1758,6 +1854,14 @@ $("messageForm").addEventListener(
 );
 
 
+
+    $("refreshLeagueOperations").addEventListener("click", loadLeagueOperations);
+    $("closeLeagueOperations").addEventListener("click", () => { $("leagueOperationsPanel").hidden = true; });
+    $("operationLeagueSelect").addEventListener("change", () => { resetTeamForm(); resetSeasonForm(); loadLeagueOperationRecords(); });
+    $("teamForm").addEventListener("submit", saveTeamRecord);
+    $("seasonForm").addEventListener("submit", saveSeasonRecord);
+    $("cancelTeamEdit").addEventListener("click", resetTeamForm);
+    $("cancelSeasonEdit").addEventListener("click", resetSeasonForm);
     $("refreshLeagues").addEventListener("click", loadLeagueManagement);
     $("closeLeagueManagement").addEventListener("click", () => {
       $("leagueManagementPanel").hidden = true;
