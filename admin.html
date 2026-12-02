@@ -324,6 +324,47 @@
             </form>
           </section>
         </div>
+
+        <section class="league-ops-card roster-management">
+          <h3>選手名簿・スタッフ管理（シーズン別）</h3>
+          <p class="muted">チームとシーズンを選択して登録します。選手・スタッフがいない場合は空欄のままで問題ありません。</p>
+          <div class="roster-selectors">
+            <div><label for="rosterTeamSelect">チーム</label><select id="rosterTeamSelect"></select></div>
+            <div><label for="rosterSeasonSelect">シーズン</label><select id="rosterSeasonSelect"></select></div>
+          </div>
+          <p id="rosterMessage" class="muted" role="status"></p>
+          <div class="league-ops-grid">
+            <section class="league-ops-card">
+              <h4>選手名簿</h4>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
+              <form id="playerForm" class="admin-create-form league-form">
+                <h4 id="playerFormHeading">選手を追加</h4>
+                <label for="playerName">選手名</label><input id="playerName" maxlength="100" required>
+                <label for="playerNumber">背番号</label><input id="playerNumber" maxlength="10">
+                <label for="playerPosition">ポジション</label><input id="playerPosition" maxlength="50" placeholder="例：投手、捕手、内野手">
+                <label for="playerNationality">国籍</label><input id="playerNationality" maxlength="80">
+                <label for="playerBatting">打席</label><select id="playerBatting"><option value="">未設定</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select>
+                <label for="playerThrowing">投球</label><select id="playerThrowing"><option value="">未設定</option><option value="R">右</option><option value="L">左</option></select>
+                <label for="playerProfile">プロフィール</label><textarea id="playerProfile" rows="2" maxlength="1000"></textarea>
+                <label class="league-publish-toggle"><input id="playerActive" type="checkbox" checked> 現役・登録中</label>
+                <div class="league-panel-actions"><button type="submit" id="savePlayerButton" class="primary-button">選手を登録</button><button type="button" id="cancelPlayerEdit" class="outline-button" hidden>キャンセル</button></div>
+              </form>
+            </section>
+            <section class="league-ops-card">
+              <h4>スタッフ情報</h4>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>氏名</th><th>役職</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="staffManagementBody"></tbody></table></div>
+              <form id="staffForm" class="admin-create-form league-form">
+                <h4 id="staffFormHeading">スタッフを追加</h4>
+                <label for="staffName">氏名</label><input id="staffName" maxlength="100" required>
+                <label for="staffRole">役職</label><input id="staffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+                <label for="staffAssignment">担当</label><input id="staffAssignment" maxlength="100" placeholder="例：投手、打撃、守備・走塁">
+                <label for="staffProfile">プロフィール</label><textarea id="staffProfile" rows="2" maxlength="1000"></textarea>
+                <label class="league-publish-toggle"><input id="staffActive" type="checkbox" checked> 在任中</label>
+                <div class="league-panel-actions"><button type="submit" id="saveStaffButton" class="primary-button">スタッフを登録</button><button type="button" id="cancelStaffEdit" class="outline-button" hidden>キャンセル</button></div>
+              </form>
+            </section>
+          </div>
+        </section>
       </section>
 
       <section id="adminCreatePanel" class="admin-create-panel" hidden>
