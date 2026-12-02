@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>AHBA Station | League Scope Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#081321;--panel:#102033;--line:#263b52;--text:#eef5fb;--muted:#9aadc0;--green:#55d69a;--red:#ff858b;--cyan:#73d9ed}
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#0b1b2d,#07111e 65%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;padding:20px}
+    main{max-width:760px;margin:0 auto}.brand{font:700 11px/1.5 system-ui;letter-spacing:.13em;color:var(--cyan)}h1{font-size:27px;margin:12px 0 6px}.sub{color:var(--muted);line-height:1.7;font-size:14px}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;margin:16px 0}.notice{border-left:3px solid var(--cyan);padding:10px 12px;background:#73d9ed10;color:#c8dbe8;font-size:13px;line-height:1.7}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:10px;padding:12px 15px;font-weight:700;cursor:pointer}.primary{background:#73d9ed;color:#07111e}.secondary{background:#263b52;color:var(--text)}button:disabled{opacity:.5;cursor:not-allowed}
+    .result{display:grid;gap:9px;margin-top:14px}.item{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px;background:#0a1726;border:1px solid var(--line);border-radius:10px}.item strong{display:block;font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}.status{font:700 12px system-ui;border-radius:99px;padding:5px 9px;background:#263b52;color:var(--muted);white-space:nowrap}.ok{color:var(--green);background:#55d69a18}.ng{color:var(--red);background:#ff858b18}.info{color:var(--cyan);background:#73d9ed18}
+    .foot{font-size:12px;color:var(--muted);line-height:1.7;margin-top:15px}a{color:var(--cyan)}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">ASIA HCBB BASEBALL ALLIANCE / SECURITY</div>
+  <h1>リーグ間アクセス制御テスト</h1>
+  <p class="sub">ログイン中の管理者が、どのリーグを管理できるかを読み取り専用で確認します。</p>
+  <section class="panel">
+    <h2 style="font-size:17px;margin:0 0 8px">ログイン状態</h2>
+    <p id="session" class="sub">確認しています...</p>
+    <div class="notice">このテストは管理権限判定関数 can_manage_league と担当リーグ割当を確認します。データの作成・更新・削除は一切行いません。ログイン中のアカウント情報やトークンは表示・保存しません。</div>
+    <div class="actions">
+      <button id="run" class="primary" disabled>リーグ権限テストを実行</button>
+      <button id="reload" class="secondary">ログイン状態を再確認</button>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 style="font-size:17px;margin:0">テスト結果</h2>
+    <p id="summary" class="sub">まだ実行していません。</p>
+    <div id="results" class="result" aria-live="polite"></div>
+  </section>
+  <p class="foot">期待値：SUPER ADMINは全リーグ、LEAGUE ADMINは割当済みリーグのみ、AHBA ADMINはリーグ運営権限なし。複数ロールを持つ場合は、実際の権限判定関数に基づいて判定します。</p>
+  <p class="foot"><a href="./admin.html">管理者ページへ戻る</a> ・ <a href="./security-test.html">通常のセキュリティテストへ戻る</a></p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var URL="https://lirtzfvxyejztnqtojor.supabase.co";
+  var KEY="sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  var client=null,user=null,profile=null,runButton=document.getElementById("run");
+  var sessionText=document.getElementById("session"),results=document.getElementById("results"),summary=document.getElementById("summary");
+  function rolesOf(p){var r=Array.isArray(p.roles)?p.roles.slice():[];if(p.role&&r.indexOf(p.role)<0)r.push(p.role);return r;}
+  function add(label,detail,ok){var row=document.createElement("div");row.className="item";var left=document.createElement("div"),title=document.createElement("strong"),desc=document.createElement("small"),badge=document.createElement("span");title.textContent=label;desc.textContent=detail;left.append(title,desc);badge.className="status "+(ok===true?"ok":ok===false?"ng":"info");badge.textContent=ok===true?"PASS":ok===false?"要確認":"INFO";row.append(left,badge);results.appendChild(row);}
+  async function refresh(){
+    runButton.disabled=true;user=null;profile=null;
+    try{
+      if(!window.supabase)throw new Error("Supabaseライブラリを読み込めません");
+      if(!client)client=window.supabase.createClient(URL,KEY);
+      var sr=await client.auth.getSession();if(sr.error)throw sr.error;
+      if(!sr.data.session){sessionText.textContent="ログインしていません。このブラウザで管理者ページにログインしてください。";return;}
+      var ur=await client.auth.getUser();if(ur.error||!ur.data.user)throw (ur.error||new Error("ユーザー確認に失敗"));
+      user=ur.data.user;
+      var pr=await client.from("profiles").select("role,roles,is_active").eq("id",user.id).maybeSingle();
+      if(pr.error||!pr.data)throw (pr.error||new Error("プロフィール取得に失敗"));
+      profile=pr.data;
+      var roles=rolesOf(profile);
+      sessionText.textContent="ログイン確認済み ・ "+(roles.length?roles.join(" / "):"ロール不明")+" ・ "+(profile.is_active?"有効":"無効");
+      runButton.disabled=false;
+    }catch(e){sessionText.textContent="セッションを確認できません。管理者ページへ再ログインしてください。";}
+  }
+  async function run(){
+    if(!user||!profile){await refresh();if(!user||!profile)return;}
+    runButton.disabled=true;results.replaceChildren();summary.textContent="確認中...";
+    var passed=0,total=0,roles=rolesOf(profile),isActive=profile.is_active===true;
+    var isSuper=roles.indexOf("super_admin")>=0,isLeague=roles.indexOf("league_admin")>=0;
+    try{
+      var lr=await client.from("leagues").select("id,name").order("id");
+      if(lr.error)throw lr.error;
+      var ar=await client.from("league_admin_assignments").select("league_id").eq("user_id",user.id);
+      if(ar.error)throw ar.error;
+      var assigned=(ar.data||[]).map(x=>x.league_id);
+      add("担当リーグ割当の取得",assigned.length?("取得した担当リーグ："+assigned.join(", ")):"担当リーグの割当なし",true);passed++;total++;
+      for(var i=0;i<(lr.data||[]).length;i++){
+        var league=lr.data[i],expected=isActive&&(isSuper||(isLeague&&assigned.indexOf(league.id)>=0));
+        var rr=await client.rpc("can_manage_league",{target_league_id:league.id});
+        total++;
+        if(rr.error){add(league.name+" ("+league.id+")","権限判定RPCエラー："+rr.error.message,false);continue;}
+        var actual=rr.data===true,ok=actual===expected;
+        add(league.name+" ("+league.id+")","実際："+(actual?"管理可能":"管理不可")+" / 期待値："+(expected?"管理可能":"管理不可"),ok);
+        if(ok)passed++;
+      }
+      summary.textContent=passed+" / "+total+" 項目が期待どおりでした。赤色の項目は要確認です。";
+    }catch(e){add("テスト実行","取得または通信エラー："+(e.message||"不明なエラー"),false);summary.textContent="テストを完了できませんでした。";}
+    finally{runButton.disabled=false;}
+  }
+  runButton.addEventListener("click",run);document.getElementById("reload").addEventListener("click",refresh);refresh();
+})();
+</script>
+</body>
+</html>
