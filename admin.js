@@ -1770,11 +1770,16 @@ async function openCommunication() {
   async function loadLeagueOperationRecords() {
     const leagueId = $("operationLeagueSelect").value; if (!leagueId) return;
     operationMessage(t("loadingRecords"));
-    const [tr, sr] = await Promise.all([
+    const [tr, sr, lr] = await Promise.all([
       client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id", leagueId).order("name"),
-      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published").eq("league_id", leagueId).order("start_date", {ascending:false})
+      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published").eq("league_id", leagueId).order("start_date", {ascending:false}),
+      client.from("leagues").select("id,ranking_method,win_points,draw_points,loss_points").eq("id", leagueId).single()
     ]);
-    if (tr.error || sr.error) { operationMessage(t("loadError") + (tr.error || sr.error).message, true); return; }
+    if (tr.error || sr.error || lr.error) { operationMessage(t("loadError") + (tr.error || sr.error || lr.error).message, true); return; }
+    $("operationRankingMethod").value = lr.data.ranking_method || "win_pct";
+    $("operationWinPoints").value = String(lr.data.win_points ?? 3);
+    $("operationDrawPoints").value = String(lr.data.draw_points ?? 1);
+    $("operationLossPoints").value = String(lr.data.loss_points ?? 0);
     const tb = $("teamManagementBody"); tb.replaceChildren();
     for (const team of tr.data || []) {
       const row = document.createElement("tr");
@@ -1796,6 +1801,42 @@ async function openCommunication() {
     operationMessage(t("teamSeasonCount").replace("{teams}",(tr.data||[]).length).replace("{seasons}",(sr.data||[]).length));
     await loadRosterRecords();
   }
+  async function saveOperationRankingSettings() {
+    const leagueId = $("operationLeagueSelect").value;
+    if (!leagueId || !canManageLeagueOperations()) {
+      operationMessage(t("operationDenied"), true);
+      return;
+    }
+
+    const payload = {
+      target_league_id: leagueId,
+      target_ranking_method: $("operationRankingMethod").value,
+      target_win_points: Number($("operationWinPoints").value),
+      target_draw_points: Number($("operationDrawPoints").value),
+      target_loss_points: Number($("operationLossPoints").value)
+    };
+
+    if (![payload.target_win_points, payload.target_draw_points, payload.target_loss_points].every(value =>
+      Number.isInteger(value) && value >= 0 && value <= 99
+    )) {
+      operationMessage("勝ち点は0〜99の整数で入力してください。", true);
+      return;
+    }
+
+    const button = $("saveOperationRankingSettings");
+    button.disabled = true;
+    try {
+      const { error } = await client.rpc("update_league_ranking_settings", payload);
+      if (error) throw error;
+      operationMessage("順位決定方式・勝ち点設定を保存しました。");
+    } catch (error) {
+      console.error("Ranking settings save error:", error);
+      operationMessage("順位設定を保存できませんでした: " + (error.message || t("unknownError")), true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   async function saveTeamRecord(event) {
     event.preventDefault(); const leagueId=$("operationLeagueSelect").value;
     if(!leagueId||!canManageLeagueOperations()) return;
@@ -2442,6 +2483,7 @@ $("messageForm").addEventListener(
     $("cancelGameEdit").addEventListener("click", resetGameForm);
 
     $("refreshLeagueOperations").addEventListener("click", loadLeagueOperations);
+    $("saveOperationRankingSettings").addEventListener("click", saveOperationRankingSettings);
     $("closeLeagueOperations").addEventListener("click", () => { $("leagueOperationsPanel").hidden = true; });
     $("operationLeagueSelect").addEventListener("change", () => { resetTeamForm(); resetSeasonForm(); loadLeagueOperationRecords(); });
     $("teamForm").addEventListener("submit", saveTeamRecord);
