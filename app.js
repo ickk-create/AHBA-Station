@@ -2084,7 +2084,7 @@
     try {
       const response = await fetch(
         SUPABASE_URL +
-          "/rest/v1/ahba_standings?select=season_id,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method&order=season_id.asc,team_name.asc",
+          "/rest/v1/ahba_standings?select=season_id,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=season_id.asc,team_name.asc",
         { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
       );
       if (!response.ok) throw new Error("HTTP " + response.status);
