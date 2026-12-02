@@ -295,6 +295,37 @@
       </section>
 
 
+
+      <section id="leagueOperationsPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">LEAGUE OPERATIONS</p><h2>担当リーグ運営</h2><p class="muted">担当リーグのチーム・シーズン情報を管理します。</p></div>
+          <div class="league-panel-actions"><button type="button" id="refreshLeagueOperations" class="outline-button">再読み込み</button><button type="button" id="closeLeagueOperations" class="outline-button">閉じる</button></div>
+        </div>
+        <label for="operationLeagueSelect">管理対象リーグ</label><select id="operationLeagueSelect"></select>
+        <p id="leagueOperationsMessage" class="muted" role="status"></p>
+        <div class="league-ops-grid">
+          <section class="league-ops-card"><h3>チーム管理</h3>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>状態</th><th>操作</th></tr></thead><tbody id="teamManagementBody"></tbody></table></div>
+            <form id="teamForm" class="admin-create-form league-form"><h4 id="teamFormHeading">チームを新規登録</h4>
+              <label for="teamName">チーム名</label><input id="teamName" maxlength="100" required>
+              <label for="teamShortName">略称</label><input id="teamShortName" maxlength="30">
+              <label class="league-publish-toggle"><input id="teamActive" type="checkbox" checked> 有効なチーム</label>
+              <div class="league-panel-actions"><button type="submit" id="saveTeamButton" class="primary-button">チームを登録</button><button type="button" id="cancelTeamEdit" class="outline-button" hidden>キャンセル</button></div>
+            </form>
+          </section>
+          <section class="league-ops-card"><h3>シーズン管理</h3>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>シーズン名</th><th>期間</th><th>現行</th><th>公開</th><th>操作</th></tr></thead><tbody id="seasonManagementBody"></tbody></table></div>
+            <form id="seasonForm" class="admin-create-form league-form"><h4 id="seasonFormHeading">シーズンを新規登録</h4>
+              <label for="seasonName">シーズン名</label><input id="seasonName" maxlength="100" required>
+              <label for="seasonStartDate">開始日</label><input id="seasonStartDate" type="date">
+              <label for="seasonEndDate">終了日</label><input id="seasonEndDate" type="date">
+              <label class="league-publish-toggle"><input id="seasonCurrent" type="checkbox"> 現行シーズン</label>
+              <label class="league-publish-toggle"><input id="seasonPublished" type="checkbox"> 公式サイトに公開する</label>
+              <div class="league-panel-actions"><button type="submit" id="saveSeasonButton" class="primary-button">シーズンを登録</button><button type="button" id="cancelSeasonEdit" class="outline-button" hidden>キャンセル</button></div>
+            </form>
+          </section>
+        </div>
+      </section>
+
       <section id="adminCreatePanel" class="admin-create-panel" hidden>
         <div class="panel-heading">
           <div>
