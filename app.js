@@ -1808,6 +1808,8 @@
         .filter(row => row.season_id === selectedSeason)
         .map(row => ({
           team: row.team_name,
+          teamId: row.team_id,
+          headToHeadRecords: row.head_to_head_records || {},
           played: Number(row.played || 0),
           wins: Number(row.wins || 0),
           losses: Number(row.losses || 0),
@@ -1818,7 +1820,6 @@
           points: Number(row.points || 0),
           rankingMethod: row.ranking_method || "win_pct",
           tieBreakerOrder: Array.isArray(row.tie_breaker_order) ? row.tie_breaker_order : ["head_to_head", "run_diff", "runs_for"],
-          headToHead: Number(row.head_to_head || 0),
           runDiff: Number(row.run_diff || 0)
         }))
         .sort((a, b) => {
@@ -1833,7 +1834,13 @@
             : ["head_to_head", "run_diff", "runs_for"];
           for (const criterion of order) {
             let difference = 0;
-            if (criterion === "head_to_head") difference = b.headToHead - a.headToHead;
+            if (criterion === "head_to_head") {
+              const aRecord = a.headToHeadRecords?.[String(b.teamId)];
+              const bRecord = b.headToHeadRecords?.[String(a.teamId)];
+              const aMargin = Number(aRecord?.wins || 0) - Number(aRecord?.losses || 0);
+              const bMargin = Number(bRecord?.wins || 0) - Number(bRecord?.losses || 0);
+              difference = bMargin - aMargin;
+            }
             if (criterion === "run_diff") difference = b.runDiff - a.runDiff;
             if (criterion === "runs_for") difference = b.runsFor - a.runsFor;
             if (difference !== 0) return difference;
