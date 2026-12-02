@@ -1822,31 +1822,58 @@
           tieBreakerOrder: Array.isArray(row.tie_breaker_order) ? row.tie_breaker_order : ["head_to_head", "run_diff", "runs_for"],
           runDiff: Number(row.run_diff || 0)
         }))
-        .sort((a, b) => {
-          const selectedMethod = a.rankingMethod || "win_pct";
-          const primary = selectedMethod === "points"
-            ? b.points - a.points
-            : b.winRate - a.winRate;
-          if (primary !== 0) return primary;
+        ;
 
-          const order = Array.isArray(a.tieBreakerOrder) && a.tieBreakerOrder.length
-            ? a.tieBreakerOrder
+      if (Array.isArray(databaseStandings)) {
+        const primaryValue = team =>
+          (team.rankingMethod || "win_pct") === "points"
+            ? team.points
+            : team.winRate;
+        rows.sort((a, b) => primaryValue(b) - primaryValue(a));
+
+        const orderedRows = [];
+        for (let start = 0; start < rows.length;) {
+          const primary = primaryValue(rows[start]);
+          let end = start + 1;
+          while (end < rows.length && primaryValue(rows[end]) === primary) end++;
+
+          const tiedGroup = rows.slice(start, end);
+          const order = Array.isArray(tiedGroup[0]?.tieBreakerOrder) && tiedGroup[0].tieBreakerOrder.length
+            ? tiedGroup[0].tieBreakerOrder
             : ["head_to_head", "run_diff", "runs_for"];
-          for (const criterion of order) {
-            let difference = 0;
-            if (criterion === "head_to_head") {
-              const aRecord = a.headToHeadRecords?.[String(b.teamId)];
-              const bRecord = b.headToHeadRecords?.[String(a.teamId)];
-              const aMargin = Number(aRecord?.wins || 0) - Number(aRecord?.losses || 0);
-              const bMargin = Number(bRecord?.wins || 0) - Number(bRecord?.losses || 0);
-              difference = bMargin - aMargin;
+
+          const groupHeadToHeadPct = team => {
+            let wins = 0;
+            let losses = 0;
+            for (const opponent of tiedGroup) {
+              if (opponent.teamId === team.teamId) continue;
+              const record = team.headToHeadRecords?.[String(opponent.teamId)];
+              wins += Number(record?.wins || 0);
+              losses += Number(record?.losses || 0);
             }
-            if (criterion === "run_diff") difference = b.runDiff - a.runDiff;
-            if (criterion === "runs_for") difference = b.runsFor - a.runsFor;
-            if (difference !== 0) return difference;
-          }
-          return String(a.team).localeCompare(String(b.team));
-        });
+            return wins + losses > 0 ? wins / (wins + losses) : 0;
+          };
+
+          tiedGroup.sort((a, b) => {
+            for (const criterion of order) {
+              let difference = 0;
+              if (criterion === "head_to_head") {
+                difference = groupHeadToHeadPct(b) - groupHeadToHeadPct(a);
+              } else if (criterion === "run_diff") {
+                difference = b.runDiff - a.runDiff;
+              } else if (criterion === "runs_for") {
+                difference = b.runsFor - a.runsFor;
+              }
+              if (difference !== 0) return difference;
+            }
+            return String(a.team).localeCompare(String(b.team));
+          });
+
+          orderedRows.push(...tiedGroup);
+          start = end;
+        }
+        rows = orderedRows;
+      }
     } else {
       const events = getEvents().filter(event =>
         Array.isArray(D.standings?.[event.id])
