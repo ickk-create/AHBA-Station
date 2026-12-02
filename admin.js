@@ -1860,15 +1860,17 @@ async function openCommunication() {
       return;
     }
 
+    const tieBreakers = readTieBreakerOrder("operationTieBreaker");
+    if (!tieBreakers.length || new Set(tieBreakers).size !== tieBreakers.length) {
+      operationMessage("同率時の順位決定項目を1つ以上、重複なく選択してください。", true);
+      return;
+    }
+
     const button = $("saveOperationRankingSettings");
     button.disabled = true;
     try {
       const { error } = await client.rpc("update_league_ranking_settings", payload);
       if (error) throw error;
-      const tieBreakers = readTieBreakerOrder("operationTieBreaker");
-      if (!tieBreakers.length || new Set(tieBreakers).size !== tieBreakers.length) {
-        throw new Error("同率時の順位決定項目を1つ以上、重複なく選択してください。");
-      }
       const { error: tieError } = await client.rpc("update_league_tiebreakers", {
         target_league_id: leagueId,
         target_tie_breaker_order: tieBreakers
