@@ -1048,3 +1048,12 @@ main {
 #operationLeagueSelect{display:block;width:100%;max-width:480px;min-height:42px;margin:8px 0 16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#101f31;color:var(--text)}
 #leagueOperationsMessage[data-state="error"]{color:#ff9a9a}
 @media(max-width:850px){.league-ops-grid{grid-template-columns:1fr}}
+
+
+.roster-management{margin-top:22px}
+.roster-selectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.roster-selectors label{display:block;margin-bottom:7px;color:#c8d3df;font-size:12px}
+.roster-selectors select,.league-ops-card input:not([type=checkbox]),.league-ops-card select,.league-ops-card textarea{width:100%;min-width:0;min-height:40px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
+.league-ops-card textarea{resize:vertical}
+.roster-management .league-ops-card{padding:14px}
+@media(max-width:600px){.roster-selectors{grid-template-columns:1fr}}
