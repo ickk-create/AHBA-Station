@@ -164,6 +164,10 @@
 
 
 
+  let lang = localStorage.getItem("ahbaAdminLanguage") || "en";
+  const t = (key) =>
+    dictionaries[lang][key] || dictionaries.ja[key] || key;
+
   const featureTranslations = {
     ja: {
       leagueOpsTitle:"担当リーグ運営",leagueOpsDesc:"担当リーグのチーム・シーズン情報を管理します。",leagueSelect:"管理対象リーグ",reload:"再読み込み",close:"閉じる",teamManagement:"チーム管理",seasonManagement:"シーズン管理",teamName:"チーム名",shortName:"略称",status:"状態",actions:"操作",active:t("active"),inactive:t("inactive"),edit:t("edit"),saveChanges:t("saveChanges"),teamNew:t("teamNew"),teamEdit:t("teamEdit"),teamCreate:t("teamCreate"),cancel:t("cancel"),activeTeam:"有効なチーム",seasonName:"シーズン名",seasonPeriod:"期間",startDate:"開始日",endDate:"終了日",currentSeason:"現行シーズン",publishSeason:"公式サイトに公開する",seasonNew:t("seasonNew"),seasonEdit:t("seasonEdit"),seasonCreate:t("seasonCreate"),current:t("current"),published:t("published"),unpublished:t("unpublished"),unset:t("unset"),rangeSeparator:" ～ ",rosterStaffTitle:"選手名簿・スタッフ管理（シーズン別）",rosterStaffDesc:"チームとシーズンを選択して登録します。選手・スタッフがいない場合は空欄のままで問題ありません。",teamSelect:"チーム",seasonSelect:"シーズン",players:"選手名簿",staff:"スタッフ情報",jersey:"背番号",playerName:"選手名",position:"ポジション",nationality:"国籍",batting:"打席",throwing:"投球",unsetOption:t("unset"),right:"右",left:"左",switch:"両",playerProfile:"プロフィール",playerActive:"現役・登録中",playerAdd:t("playerAdd"),playerEdit:t("playerEdit"),playerCreate:t("playerCreate"),staffName:"氏名",staffRole:"役職",staffAssignment:"担当",staffProfile:"プロフィール",staffActive:t("active"),staffAdd:t("staffAdd"),staffEdit:t("staffEdit"),staffCreate:t("staffCreate"),managerPlaceholder:"例：監督、コーチ、GM",assignmentPlaceholder:"例：投手、打撃、守備・走塁",positionPlaceholder:"例：投手、捕手、内野手",rosterEmptyAllowed:"未登録でも問題ありません。",loadingLeague:t("loadingLeague"),loadingRecords:t("loadingRecords"),loadingRoster:t("loadingRoster"),selectTeamSeason:t("selectTeamSeason"),noAssignedLeagues:t("noAssignedLeagues"),noManageableLeagues:t("noManageableLeagues"),noPermission:t("noPermission"),loadError:"情報を取得できませんでした: ",leagueLoadError:"リーグ一覧を取得できませんでした: ",teamSeasonCount:"チーム {teams}件・シーズン {seasons}件を表示しています。",playerCount:"選手 {players}名・スタッフ {staff}名。未登録でも問題ありません。",registered:t("registered"),notRegistered:t("notRegistered"),retired:t("retired"),deletePlayerConfirm:" を名簿から削除しますか？",deleteStaffConfirm:" をスタッフ一覧から削除しますか？",delete:t("delete"),savePlayerError:"選手情報を保存できませんでした: ",saveStaffError:"スタッフ情報を保存できませんでした: ",saveTeamError:"チームを保存できませんでした: ",saveSeasonError:"シーズンを保存できませんでした: ",deleteError:"削除できませんでした: ",dateOrderError:t("dateOrderError"),noRecords:"情報がありません。"
@@ -184,14 +188,10 @@
   // APPLICATION
   // ======================================
 
-  let lang = localStorage.getItem("ahbaAdminLanguage") || "en";
   let client = null;
   let currentProfile = null;
 
   const $ = (id) => document.getElementById(id);
-
-  const t = (key) =>
-    dictionaries[lang][key] || dictionaries.ja[key] || key;
 
     // ======================================
   // ADMIN ROLE HELPERS
