@@ -243,7 +243,7 @@
 
     $("languageSelect").value = lang;
     applyLeagueOperationsLanguage();
-    if (client && currentProfile && !("leagueOperationsPanel" in {}) && $("leagueOperationsPanel") && !$("leagueOperationsPanel").hidden) loadLeagueOperationRecords();
+    if (client && currentProfile && $("leagueOperationsPanel") && !$("leagueOperationsPanel").hidden) loadLeagueOperationRecords();
   }
 
 
@@ -1453,7 +1453,7 @@ async function openCommunication() {
 
     if (error) {
       console.error("League management load error:", error);
-      setLeagueMessage("リーグ一覧を取得できませんでした: " + error.message, true);
+      setLeagueMessage(t("leagueLoadError") + error.message, true);
       return;
     }
 
@@ -1570,7 +1570,7 @@ async function openCommunication() {
     let query = client.from("leagues").select("id,name,short_name").order("name");
     if (!getAdminRoles(currentProfile).includes("super_admin")) {
       const { data: assignments, error } = await client.from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
-      if (error) { operationMessage("担当リーグを取得できませんでした: " + error.message, true); return; }
+      if (error) { operationMessage(t("leagueLoadError") + error.message, true); return; }
       const ids = (assignments || []).map(x => x.league_id);
       if (!ids.length) { $("operationLeagueSelect").replaceChildren(); operationMessage(t("noAssignedLeagues"), true); return; }
       query = query.in("id", ids);
@@ -1592,7 +1592,7 @@ async function openCommunication() {
       client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id", leagueId).order("name"),
       client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published").eq("league_id", leagueId).order("start_date", {ascending:false})
     ]);
-    if (tr.error || sr.error) { operationMessage("情報を取得できませんでした: " + (tr.error || sr.error).message, true); return; }
+    if (tr.error || sr.error) { operationMessage(t("loadError") + (tr.error || sr.error).message, true); return; }
     const tb = $("teamManagementBody"); tb.replaceChildren();
     for (const team of tr.data || []) {
       const row = document.createElement("tr");
