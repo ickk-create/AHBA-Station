@@ -337,6 +337,34 @@
         </div>
         <label for="operationLeagueSelect" data-i18n="leagueSelect">管理対象リーグ</label><select id="operationLeagueSelect"></select>
         <p id="leagueOperationsMessage" class="muted" role="status"></p>
+        <section class="league-ops-card" style="margin:16px 0">
+          <h3>順位決定方式・勝ち点設定</h3>
+          <p class="muted">選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。</p>
+          <div class="league-ops-grid">
+            <div>
+              <label for="operationRankingMethod" data-i18n="rankingMethod">順位決定方式</label>
+              <select id="operationRankingMethod">
+                <option value="win_pct" data-i18n="rankingWinPct">勝率方式</option>
+                <option value="points" data-i18n="rankingPoints">勝ち点方式</option>
+              </select>
+            </div>
+            <div>
+              <label for="operationWinPoints" data-i18n="winPoints">勝利時の勝ち点</label>
+              <input id="operationWinPoints" type="number" min="0" max="99" step="1" value="3" required>
+            </div>
+            <div>
+              <label for="operationDrawPoints" data-i18n="drawPoints">引分時の勝ち点</label>
+              <input id="operationDrawPoints" type="number" min="0" max="99" step="1" value="1" required>
+            </div>
+            <div>
+              <label for="operationLossPoints" data-i18n="lossPoints">敗戦時の勝ち点</label>
+              <input id="operationLossPoints" type="number" min="0" max="99" step="1" value="0" required>
+            </div>
+          </div>
+          <div class="league-panel-actions">
+            <button type="button" id="saveOperationRankingSettings" class="primary-button" data-i18n="saveChanges">変更を保存</button>
+          </div>
+        </section>
         <div class="league-ops-grid">
           <section class="league-ops-card"><h3 id="teamManagementTitle">チーム管理</h3>
             <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>状態</th><th>操作</th></tr></thead><tbody id="teamManagementBody"></tbody></table></div>
@@ -866,7 +894,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261203-4"></script>
+<script src="./admin.js?v=20261203-5"></script>
 
 </body>
 </html>
