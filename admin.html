@@ -757,6 +757,70 @@
           </form>
         </section>
       
+
+      <section id="gamesManagementPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">GAME OPERATIONS</p>
+            <h2 data-i18n="gamesPanelTitle">試合管理</h2>
+            <p class="muted" data-i18n="gamesPanelDesc">担当リーグの試合日程・結果を管理します。</p>
+          </div>
+          <div class="league-panel-actions">
+            <button type="button" id="refreshGames" class="outline-button" data-i18n="gameReload">再読み込み</button>
+            <button type="button" id="closeGames" class="outline-button" data-i18n="gameClose">閉じる</button>
+          </div>
+        </div>
+        <label for="gameLeagueSelect" data-i18n="gameLeague">リーグ</label>
+        <select id="gameLeagueSelect"></select>
+        <label for="gameSeasonSelect" data-i18n="gameSeason">シーズン</label>
+        <select id="gameSeasonSelect"></select>
+        <p id="gamesManagementMessage" class="muted" role="status"></p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr>
+              <th data-i18n="gameDate">日時</th><th data-i18n="gameSeason">シーズン</th>
+              <th data-i18n="gameHomeTeam">ホーム</th><th data-i18n="gameAwayTeam">ビジター</th>
+              <th data-i18n="gameStatus">状態</th><th data-i18n="standingsCount">順位反映</th><th data-i18n="actions">操作</th>
+            </tr></thead>
+            <tbody id="gamesManagementBody"></tbody>
+          </table>
+        </div>
+        <form id="gameForm" class="admin-create-form league-form">
+          <h3 id="gameFormHeading" data-i18n="gameCreate">試合を登録</h3>
+          <label for="gameScheduledAt" data-i18n="gameDate">試合日時</label>
+          <input id="gameScheduledAt" type="datetime-local" required>
+          <label for="gameHomeTeam" data-i18n="gameHomeTeam">ホームチーム</label>
+          <select id="gameHomeTeam" required></select>
+          <label for="gameAwayTeam" data-i18n="gameAwayTeam">ビジターチーム</label>
+          <select id="gameAwayTeam" required></select>
+          <label for="gameStatus" data-i18n="gameStatus">試合状態</label>
+          <select id="gameStatus">
+            <option value="scheduled" data-i18n="gameStatusScheduled">予定</option>
+            <option value="live" data-i18n="gameStatusLive">試合中</option>
+            <option value="final" data-i18n="gameStatusFinal">終了</option>
+            <option value="cancelled" data-i18n="gameStatusCancelled">中止</option>
+          </select>
+          <div class="league-ops-grid">
+            <div>
+              <label for="gameHomeScore" data-i18n="gameHomeScore">ホーム得点</label>
+              <input id="gameHomeScore" type="number" min="0" max="999" inputmode="numeric">
+            </div>
+            <div>
+              <label for="gameAwayScore" data-i18n="gameAwayScore">ビジター得点</label>
+              <input id="gameAwayScore" type="number" min="0" max="999" inputmode="numeric">
+            </div>
+          </div>
+          <label class="league-publish-toggle">
+            <input id="gameCountsForStandings" type="checkbox" checked>
+            <span data-i18n="gameCountsForStandings">順位表に反映する</span>
+          </label>
+          <div class="league-panel-actions">
+            <button type="submit" id="saveGameButton" class="primary-button" data-i18n="gameCreate">試合を登録</button>
+            <button type="button" id="cancelGameEdit" class="outline-button" hidden data-i18n="gameCancelEdit">編集をキャンセル</button>
+          </div>
+        </form>
+      </section>
+
       <footer class="dashboard-footer">
         ASIA HCBB BASEBALL ALLIANCE
         <span>ADMINISTRATION PORTAL</span>
@@ -767,7 +831,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261202-5"></script>
+<script src="./admin.js?v=20261203-1"></script>
 
 </body>
 </html>
