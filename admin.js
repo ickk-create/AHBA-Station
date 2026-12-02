@@ -51,6 +51,35 @@
       loadFailed:"管理者情報を読み込めませんでした。",
       modulePending:"この管理機能は次の制作段階で接続します。",
       adminAccountsRestricted:"管理者アカウントの管理はSUPER ADMINのみ利用できます。"
+      gamesPanelTitle: "試合管理",
+      gamesPanelDesc: "担当リーグの試合日程・結果を管理します。",
+      gameLeague: "リーグ",
+      gameSeason: "シーズン",
+      gameDate: "試合日時",
+      gameHomeTeam: "ホームチーム",
+      gameAwayTeam: "ビジターチーム",
+      gameStatus: "試合状態",
+      gameStatusScheduled: "予定",
+      gameStatusLive: "試合中",
+      gameStatusFinal: "終了",
+      gameStatusCancelled: "中止",
+      gameHomeScore: "ホーム得点",
+      gameAwayScore: "ビジター得点",
+      gameCountsForStandings: "順位表に反映する",
+      gameCreate: "試合を登録",
+      gameSave: "変更を保存",
+      gameCancelEdit: "編集をキャンセル",
+      gameReload: "再読み込み",
+      gameClose: "閉じる",
+      gameLoading: "試合情報を読み込んでいます...",
+      gameLoadError: "試合情報を取得できませんでした: ",
+      gameSaveError: "試合情報を保存できませんでした: ",
+      gameSaved: "試合情報を保存しました。",
+      gameNoRecords: "このシーズンの試合はありません。",
+      gameSelectTeams: "ホームとビジターに異なるチームを選択してください。",
+      gameFinalScoreRequired: "試合終了の場合は両チームの得点を入力してください。",
+      gamePermissionDenied: "試合管理の権限がありません。",
+      gameCount: "{count}件の試合",
     },
 
     en: {
@@ -87,6 +116,35 @@
       loadFailed:"Could not load administrator details.",
       modulePending:"This module will be connected in a later development step.",
       adminAccountsRestricted:"Only the SUPER ADMIN can manage administrator accounts."
+      gamesPanelTitle: "Game Management",
+      gamesPanelDesc: "Manage schedules and results for your assigned leagues.",
+      gameLeague: "League",
+      gameSeason: "Season",
+      gameDate: "Date & Time",
+      gameHomeTeam: "Home Team",
+      gameAwayTeam: "Away Team",
+      gameStatus: "Game Status",
+      gameStatusScheduled: "Scheduled",
+      gameStatusLive: "Live",
+      gameStatusFinal: "Final",
+      gameStatusCancelled: "Cancelled",
+      gameHomeScore: "Home Score",
+      gameAwayScore: "Away Score",
+      gameCountsForStandings: "Count toward standings",
+      gameCreate: "Add Game",
+      gameSave: "Save Changes",
+      gameCancelEdit: "Cancel Edit",
+      gameReload: "Refresh",
+      gameClose: "Close",
+      gameLoading: "Loading games...",
+      gameLoadError: "Could not load games: ",
+      gameSaveError: "Could not save game: ",
+      gameSaved: "Game saved.",
+      gameNoRecords: "No games in this season.",
+      gameSelectTeams: "Choose two different teams for home and away.",
+      gameFinalScoreRequired: "Enter both scores when a game is final.",
+      gamePermissionDenied: "You do not have permission to manage games.",
+      gameCount: "{count} games",
     },
 
     ko: {
@@ -123,6 +181,35 @@
       loadFailed:"관리자 정보를 불러오지 못했습니다.",
       modulePending:"이 기능은 다음 개발 단계에서 연결됩니다.",
       adminAccountsRestricted:"관리자 계정 관리는 SUPER ADMIN만 사용할 수 있습니다."
+      gamesPanelTitle: "경기 관리",
+      gamesPanelDesc: "담당 리그의 경기 일정과 결과를 관리합니다.",
+      gameLeague: "리그",
+      gameSeason: "시즌",
+      gameDate: "경기 날짜 및 시간",
+      gameHomeTeam: "홈팀",
+      gameAwayTeam: "원정팀",
+      gameStatus: "경기 상태",
+      gameStatusScheduled: "예정",
+      gameStatusLive: "진행 중",
+      gameStatusFinal: "종료",
+      gameStatusCancelled: "취소",
+      gameHomeScore: "홈팀 점수",
+      gameAwayScore: "원정팀 점수",
+      gameCountsForStandings: "순위표에 반영",
+      gameCreate: "경기 등록",
+      gameSave: "변경 사항 저장",
+      gameCancelEdit: "수정 취소",
+      gameReload: "새로고침",
+      gameClose: "닫기",
+      gameLoading: "경기 정보를 불러오는 중...",
+      gameLoadError: "경기 정보를 불러오지 못했습니다: ",
+      gameSaveError: "경기를 저장하지 못했습니다: ",
+      gameSaved: "경기가 저장되었습니다.",
+      gameNoRecords: "이 시즌에 등록된 경기가 없습니다.",
+      gameSelectTeams: "홈팀과 원정팀은 서로 다른 팀이어야 합니다.",
+      gameFinalScoreRequired: "경기 종료 시 양 팀의 점수를 입력하세요.",
+      gamePermissionDenied: "경기 관리 권한이 없습니다.",
+      gameCount: "경기 {count}개",
     },
 
     zh: {
@@ -159,6 +246,35 @@
       loadFailed:"無法讀取管理員資料。",
       modulePending:"此管理功能將於後續開發階段連接。",
       adminAccountsRestricted:"只有 SUPER ADMIN 可以管理管理員帳戶。"
+      gamesPanelTitle: "比賽管理",
+      gamesPanelDesc: "管理負責聯盟的賽程與比賽結果。",
+      gameLeague: "聯盟",
+      gameSeason: "賽季",
+      gameDate: "比賽日期與時間",
+      gameHomeTeam: "主隊",
+      gameAwayTeam: "客隊",
+      gameStatus: "比賽狀態",
+      gameStatusScheduled: "預定",
+      gameStatusLive: "進行中",
+      gameStatusFinal: "已結束",
+      gameStatusCancelled: "取消",
+      gameHomeScore: "主隊得分",
+      gameAwayScore: "客隊得分",
+      gameCountsForStandings: "計入排名",
+      gameCreate: "新增比賽",
+      gameSave: "儲存變更",
+      gameCancelEdit: "取消編輯",
+      gameReload: "重新載入",
+      gameClose: "關閉",
+      gameLoading: "正在載入比賽資料...",
+      gameLoadError: "無法載入比賽資料：",
+      gameSaveError: "無法儲存比賽：",
+      gameSaved: "比賽已儲存。",
+      gameNoRecords: "此賽季尚無比賽。",
+      gameSelectTeams: "主隊與客隊必須是不同球隊。",
+      gameFinalScoreRequired: "比賽結束時請輸入雙方得分。",
+      gamePermissionDenied: "您沒有比賽管理權限。",
+      gameCount: "共 {count} 場比賽",
     }
   };
 
@@ -1801,6 +1917,212 @@ async function openCommunication() {
     }
   }
 
+
+  // ======================================
+  // GAME MANAGEMENT
+  // ======================================
+  let gameLeagues = [];
+  let gameSeasons = [];
+  let gameTeams = [];
+  let editingGameId = null;
+
+  function gamesMessage(message, error = false) {
+    const node = $("gamesManagementMessage");
+    node.textContent = message;
+    node.dataset.state = error ? "error" : "normal";
+  }
+
+  function resetGameForm() {
+    editingGameId = null;
+    $("gameForm").reset();
+    $("gameCountsForStandings").checked = true;
+    $("gameFormHeading").textContent = t("gameCreate");
+    $("saveGameButton").textContent = t("gameCreate");
+    $("cancelGameEdit").hidden = true;
+  }
+
+  function fillGameSelect(select, rows, label) {
+    const previous = select.value;
+    select.replaceChildren();
+    for (const item of rows) {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = label(item);
+      select.appendChild(option);
+    }
+    if (rows.some(item => item.id === previous)) select.value = previous;
+  }
+
+  async function loadGameLeagues() {
+    if (!canManageLeagueOperations()) {
+      gamesMessage(t("gamePermissionDenied"), true);
+      return;
+    }
+    gamesMessage(t("gameLoading"));
+    let query = client.from("leagues").select("id,name").order("name");
+    if (!getAdminRoles(currentProfile).includes("super_admin")) {
+      const { data: assignments, error } = await client
+        .from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
+      if (error) { gamesMessage(t("gameLoadError") + error.message, true); return; }
+      const ids = (assignments || []).map(row => row.league_id);
+      if (!ids.length) { gamesMessage(t("noAssignedLeagues"), true); return; }
+      query = query.in("id", ids);
+    }
+    const { data, error } = await query;
+    if (error) { gamesMessage(t("gameLoadError") + error.message, true); return; }
+    gameLeagues = data || [];
+    fillGameSelect($("gameLeagueSelect"), gameLeagues, row => row.name + " (" + row.id + ")");
+    if (!gameLeagues.length) { gamesMessage(t("noManageableLeagues"), true); return; }
+    await loadGameOptions();
+  }
+
+  async function loadGameOptions() {
+    const leagueId = $("gameLeagueSelect").value;
+    if (!leagueId || !gameLeagues.some(row => row.id === leagueId)) return;
+    gamesMessage(t("gameLoading"));
+    const [seasonsResult, teamsResult] = await Promise.all([
+      client.from("seasons").select("id,league_id,name,start_date,end_date")
+        .eq("league_id", leagueId).order("start_date", { ascending: false }),
+      client.from("teams").select("id,league_id,name,short_name,is_active")
+        .eq("league_id", leagueId).order("name")
+    ]);
+    if (seasonsResult.error || teamsResult.error) {
+      gamesMessage(t("gameLoadError") + (seasonsResult.error || teamsResult.error).message, true);
+      return;
+    }
+    gameSeasons = seasonsResult.data || [];
+    gameTeams = teamsResult.data || [];
+    fillGameSelect($("gameSeasonSelect"), gameSeasons, row => row.name);
+    const activeTeams = gameTeams.filter(row => row.is_active);
+    fillGameSelect($("gameHomeTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
+    fillGameSelect($("gameAwayTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
+    if (activeTeams.length > 1 && $("gameAwayTeam").value === $("gameHomeTeam").value) {
+      $("gameAwayTeam").selectedIndex = 1;
+    }
+    if (!gameSeasons.length) {
+      gamesMessage(t("noRecords") + " / " + t("gameSeason"), true);
+      $("gamesManagementBody").replaceChildren();
+      return;
+    }
+    if (activeTeams.length < 2) {
+      gamesMessage(t("gameSelectTeams"), true);
+      $("gamesManagementBody").replaceChildren();
+      return;
+    }
+    await loadGames();
+  }
+
+  function localDateTimeValue(value) {
+    if (!value) return "";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0, 16);
+  }
+
+  function gameStatusLabel(status) {
+    const keys = { scheduled: "gameStatusScheduled", live: "gameStatusLive", final: "gameStatusFinal", cancelled: "gameStatusCancelled" };
+    return t(keys[status] || status);
+  }
+
+  async function loadGames() {
+    const leagueId = $("gameLeagueSelect").value;
+    const seasonId = $("gameSeasonSelect").value;
+    if (!leagueId || !seasonId) return;
+    gamesMessage(t("gameLoading"));
+    const { data, error } = await client.from("games")
+      .select("id,league_id,season_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)")
+      .eq("league_id", leagueId).eq("season_id", seasonId)
+      .order("scheduled_at", { ascending: true, nullsFirst: false });
+    if (error) { gamesMessage(t("gameLoadError") + error.message, true); return; }
+    const body = $("gamesManagementBody");
+    body.replaceChildren();
+    const seasonsById = new Map(gameSeasons.map(row => [row.id, row]));
+    for (const game of data || []) {
+      const row = document.createElement("tr");
+      const dateText = game.scheduled_at ? new Date(game.scheduled_at).toLocaleString() : "—";
+      const homeText = game.home?.name || gameTeams.find(team => team.id === game.home_team_id)?.name || "—";
+      const awayText = game.away?.name || gameTeams.find(team => team.id === game.away_team_id)?.name || "—";
+      const score = game.home_score !== null && game.away_score !== null
+        ? " (" + game.home_score + "–" + game.away_score + ")" : "";
+      [dateText, seasonsById.get(game.season_id)?.name || "—", homeText + score, awayText,
+        gameStatusLabel(game.status), game.counts_for_standings ? t("published") : t("unpublished")]
+        .forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell); });
+      const actionCell = document.createElement("td");
+      const editButton = document.createElement("button");
+      editButton.type = "button"; editButton.className = "outline-button"; editButton.textContent = t("edit");
+      editButton.addEventListener("click", () => {
+        editingGameId = game.id;
+        $("gameScheduledAt").value = localDateTimeValue(game.scheduled_at);
+        $("gameHomeTeam").value = game.home_team_id;
+        $("gameAwayTeam").value = game.away_team_id;
+        $("gameStatus").value = game.status;
+        $("gameHomeScore").value = game.home_score ?? "";
+        $("gameAwayScore").value = game.away_score ?? "";
+        $("gameCountsForStandings").checked = !!game.counts_for_standings;
+        $("gameFormHeading").textContent = t("gameEdit");
+        $("saveGameButton").textContent = t("gameSave");
+        $("cancelGameEdit").hidden = false;
+        $("gameForm").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      actionCell.appendChild(editButton); row.appendChild(actionCell); body.appendChild(row);
+    }
+    gamesMessage(data?.length ? t("gameCount").replace("{count}", data.length) : t("gameNoRecords"));
+  }
+
+  async function saveGameRecord(event) {
+    event.preventDefault();
+    if (!canManageLeagueOperations()) { gamesMessage(t("gamePermissionDenied"), true); return; }
+    const leagueId = $("gameLeagueSelect").value;
+    const seasonId = $("gameSeasonSelect").value;
+    const homeId = $("gameHomeTeam").value;
+    const awayId = $("gameAwayTeam").value;
+    const season = gameSeasons.find(row => row.id === seasonId);
+    const home = gameTeams.find(row => row.id === homeId && row.is_active);
+    const away = gameTeams.find(row => row.id === awayId && row.is_active);
+    if (!gameLeagues.some(row => row.id === leagueId) || !season || season.league_id !== leagueId ||
+        !home || !away || home.league_id !== leagueId || away.league_id !== leagueId || homeId === awayId) {
+      gamesMessage(t("gameSelectTeams"), true); return;
+    }
+    const status = $("gameStatus").value;
+    const homeRaw = $("gameHomeScore").value.trim();
+    const awayRaw = $("gameAwayScore").value.trim();
+    if (status === "final" && (homeRaw === "" || awayRaw === "")) {
+      gamesMessage(t("gameFinalScoreRequired"), true); return;
+    }
+    const parseScore = value => value === "" ? null : Number(value);
+    const homeScore = parseScore(homeRaw), awayScore = parseScore(awayRaw);
+    if ([homeScore, awayScore].some(value => value !== null && (!Number.isInteger(value) || value < 0 || value > 999))) {
+      gamesMessage(t("gameSaveError") + "0–999の整数で入力してください。", true); return;
+    }
+    const dateValue = $("gameScheduledAt").value;
+    const scheduledAt = dateValue ? new Date(dateValue) : null;
+    if (!scheduledAt || Number.isNaN(scheduledAt.getTime())) {
+      gamesMessage(t("gameSaveError") + t("gameDate"), true); return;
+    }
+    const payload = {
+      league_id: leagueId, season_id: seasonId, home_team_id: homeId, away_team_id: awayId,
+      scheduled_at: scheduledAt.toISOString(), status,
+      home_score: homeScore, away_score: awayScore,
+      counts_for_standings: $("gameCountsForStandings").checked
+    };
+    const button = $("saveGameButton");
+    button.disabled = true;
+    try {
+      const result = editingGameId
+        ? await client.from("games").update(payload).eq("id", editingGameId).eq("league_id", leagueId)
+        : await client.from("games").insert(payload);
+      if (result.error) throw result.error;
+      resetGameForm();
+      await loadGames();
+      gamesMessage(t("gameSaved"));
+    } catch (error) {
+      gamesMessage(t("gameSaveError") + error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   async function init() {
 
     applyLanguage();
@@ -1883,6 +2205,7 @@ async function openCommunication() {
         event.preventDefault();
         const notice = $("moduleNotice");
         if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
+        if (card.dataset.module !== "games") { $("gamesManagementPanel").hidden = true; }
 
         if (card.dataset.module === "communication") {
           openCommunication();
@@ -1926,6 +2249,28 @@ async function openCommunication() {
             ? $("leagueManagementPanel")
             : $("leagueOperationsPanel");
           targetPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+
+        if (card.dataset.module === "games") {
+          if (!canManageLeagueOperations()) {
+            notice.textContent = t("gamePermissionDenied");
+            notice.hidden = false;
+            return;
+          }
+          notice.hidden = true;
+          $("adminCreatePanel").hidden = true;
+          $("adminListPanel").hidden = true;
+          $("adminAuditPanel").hidden = true;
+          $("adminAuthAuditPanel").hidden = true;
+          $("adminEditPanel").hidden = true;
+          $("leagueManagementPanel").hidden = true;
+          $("leagueOperationsPanel").hidden = true;
+          $("gamesManagementPanel").hidden = false;
+          resetGameForm();
+          loadGameLeagues();
+          $("gamesManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
 
@@ -2036,6 +2381,14 @@ $("messageForm").addEventListener(
 );
 
 
+
+
+    $("refreshGames").addEventListener("click", loadGameLeagues);
+    $("closeGames").addEventListener("click", () => { $("gamesManagementPanel").hidden = true; });
+    $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
+    $("gameSeasonSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
+    $("gameForm").addEventListener("submit", saveGameRecord);
+    $("cancelGameEdit").addEventListener("click", resetGameForm);
 
     $("refreshLeagueOperations").addEventListener("click", loadLeagueOperations);
     $("closeLeagueOperations").addEventListener("click", () => { $("leagueOperationsPanel").hidden = true; });
