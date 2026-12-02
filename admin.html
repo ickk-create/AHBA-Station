@@ -295,8 +295,9 @@
             <option value="active" data-i18n="operating">運用中</option>
             <option value="suspended" data-i18n="suspended">停止中</option>
           </select>
-          <div class="league-ranking-settings">
-            <h4 data-i18n="rankingMethod">順位決定方式</h4>
+          <div class="league-ranking-settings" style="display:block">
+            <h4>順位決定方式・勝ち点設定（新規作成／編集）</h4>
+            <p class="muted">既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。</p>
             <label for="leagueRankingMethod" data-i18n="rankingMethod">順位決定方式</label>
             <select id="leagueRankingMethod">
               <option value="win_pct" data-i18n="rankingWinPct">勝率方式</option>
@@ -865,7 +866,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261203-3"></script>
+<script src="./admin.js?v=20261203-4"></script>
 
 </body>
 </html>
