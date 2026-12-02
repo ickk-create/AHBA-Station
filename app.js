@@ -1810,14 +1810,24 @@
           draws: Number(row.draws || 0),
           winRate: Number(row.win_pct || 0),
           runsFor: Number(row.runs_for || 0),
-          runsAgainst: Number(row.runs_against || 0)
+          runsAgainst: Number(row.runs_against || 0),
+          points: Number(row.points || 0),
+          rankingMethod: row.ranking_method || "win_pct"
         }))
-        .sort((a, b) =>
-          b.winRate - a.winRate ||
-          (b.runsFor - b.runsAgainst) - (a.runsFor - a.runsAgainst) ||
-          b.runsFor - a.runsFor ||
-          String(a.team).localeCompare(String(b.team))
-        );
+        .sort((a, b) => {
+          const selectedMethod = a.rankingMethod || "win_pct";
+          if (selectedMethod === "points") {
+            return b.points - a.points ||
+              (b.runsFor - b.runsAgainst) - (a.runsFor - a.runsAgainst) ||
+              b.winRate - a.winRate ||
+              b.runsFor - a.runsFor ||
+              String(a.team).localeCompare(String(b.team));
+          }
+          return b.winRate - a.winRate ||
+            (b.runsFor - b.runsAgainst) - (a.runsFor - a.runsAgainst) ||
+            b.runsFor - a.runsFor ||
+            String(a.team).localeCompare(String(b.team));
+        });
     } else {
       const events = getEvents().filter(event =>
         Array.isArray(D.standings?.[event.id])
@@ -1830,7 +1840,7 @@
     if (!rows.length) {
       body.innerHTML = `
         <tr>
-          <td colspan="10" class="empty-state">
+          <td colspan="11" class="empty-state">
             ${escapeHTML(t("standings.noData"))}
           </td>
         </tr>
@@ -1985,6 +1995,12 @@
 
         <td>
           ${escapeHTML(
+            String(team?.points ?? "-")
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
             String(winRateText)
           )}
         </td>
@@ -2022,7 +2038,7 @@
     try {
       const response = await fetch(
         SUPABASE_URL +
-          "/rest/v1/ahba_standings?select=season_id,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff&order=season_id.asc,team_name.asc",
+          "/rest/v1/ahba_standings?select=season_id,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method&order=season_id.asc,team_name.asc",
         { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
       );
       if (!response.ok) throw new Error("HTTP " + response.status);
@@ -2037,7 +2053,8 @@
           {
             season_id: row.season_id,
             league_name: row.league_name,
-            season_name: row.season_name
+            season_name: row.season_name,
+            ranking_method: row.ranking_method
           }
         ])).values()
       );
@@ -2052,7 +2069,7 @@
         groups.forEach(group => {
           const option = document.createElement("option");
           option.value = group.season_id;
-          option.textContent = group.league_name + " · " + group.season_name;
+          option.textContent = group.league_name + " · " + group.season_name + (group.ranking_method === "points" ? " · PTS" : " · PCT");
           select.appendChild(option);
         });
         select.value = groups.some(group => group.season_id === previous)
