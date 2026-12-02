@@ -80,6 +80,9 @@
       gameFinalScoreRequired: "試合終了の場合は両チームの得点を入力してください。",
       gamePermissionDenied: "試合管理の権限がありません。",
       gameCount: "{count}件の試合",
+      gameEdit: "試合情報を編集",
+      gameIncluded: "反映する",
+      gameExcluded: "反映しない",
     },
 
     en: {
@@ -145,6 +148,9 @@
       gameFinalScoreRequired: "Enter both scores when a game is final.",
       gamePermissionDenied: "You do not have permission to manage games.",
       gameCount: "{count} games",
+      gameEdit: "Edit Game",
+      gameIncluded: "Included",
+      gameExcluded: "Excluded",
     },
 
     ko: {
@@ -210,6 +216,9 @@
       gameFinalScoreRequired: "경기 종료 시 양 팀의 점수를 입력하세요.",
       gamePermissionDenied: "경기 관리 권한이 없습니다.",
       gameCount: "경기 {count}개",
+      gameEdit: "경기 수정",
+      gameIncluded: "반영",
+      gameExcluded: "미반영",
     },
 
     zh: {
@@ -275,6 +284,9 @@
       gameFinalScoreRequired: "比賽結束時請輸入雙方得分。",
       gamePermissionDenied: "您沒有比賽管理權限。",
       gameCount: "共 {count} 場比賽",
+      gameEdit: "編輯比賽",
+      gameIncluded: "計入",
+      gameExcluded: "不計入",
     }
   };
 
@@ -2046,7 +2058,7 @@ async function openCommunication() {
       const score = game.home_score !== null && game.away_score !== null
         ? " (" + game.home_score + "–" + game.away_score + ")" : "";
       [dateText, seasonsById.get(game.season_id)?.name || "—", homeText + score, awayText,
-        gameStatusLabel(game.status), game.counts_for_standings ? t("published") : t("unpublished")]
+        gameStatusLabel(game.status), game.counts_for_standings ? t("gameIncluded") : t("gameExcluded")]
         .forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell); });
       const actionCell = document.createElement("td");
       const editButton = document.createElement("button");
