@@ -19,6 +19,10 @@
           standings: {}
         };
 
+  const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  let databaseStandings = null;
+
   /* ---------------------------------------------------------
      STATE
      --------------------------------------------------------- */
@@ -103,6 +107,7 @@
 　　　　  games: "試合",
 　　　　  wins: "勝",
 　　　　  losses: "敗",
+        draws: "分",
 　　　　  pct: "PCT",
 　　　　  runsScored: "RS",
 　　　　  runsAllowed: "RA",
@@ -232,6 +237,7 @@
 　　　　  games: "경기",
 　　　　  wins: "승",
 　　　　  losses: "패",
+        draws: "무",
 　　　　  pct: "승률",
 　　　　  runsScored: "득점",
 　　　　  runsAllowed: "실점",
@@ -361,6 +367,7 @@
 　　　　  games: "GP",
 　　　　  wins: "W",
 　　　　  losses: "L",
+        draws: "D",
 　　　　  pct: "PCT",
 　　　　  runsScored: "RS",
 　　　　  runsAllowed: "RA",
@@ -490,6 +497,7 @@
         games: "場",
         wins: "勝",
         losses: "負",
+        draws: "和",
         pct: "勝率",
         runsScored: "得分",
         runsAllowed: "失分",
@@ -1784,85 +1792,56 @@
 
 
   function renderStandings() {
+    const body = $("#standingsBody");
+    if (!body) return;
 
-    const body =
-      $("#standingsBody");
+    const select = $("#standingsLeague");
+    let rows = [];
 
-    if (!body) {
-      return;
-    }
-
-
-    const select =
-      $("#standingsLeague");
-
-
-    const events =
-      getEvents().filter(
-        event =>
-          Array.isArray(
-            D.standings?.[event.id]
-          )
+    if (Array.isArray(databaseStandings)) {
+      const selectedSeason = select?.value || "";
+      rows = databaseStandings
+        .filter(row => row.season_id === selectedSeason)
+        .map(row => ({
+          team: row.team_name,
+          played: Number(row.played || 0),
+          wins: Number(row.wins || 0),
+          losses: Number(row.losses || 0),
+          draws: Number(row.draws || 0),
+          winRate: Number(row.win_pct || 0),
+          runsFor: Number(row.runs_for || 0),
+          runsAgainst: Number(row.runs_against || 0)
+        }))
+        .sort((a, b) =>
+          b.winRate - a.winRate ||
+          (b.runsFor - b.runsAgainst) - (a.runsFor - a.runsAgainst) ||
+          b.runsFor - a.runsFor ||
+          String(a.team).localeCompare(String(b.team))
+        );
+    } else {
+      const events = getEvents().filter(event =>
+        Array.isArray(D.standings?.[event.id])
       );
-
-     
-    const selectedEvent =
-      select?.value ||
-      events[0]?.id ||
-      "";
-
-     
-    if (
-      select &&
-      !select.value &&
-      events.length
-    ) {
-
-      select.value =
-        events[0].id;
-
+      const selectedEvent = select?.value || events[0]?.id || "";
+      if (select && !select.value && events.length) select.value = events[0].id;
+      rows = getStandingsForEvent(selectedEvent);
     }
-
-
-    const rows =
-      getStandingsForEvent(
-        selectedEvent
-      );
-
 
     if (!rows.length) {
-
       body.innerHTML = `
         <tr>
-          <td
-            colspan="9" 
-            class="empty-state"
-          >
-            ${escapeHTML(
-              t("standings.noData")
-            )}
+          <td colspan="10" class="empty-state">
+            ${escapeHTML(t("standings.noData"))}
           </td>
         </tr>
       `;
-
       return;
-
     }
 
-
-    body.innerHTML =
-      rows
-        .map(
-          (team, index) =>
-            createStandingRow(
-              team,
-              index
-            )
-        )
-        .join("");
-
+    body.innerHTML = rows
+      .map((team, index) => createStandingRow(team, index))
+      .join("");
   }
-
 
   function createStandingRow(
     team,
@@ -1894,6 +1873,11 @@
     const losses =
       team?.losses ??
       team?.l ??
+      0;
+
+    const draws =
+      team?.draws ??
+      team?.d ??
       0;
 
 
@@ -1995,6 +1979,12 @@
 
         <td>
           ${escapeHTML(
+            String(draws)
+          )}
+        </td>
+
+        <td>
+          ${escapeHTML(
             String(winRateText)
           )}
         </td>
@@ -2023,77 +2013,85 @@
   }
 
 
-  function setupStandingsFilter() {
+  async function setupStandingsFilter() {
+    const select = $("#standingsLeague");
+    if (!select) return;
 
-    const select =
-      $("#standingsLeague");
+    const previous = select.value;
 
-    if (!select) {
-      return;
-    }
+    try {
+      const response = await fetch(
+        SUPABASE_URL +
+          "/rest/v1/ahba_standings?select=season_id,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff&order=season_id.asc,team_name.asc",
+        { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
+      );
+      if (!response.ok) throw new Error("HTTP " + response.status);
 
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error("Invalid standings response");
+      databaseStandings = rows;
 
-    const previous =
-      select.value;
-
-     
-    const events =
-      getEvents().filter(
-        event =>
-          Array.isArray(
-            D.standings?.[event.id]
-          )
+      const groups = Array.from(
+        new Map(rows.map(row => [
+          row.season_id,
+          {
+            season_id: row.season_id,
+            league_name: row.league_name,
+            season_name: row.season_name
+          }
+        ])).values()
       );
 
-     
-    select.innerHTML =
-      events
-        .map(
-          event => `
-            <option
-              value="${escapeHTML(event.id)}"
-            >
-              ${escapeHTML(
-                displayText(
-                  event.name,
-                  event.id
-                )
-              )}
-            </option>
-          `
-        )
-        .join("");
+      select.replaceChildren();
+      if (!groups.length) {
+        const option = document.createElement("option");
+        option.value = "";
+        option.textContent = t("standings.noData");
+        select.appendChild(option);
+      } else {
+        groups.forEach(group => {
+          const option = document.createElement("option");
+          option.value = group.season_id;
+          option.textContent = group.league_name + " · " + group.season_name;
+          select.appendChild(option);
+        });
+        select.value = groups.some(group => group.season_id === previous)
+          ? previous
+          : groups[0].season_id;
+      }
 
-
-    if (
-      Array.from(
-        select.options
-      ).some(
-        option =>
-          option.value === previous
-      )
-    ) {
-
-      select.value =
-        previous;
-
-    } else if (
-      events.length
-    ) {
-
-      select.value =
-        events[0].id;
-
+      if (select.dataset.standingsBound !== "true") {
+        select.dataset.standingsBound = "true";
+        select.addEventListener("change", renderStandings);
+      }
+      renderStandings();
+      return;
+    } catch (error) {
+      console.warn("Could not load database standings; using static data.", error);
+      databaseStandings = null;
     }
 
-
-    select.addEventListener(
-      "change",
-      renderStandings
+    const events = getEvents().filter(event =>
+      Array.isArray(D.standings?.[event.id])
     );
+    select.innerHTML = events.map(event => `
+      <option value="${escapeHTML(event.id)}">
+        ${escapeHTML(displayText(event.name, event.id))}
+      </option>
+    `).join("");
 
+    if (events.some(event => event.id === previous)) {
+      select.value = previous;
+    } else if (events.length) {
+      select.value = events[0].id;
+    }
+
+    if (select.dataset.standingsBound !== "true") {
+      select.dataset.standingsBound = "true";
+      select.addEventListener("change", renderStandings);
+    }
+    renderStandings();
   }
-
 
   /* ---------------------------------------------------------
      SCHEDULE
