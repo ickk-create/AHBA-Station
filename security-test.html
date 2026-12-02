@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081321">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>AHBA Station | Security Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#081321;--panel:#101f32;--line:#263b54;--text:#edf4ff;--muted:#9aacc2;--cyan:#65d5ff;--green:#55d69a;--red:#ff7b83;--amber:#f4c66a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b43 0,#081321 58%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;min-height:100vh;padding:24px 14px 48px}
+    main{max-width:760px;margin:auto}.brand{font:700 12px/1.5 system-ui;letter-spacing:.18em;color:var(--cyan)}h1{font-size:clamp(25px,6vw,38px);margin:8px 0}p{line-height:1.75}.sub{color:var(--muted);margin-top:4px}
+    .panel{background:rgba(16,31,50,.94);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 14px 40px #0003}
+    .notice{border-left:3px solid var(--amber);padding:10px 12px;background:#f4c66a12;color:#f5dfb3;border-radius:6px;font-size:13px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:10px;padding:13px 17px;font-weight:700;font-size:14px;cursor:pointer;min-height:46px}
+    button.primary{background:var(--cyan);color:#061522}button.secondary{background:#233951;color:var(--text);border:1px solid var(--line)}button:disabled{opacity:.55;cursor:wait}
+    #session{color:var(--muted);font-size:14px;overflow-wrap:anywhere}.result{display:grid;gap:9px;margin-top:14px}.item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px;background:#0a1726;border:1px solid var(--line);border-radius:10px}
+    .item strong{display:block;font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px;line-height:1.5}.status{font:700 12px/1.4 system-ui;white-space:nowrap;border-radius:99px;padding:5px 9px;background:#27384b;color:var(--muted)}
+    .ok{color:var(--green);background:#55d69a18}.ng{color:var(--red);background:#ff7b8318}.warn{color:var(--amber);background:#f4c66a18}
+    .foot{font-size:12px;color:var(--muted);margin-top:16px}.hidden{display:none!important}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">ASIA HCBB BASEBALL ALLIANCE / ADMINISTRATION</div>
+  <h1>セキュリティテスト</h1>
+  <p class="sub">管理者APIの認証・権限チェックを行います。iPad・スマートフォン対応。</p>
+
+  <section class="panel">
+    <h2 style="font-size:18px;margin:0 0 8px">実行前の確認</h2>
+    <p id="session">ログイン状態を確認しています...</p>
+    <div class="notice">このページは読み取り専用です。管理者情報・ログの取得確認のみを行い、アカウント作成、権限変更、停止、削除などの操作は行いません。アクセストークンや取得したログ本文は画面に表示・保存しません。</div>
+    <div class="actions">
+      <button class="primary" id="run" disabled>テストを実行</button>
+      <button class="secondary" id="reload">ログイン状態を再確認</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="font-size:18px;margin:0">テスト結果</h2>
+    <p class="sub" id="summary">まだテストを実行していません。</p>
+    <div class="result" id="results" aria-live="polite"></div>
+  </section>
+  <p class="foot">このページは管理画面と同じSupabaseログインセッションを利用します。SafariとChromeはログイン情報が別々なので、それぞれのブラウザで管理画面にログインしてから開いてください。テスト後は管理画面へ戻り、必要に応じてログアウトしてください。</p>
+  <p class="foot"><a href="./admin.html" style="color:var(--cyan)">管理画面へ戻る</a> ・ <a href="./index.html" style="color:var(--cyan)">公式サイト</a></p>
+</main>
+<script>
+(function(){
+  "use strict";
+  var SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  var ENDPOINTS = [
+    {slug:"admin-list-users",label:"管理者一覧API"},
+    {slug:"admin-list-auth-logs",label:"認証ログAPI"},
+    {slug:"admin-list-audit-logs",label:"操作ログAPI"}
+  ];
+  var client = null;
+  var currentSession = null;
+  var currentProfile = null;
+  var runButton = document.getElementById("run");
+  var sessionText = document.getElementById("session");
+  var results = document.getElementById("results");
+  var summary = document.getElementById("summary");
+
+  function addResult(label,detail,kind){
+    var row=document.createElement("div");row.className="item";
+    var left=document.createElement("div");var title=document.createElement("strong");title.textContent=label;
+    var desc=document.createElement("small");desc.textContent=detail;left.append(title,desc);
+    var badge=document.createElement("span");badge.className="status "+(kind||"");badge.textContent=kind==="ok"?"PASS":kind==="ng"?"要確認":"INFO";
+    row.append(left,badge);results.appendChild(row);
+  }
+  function roleList(profile){
+    var roles=Array.isArray(profile.roles)?profile.roles:[];
+    if(profile.role && roles.indexOf(profile.role)===-1)roles.push(profile.role);
+    return roles;
+  }
+  function roleNames(roles){
+    var names=[];
+    if(roles.indexOf("super_admin")!==-1)names.push("SUPER ADMIN");
+    if(roles.indexOf("ahba_admin")!==-1)names.push("AHBA ADMIN");
+    if(roles.indexOf("league_admin")!==-1)names.push("LEAGUE ADMIN");
+    return names.length?names.join(" / "):"管理者ロールを確認できません";
+  }
+  async function refreshSession(){
+    runButton.disabled=true;currentSession=null;currentProfile=null;
+    if(!window.supabase){sessionText.textContent="Supabaseライブラリを読み込めませんでした。通信環境を確認してください。";return;}
+    if(!client)client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+    try{
+      var sessionResult=await client.auth.getSession();
+      if(sessionResult.error)throw sessionResult.error;
+      currentSession=sessionResult.data.session;
+      if(!currentSession){sessionText.textContent="ログインしていません。このブラウザで管理画面にログインしてから、このページを再読み込みしてください。";return;}
+      var userResult=await client.auth.getUser();
+      if(userResult.error||!userResult.data.user)throw (userResult.error||new Error("ログイン情報を確認できません"));
+      var profileResult=await client.from("profiles").select("role,roles,is_active").eq("id",userResult.data.user.id).maybeSingle();
+      if(profileResult.error||!profileResult.data)throw (profileResult.error||new Error("プロフィールを取得できません"));
+      currentProfile=profileResult.data;
+      sessionText.textContent="ログイン確認済み ・ "+roleNames(roleList(currentProfile))+" ・ アカウント状態："+(currentProfile.is_active===true?"有効":"無効");
+      runButton.disabled=false;
+    }catch(error){
+      currentSession=null;currentProfile=null;
+      sessionText.textContent="セッション確認に失敗しました。管理画面へ再ログインしてください。";
+    }
+  }
+  async function callEndpoint(slug,tokenMode){
+    var headers={"apikey":SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json"};
+    if(tokenMode==="invalid")headers.Authorization="Bearer invalid_security_test_token";
+    if(tokenMode==="valid")headers.Authorization="Bearer "+currentSession.access_token;
+    var response=await fetch(SUPABASE_URL+"/functions/v1/"+slug,{
+      method:"POST",headers:headers,body:"{}",cache:"no-store",credentials:"omit"
+    });
+    var payload=null;
+    try{payload=await response.json();}catch(_e){}
+    return {status:response.status,success:payload&&payload.success===true};
+  }
+  async function runTests(){
+    if(!currentSession||!currentProfile){await refreshSession();if(!currentSession||!currentProfile)return;}
+    runButton.disabled=true;results.replaceChildren();summary.textContent="テストを実行しています...";
+    var passed=0,total=0;
+    for(var i=0;i<ENDPOINTS.length;i++){
+      var ep=ENDPOINTS[i];
+      for(var j=0;j<2;j++){
+        var mode=j===0?"none":"invalid";
+        var label=ep.label+" / "+(mode==="none"?"Authorizationなし":"不正トークン");
+        total++;
+        try{
+          var r=await callEndpoint(ep.slug,mode);
+          var ok=r.status===401;
+          addResult(label,"HTTP "+r.status+" ・ 期待値：401",ok?"ok":"ng");
+          if(ok)passed++;
+        }catch(_error){addResult(label,"通信エラー。ネットワークまたはブラウザの接続制限を確認してください。","ng");}
+      }
+    }
+    var roles=roleList(currentProfile);
+    var shouldAllow=currentProfile.is_active===true&&roles.indexOf("super_admin")!==-1;
+    for(var k=0;k<ENDPOINTS.length;k++){
+      var item=ENDPOINTS[k];total++;
+      try{
+        var valid=await callEndpoint(item.slug,"valid");
+        var expected=shouldAllow?200:403;
+        var ok=valid.status===expected&&(shouldAllow?valid.success===true:valid.success!==true);
+        addResult(item.label+" / ログイン中の権限", "HTTP "+valid.status+" ・ 期待値："+expected+(valid.success?" ・ success=true":""),ok?"ok":"ng");
+        if(ok)passed++;
+      }catch(_error){addResult(item.label+" / ログイン中の権限","通信エラー。ネットワークまたはブラウザの接続制限を確認してください。","ng");}
+    }
+    summary.textContent=passed+" / "+total+" 項目が期待どおりでした。赤色の項目は結果を確認してください。";
+    runButton.disabled=false;
+  }
+  runButton.addEventListener("click",runTests);
+  document.getElementById("reload").addEventListener("click",refreshSession);
+  refreshSession();
+})();
+</script>
+</body>
+</html>
