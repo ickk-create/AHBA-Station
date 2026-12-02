@@ -308,7 +308,7 @@
             <form id="teamForm" class="admin-create-form league-form"><h4 id="teamFormHeading">チームを新規登録</h4>
               <label id="teamNameLabel" for="teamName">チーム名</label><input id="teamName" maxlength="100" required>
               <label id="teamShortNameLabel" for="teamShortName">略称</label><input id="teamShortName" maxlength="30">
-              <label class="league-publish-toggle"><input id="teamActive" type="checkbox" checked id="teamActiveLabel"> 有効なチーム</label>
+              <label class="league-publish-toggle"><input id="teamActive" type="checkbox" checked> <span id="teamActiveLabel">有効なチーム</span></label>
               <div class="league-panel-actions"><button type="submit" id="saveTeamButton" class="primary-button">チームを登録</button><button type="button" id="cancelTeamEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
           </section>
@@ -318,8 +318,8 @@
               <label id="seasonNameLabel" for="seasonName">シーズン名</label><input id="seasonName" maxlength="100" required>
               <label id="seasonStartDateLabel" for="seasonStartDate">開始日</label><input id="seasonStartDate" type="date">
               <label id="seasonEndDateLabel" for="seasonEndDate">終了日</label><input id="seasonEndDate" type="date">
-              <label class="league-publish-toggle"><input id="seasonCurrent" type="checkbox" id="seasonCurrentLabel"> 現行シーズン</label>
-              <label class="league-publish-toggle"><input id="seasonPublished" type="checkbox" id="seasonPublishedLabel"> 公式サイトに公開する</label>
+              <label class="league-publish-toggle"><input id="seasonCurrent" type="checkbox"> <span id="seasonCurrentLabel">現行シーズン</span></label>
+              <label class="league-publish-toggle"><input id="seasonPublished" type="checkbox"> <span id="seasonPublishedLabel">公式サイトに公開する</span></label>
               <div class="league-panel-actions"><button type="submit" id="saveSeasonButton" class="primary-button">シーズンを登録</button><button type="button" id="cancelSeasonEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
           </section>
@@ -346,7 +346,7 @@
                 <label id="playerBattingLabel" for="playerBatting">打席</label><select id="playerBatting"><option value="">未設定</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select>
                 <label id="playerThrowingLabel" for="playerThrowing">投球</label><select id="playerThrowing"><option value="">未設定</option><option value="R">右</option><option value="L">左</option></select>
                 <label id="playerProfileLabel" for="playerProfile">プロフィール</label><textarea id="playerProfile" rows="2" maxlength="1000"></textarea>
-                <label class="league-publish-toggle"><input id="playerActive" type="checkbox" checked id="playerActiveLabel"> 現役・登録中</label>
+                <label class="league-publish-toggle"><input id="playerActive" type="checkbox" checked> <span id="playerActiveLabel">現役・登録中</span></label>
                 <div class="league-panel-actions"><button type="submit" id="savePlayerButton" class="primary-button">選手を登録</button><button type="button" id="cancelPlayerEdit" class="outline-button" hidden>キャンセル</button></div>
               </form>
             </section>
@@ -359,7 +359,7 @@
                 <label id="staffRoleLabel" for="staffRole">役職</label><input id="staffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
                 <label id="staffAssignmentLabel" for="staffAssignment">担当</label><input id="staffAssignment" maxlength="100" placeholder="例：投手、打撃、守備・走塁">
                 <label id="staffProfileLabel" for="staffProfile">プロフィール</label><textarea id="staffProfile" rows="2" maxlength="1000"></textarea>
-                <label class="league-publish-toggle"><input id="staffActive" type="checkbox" checked id="staffActiveLabel"> 在任中</label>
+                <label class="league-publish-toggle"><input id="staffActive" type="checkbox" checked> <span id="staffActiveLabel">在任中</span></label>
                 <div class="league-panel-actions"><button type="submit" id="saveStaffButton" class="primary-button">スタッフを登録</button><button type="button" id="cancelStaffEdit" class="outline-button" hidden>キャンセル</button></div>
               </form>
             </section>
