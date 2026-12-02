@@ -1781,6 +1781,26 @@ async function openCommunication() {
   }
 
 
+  let accessRefreshInProgress = false;
+
+  async function refreshAdminAccessState() {
+    if (!client || accessRefreshInProgress) return;
+
+    accessRefreshInProgress = true;
+    try {
+      const { data, error } = await client.auth.getSession();
+      if (error) throw error;
+
+      // Re-read the current profile so role changes and deactivation
+      // are reflected without requiring a fresh login.
+      await verifySession(data.session);
+    } catch (error) {
+      console.error("Admin access revalidation error:", error);
+    } finally {
+      accessRefreshInProgress = false;
+    }
+  }
+
   async function init() {
 
     applyLanguage();
@@ -2312,6 +2332,13 @@ $("messageForm").addEventListener(
     const { data } = await client.auth.getSession();
 
     await verifySession(data.session);
+
+    // Revalidate on tab return and periodically while the portal is open.
+    window.addEventListener("focus", refreshAdminAccessState);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshAdminAccessState();
+    });
+    window.setInterval(refreshAdminAccessState, 60000);
 
     client.auth.onAuthStateChange((_event, session) => {
       if (session) {
