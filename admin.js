@@ -50,7 +50,7 @@
       inactive:"この管理者アカウントは現在無効です。",
       loadFailed:"管理者情報を読み込めませんでした。",
       modulePending:"この管理機能は次の制作段階で接続します。",
-      adminAccountsRestricted:"管理者アカウントの管理はSUPER ADMINのみ利用できます。"
+      adminAccountsRestricted:"管理者アカウントの管理はSUPER ADMINのみ利用できます。",
       gamesPanelTitle: "試合管理",
       gamesPanelDesc: "担当リーグの試合日程・結果を管理します。",
       gameLeague: "リーグ",
@@ -118,7 +118,7 @@
       inactive:"This administrator account is inactive.",
       loadFailed:"Could not load administrator details.",
       modulePending:"This module will be connected in a later development step.",
-      adminAccountsRestricted:"Only the SUPER ADMIN can manage administrator accounts."
+      adminAccountsRestricted:"Only the SUPER ADMIN can manage administrator accounts.",
       gamesPanelTitle: "Game Management",
       gamesPanelDesc: "Manage schedules and results for your assigned leagues.",
       gameLeague: "League",
@@ -186,7 +186,7 @@
       inactive:"이 관리자 계정은 비활성 상태입니다.",
       loadFailed:"관리자 정보를 불러오지 못했습니다.",
       modulePending:"이 기능은 다음 개발 단계에서 연결됩니다.",
-      adminAccountsRestricted:"관리자 계정 관리는 SUPER ADMIN만 사용할 수 있습니다."
+      adminAccountsRestricted:"관리자 계정 관리는 SUPER ADMIN만 사용할 수 있습니다.",
       gamesPanelTitle: "경기 관리",
       gamesPanelDesc: "담당 리그의 경기 일정과 결과를 관리합니다.",
       gameLeague: "리그",
@@ -254,7 +254,7 @@
       inactive:"此管理員帳戶目前已停用。",
       loadFailed:"無法讀取管理員資料。",
       modulePending:"此管理功能將於後續開發階段連接。",
-      adminAccountsRestricted:"只有 SUPER ADMIN 可以管理管理員帳戶。"
+      adminAccountsRestricted:"只有 SUPER ADMIN 可以管理管理員帳戶。",
       gamesPanelTitle: "比賽管理",
       gamesPanelDesc: "管理負責聯盟的賽程與比賽結果。",
       gameLeague: "聯盟",
