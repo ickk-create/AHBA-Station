@@ -1728,8 +1728,11 @@ async function openCommunication() {
         
 
         if (card.dataset.module === "leagues") {
-          if (!canManageLeagueDirectory()) {
-            notice.textContent = "リーグ基本情報の管理はSUPER ADMINのみ利用できます。";
+          const canManageDirectory = canManageLeagueDirectory();
+          const canManageOperations = canManageLeagueOperations();
+
+          if (!canManageDirectory && !canManageOperations) {
+            notice.textContent = "リーグ運営管理の権限がありません。";
             notice.hidden = false;
             return;
           }
@@ -1740,10 +1743,24 @@ async function openCommunication() {
           $("adminAuditPanel").hidden = true;
           $("adminAuthAuditPanel").hidden = true;
           $("adminEditPanel").hidden = true;
-          $("leagueManagementPanel").hidden = false;
-          resetLeagueForm();
-          loadLeagueManagement();
-          $("leagueManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+
+          // SUPER ADMINにはリーグ基本情報とチーム・シーズン管理を表示。
+          // LEAGUE ADMINには担当リーグのチーム・シーズン管理のみ表示。
+          $("leagueManagementPanel").hidden = !canManageDirectory;
+          $("leagueOperationsPanel").hidden = !canManageOperations;
+
+          if (canManageDirectory) {
+            resetLeagueForm();
+            loadLeagueManagement();
+          }
+          if (canManageOperations) {
+            loadLeagueOperations();
+          }
+
+          const targetPanel = canManageDirectory
+            ? $("leagueManagementPanel")
+            : $("leagueOperationsPanel");
+          targetPanel.scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
 
