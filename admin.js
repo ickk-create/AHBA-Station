@@ -163,6 +163,23 @@
   };
 
 
+
+  const featureTranslations = {
+    ja: {
+      leagueOpsTitle:"担当リーグ運営",leagueOpsDesc:"担当リーグのチーム・シーズン情報を管理します。",leagueSelect:"管理対象リーグ",reload:"再読み込み",close:"閉じる",teamManagement:"チーム管理",seasonManagement:"シーズン管理",teamName:"チーム名",shortName:"略称",status:"状態",actions:"操作",active:t("active"),inactive:t("inactive"),edit:t("edit"),saveChanges:t("saveChanges"),teamNew:t("teamNew"),teamEdit:t("teamEdit"),teamCreate:t("teamCreate"),cancel:t("cancel"),activeTeam:"有効なチーム",seasonName:"シーズン名",startDate:"開始日",endDate:"終了日",currentSeason:"現行シーズン",publishSeason:"公式サイトに公開する",seasonNew:t("seasonNew"),seasonEdit:t("seasonEdit"),seasonCreate:t("seasonCreate"),current:t("current"),published:t("published"),unpublished:t("unpublished"),unset:t("unset"),rangeSeparator:" ～ ",rosterStaffTitle:"選手名簿・スタッフ管理（シーズン別）",rosterStaffDesc:"チームとシーズンを選択して登録します。選手・スタッフがいない場合は空欄のままで問題ありません。",teamSelect:"チーム",seasonSelect:"シーズン",players:"選手名簿",staff:"スタッフ情報",jersey:"背番号",playerName:"選手名",position:"ポジション",nationality:"国籍",batting:"打席",throwing:"投球",unsetOption:t("unset"),right:"右",left:"左",switch:"両",playerProfile:"プロフィール",playerActive:"現役・登録中",playerAdd:t("playerAdd"),playerEdit:t("playerEdit"),playerCreate:t("playerCreate"),staffName:"氏名",staffRole:"役職",staffAssignment:"担当",staffProfile:"プロフィール",staffActive:t("active"),staffAdd:t("staffAdd"),staffEdit:t("staffEdit"),staffCreate:t("staffCreate"),managerPlaceholder:"例：監督、コーチ、GM",assignmentPlaceholder:"例：投手、打撃、守備・走塁",positionPlaceholder:"例：投手、捕手、内野手",rosterEmptyAllowed:"未登録でも問題ありません。",loadingLeague:t("loadingLeague"),loadingRecords:t("loadingRecords"),loadingRoster:t("loadingRoster"),selectTeamSeason:t("selectTeamSeason"),noAssignedLeagues:t("noAssignedLeagues"),noManageableLeagues:t("noManageableLeagues"),noPermission:t("noPermission"),loadError:"情報を取得できませんでした: ",leagueLoadError:"リーグ一覧を取得できませんでした: ",teamSeasonCount:"チーム {teams}件・シーズン {seasons}件を表示しています。",playerCount:"選手 {players}名・スタッフ {staff}名。未登録でも問題ありません。",registered:t("registered"),notRegistered:t("notRegistered"),retired:t("retired"),deletePlayerConfirm:" を名簿から削除しますか？",deleteStaffConfirm:" をスタッフ一覧から削除しますか？",delete:t("delete"),savePlayerError:"選手情報を保存できませんでした: ",saveStaffError:"スタッフ情報を保存できませんでした: ",saveTeamError:"チームを保存できませんでした: ",saveSeasonError:"シーズンを保存できませんでした: ",deleteError:"削除できませんでした: ",dateOrderError:t("dateOrderError"),noRecords:"情報がありません。"
+    },
+    en: {
+      leagueOpsTitle:"Assigned League Operations",leagueOpsDesc:"Manage teams and seasons in your assigned leagues.",leagueSelect:"League to manage",reload:"Refresh",close:"Close",teamManagement:"Team Management",seasonManagement:"Season Management",teamName:"Team Name",shortName:"Short Name",status:"Status",actions:"Actions",active:"Active",inactive:"Inactive",edit:"Edit",saveChanges:"Save Changes",teamNew:"Register a New Team",teamEdit:"Edit Team",teamCreate:"Create Team",cancel:"Cancel",activeTeam:"Active team",seasonName:"Season Name",startDate:"Start Date",endDate:"End Date",currentSeason:"Current Season",publishSeason:"Publish on public website",seasonNew:"Register a New Season",seasonEdit:"Edit Season",seasonCreate:"Create Season",current:"Current",published:"Published",unpublished:"Unpublished",unset:"Not set",rangeSeparator:" – ",rosterStaffTitle:"Roster & Staff (by Season)",rosterStaffDesc:"Choose a team and season to manage its records. Rosters and staff lists may be left empty.",teamSelect:"Team",seasonSelect:"Season",players:"Player Roster",staff:"Staff",jersey:"No.",playerName:"Player Name",position:"Position",nationality:"Nationality",batting:"Bats",throwing:"Throws",unsetOption:"Not set",right:"Right",left:"Left",switch:"Switch",playerProfile:"Profile",playerActive:"Active player",playerAdd:"Add Player",playerEdit:"Edit Player",playerCreate:"Save Player",staffName:"Name",staffRole:"Role",staffAssignment:"Assignment",staffProfile:"Profile",staffActive:"Currently active",staffAdd:"Add Staff Member",staffEdit:"Edit Staff Member",staffCreate:"Save Staff Member",managerPlaceholder:"e.g. Manager, Coach, GM",assignmentPlaceholder:"e.g. Pitching, Hitting, Fielding",positionPlaceholder:"e.g. Pitcher, Catcher, Infielder",rosterEmptyAllowed:"Empty lists are allowed.",loadingLeague:"Loading assigned leagues...",loadingRecords:"Loading teams and seasons...",loadingRoster:"Loading roster and staff...",selectTeamSeason:"Please select a team and season.",noAssignedLeagues:"No leagues are assigned to this account.",noManageableLeagues:"No manageable leagues found.",noPermission:"You do not have permission to manage league operations.",loadError:"Could not load records: ",leagueLoadError:"Could not load leagues: ",teamSeasonCount:"Showing {teams} teams and {seasons} seasons.",playerCount:"{players} players · {staff} staff. Empty lists are allowed.",registered:"Active",notRegistered:"Inactive",retired:"Former",deletePlayerConfirm:" — remove this player from the roster?",deleteStaffConfirm:" — remove this staff member?",delete:"Delete",savePlayerError:"Could not save player: ",saveStaffError:"Could not save staff member: ",saveTeamError:"Could not save team: ",saveSeasonError:"Could not save season: ",deleteError:"Could not delete: ",dateOrderError:"The end date must be on or after the start date.",noRecords:"No records found."
+    },
+    ko: {
+      leagueOpsTitle:"담당 리그 운영",leagueOpsDesc:"담당 리그의 팀과 시즌 정보를 관리합니다.",leagueSelect:"관리할 리그",reload:"새로고침",close:"닫기",teamManagement:"팀 관리",seasonManagement:"시즌 관리",teamName:"팀명",shortName:"약칭",status:"상태",actions:"작업",active:"활성",inactive:"비활성",edit:"수정",saveChanges:"변경 사항 저장",teamNew:"새 팀 등록",teamEdit:"팀 정보 수정",teamCreate:"팀 등록",cancel:"취소",activeTeam:"활성 팀",seasonName:"시즌명",startDate:"시작일",endDate:"종료일",currentSeason:"현재 시즌",publishSeason:"공식 사이트에 공개",seasonNew:"새 시즌 등록",seasonEdit:"시즌 정보 수정",seasonCreate:"시즌 등록",current:"현재",published:"공개",unpublished:"비공개",unset:"미설정",rangeSeparator:" ~ ",rosterStaffTitle:"선수 명단 및 스태프 관리 (시즌별)",rosterStaffDesc:"팀과 시즌을 선택해 정보를 관리합니다. 선수나 스태프가 없어도 비워 둘 수 있습니다.",teamSelect:"팀",seasonSelect:"시즌",players:"선수 명단",staff:"스태프 정보",jersey:"등번호",playerName:"선수명",position:"포지션",nationality:"국적",batting:"타격",throwing:"투구",unsetOption:"미설정",right:"우투/우타",left:"좌투/좌타",switch:"양타",playerProfile:"프로필",playerActive:"등록 중인 선수",playerAdd:"선수 추가",playerEdit:"선수 정보 수정",playerCreate:"선수 등록",staffName:"이름",staffRole:"직책",staffAssignment:"담당",staffProfile:"프로필",staffActive:"재직 중",staffAdd:"스태프 추가",staffEdit:"스태프 정보 수정",staffCreate:"스태프 등록",managerPlaceholder:"예: 감독, 코치, GM",assignmentPlaceholder:"예: 투수, 타격, 수비·주루",positionPlaceholder:"예: 투수, 포수, 내야수",rosterEmptyAllowed:"등록하지 않아도 됩니다.",loadingLeague:"담당 리그를 불러오는 중...",loadingRecords:"팀 및 시즌 정보를 불러오는 중...",loadingRoster:"선수 명단 및 스태프 정보를 불러오는 중...",selectTeamSeason:"팀과 시즌을 선택하세요.",noAssignedLeagues:"담당 리그가 지정되어 있지 않습니다.",noManageableLeagues:"관리할 수 있는 리그가 없습니다.",noPermission:"리그 운영 관리 권한이 없습니다.",loadError:"정보를 불러오지 못했습니다: ",leagueLoadError:"리그 목록을 불러오지 못했습니다: ",teamSeasonCount:"팀 {teams}개 · 시즌 {seasons}개 표시 중",playerCount:"선수 {players}명 · 스태프 {staff}명. 미등록 가능.",registered:"등록 중",notRegistered:"미등록",retired:"퇴임",deletePlayerConfirm:" 선수를 명단에서 삭제할까요?",deleteStaffConfirm:" 스태프를 목록에서 삭제할까요?",delete:"삭제",savePlayerError:"선수 정보를 저장하지 못했습니다: ",saveStaffError:"스태프 정보를 저장하지 못했습니다: ",saveTeamError:"팀을 저장하지 못했습니다: ",saveSeasonError:"시즌을 저장하지 못했습니다: ",deleteError:"삭제하지 못했습니다: ",dateOrderError:"종료일은 시작일 이후여야 합니다.",noRecords:"정보가 없습니다."
+    },
+    zh: {
+      leagueOpsTitle:"負責聯盟營運",leagueOpsDesc:"管理所負責聯盟的球隊與賽季資訊。",leagueSelect:"管理聯盟",reload:"重新載入",close:"關閉",teamManagement:"球隊管理",seasonManagement:"賽季管理",teamName:"球隊名稱",shortName:"簡稱",status:"狀態",actions:"操作",active:"啟用",inactive:"停用",edit:"編輯",saveChanges:"儲存變更",teamNew:"新增球隊",teamEdit:"編輯球隊資料",teamCreate:"建立球隊",cancel:"取消",activeTeam:"啟用中的球隊",seasonName:"賽季名稱",startDate:"開始日期",endDate:"結束日期",currentSeason:"目前賽季",publishSeason:"於官方網站公開",seasonNew:"新增賽季",seasonEdit:"編輯賽季資料",seasonCreate:"建立賽季",current:"目前",published:t("published"),unpublished:"未公開",unset:t("unset"),rangeSeparator:" ～ ",rosterStaffTitle:"球員名單與工作人員管理（依賽季）",rosterStaffDesc:"選擇球隊與賽季後管理資料。沒有球員或工作人員時可保持空白。",teamSelect:"球隊",seasonSelect:"賽季",players:"球員名單",staff:"工作人員資訊",jersey:"背號",playerName:"球員姓名",position:"守備位置",nationality:"國籍",batting:"打擊",throwing:"投球",unsetOption:t("unset"),right:"右",left:"左",switch:"左右開弓",playerProfile:"個人簡介",playerActive:"現役／登錄中",playerAdd:"新增球員",playerEdit:"編輯球員資料",playerCreate:"登錄球員",staffName:"姓名",staffRole:"職務",staffAssignment:"負責項目",staffProfile:"個人簡介",staffActive:t("active"),staffAdd:"新增工作人員",staffEdit:"編輯工作人員資料",staffCreate:"登錄工作人員",managerPlaceholder:"例如：總教練、教練、GM",assignmentPlaceholder:"例如：投手、打擊、守備與跑壘",positionPlaceholder:"例如：投手、捕手、內野手",rosterEmptyAllowed:"可以不登錄任何資料。",loadingLeague:"正在載入負責的聯盟...",loadingRecords:"正在載入球隊與賽季資訊...",loadingRoster:"正在載入球員名單與工作人員資訊...",selectTeamSeason:"請選擇球隊與賽季。",noAssignedLeagues:"此帳戶尚未指派任何聯盟。",noManageableLeagues:"沒有可管理的聯盟。",noPermission:"沒有聯盟營運管理權限。",loadError:"無法取得資料：",leagueLoadError:"無法取得聯盟列表：",teamSeasonCount:"目前顯示 {teams} 支球隊、{seasons} 個賽季。",playerCount:"球員 {players} 人・工作人員 {staff} 人。可留空。",registered:"登錄中",notRegistered:"未登錄",retired:"已卸任",deletePlayerConfirm:" 要從球員名單中刪除嗎？",deleteStaffConfirm:" 要從工作人員列表中刪除嗎？",delete:"刪除",savePlayerError:"無法儲存球員資料：",saveStaffError:"無法儲存工作人員資料：",saveTeamError:"無法儲存球隊：",saveSeasonError:"無法儲存賽季：",deleteError:"無法刪除：",dateOrderError:"結束日期必須晚於或等於開始日期。",noRecords:"沒有資料。"
+    }
+  };
+  Object.keys(featureTranslations).forEach(language => Object.assign(dictionaries[language], featureTranslations[language]));
+
   // ======================================
   // APPLICATION
   // ======================================
@@ -225,8 +242,48 @@
     });
 
     $("languageSelect").value = lang;
+    applyLeagueOperationsLanguage();
+    if (client && currentProfile && !("leagueOperationsPanel" in {}) && $("leagueOperationsPanel") && !$("leagueOperationsPanel").hidden) loadLeagueOperationRecords();
   }
 
+
+
+  function applyLeagueOperationsLanguage() {
+    const map = {
+      leagueOpsTitle:"leagueOpsTitle",leagueOpsDesc:"leagueOpsDesc",leagueSelect:"leagueSelect",
+      refreshLeagueOperations:"reload",closeLeagueOperations:"close",teamManagementTitle:"teamManagement",
+      seasonManagementTitle:"seasonManagement",teamNameLabel:"teamName",teamShortNameLabel:"shortName",
+      teamStatusLabel:"status",teamActionsLabel:"actions",teamFormHeading:"teamNew",
+      saveTeamButton:editingTeamId ? "saveChanges" : "teamCreate",cancelTeamEdit:"cancel",
+      teamActiveLabel:"activeTeam",seasonNameLabel:"seasonName",seasonStartDateLabel:"startDate",
+      seasonEndDateLabel:"endDate",seasonCurrentLabel:"currentSeason",seasonPublishedLabel:"publishSeason",
+      seasonFormHeading:"seasonNew",saveSeasonButton:editingSeasonId ? "saveChanges" : "seasonCreate",
+      cancelSeasonEdit:"cancel",rosterStaffTitle:"rosterStaffTitle",rosterStaffDesc:"rosterStaffDesc",
+      rosterTeamLabel:"teamSelect",rosterSeasonLabel:"seasonSelect",playerSectionTitle:"players",
+      staffSectionTitle:"staff",playerNumberLabel:"jersey",playerNameLabel:"playerName",
+      playerPositionLabel:"position",playerNationalityLabel:"nationality",playerBattingLabel:"batting",
+      playerThrowingLabel:"throwing",playerProfileLabel:"playerProfile",playerActiveLabel:"playerActive",
+      playerFormHeading:editingPlayerId ? "playerEdit" : "playerAdd",
+      savePlayerButton:editingPlayerId ? "saveChanges" : "playerCreate",cancelPlayerEdit:"cancel",
+      staffNameLabel:"staffName",staffRoleLabel:"staffRole",staffAssignmentLabel:"staffAssignment",
+      staffProfileLabel:"staffProfile",staffActiveLabel:"staffActive",
+      staffFormHeading:editingStaffId ? "staffEdit" : "staffAdd",
+      saveStaffButton:editingStaffId ? "saveChanges" : "staffCreate",cancelStaffEdit:"cancel"
+    };
+    for (const [id,key] of Object.entries(map)) { const node=$(id); if(node) node.textContent=t(key); }
+    const placeholders={playerPosition:"positionPlaceholder",staffRole:"managerPlaceholder",staffAssignment:"assignmentPlaceholder"};
+    for(const [id,key] of Object.entries(placeholders)){const node=$(id);if(node)node.placeholder=t(key);}
+    const batting=$("playerBatting"), throwing=$("playerThrowing");
+    if(batting){const values=[["","unsetOption"],["R","right"],["L","left"],["S","switch"]];Array.from(batting.options).forEach((o,i)=>{if(values[i])o.textContent=t(values[i][1]);});}
+    if(throwing){const values=[["","unsetOption"],["R","right"],["L","left"]];Array.from(throwing.options).forEach((o,i)=>{if(values[i])o.textContent=t(values[i][1]);});}
+    const tableHeaders={
+      teamManagementBody:["teamName","shortName","status","actions"],
+      seasonManagementBody:["seasonName","startDate","endDate","current","published","actions"],
+      playerManagementBody:["jersey","playerName","position","status","actions"],
+      staffManagementBody:["staffName","staffRole","staffAssignment","status","actions"]
+    };
+    for(const [bodyId,keys] of Object.entries(tableHeaders)){const body=$(bodyId);const head=body?.closest("table")?.querySelector("thead");if(head)Array.from(head.querySelectorAll("th")).forEach((th,i)=>{if(keys[i])th.textContent=t(keys[i]);});}
+  }
 
   function showMessage(message) {
     $("loginMessage").textContent = message;
@@ -305,7 +362,7 @@
           (admin.leagues || [])
             .map(league => league.short_name || league.name)
             .join(", ") || "—",
-          admin.is_active ? "有効" : "停止中"
+          admin.is_active ? t("active") : "停止中"
         ];
 
         for (const value of values) {
@@ -325,7 +382,7 @@
         const editButton = document.createElement("button");
         editButton.type = "button";
         editButton.className = "outline-button";
-        editButton.textContent = "編集";
+        editButton.textContent = t("edit");
         editButton.addEventListener("click", () => openAdminEdit(admin));
 
         actionCell.appendChild(editButton);
@@ -465,8 +522,8 @@
         log.action === "user_enabled"
       ) {
         details =
-          `状態: ${log.details?.previous_is_active ? "有効" : "停止"} → ` +
-          `${log.details?.new_is_active ? "有効" : "停止"}`;
+          `状態: ${log.details?.previous_is_active ? t("active") : "停止"} → ` +
+          `${log.details?.new_is_active ? t("active") : "停止"}`;
       }
 
       const values = [
@@ -1374,7 +1431,7 @@ async function openCommunication() {
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
     $("leagueFormHeading").textContent = "リーグ情報を編集";
-    $("saveLeagueButton").textContent = "変更を保存";
+    $("saveLeagueButton").textContent = t("saveChanges");
     $("cancelLeagueEdit").hidden = false;
     $("leagueForm").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -1414,7 +1471,7 @@ async function openCommunication() {
         league.region || "—",
         league.status === "active" ? "運用中" :
           league.status === "suspended" ? "停止中" : "準備中",
-        league.is_published ? "公開" : "非公開"
+        league.is_published ? t("published") : t("unpublished")
       ];
 
       for (const value of values) {
@@ -1427,7 +1484,7 @@ async function openCommunication() {
       const editButton = document.createElement("button");
       editButton.type = "button";
       editButton.className = "outline-button";
-      editButton.textContent = "編集";
+      editButton.textContent = t("edit");
       editButton.addEventListener("click", () => editLeagueRecord(league));
       actionCell.appendChild(editButton);
       row.appendChild(actionCell);
@@ -1501,21 +1558,21 @@ async function openCommunication() {
   }
   function resetTeamForm() {
     editingTeamId = null; $("teamForm").reset(); $("teamActive").checked = true;
-    $("teamFormHeading").textContent = "チームを新規登録"; $("saveTeamButton").textContent = "チームを登録"; $("cancelTeamEdit").hidden = true;
+    $("teamFormHeading").textContent = t("teamNew"); $("saveTeamButton").textContent = t("teamCreate"); $("cancelTeamEdit").hidden = true;
   }
   function resetSeasonForm() {
     editingSeasonId = null; $("seasonForm").reset();
-    $("seasonFormHeading").textContent = "シーズンを新規登録"; $("saveSeasonButton").textContent = "シーズンを登録"; $("cancelSeasonEdit").hidden = true;
+    $("seasonFormHeading").textContent = t("seasonNew"); $("saveSeasonButton").textContent = t("seasonCreate"); $("cancelSeasonEdit").hidden = true;
   }
   async function loadLeagueOperations() {
-    if (!canManageLeagueOperations()) { operationMessage("担当リーグの運営管理権限がありません。", true); return; }
-    operationMessage("担当リーグを読み込んでいます...");
+    if (!canManageLeagueOperations()) { operationMessage(t("noPermission"), true); return; }
+    operationMessage(t("loadingLeague"));
     let query = client.from("leagues").select("id,name,short_name").order("name");
     if (!getAdminRoles(currentProfile).includes("super_admin")) {
       const { data: assignments, error } = await client.from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
       if (error) { operationMessage("担当リーグを取得できませんでした: " + error.message, true); return; }
       const ids = (assignments || []).map(x => x.league_id);
-      if (!ids.length) { $("operationLeagueSelect").replaceChildren(); operationMessage("担当リーグが割り当てられていません。", true); return; }
+      if (!ids.length) { $("operationLeagueSelect").replaceChildren(); operationMessage(t("noAssignedLeagues"), true); return; }
       query = query.in("id", ids);
     }
     const { data, error } = await query;
@@ -1525,12 +1582,12 @@ async function openCommunication() {
     select.replaceChildren();
     for (const league of operationLeagues) { const option = document.createElement("option"); option.value = league.id; option.textContent = league.name + " (" + league.id + ")"; select.appendChild(option); }
     if (operationLeagues.some(x => x.id === previous)) select.value = previous;
-    if (!operationLeagues.length) { operationMessage("管理できるリーグがありません。", true); return; }
+    if (!operationLeagues.length) { operationMessage(t("noManageableLeagues"), true); return; }
     await loadLeagueOperationRecords();
   }
   async function loadLeagueOperationRecords() {
     const leagueId = $("operationLeagueSelect").value; if (!leagueId) return;
-    operationMessage("チーム・シーズン情報を読み込んでいます...");
+    operationMessage(t("loadingRecords"));
     const [tr, sr] = await Promise.all([
       client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id", leagueId).order("name"),
       client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published").eq("league_id", leagueId).order("start_date", {ascending:false})
@@ -1539,22 +1596,22 @@ async function openCommunication() {
     const tb = $("teamManagementBody"); tb.replaceChildren();
     for (const team of tr.data || []) {
       const row = document.createElement("tr");
-      [team.name, team.short_name || "—", team.is_active ? "有効" : "無効"].forEach(v => { const td=document.createElement("td"); td.textContent=v; row.appendChild(td); });
-      const td=document.createElement("td"), btn=document.createElement("button"); btn.type="button"; btn.className="outline-button"; btn.textContent="編集";
-      btn.addEventListener("click",()=>{ editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; $("teamActive").checked=!!team.is_active; $("teamFormHeading").textContent="チーム情報を編集"; $("saveTeamButton").textContent="変更を保存"; $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"}); });
+      [team.name, team.short_name || "—", team.is_active ? t("active") : t("inactive")].forEach(v => { const td=document.createElement("td"); td.textContent=v; row.appendChild(td); });
+      const td=document.createElement("td"), btn=document.createElement("button"); btn.type="button"; btn.className="outline-button"; btn.textContent=t("edit");
+      btn.addEventListener("click",()=>{ editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; $("teamActive").checked=!!team.is_active; $("teamFormHeading").textContent=t("teamEdit"); $("saveTeamButton").textContent=t("saveChanges"); $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"}); });
       td.appendChild(btn); row.appendChild(td); tb.appendChild(row);
     }
     const sb=$("seasonManagementBody"); sb.replaceChildren();
     for (const season of sr.data || []) {
-      const row=document.createElement("tr"), period=(season.start_date||"未設定")+" ～ "+(season.end_date||"未設定");
-      [season.name,period,season.is_current?"現行":"—",season.is_published?"公開":"非公開"].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});
-      const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="outline-button";btn.textContent="編集";
-      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonFormHeading").textContent="シーズン情報を編集";$("saveSeasonButton").textContent="変更を保存";$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      const row=document.createElement("tr"), period=(season.start_date||t("unset"))+" ～ "+(season.end_date||t("unset"));
+      [season.name,period,season.is_current?t("current"):"—",season.is_published?t("published"):t("unpublished")].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});
+      const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="outline-button";btn.textContent=t("edit");
+      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonFormHeading").textContent=t("seasonEdit");$("saveSeasonButton").textContent=t("saveChanges");$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
       td.appendChild(btn);row.appendChild(td);sb.appendChild(row);
     }
     fillRosterSelect($("rosterTeamSelect"), tr.data || [], x => x.name);
     fillRosterSelect($("rosterSeasonSelect"), sr.data || [], x => x.name);
-    operationMessage("チーム "+(tr.data||[]).length+"件・シーズン "+(sr.data||[]).length+"件を表示しています。");
+    operationMessage(t("teamSeasonCount").replace("{teams}",(tr.data||[]).length).replace("{seasons}",(sr.data||[]).length));
     await loadRosterRecords();
   }
   async function saveTeamRecord(event) {
@@ -1567,13 +1624,13 @@ async function openCommunication() {
         ? await client.from("teams").update({name:payload.name,short_name:payload.short_name,is_active:payload.is_active}).eq("id",editingTeamId).eq("league_id",leagueId)
         : await client.from("teams").insert(payload);
       if(result.error)throw result.error;resetTeamForm();await loadLeagueOperationRecords();
-    } catch(error){operationMessage("チームを保存できませんでした: "+error.message,true);} finally{button.disabled=false;}
+    } catch(error){operationMessage(t("saveTeamError")+error.message,true);} finally{button.disabled=false;}
   }
   async function saveSeasonRecord(event) {
     event.preventDefault();const leagueId=$("operationLeagueSelect").value;
     if(!leagueId||!canManageLeagueOperations())return;
     const start=$("seasonStartDate").value||null,end=$("seasonEndDate").value||null;
-    if(start&&end&&start>end){operationMessage("終了日は開始日以降にしてください。",true);return;}
+    if(start&&end&&start>end){operationMessage(t("dateOrderError"),true);return;}
     const payload={league_id:leagueId,name:$("seasonName").value.trim(),start_date:start,end_date:end,is_current:$("seasonCurrent").checked,is_published:$("seasonPublished").checked};
     if(!payload.name)return;const button=$("saveSeasonButton");button.disabled=true;
     try{
@@ -1582,7 +1639,7 @@ async function openCommunication() {
         ? await client.from("seasons").update({name:payload.name,start_date:start,end_date:end,is_current:payload.is_current,is_published:payload.is_published}).eq("id",editingSeasonId).eq("league_id",leagueId)
         : await client.from("seasons").insert(payload);
       if(result.error)throw result.error;resetSeasonForm();await loadLeagueOperationRecords();
-    }catch(error){operationMessage("シーズンを保存できませんでした: "+error.message,true);}finally{button.disabled=false;}
+    }catch(error){operationMessage(t("saveSeasonError")+error.message,true);}finally{button.disabled=false;}
   }
 
   let editingPlayerId = null;
@@ -1594,11 +1651,11 @@ async function openCommunication() {
   }
   function resetPlayerForm() {
     editingPlayerId = null; $("playerForm").reset(); $("playerActive").checked = true;
-    $("playerFormHeading").textContent = "選手を追加"; $("savePlayerButton").textContent = "選手を登録"; $("cancelPlayerEdit").hidden = true;
+    $("playerFormHeading").textContent = t("playerAdd"); $("savePlayerButton").textContent = t("playerCreate"); $("cancelPlayerEdit").hidden = true;
   }
   function resetStaffForm() {
     editingStaffId = null; $("staffForm").reset(); $("staffActive").checked = true;
-    $("staffFormHeading").textContent = "スタッフを追加"; $("saveStaffButton").textContent = "スタッフを登録"; $("cancelStaffEdit").hidden = true;
+    $("staffFormHeading").textContent = t("staffAdd"); $("saveStaffButton").textContent = t("staffCreate"); $("cancelStaffEdit").hidden = true;
   }
   function fillRosterSelect(select, rows, labelFn) {
     const previous = select.value; select.replaceChildren();
@@ -1611,8 +1668,8 @@ async function openCommunication() {
     const teamId = $("rosterTeamSelect").value, seasonId = $("rosterSeasonSelect").value;
     const playerBody = $("playerManagementBody"), staffBody = $("staffManagementBody");
     playerBody.replaceChildren(); staffBody.replaceChildren();
-    if (!teamId || !seasonId) { rosterMessage("チームとシーズンを選択してください。"); return; }
-    rosterMessage("名簿・スタッフ情報を読み込んでいます...");
+    if (!teamId || !seasonId) { rosterMessage(t("selectTeamSeason")); return; }
+    rosterMessage(t("loadingRoster"));
     const [players, staff] = await Promise.all([
       client.from("team_players").select("id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name"),
       client.from("team_staff").select("id,name,role_title,assignment,profile,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name")
@@ -1620,23 +1677,23 @@ async function openCommunication() {
     if (players.error || staff.error) { rosterMessage("情報を取得できませんでした: " + (players.error || staff.error).message, true); return; }
     for (const p of players.data || []) {
       const row=document.createElement("tr");
-      [p.jersey_number || "—",p.name,p.position || "—",p.is_active ? "登録中" : "登録外"].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
+      [p.jersey_number || "—",p.name,p.position || "—",p.is_active ? t("registered") : t("notRegistered")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
       const td=document.createElement("td"), edit=document.createElement("button"), del=document.createElement("button");
-      edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent="編集";del.textContent="削除";del.style.marginLeft="6px";
-      edit.addEventListener("click",()=>{editingPlayerId=p.id;$("playerName").value=p.name||"";$("playerNumber").value=p.jersey_number||"";$("playerPosition").value=p.position||"";$("playerNationality").value=p.nationality||"";$("playerBatting").value=p.batting_hand||"";$("playerThrowing").value=p.throwing_hand||"";$("playerProfile").value=p.profile||"";$("playerActive").checked=!!p.is_active;$("playerFormHeading").textContent="選手情報を編集";$("savePlayerButton").textContent="変更を保存";$("cancelPlayerEdit").hidden=false;$("playerForm").scrollIntoView({behavior:"smooth",block:"start"});});
-      del.addEventListener("click",async()=>{if(!window.confirm(p.name+" を名簿から削除しますか？"))return;const r=await client.from("team_players").delete().eq("id",p.id).eq("team_id",teamId).eq("season_id",seasonId);if(r.error)rosterMessage("削除できませんでした: "+r.error.message,true);else await loadRosterRecords();});
+      edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent=t("edit");del.textContent=t("delete");del.style.marginLeft="6px";
+      edit.addEventListener("click",()=>{editingPlayerId=p.id;$("playerName").value=p.name||"";$("playerNumber").value=p.jersey_number||"";$("playerPosition").value=p.position||"";$("playerNationality").value=p.nationality||"";$("playerBatting").value=p.batting_hand||"";$("playerThrowing").value=p.throwing_hand||"";$("playerProfile").value=p.profile||"";$("playerActive").checked=!!p.is_active;$("playerFormHeading").textContent=t("playerEdit");$("savePlayerButton").textContent=t("saveChanges");$("cancelPlayerEdit").hidden=false;$("playerForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      del.addEventListener("click",async()=>{if(!window.confirm(p.name+t("deletePlayerConfirm")))return;const r=await client.from("team_players").delete().eq("id",p.id).eq("team_id",teamId).eq("season_id",seasonId);if(r.error)rosterMessage(t("deleteError")+r.error.message,true);else await loadRosterRecords();});
       td.append(edit,del);row.appendChild(td);playerBody.appendChild(row);
     }
     for (const p of staff.data || []) {
       const row=document.createElement("tr");
-      [p.name,p.role_title||"—",p.assignment||"—",p.is_active?"在任中":"退任"].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
+      [p.name,p.role_title||"—",p.assignment||"—",p.is_active?t("active"):t("retired")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
       const td=document.createElement("td"), edit=document.createElement("button"), del=document.createElement("button");
-      edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent="編集";del.textContent="削除";del.style.marginLeft="6px";
-      edit.addEventListener("click",()=>{editingStaffId=p.id;$("staffName").value=p.name||"";$("staffRole").value=p.role_title||"";$("staffAssignment").value=p.assignment||"";$("staffProfile").value=p.profile||"";$("staffActive").checked=!!p.is_active;$("staffFormHeading").textContent="スタッフ情報を編集";$("saveStaffButton").textContent="変更を保存";$("cancelStaffEdit").hidden=false;$("staffForm").scrollIntoView({behavior:"smooth",block:"start"});});
-      del.addEventListener("click",async()=>{if(!window.confirm(p.name+" をスタッフ一覧から削除しますか？"))return;const r=await client.from("team_staff").delete().eq("id",p.id).eq("team_id",teamId).eq("season_id",seasonId);if(r.error)rosterMessage("削除できませんでした: "+r.error.message,true);else await loadRosterRecords();});
+      edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent=t("edit");del.textContent=t("delete");del.style.marginLeft="6px";
+      edit.addEventListener("click",()=>{editingStaffId=p.id;$("staffName").value=p.name||"";$("staffRole").value=p.role_title||"";$("staffAssignment").value=p.assignment||"";$("staffProfile").value=p.profile||"";$("staffActive").checked=!!p.is_active;$("staffFormHeading").textContent=t("staffEdit");$("saveStaffButton").textContent=t("saveChanges");$("cancelStaffEdit").hidden=false;$("staffForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      del.addEventListener("click",async()=>{if(!window.confirm(p.name+t("deleteStaffConfirm")))return;const r=await client.from("team_staff").delete().eq("id",p.id).eq("team_id",teamId).eq("season_id",seasonId);if(r.error)rosterMessage(t("deleteError")+r.error.message,true);else await loadRosterRecords();});
       td.append(edit,del);row.appendChild(td);staffBody.appendChild(row);
     }
-    rosterMessage("選手 "+(players.data||[]).length+"名・スタッフ "+(staff.data||[]).length+"名。未登録でも問題ありません。");
+    rosterMessage(t("playerCount").replace("{players}",(players.data||[]).length).replace("{staff}",(staff.data||[]).length));
   }
   async function savePlayerRecord(event) {
     event.preventDefault(); const teamId=$("rosterTeamSelect").value, seasonId=$("rosterSeasonSelect").value;
@@ -1644,7 +1701,7 @@ async function openCommunication() {
     const payload={team_id:teamId,season_id:seasonId,name:$("playerName").value.trim(),jersey_number:$("playerNumber").value.trim()||null,position:$("playerPosition").value.trim()||null,nationality:$("playerNationality").value.trim()||null,batting_hand:$("playerBatting").value||null,throwing_hand:$("playerThrowing").value||null,profile:$("playerProfile").value.trim()||null,is_active:$("playerActive").checked};
     if(!payload.name)return;const button=$("savePlayerButton");button.disabled=true;
     try{const result=editingPlayerId?await client.from("team_players").update({...payload,team_id:undefined,season_id:undefined}).eq("id",editingPlayerId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_players").insert(payload);if(result.error)throw result.error;resetPlayerForm();await loadRosterRecords();}
-    catch(error){rosterMessage("選手情報を保存できませんでした: "+error.message,true);}finally{button.disabled=false;}
+    catch(error){rosterMessage(t("savePlayerError")+error.message,true);}finally{button.disabled=false;}
   }
   async function saveStaffRecord(event) {
     event.preventDefault(); const teamId=$("rosterTeamSelect").value, seasonId=$("rosterSeasonSelect").value;
@@ -1652,7 +1709,7 @@ async function openCommunication() {
     const payload={team_id:teamId,season_id:seasonId,name:$("staffName").value.trim(),role_title:$("staffRole").value.trim()||null,assignment:$("staffAssignment").value.trim()||null,profile:$("staffProfile").value.trim()||null,is_active:$("staffActive").checked};
     if(!payload.name)return;const button=$("saveStaffButton");button.disabled=true;
     try{const result=editingStaffId?await client.from("team_staff").update({name:payload.name,role_title:payload.role_title,assignment:payload.assignment,profile:payload.profile,is_active:payload.is_active}).eq("id",editingStaffId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_staff").insert(payload);if(result.error)throw result.error;resetStaffForm();await loadRosterRecords();}
-    catch(error){rosterMessage("スタッフ情報を保存できませんでした: "+error.message,true);}finally{button.disabled=false;}
+    catch(error){rosterMessage(t("saveStaffError")+error.message,true);}finally{button.disabled=false;}
   }
 
   async function verifySession(session) {
@@ -2116,7 +2173,7 @@ $("messageForm").addEventListener(
           error.message || "保存できませんでした。";
       } finally {
         button.disabled = false;
-        button.textContent = "変更を保存";
+        button.textContent = t("saveChanges");
       }
     });
 
