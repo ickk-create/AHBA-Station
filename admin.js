@@ -1337,6 +1337,155 @@ async function openCommunication() {
     });
   }
   
+
+  // ======================================
+  // LEAGUE MANAGEMENT (SUPER ADMIN)
+  // ======================================
+
+  let editingLeagueId = null;
+
+  function canManageLeagueDirectory() {
+    return getAdminRoles(currentProfile).includes("super_admin");
+  }
+
+  function setLeagueMessage(message, isError = false) {
+    const node = $("leagueManagementMessage");
+    node.textContent = message;
+    node.dataset.state = isError ? "error" : "normal";
+  }
+
+  function resetLeagueForm() {
+    editingLeagueId = null;
+    $("leagueForm").reset();
+    $("leagueId").disabled = false;
+    $("leagueFormHeading").textContent = "リーグを新規登録";
+    $("saveLeagueButton").textContent = "リーグを登録";
+    $("cancelLeagueEdit").hidden = true;
+  }
+
+  function editLeagueRecord(league) {
+    editingLeagueId = league.id;
+    $("leagueId").value = league.id;
+    $("leagueId").disabled = true;
+    $("leagueName").value = league.name || "";
+    $("leagueShortName").value = league.short_name || "";
+    $("leagueRegion").value = league.region || "";
+    $("leagueDescription").value = league.description || "";
+    $("leagueStatus").value = league.status || "preparing";
+    $("leaguePublished").checked = Boolean(league.is_published);
+    $("leagueFormHeading").textContent = "リーグ情報を編集";
+    $("saveLeagueButton").textContent = "変更を保存";
+    $("cancelLeagueEdit").hidden = false;
+    $("leagueForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function loadLeagueManagement() {
+    if (!canManageLeagueDirectory()) {
+      setLeagueMessage("リーグ基本情報を管理できるのはSUPER ADMINのみです。", true);
+      return;
+    }
+
+    const body = $("leagueManagementBody");
+    body.replaceChildren();
+    setLeagueMessage("リーグ一覧を読み込んでいます...");
+
+    const { data, error } = await client
+      .from("leagues")
+      .select("id, name, short_name, region, description, status, is_published")
+      .order("name", { ascending: true });
+
+    if (error) {
+      console.error("League management load error:", error);
+      setLeagueMessage("リーグ一覧を取得できませんでした: " + error.message, true);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      setLeagueMessage("登録されているリーグはありません。");
+      return;
+    }
+
+    for (const league of data) {
+      const row = document.createElement("tr");
+      const values = [
+        league.id,
+        league.name,
+        league.short_name || "—",
+        league.region || "—",
+        league.status === "active" ? "運用中" :
+          league.status === "suspended" ? "停止中" : "準備中",
+        league.is_published ? "公開" : "非公開"
+      ];
+
+      for (const value of values) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      }
+
+      const actionCell = document.createElement("td");
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.className = "outline-button";
+      editButton.textContent = "編集";
+      editButton.addEventListener("click", () => editLeagueRecord(league));
+      actionCell.appendChild(editButton);
+      row.appendChild(actionCell);
+      body.appendChild(row);
+    }
+
+    setLeagueMessage(data.length + "件のリーグを表示しています。");
+  }
+
+  async function saveLeagueRecord(event) {
+    event.preventDefault();
+
+    if (!canManageLeagueDirectory()) {
+      setLeagueMessage("この操作を実行する権限がありません。", true);
+      return;
+    }
+
+    const button = $("saveLeagueButton");
+    const payload = {
+      name: $("leagueName").value.trim(),
+      short_name: $("leagueShortName").value.trim() || null,
+      region: $("leagueRegion").value.trim() || null,
+      description: $("leagueDescription").value.trim() || null,
+      status: $("leagueStatus").value,
+      is_published: $("leaguePublished").checked
+    };
+
+    if (!payload.name) {
+      setLeagueMessage("リーグ名を入力してください。", true);
+      return;
+    }
+
+    if (!editingLeagueId) payload.id = $("leagueId").value.trim();
+
+    button.disabled = true;
+    setLeagueMessage("保存しています...");
+
+    try {
+      const query = editingLeagueId
+        ? client.from("leagues").update(payload).eq("id", editingLeagueId)
+        : client.from("leagues").insert(payload);
+
+      const { error } = await query;
+      if (error) throw error;
+
+      resetLeagueForm();
+      setLeagueMessage("リーグ情報を保存しました。");
+      await loadLeagueManagement();
+      await loadLeagueOptions();
+    } catch (error) {
+      console.error("League save error:", error);
+      setLeagueMessage("保存できませんでした: " + (error.message || "不明なエラー"), true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+
   async function verifySession(session) {
     if (!session || !session.user) {
       currentProfile = null;
@@ -1480,6 +1629,27 @@ async function openCommunication() {
 
         $("communicationPanel").hidden = true;
         
+
+        if (card.dataset.module === "leagues") {
+          if (!canManageLeagueDirectory()) {
+            notice.textContent = "リーグ基本情報の管理はSUPER ADMINのみ利用できます。";
+            notice.hidden = false;
+            return;
+          }
+
+          notice.hidden = true;
+          $("adminCreatePanel").hidden = true;
+          $("adminListPanel").hidden = true;
+          $("adminAuditPanel").hidden = true;
+          $("adminAuthAuditPanel").hidden = true;
+          $("adminEditPanel").hidden = true;
+          $("leagueManagementPanel").hidden = false;
+          resetLeagueForm();
+          loadLeagueManagement();
+          $("leagueManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
         if (card.dataset.module === "admins") {
           if (!getAdminRoles(currentProfile).includes("super_admin")) {
             notice.textContent = t("adminAccountsRestricted");
@@ -1585,6 +1755,15 @@ $("messageForm").addEventListener(
   "submit",
   sendCommunicationMessage
 );
+
+
+    $("refreshLeagues").addEventListener("click", loadLeagueManagement);
+    $("closeLeagueManagement").addEventListener("click", () => {
+      $("leagueManagementPanel").hidden = true;
+    });
+    $("cancelLeagueEdit").addEventListener("click", resetLeagueForm);
+    $("leagueForm").addEventListener("submit", saveLeagueRecord);
+
 
     $("closeAdminCreate").addEventListener("click", () => {
       $("adminCreatePanel").hidden = true;
