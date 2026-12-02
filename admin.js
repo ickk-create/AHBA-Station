@@ -83,6 +83,12 @@
       gameEdit: "試合情報を編集",
       gameIncluded: "反映する",
       gameExcluded: "反映しない",
+      rankingMethod: "順位決定方式",
+      rankingWinPct: "勝率方式",
+      rankingPoints: "勝ち点方式",
+      winPoints: "勝利時の勝ち点",
+      drawPoints: "引分時の勝ち点",
+      lossPoints: "敗戦時の勝ち点",
     },
 
     en: {
@@ -151,6 +157,12 @@
       gameEdit: "Edit Game",
       gameIncluded: "Included",
       gameExcluded: "Excluded",
+      rankingMethod: "Standings Method",
+      rankingWinPct: "Win Percentage",
+      rankingPoints: "Points",
+      winPoints: "Points for a Win",
+      drawPoints: "Points for a Draw",
+      lossPoints: "Points for a Loss",
     },
 
     ko: {
@@ -219,6 +231,12 @@
       gameEdit: "경기 수정",
       gameIncluded: "반영",
       gameExcluded: "미반영",
+      rankingMethod: "순위 결정 방식",
+      rankingWinPct: "승률 방식",
+      rankingPoints: "승점 방식",
+      winPoints: "승리 승점",
+      drawPoints: "무승부 승점",
+      lossPoints: "패배 승점",
     },
 
     zh: {
@@ -287,6 +305,12 @@
       gameEdit: "編輯比賽",
       gameIncluded: "計入",
       gameExcluded: "不計入",
+      rankingMethod: "排名方式",
+      rankingWinPct: "勝率制",
+      rankingPoints: "積分制",
+      winPoints: "勝利積分",
+      drawPoints: "平局積分",
+      lossPoints: "敗北積分",
     }
   };
 
@@ -1573,6 +1597,10 @@ async function openCommunication() {
     $("leagueDescription").value = league.description || "";
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
+    $("leagueRankingMethod").value = league.ranking_method || "win_pct";
+    $("leagueWinPoints").value = String(league.win_points ?? 3);
+    $("leagueDrawPoints").value = String(league.draw_points ?? 1);
+    $("leagueLossPoints").value = String(league.loss_points ?? 0);
     $("leagueFormHeading").textContent = t("leagueEditHeading");
     $("saveLeagueButton").textContent = t("saveChanges");
     $("cancelLeagueEdit").hidden = false;
@@ -1591,7 +1619,7 @@ async function openCommunication() {
 
     const { data, error } = await client
       .from("leagues")
-      .select("id, name, short_name, region, description, status, is_published")
+      .select("id, name, short_name, region, description, status, is_published, ranking_method, win_points, draw_points, loss_points")
       .order("name", { ascending: true });
 
     if (error) {
@@ -1652,8 +1680,19 @@ async function openCommunication() {
       region: $("leagueRegion").value.trim() || null,
       description: $("leagueDescription").value.trim() || null,
       status: $("leagueStatus").value,
-      is_published: $("leaguePublished").checked
+      is_published: $("leaguePublished").checked,
+      ranking_method: $("leagueRankingMethod").value,
+      win_points: Number($("leagueWinPoints").value),
+      draw_points: Number($("leagueDrawPoints").value),
+      loss_points: Number($("leagueLossPoints").value)
     };
+
+    if (![payload.win_points, payload.draw_points, payload.loss_points].every(value =>
+      Number.isInteger(value) && value >= 0 && value <= 99
+    )) {
+      setLeagueMessage(t("winPoints") + " / " + t("drawPoints") + " / " + t("lossPoints") + ": 0〜99の整数を入力してください。", true);
+      return;
+    }
 
     if (!payload.name) {
       setLeagueMessage(t("enterLeagueName"), true);
