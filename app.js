@@ -1816,21 +1816,29 @@
           runsFor: Number(row.runs_for || 0),
           runsAgainst: Number(row.runs_against || 0),
           points: Number(row.points || 0),
-          rankingMethod: row.ranking_method || "win_pct"
+          rankingMethod: row.ranking_method || "win_pct",
+          tieBreakerOrder: Array.isArray(row.tie_breaker_order) ? row.tie_breaker_order : ["head_to_head", "run_diff", "runs_for"],
+          headToHead: Number(row.head_to_head || 0),
+          runDiff: Number(row.run_diff || 0)
         }))
         .sort((a, b) => {
           const selectedMethod = a.rankingMethod || "win_pct";
-          if (selectedMethod === "points") {
-            return b.points - a.points ||
-              (b.runsFor - b.runsAgainst) - (a.runsFor - a.runsAgainst) ||
-              b.winRate - a.winRate ||
-              b.runsFor - a.runsFor ||
-              String(a.team).localeCompare(String(b.team));
+          const primary = selectedMethod === "points"
+            ? b.points - a.points
+            : b.winRate - a.winRate;
+          if (primary !== 0) return primary;
+
+          const order = Array.isArray(a.tieBreakerOrder) && a.tieBreakerOrder.length
+            ? a.tieBreakerOrder
+            : ["head_to_head", "run_diff", "runs_for"];
+          for (const criterion of order) {
+            let difference = 0;
+            if (criterion === "head_to_head") difference = b.headToHead - a.headToHead;
+            if (criterion === "run_diff") difference = b.runDiff - a.runDiff;
+            if (criterion === "runs_for") difference = b.runsFor - a.runsFor;
+            if (difference !== 0) return difference;
           }
-          return b.winRate - a.winRate ||
-            (b.runsFor - b.runsAgainst) - (a.runsFor - a.runsAgainst) ||
-            b.runsFor - a.runsFor ||
-            String(a.team).localeCompare(String(b.team));
+          return String(a.team).localeCompare(String(b.team));
         });
     } else {
       const events = getEvents().filter(event =>
