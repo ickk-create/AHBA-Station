@@ -240,6 +240,61 @@
 
       <div id="moduleNotice" class="module-notice" role="status" hidden></div>
 
+      <section id="leagueManagementPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SUPER ADMIN ONLY</p>
+            <h2>リーグ管理</h2>
+            <p class="muted">リーグ基本情報の登録・編集・公開状態を管理します。</p>
+          </div>
+          <div class="league-panel-actions">
+            <button type="button" id="refreshLeagues" class="outline-button">再読み込み</button>
+            <button type="button" id="closeLeagueManagement" class="outline-button">閉じる</button>
+          </div>
+        </div>
+
+        <p id="leagueManagementMessage" class="muted" role="status">リーグ一覧を読み込んでいます...</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>リーグID</th><th>リーグ名</th><th>略称</th><th>地域</th><th>状態</th><th>公開</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="leagueManagementBody"></tbody>
+          </table>
+        </div>
+
+        <form id="leagueForm" class="admin-create-form league-form">
+          <h3 id="leagueFormHeading">リーグを新規登録</h3>
+          <label for="leagueId">リーグID（登録後は変更できません）</label>
+          <input id="leagueId" type="text" maxlength="40" pattern="[A-Za-z0-9_-]+" required placeholder="例：ABC">
+          <label for="leagueName">リーグ名</label>
+          <input id="leagueName" type="text" maxlength="100" required>
+          <label for="leagueShortName">略称</label>
+          <input id="leagueShortName" type="text" maxlength="30">
+          <label for="leagueRegion">地域</label>
+          <input id="leagueRegion" type="text" maxlength="80">
+          <label for="leagueDescription">説明</label>
+          <textarea id="leagueDescription" rows="3" maxlength="1000"></textarea>
+          <label for="leagueStatus">運営状態</label>
+          <select id="leagueStatus">
+            <option value="preparing">準備中</option>
+            <option value="active">運用中</option>
+            <option value="suspended">停止中</option>
+          </select>
+          <label class="league-publish-toggle">
+            <input id="leaguePublished" type="checkbox">
+            公式サイトに公開する
+          </label>
+          <div class="league-panel-actions">
+            <button type="submit" id="saveLeagueButton" class="primary-button">リーグを登録</button>
+            <button type="button" id="cancelLeagueEdit" class="outline-button" hidden>編集をキャンセル</button>
+          </div>
+        </form>
+      </section>
+
+
       <section id="adminCreatePanel" class="admin-create-panel" hidden>
         <div class="panel-heading">
           <div>
