@@ -244,8 +244,8 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">SUPER ADMIN ONLY</p>
-            <h2>リーグ管理</h2>
-            <p class="muted">リーグ基本情報の登録・編集・公開状態を管理します。</p>
+            <h2 data-i18n="leaguePanelTitle">リーグ管理</h2>
+            <p class="muted" data-i18n="leaguePanelDesc">リーグ基本情報の登録・編集・公開状態を管理します。</p>
           </div>
           <div class="league-panel-actions">
             <button type="button" id="refreshLeagues" class="outline-button" data-i18n="reload">再読み込み</button>
@@ -258,7 +258,7 @@
           <table class="admin-table">
             <thead>
               <tr>
-                <th>リーグID</th><th>リーグ名</th><th>略称</th><th>地域</th><th>状態</th><th>公開</th><th>操作</th>
+                <th data-i18n="leagueColumnId">リーグID</th><th data-i18n="leagueColumnName">リーグ名</th><th data-i18n="leagueColumnShort">略称</th><th data-i18n="leagueColumnRegion">地域</th><th data-i18n="leagueColumnStatus">状態</th><th data-i18n="leagueColumnPublished">公開</th><th data-i18n="leagueColumnActions">操作</th>
               </tr>
             </thead>
             <tbody id="leagueManagementBody"></tbody>
@@ -267,29 +267,29 @@
 
         <form id="leagueForm" class="admin-create-form league-form">
           <h3 id="leagueFormHeading">リーグを新規登録</h3>
-          <label for="leagueId">リーグID（登録後は変更できません）</label>
-          <input id="leagueId" type="text" maxlength="40" pattern="[A-Za-z0-9_-]+" required placeholder="例：ABC">
-          <label for="leagueName">リーグ名</label>
+          <label for="leagueId" data-i18n="leagueIdHelp">リーグID（登録後は変更できません）</label>
+          <input id="leagueId" type="text" maxlength="40" pattern="[A-Za-z0-9_-]+" required placeholder="例：ABC" data-i18n-placeholder="leagueIdPlaceholder">
+          <label for="leagueName" data-i18n="leagueName">リーグ名</label>
           <input id="leagueName" type="text" maxlength="100" required>
-          <label for="leagueShortName">略称</label>
+          <label for="leagueShortName" data-i18n="leagueShortName">略称</label>
           <input id="leagueShortName" type="text" maxlength="30">
-          <label for="leagueRegion">地域</label>
+          <label for="leagueRegion" data-i18n="leagueRegion">地域</label>
           <input id="leagueRegion" type="text" maxlength="80">
-          <label for="leagueDescription">説明</label>
+          <label for="leagueDescription" data-i18n="leagueDescription">説明</label>
           <textarea id="leagueDescription" rows="3" maxlength="1000"></textarea>
-          <label for="leagueStatus">運営状態</label>
+          <label for="leagueStatus" data-i18n="leagueStatus">運営状態</label>
           <select id="leagueStatus">
-            <option value="preparing">準備中</option>
-            <option value="active">運用中</option>
-            <option value="suspended">停止中</option>
+            <option value="preparing" data-i18n="preparing">準備中</option>
+            <option value="active" data-i18n="operating">運用中</option>
+            <option value="suspended" data-i18n="suspended">停止中</option>
           </select>
           <label class="league-publish-toggle">
             <input id="leaguePublished" type="checkbox">
-            公式サイトに公開する
+            <span data-i18n="publishOfficial">公式サイトに公開する</span>
           </label>
           <div class="league-panel-actions">
-            <button type="submit" id="saveLeagueButton" class="primary-button">リーグを登録</button>
-            <button type="button" id="cancelLeagueEdit" class="outline-button" hidden>編集をキャンセル</button>
+            <button type="submit" id="saveLeagueButton" class="primary-button" data-i18n="leagueCreate">リーグを登録</button>
+            <button type="button" id="cancelLeagueEdit" class="outline-button" hidden data-i18n="cancelLeagueEdit">編集をキャンセル</button>
           </div>
         </form>
       </section>
@@ -590,10 +590,10 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">AHBA COMMUNICATION</p>
-            <h2>管理者メッセージ</h2>
-            <p class="muted">AHBA管理者間の連絡・情報共有</p>
+            <h2 data-i18n="commTitle">管理者メッセージ</h2>
+            <p class="muted" data-i18n="commDesc">AHBA管理者間の連絡・情報共有</p>
           </div>
-          <button type="button" id="closeCommunication" class="outline-button">
+          <button type="button" id="closeCommunication" class="outline-button" data-i18n="close">
             閉じる
           </button>
         </div>
@@ -603,22 +603,22 @@
           <!-- 会話一覧 -->
           <aside class="communication-sidebar">
 
-            <button type="button" id="refreshConversations" class="outline-button">
+            <button type="button" id="refreshConversations" class="outline-button" data-i18n="refreshConversations">
               会話を更新
             </button>
 
-            <button type="button" id="enableCommunicationNotifications" class="outline-button">
+            <button type="button" id="enableCommunicationNotifications" class="outline-button" data-i18n="enableNotifications">
               通知を有効にする
             </button>
             <p id="communicationNotificationStatus" class="muted" role="status">
               ブラウザ通知は任意です。
             </p>
 
-            <button type="button" id="newDirectChat" class="primary-button">
+            <button type="button" id="newDirectChat" class="primary-button" data-i18n="directChat">
               ＋ 個人チャット
             </button>
 
-            <button type="button" id="newGroupChat" class="outline-button">
+            <button type="button" id="newGroupChat" class="outline-button" data-i18n="groupChat">
               ＋ グループ作成
             </button>
 
@@ -633,10 +633,10 @@
 
             <div class="communication-chat-heading">
               <div>
-                <strong id="chatTitle">会話を選択してください</strong>
-                <p id="chatSubtitle" class="muted">メッセージがここに表示されます。</p>
+                <strong id="chatTitle" data-i18n="selectConversation">会話を選択してください</strong>
+                <p id="chatSubtitle" class="muted" data-i18n="messagesAppearHere">メッセージがここに表示されます。</p>
               </div>
-              <button type="button" id="addGroupMember" class="outline-button" hidden>
+              <button type="button" id="addGroupMember" class="outline-button" data-i18n="addMember" hidden>
                 メンバー追加
               </button>
             </div>
@@ -650,10 +650,10 @@
                 id="messageInput"
                 rows="2"
                 maxlength="10000"
-                placeholder="メッセージを入力..."
+                placeholder="メッセージを入力..." data-i18n-placeholder="messagePlaceholder"
                 required
               ></textarea>
-              <button type="submit" id="sendMessageButton" class="primary-button" disabled>
+              <button type="submit" id="sendMessageButton" class="primary-button" data-i18n="send" disabled>
                 送信
               </button>
             </form>
@@ -665,40 +665,40 @@
 
         <!-- 個人チャット作成 -->
         <div id="directChatDialog" class="communication-dialog" hidden>
-          <h3>個人チャットを開始</h3>
-          <label for="directRecipient">相手の管理者</label>
+          <h3 data-i18n="directChatHeading">個人チャットを開始</h3>
+          <label for="directRecipient" data-i18n="recipientAdmin">相手の管理者</label>
           <select id="directRecipient"></select>
           <div class="dialog-actions">
-            <button type="button" id="cancelDirectChat" class="outline-button">キャンセル</button>
-            <button type="button" id="createDirectChat" class="primary-button">開始</button>
+            <button type="button" id="cancelDirectChat" class="outline-button" data-i18n="cancel">キャンセル</button>
+            <button type="button" id="createDirectChat" class="primary-button" data-i18n="start">開始</button>
           </div>
         </div>
 
         <!-- グループ作成 -->
         <div id="groupChatDialog" class="communication-dialog" hidden>
-          <h3>グループチャットを作成</h3>
+          <h3 data-i18n="groupChatHeading">グループチャットを作成</h3>
 
-          <label for="groupTitle">グループ名</label>
-          <input id="groupTitle" type="text" maxlength="80" placeholder="例：AHBA運営本部">
+          <label for="groupTitle" data-i18n="groupName">グループ名</label>
+          <input id="groupTitle" type="text" maxlength="80" placeholder="例：AHBA運営本部" data-i18n-placeholder="groupNamePlaceholder">
 
-          <label for="groupRecipients">参加メンバー</label>
+          <label for="groupRecipients" data-i18n="participants">参加メンバー</label>
           <select id="groupRecipients" multiple size="5"></select>
-          <p class="muted">複数の管理者を選択できます。</p>
+          <p class="muted" data-i18n="multipleAdmins">複数の管理者を選択できます。</p>
 
           <div class="dialog-actions">
-            <button type="button" id="cancelGroupChat" class="outline-button">キャンセル</button>
-            <button type="button" id="createGroupChat" class="primary-button">作成</button>
+            <button type="button" id="cancelGroupChat" class="outline-button" data-i18n="cancel">キャンセル</button>
+            <button type="button" id="createGroupChat" class="primary-button" data-i18n="create">作成</button>
           </div>
         </div>
 
         <!-- メンバー追加 -->
         <div id="addMemberDialog" class="communication-dialog" hidden>
-          <h3>グループメンバーを追加</h3>
-          <label for="newGroupMember">追加する管理者</label>
+          <h3 data-i18n="addGroupMemberHeading">グループメンバーを追加</h3>
+          <label for="newGroupMember" data-i18n="adminToAdd">追加する管理者</label>
           <select id="newGroupMember"></select>
           <div class="dialog-actions">
-            <button type="button" id="cancelAddMember" class="outline-button">キャンセル</button>
-            <button type="button" id="confirmAddMember" class="primary-button">追加</button>
+            <button type="button" id="cancelAddMember" class="outline-button" data-i18n="cancel">キャンセル</button>
+            <button type="button" id="confirmAddMember" class="primary-button" data-i18n="add">追加</button>
           </div>
         </div>
 
