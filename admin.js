@@ -89,8 +89,8 @@
       winPoints: "勝利時の勝ち点",
       drawPoints: "引分時の勝ち点",
       lossPoints: "敗戦時の勝ち点",
-      tieBreakerHelp: "同率時に優先する項目を上から選択してください。直接対決はシーズン全試合の対戦勝率です。",
-      tieBreakerFirst: "第1優先", tieBreakerSecond: "第2優先", tieBreakerThird: "第3優先", tieHeadToHead: "直接対決勝率", tieRunDiff: "得失点差", tieRunsFor: "総得点", tieNone: "使用しない",
+      tieBreakerHelp: "同率時に優先する項目を上から選択してください。直接対決は同率チーム同士の対戦結果を比較します。",
+      tieBreakerFirst: "第1優先", tieBreakerSecond: "第2優先", tieBreakerThird: "第3優先", tieHeadToHead: "直接対決", tieRunDiff: "得失点差", tieRunsFor: "総得点", tieNone: "使用しない",
     },
 
     en: {
@@ -165,8 +165,8 @@
       winPoints: "Points for a Win",
       drawPoints: "Points for a Draw",
       lossPoints: "Points for a Loss",
-      tieBreakerHelp: "Choose tie-break criteria in priority order. Head-to-head uses win percentage across all counted games in the season.",
-      tieBreakerFirst: "Priority 1", tieBreakerSecond: "Priority 2", tieBreakerThird: "Priority 3", tieHeadToHead: "Head-to-head win %", tieRunDiff: "Run differential", tieRunsFor: "Runs scored", tieNone: "Not used",
+      tieBreakerHelp: "Choose tie-break criteria in priority order. Head-to-head compares the results between the tied teams.",
+      tieBreakerFirst: "Priority 1", tieBreakerSecond: "Priority 2", tieBreakerThird: "Priority 3", tieHeadToHead: "Head-to-head", tieRunDiff: "Run differential", tieRunsFor: "Runs scored", tieNone: "Not used",
     },
 
     ko: {
@@ -241,8 +241,8 @@
       winPoints: "승리 승점",
       drawPoints: "무승부 승점",
       lossPoints: "패배 승점",
-      tieBreakerHelp: "동률일 때 적용할 항목을 우선순위 순서로 선택하세요. 상대 전적은 시즌 전체 반영 경기의 승률입니다.",
-      tieBreakerFirst: "1순위", tieBreakerSecond: "2순위", tieBreakerThird: "3순위", tieHeadToHead: "상대 전적 승률", tieRunDiff: "득실차", tieRunsFor: "총 득점", tieNone: "사용 안 함",
+      tieBreakerHelp: "동률일 때 적용할 항목을 우선순위 순서로 선택하세요. 상대 전적은 동률 팀 간 경기 결과를 비교합니다.",
+      tieBreakerFirst: "1순위", tieBreakerSecond: "2순위", tieBreakerThird: "3순위", tieHeadToHead: "상대 전적", tieRunDiff: "득실차", tieRunsFor: "총 득점", tieNone: "사용 안 함",
     },
 
     zh: {
@@ -317,8 +317,8 @@
       winPoints: "勝利積分",
       drawPoints: "平局積分",
       lossPoints: "敗北積分",
-      tieBreakerHelp: "請依優先順序選擇同分時的排名依據。對戰勝率以本賽季所有計入排名的比賽計算。",
-      tieBreakerFirst: "優先順序 1", tieBreakerSecond: "優先順序 2", tieBreakerThird: "優先順序 3", tieHeadToHead: "對戰勝率", tieRunDiff: "得失分差", tieRunsFor: "總得分", tieNone: "不使用",
+      tieBreakerHelp: "請依優先順序選擇同分時的排名依據。直接對戰比較同分隊伍彼此的比賽結果。",
+      tieBreakerFirst: "優先順序 1", tieBreakerSecond: "優先順序 2", tieBreakerThird: "優先順序 3", tieHeadToHead: "直接對戰", tieRunDiff: "得失分差", tieRunsFor: "總得分", tieNone: "不使用",
     }
   };
 
