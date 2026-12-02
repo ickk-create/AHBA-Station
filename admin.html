@@ -317,6 +317,31 @@
                 <input id="leagueLossPoints" type="number" min="0" max="99" step="1" value="0" required>
               </div>
             </div>
+
+            <div class="tie-breaker-settings">
+              <h4>同率時の順位決定順</h4>
+              <p class="muted" data-i18n="tieBreakerHelp">同率時に優先する項目を上から選択してください。直接対決はシーズン全試合の対戦勝率です。</p>
+              <div class="league-ops-grid">
+                <div><label for="leagueTieBreaker1" data-i18n="tieBreakerFirst">第1優先</label><select id="leagueTieBreaker1" class="tie-breaker-select">
+                  <option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option>
+                  <option value="run_diff" data-i18n="tieRunDiff">得失点差</option>
+                  <option value="runs_for" data-i18n="tieRunsFor">総得点</option>
+                  <option value="" data-i18n="tieNone">使用しない</option>
+                </select></div>
+                <div><label for="leagueTieBreaker2" data-i18n="tieBreakerSecond">第2優先</label><select id="leagueTieBreaker2" class="tie-breaker-select">
+                  <option value="run_diff" data-i18n="tieRunDiff">得失点差</option>
+                  <option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option>
+                  <option value="runs_for" data-i18n="tieRunsFor">総得点</option>
+                  <option value="" data-i18n="tieNone">使用しない</option>
+                </select></div>
+                <div><label for="leagueTieBreaker3" data-i18n="tieBreakerThird">第3優先</label><select id="leagueTieBreaker3" class="tie-breaker-select">
+                  <option value="runs_for" data-i18n="tieRunsFor">総得点</option>
+                  <option value="run_diff" data-i18n="tieRunDiff">得失点差</option>
+                  <option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option>
+                  <option value="" data-i18n="tieNone">使用しない</option>
+                </select></div>
+              </div>
+            </div> 
           </div>
           <label class="league-publish-toggle">
             <input id="leaguePublished" type="checkbox">
@@ -361,6 +386,31 @@
               <input id="operationLossPoints" type="number" min="0" max="99" step="1" value="0" required>
             </div>
           </div>
+
+            <div class="tie-breaker-settings">
+              <h4>同率時の順位決定順</h4>
+              <p class="muted" data-i18n="tieBreakerHelp">同率時に優先する項目を上から選択してください。直接対決はシーズン全試合の対戦勝率です。</p>
+              <div class="league-ops-grid">
+                <div><label for="operationTieBreaker1" data-i18n="tieBreakerFirst">第1優先</label><select id="operationTieBreaker1" class="tie-breaker-select">
+                  <option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option>
+                  <option value="run_diff" data-i18n="tieRunDiff">得失点差</option>
+                  <option value="runs_for" data-i18n="tieRunsFor">総得点</option>
+                  <option value="" data-i18n="tieNone">使用しない</option>
+                </select></div>
+                <div><label for="operationTieBreaker2" data-i18n="tieBreakerSecond">第2優先</label><select id="operationTieBreaker2" class="tie-breaker-select">
+                  <option value="run_diff" data-i18n="tieRunDiff">得失点差</option>
+                  <option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option>
+                  <option value="runs_for" data-i18n="tieRunsFor">総得点</option>
+                  <option value="" data-i18n="tieNone">使用しない</option>
+                </select></div>
+                <div><label for="operationTieBreaker3" data-i18n="tieBreakerThird">第3優先</label><select id="operationTieBreaker3" class="tie-breaker-select">
+                  <option value="runs_for" data-i18n="tieRunsFor">総得点</option>
+                  <option value="run_diff" data-i18n="tieRunDiff">得失点差</option>
+                  <option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option>
+                  <option value="" data-i18n="tieNone">使用しない</option>
+                </select></div>
+              </div>
+            </div>
           <div class="league-panel-actions">
             <button type="button" id="saveOperationRankingSettings" class="primary-button" data-i18n="saveChanges">変更を保存</button>
           </div>
@@ -894,7 +944,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261203-5"></script>
+<script src="./admin.js?v=20261203-6"></script>
 
 </body>
 </html>
