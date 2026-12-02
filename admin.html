@@ -11,6 +11,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./admin.css">
+  <style>
+    .league-ranking-settings {
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid rgba(100, 210, 255, .18);
+      border-radius: 12px;
+      background: rgba(100, 210, 255, .035);
+    }
+    .league-ranking-settings h4 {
+      margin: 0 0 12px;
+    }
+  </style>
 </head>
 
 <body>
@@ -283,6 +295,28 @@
             <option value="active" data-i18n="operating">運用中</option>
             <option value="suspended" data-i18n="suspended">停止中</option>
           </select>
+          <div class="league-ranking-settings">
+            <h4 data-i18n="rankingMethod">順位決定方式</h4>
+            <label for="leagueRankingMethod" data-i18n="rankingMethod">順位決定方式</label>
+            <select id="leagueRankingMethod">
+              <option value="win_pct" data-i18n="rankingWinPct">勝率方式</option>
+              <option value="points" data-i18n="rankingPoints">勝ち点方式</option>
+            </select>
+            <div class="league-ops-grid">
+              <div>
+                <label for="leagueWinPoints" data-i18n="winPoints">勝利時の勝ち点</label>
+                <input id="leagueWinPoints" type="number" min="0" max="99" step="1" value="3" required>
+              </div>
+              <div>
+                <label for="leagueDrawPoints" data-i18n="drawPoints">引分時の勝ち点</label>
+                <input id="leagueDrawPoints" type="number" min="0" max="99" step="1" value="1" required>
+              </div>
+              <div>
+                <label for="leagueLossPoints" data-i18n="lossPoints">敗戦時の勝ち点</label>
+                <input id="leagueLossPoints" type="number" min="0" max="99" step="1" value="0" required>
+              </div>
+            </div>
+          </div>
           <label class="league-publish-toggle">
             <input id="leaguePublished" type="checkbox">
             <span data-i18n="publishOfficial">公式サイトに公開する</span>
@@ -831,7 +865,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261203-1"></script>
+<script src="./admin.js?v=20261203-2"></script>
 
 </body>
 </html>
