@@ -248,6 +248,7 @@
     applyLeagueOperationsLanguage();
     applyCommunicationLanguage();
     if (client && currentProfile && $("leagueOperationsPanel") && !$("leagueOperationsPanel").hidden) loadLeagueOperationRecords();
+    if (client && currentProfile && $("communicationPanel") && !$("communicationPanel").hidden) loadConversations();
   }
 
 
@@ -256,6 +257,7 @@
     const ids={closeCommunication:"close",refreshConversations:"refreshConversations",enableCommunicationNotifications:"enableNotifications",newDirectChat:"directChat",newGroupChat:"groupChat",addGroupMember:"addMember",sendMessageButton:"send",communicationNotificationStatus:"notificationsOptional"};
     Object.entries(ids).forEach(([id,key])=>{if($(id))$(id).textContent=t(key);});
     if(!activeConversationId){if($("chatTitle"))$("chatTitle").textContent=t("selectConversation");if($("chatSubtitle"))$("chatSubtitle").textContent=t("messagesAppearHere");}
+    else if(activeConversation && $("chatSubtitle")) $("chatSubtitle").textContent = activeConversation.conversation_type === "group" ? t("groupChatLabel") : t("directChatLabel");
     const selectors={"#communicationPanel h2":"commTitle","#communicationPanel .panel-heading .muted":"commDesc","#conversationList .muted":"noConversationsLoaded","#messageList .muted":"selectConversationLeft","#directChatDialog h3":"directChatHeading","label[for='directRecipient']":"recipientAdmin","#cancelDirectChat":"cancel","#createDirectChat":"start","#groupChatDialog h3":"groupChatHeading","label[for='groupTitle']":"groupName","label[for='groupRecipients']":"participants","#groupChatDialog p":"multipleAdmins","#cancelGroupChat":"cancel","#createGroupChat":"create","#addMemberDialog h3":"addGroupMemberHeading","label[for='newGroupMember']":"adminToAdd","#cancelAddMember":"cancel","#confirmAddMember":"add"};
     Object.entries(selectors).forEach(([selector,key])=>{const n=document.querySelector(selector);if(n)n.textContent=t(key);});
     if($("messageInput"))$("messageInput").placeholder=t("messagePlaceholder");if($("groupTitle"))$("groupTitle").placeholder=t("groupNamePlaceholder");
