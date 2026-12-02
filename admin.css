@@ -1041,3 +1041,10 @@ main {
     flex: 1;
   }
 }
+
+.league-ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.league-ops-card{min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(8,21,35,.48)}
+.league-ops-card h3,.league-ops-card h4{color:var(--gold2)}
+#operationLeagueSelect{display:block;width:100%;max-width:480px;min-height:42px;margin:8px 0 16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#101f31;color:var(--text)}
+#leagueOperationsMessage[data-state="error"]{color:#ff9a9a}
+@media(max-width:850px){.league-ops-grid{grid-template-columns:1fr}}
