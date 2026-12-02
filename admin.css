@@ -991,3 +991,53 @@ main {
   font-size: 10px;
   line-height: 1.5;
 }
+
+
+/* LEAGUE MANAGEMENT */
+.league-management-panel {
+  margin-top: 28px;
+}
+.league-panel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.league-form {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.league-form h3 {
+  margin: 0 0 18px;
+  color: var(--gold2);
+}
+.league-form textarea,
+.league-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #101f31;
+  color: var(--text);
+}
+.league-publish-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.league-publish-toggle input {
+  width: auto;
+}
+#leagueManagementMessage[data-state="error"] {
+  color: #ff9a9a;
+}
+@media (max-width: 700px) {
+  .league-panel-actions {
+    width: 100%;
+  }
+  .league-panel-actions button {
+    flex: 1;
+  }
+}
