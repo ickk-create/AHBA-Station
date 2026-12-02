@@ -1621,6 +1621,7 @@ async function openCommunication() {
       card.addEventListener("click", event => {
         event.preventDefault();
         const notice = $("moduleNotice");
+        if (card.dataset.module !== "leagues") $("leagueManagementPanel").hidden = true;
 
         if (card.dataset.module === "communication") {
           openCommunication();
