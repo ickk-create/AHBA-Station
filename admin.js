@@ -89,6 +89,8 @@
       winPoints: "勝利時の勝ち点",
       drawPoints: "引分時の勝ち点",
       lossPoints: "敗戦時の勝ち点",
+      tieBreakerHelp: "同率時に優先する項目を上から選択してください。直接対決はシーズン全試合の対戦勝率です。",
+      tieBreakerFirst: "第1優先", tieBreakerSecond: "第2優先", tieBreakerThird: "第3優先", tieHeadToHead: "直接対決勝率", tieRunDiff: "得失点差", tieRunsFor: "総得点", tieNone: "使用しない",
     },
 
     en: {
@@ -163,6 +165,8 @@
       winPoints: "Points for a Win",
       drawPoints: "Points for a Draw",
       lossPoints: "Points for a Loss",
+      tieBreakerHelp: "Choose tie-break criteria in priority order. Head-to-head uses win percentage across all counted games in the season.",
+      tieBreakerFirst: "Priority 1", tieBreakerSecond: "Priority 2", tieBreakerThird: "Priority 3", tieHeadToHead: "Head-to-head win %", tieRunDiff: "Run differential", tieRunsFor: "Runs scored", tieNone: "Not used",
     },
 
     ko: {
@@ -237,6 +241,8 @@
       winPoints: "승리 승점",
       drawPoints: "무승부 승점",
       lossPoints: "패배 승점",
+      tieBreakerHelp: "동률일 때 적용할 항목을 우선순위 순서로 선택하세요. 상대 전적은 시즌 전체 반영 경기의 승률입니다.",
+      tieBreakerFirst: "1순위", tieBreakerSecond: "2순위", tieBreakerThird: "3순위", tieHeadToHead: "상대 전적 승률", tieRunDiff: "득실차", tieRunsFor: "총 득점", tieNone: "사용 안 함",
     },
 
     zh: {
@@ -311,6 +317,8 @@
       winPoints: "勝利積分",
       drawPoints: "平局積分",
       lossPoints: "敗北積分",
+      tieBreakerHelp: "請依優先順序選擇同分時的排名依據。對戰勝率以本賽季所有計入排名的比賽計算。",
+      tieBreakerFirst: "優先順序 1", tieBreakerSecond: "優先順序 2", tieBreakerThird: "優先順序 3", tieHeadToHead: "對戰勝率", tieRunDiff: "得失分差", tieRunsFor: "總得分", tieNone: "不使用",
     }
   };
 
@@ -1601,6 +1609,7 @@ async function openCommunication() {
     $("leagueWinPoints").value = String(league.win_points ?? 3);
     $("leagueDrawPoints").value = String(league.draw_points ?? 1);
     $("leagueLossPoints").value = String(league.loss_points ?? 0);
+    setTieBreakerOrder("leagueTieBreaker", league.tie_breaker_order);
     $("leagueFormHeading").textContent = t("leagueEditHeading");
     $("saveLeagueButton").textContent = t("saveChanges");
     $("cancelLeagueEdit").hidden = false;
@@ -1619,7 +1628,7 @@ async function openCommunication() {
 
     const { data, error } = await client
       .from("leagues")
-      .select("id, name, short_name, region, description, status, is_published, ranking_method, win_points, draw_points, loss_points")
+      .select("id, name, short_name, region, description, status, is_published, ranking_method, win_points, draw_points, loss_points, tie_breaker_order")
       .order("name", { ascending: true });
 
     if (error) {
@@ -1684,8 +1693,18 @@ async function openCommunication() {
       ranking_method: $("leagueRankingMethod").value,
       win_points: Number($("leagueWinPoints").value),
       draw_points: Number($("leagueDrawPoints").value),
-      loss_points: Number($("leagueLossPoints").value)
+      loss_points: Number($("leagueLossPoints").value),
+      tie_breaker_order: readTieBreakerOrder("leagueTieBreaker")
     };
+
+    if (!payload.tie_breaker_order || payload.tie_breaker_order.length === 0) {
+      setLeagueMessage("同率時の順位決定項目を1つ以上選択してください。", true);
+      return;
+    }
+    if (new Set(payload.tie_breaker_order).size !== payload.tie_breaker_order.length) {
+      setLeagueMessage("同じ順位決定項目を重複して選択できません。", true);
+      return;
+    }
 
     if (![payload.win_points, payload.draw_points, payload.loss_points].every(value =>
       Number.isInteger(value) && value >= 0 && value <= 99
@@ -1773,13 +1792,14 @@ async function openCommunication() {
     const [tr, sr, lr] = await Promise.all([
       client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id", leagueId).order("name"),
       client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published").eq("league_id", leagueId).order("start_date", {ascending:false}),
-      client.from("leagues").select("id,ranking_method,win_points,draw_points,loss_points").eq("id", leagueId).single()
+      client.from("leagues").select("id,ranking_method,win_points,draw_points,loss_points,tie_breaker_order").eq("id", leagueId).single()
     ]);
     if (tr.error || sr.error || lr.error) { operationMessage(t("loadError") + (tr.error || sr.error || lr.error).message, true); return; }
     $("operationRankingMethod").value = lr.data.ranking_method || "win_pct";
     $("operationWinPoints").value = String(lr.data.win_points ?? 3);
     $("operationDrawPoints").value = String(lr.data.draw_points ?? 1);
     $("operationLossPoints").value = String(lr.data.loss_points ?? 0);
+    setTieBreakerOrder("operationTieBreaker", lr.data.tie_breaker_order);
     const tb = $("teamManagementBody"); tb.replaceChildren();
     for (const team of tr.data || []) {
       const row = document.createElement("tr");
@@ -1801,6 +1821,23 @@ async function openCommunication() {
     operationMessage(t("teamSeasonCount").replace("{teams}",(tr.data||[]).length).replace("{seasons}",(sr.data||[]).length));
     await loadRosterRecords();
   }
+
+  function readTieBreakerOrder(prefix) {
+    return [1, 2, 3]
+      .map(index => $(prefix + index)?.value || "")
+      .filter(Boolean);
+  }
+
+  function setTieBreakerOrder(prefix, order) {
+    const values = Array.isArray(order) && order.length
+      ? order
+      : ["head_to_head", "run_diff", "runs_for"];
+    [1, 2, 3].forEach((index, position) => {
+      const select = $(prefix + index);
+      if (select) select.value = values[position] || "";
+    });
+  }
+
   async function saveOperationRankingSettings() {
     const leagueId = $("operationLeagueSelect").value;
     if (!leagueId || !canManageLeagueOperations()) {
@@ -1828,7 +1865,16 @@ async function openCommunication() {
     try {
       const { error } = await client.rpc("update_league_ranking_settings", payload);
       if (error) throw error;
-      operationMessage("順位決定方式・勝ち点設定を保存しました。");
+      const tieBreakers = readTieBreakerOrder("operationTieBreaker");
+      if (!tieBreakers.length || new Set(tieBreakers).size !== tieBreakers.length) {
+        throw new Error("同率時の順位決定項目を1つ以上、重複なく選択してください。");
+      }
+      const { error: tieError } = await client.rpc("update_league_tiebreakers", {
+        target_league_id: leagueId,
+        target_tie_breaker_order: tieBreakers
+      });
+      if (tieError) throw tieError;
+      operationMessage("順位決定方式・勝ち点・同率時の順位決定順を保存しました。");
     } catch (error) {
       console.error("Ranking settings save error:", error);
       operationMessage("順位設定を保存できませんでした: " + (error.message || t("unknownError")), true);
