@@ -44,6 +44,7 @@
       nav: {
         games: "試合情報",
         standings: "順位表",
+        playerRankings: "個人成績",
         schedule: "日程",
         leagues: "リーグ紹介",
         about: "AHBAについて"
@@ -190,6 +191,7 @@ playerNoData: "表示できる個人成績がありません",
       nav: {
         games: "경기 정보",
         standings: "순위표",
+        playerRankings: "개인 기록",
         schedule: "일정",
         leagues: "리그 소개",
         about: "AHBA 소개"
@@ -336,6 +338,7 @@ playerNoData: "표시할 개인 기록이 없습니다",
       nav: {
         games: "GAMES",
         standings: "STANDINGS",
+        playerRankings: "PLAYER STATS",
         schedule: "SCHEDULE",
         leagues: "LEAGUES",
         about: "ABOUT AHBA"
@@ -482,6 +485,7 @@ playerNoData: "No player statistics to display.",
       nav: {
         games: "比賽資訊",
         standings: "積分榜",
+        playerRankings: "個人成績",
         schedule: "賽程",
         leagues: "聯賽介紹",
         about: "關於 AHBA"
