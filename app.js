@@ -1189,6 +1189,7 @@
       });
 
      
+    refreshPlayerRankingSeasonLabels();
     renderPlayerRankings();
 
     updateClock();
@@ -2246,6 +2247,17 @@
   let playerRankingCategories = [];
   let playerRankingRows = [];
   let playerRankingRequest = 0;
+
+  function refreshPlayerRankingSeasonLabels() {
+    const select = $("#playerRankingsSeason");
+    if (!select) return;
+    playerRankingSeasons.forEach(season => {
+      const option = Array.from(select.options).find(item => item.value === season.id);
+      if (!option) return;
+      const status = season.is_archived ? " · " + t("standings.archivedSeasonTag") : season.is_current ? " · " + t("standings.currentSeasonTag") : "";
+      option.textContent = season.name + status;
+    });
+  }
 
   function renderPlayerRankings() {
     const body = $("#playerRankingsBody");
