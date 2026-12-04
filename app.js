@@ -2398,7 +2398,9 @@ playerProfileClose: "關閉",
       const value = Number.isFinite(numericValue) ? numericValue.toFixed(decimals) + suffix : "-";
       const teamName = row.teams?.name || "-";
       const teamId = row.team_id || "";
-      const playerButton = '<button type="button" class="player-profile-trigger" data-player-profile="true" data-player-name="' + escapeHTML(row.player_name) + '" data-team-id="' + escapeHTML(teamId) + '">' + escapeHTML(row.player_name) + '</button>';
+      const playerName = row.players?.display_name || row.player_name || "";
+      const playerId = row.player_id || "";
+      const playerButton = '<button type="button" class="player-profile-trigger" data-player-profile="true" data-player-id="' + escapeHTML(playerId) + '" data-player-name="' + escapeHTML(playerName) + '" data-team-id="' + escapeHTML(teamId) + '">' + escapeHTML(playerName) + '</button>';
       return '<tr><td>' + escapeHTML(row.rank_order) + '</td><td>' + playerButton + '</td><td>' + escapeHTML(teamName) + '</td><td>' + escapeHTML(value) + '</td></tr>';
     }).join("");
   }
@@ -2420,7 +2422,7 @@ playerProfileClose: "關閉",
     renderPlayerRankings();
     try {
       const params = new URLSearchParams({
-        select: "player_name,team_id,value,rank_order,teams(name)",
+        select: "player_id,player_name,team_id,value,rank_order,teams(name),players(display_name)",
         category_id: "eq." + category.id,
         order: "rank_order.asc,value.desc",
         limit: String(Math.max(1, Math.min(100, Number(category.display_limit || 10))))
@@ -2442,7 +2444,7 @@ playerProfileClose: "關閉",
     renderPlayerRankings();
   }
 
-  async function openPlayerProfile(playerName, teamId) {
+  async function openPlayerProfile(playerName, teamId, playerId = "") {
     const dialog = $("#playerProfileDialog");
     const body = $("#playerProfileBody");
     const status = $("#playerProfileStatus");
@@ -2456,7 +2458,7 @@ playerProfileClose: "關閉",
     const categories = playerRankingCategories.filter(item => item.season_id === seasonId);
     if (!dialog || !body || !status || !title || !meta || !season || !categories.length) return;
     title.textContent = playerName;
-    const currentRow = playerRankingRows.find(row => row.player_name === playerName && (row.team_id || "") === (teamId || ""));
+    const currentRow = playerRankingRows.find(row => playerId ? row.player_id === playerId : row.player_name === playerName && (row.team_id || "") === (teamId || ""));
     meta.textContent = t("standings.playerProfileSeason") + ": " + season.name + " · " +
       t("standings.playerProfileTeam") + ": " + (currentRow?.teams?.name || "-");
     status.textContent = t("standings.playerProfileLoading");
@@ -2466,10 +2468,10 @@ playerProfileClose: "關閉",
       const params = new URLSearchParams({
         select: "category_id,value,rank_order",
         category_id: "in.(" + categories.map(item => item.id).join(",") + ")",
-        player_name: "eq." + playerName,
         order: "rank_order.asc"
       });
-      params.set("team_id", teamId ? "eq." + teamId : "is.null");
+      if (playerId) params.set("player_id", "eq." + playerId);
+      else { params.set("player_name", "eq." + playerName); params.set("team_id", teamId ? "eq." + teamId : "is.null"); }
       const response = await fetch(SUPABASE_URL + "/rest/v1/player_rankings?" + params.toString(), {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
       });
@@ -2480,7 +2482,7 @@ playerProfileClose: "關閉",
       const ordered = (Array.isArray(rows) ? rows : []).sort((a, b) =>
         Number(categoryById.get(a.category_id)?.sort_order || 0) - Number(categoryById.get(b.category_id)?.sort_order || 0)
       );
-      playerProfileContext = { playerName, teamId, season, categories, currentRows: ordered };
+      playerProfileContext = { playerName, playerId, teamId, season, categories, currentRows: ordered };
       const compareSelect = $("#playerProfileCompareSeason");
       if (compareSelect) {
         const previousSeasons = playerRankingSeasons.filter(item =>
@@ -2532,9 +2534,10 @@ playerProfileClose: "關閉",
       const params = new URLSearchParams({
         select: "category_id,value,rank_order",
         category_id: "in.(" + previousCategories.map(item => item.id).join(",") + ")",
-        player_name: "eq." + context.playerName,
         order: "rank_order.asc"
       });
+      if (context.playerId) params.set("player_id", "eq." + context.playerId);
+      else params.set("player_name", "eq." + context.playerName);
       const response = await fetch(SUPABASE_URL + "/rest/v1/player_rankings?" + params.toString(), {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
       });
@@ -2664,7 +2667,7 @@ playerProfileClose: "關閉",
         rankingBody.dataset.profileBound = "true";
         rankingBody.addEventListener("click", event => {
           const trigger = event.target.closest("[data-player-profile='true']");
-          if (trigger) openPlayerProfile(trigger.dataset.playerName || "", trigger.dataset.teamId || "");
+          if (trigger) openPlayerProfile(trigger.dataset.playerName || "", trigger.dataset.teamId || "", trigger.dataset.playerId || "");
         });
       }
       const profileDialog = $("#playerProfileDialog");
