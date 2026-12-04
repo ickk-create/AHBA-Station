@@ -935,6 +935,51 @@
         </form>
       </section>
 
+
+      <section id="rankingsManagementPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">PLAYER STATISTICS</p><h2 data-i18n="rankingsPanelTitle">個人成績ランキング管理</h2><p class="muted" data-i18n="rankingsPanelDesc">シーズンごとの成績カテゴリと選手記録を登録・編集します。</p></div>
+          <div class="league-panel-actions"><button type="button" id="refreshRankings" class="outline-button" data-i18n="rankingReload">再読み込み</button><button type="button" id="closeRankings" class="outline-button" data-i18n="rankingClose">閉じる</button></div>
+        </div>
+        <div class="league-ops-grid">
+          <div><label for="rankingLeagueSelect" data-i18n="rankingLeague">リーグ</label><select id="rankingLeagueSelect"></select></div>
+          <div><label for="rankingSeasonSelect" data-i18n="rankingSeason">シーズン</label><select id="rankingSeasonSelect"></select></div>
+        </div>
+        <p id="rankingsManagementMessage" class="muted" role="status"></p>
+        <section class="league-ops-card" style="margin:16px 0">
+          <h3 data-i18n="rankingCategoryTitle">成績カテゴリ管理</h3>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th data-i18n="rankingLabel">表示名</th><th data-i18n="rankingKey">カテゴリキー</th><th data-i18n="rankingEnabled">公開</th><th data-i18n="rankingSort">表示順</th><th data-i18n="actions">操作</th></tr></thead><tbody id="rankingCategoriesBody"></tbody></table></div>
+          <form id="rankingCategoryForm" class="admin-create-form league-form">
+            <h4 id="rankingCategoryFormHeading" data-i18n="rankingCategoryNew">カテゴリを新規登録</h4>
+            <div class="league-ops-grid">
+              <div><label for="rankingCategoryKey" data-i18n="rankingKey">カテゴリキー（英数字）</label><input id="rankingCategoryKey" maxlength="40" pattern="[a-z0-9_-]+" required></div>
+              <div><label for="rankingCategoryLabel" data-i18n="rankingLabel">表示名</label><input id="rankingCategoryLabel" maxlength="60" required></div>
+              <div><label for="rankingCategorySort" data-i18n="rankingSort">表示順</label><input id="rankingCategorySort" type="number" min="0" max="999" step="1" value="0" required></div>
+              <div><label for="rankingCategoryLimit" data-i18n="rankingLimit">表示件数</label><input id="rankingCategoryLimit" type="number" min="1" max="100" step="1" value="10" required></div>
+              <div><label for="rankingCategoryDecimals" data-i18n="rankingDecimals">小数点以下</label><input id="rankingCategoryDecimals" type="number" min="0" max="6" step="1" value="0" required></div>
+              <div><label for="rankingCategorySuffix" data-i18n="rankingSuffix">単位・接尾辞</label><input id="rankingCategorySuffix" maxlength="12" placeholder="例：本、%、km"></div>
+            </div>
+            <label class="league-publish-toggle"><input id="rankingCategoryEnabled" type="checkbox" checked> <span data-i18n="rankingEnabled">公開対象にする</span></label>
+            <div class="league-panel-actions"><button type="submit" id="saveRankingCategory" class="primary-button" data-i18n="rankingCategorySave">カテゴリを保存</button><button type="button" id="cancelRankingCategoryEdit" class="outline-button" hidden data-i18n="cancel">キャンセル</button></div>
+          </form>
+        </section>
+        <section class="league-ops-card" style="margin:16px 0">
+          <h3 data-i18n="rankingRecordsTitle">選手記録管理</h3>
+          <label for="rankingCategorySelect" data-i18n="rankingCategory">成績カテゴリ</label><select id="rankingCategorySelect"></select>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th data-i18n="rankingOrder">順位</th><th data-i18n="rankingPlayer">選手名</th><th data-i18n="rankingTeam">チーム</th><th data-i18n="rankingValue">記録</th><th data-i18n="actions">操作</th></tr></thead><tbody id="playerRankingRecordsBody"></tbody></table></div>
+          <form id="playerRankingRecordForm" class="admin-create-form league-form">
+            <h4 id="playerRankingRecordFormHeading" data-i18n="rankingRecordNew">選手記録を新規登録</h4>
+            <div class="league-ops-grid">
+              <div><label for="rankingPlayerName" data-i18n="rankingPlayer">選手名</label><input id="rankingPlayerName" maxlength="100" required></div>
+              <div><label for="rankingPlayerTeam" data-i18n="rankingTeam">チーム</label><select id="rankingPlayerTeam"></select></div>
+              <div><label for="rankingPlayerValue" data-i18n="rankingValue">記録</label><input id="rankingPlayerValue" type="number" step="any" required></div>
+              <div><label for="rankingPlayerOrder" data-i18n="rankingOrder">順位</label><input id="rankingPlayerOrder" type="number" min="1" max="9999" step="1" value="1" required></div>
+            </div>
+            <div class="league-panel-actions"><button type="submit" id="savePlayerRankingRecord" class="primary-button" data-i18n="rankingRecordSave">選手記録を保存</button><button type="button" id="cancelPlayerRankingEdit" class="outline-button" hidden data-i18n="cancel">キャンセル</button></div>
+          </form>
+        </section>
+      </section>
+
       <footer class="dashboard-footer">
         ASIA HCBB BASEBALL ALLIANCE
         <span>ADMINISTRATION PORTAL</span>
@@ -945,7 +990,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261204-2"></script>
+<script src="./admin.js?v=20261204-3"></script>
 
 </body>
 </html>
