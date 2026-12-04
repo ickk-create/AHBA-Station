@@ -474,6 +474,27 @@
       <tbody id="playerRankingsBody"></tbody>
     </table>
   </div>
+  <dialog id="playerProfileDialog" class="player-profile-dialog" aria-labelledby="playerProfileName">
+    <div class="player-profile-head">
+      <div>
+        <div class="eyebrow" data-i18n="standings.playerProfile">PLAYER DETAILS</div>
+        <h3 id="playerProfileName"></h3>
+        <p id="playerProfileMeta" class="muted"></p>
+      </div>
+      <button type="button" id="playerProfileClose" class="player-profile-close" data-i18n="standings.playerProfileClose">閉じる</button>
+    </div>
+    <p id="playerProfileStatus" class="muted" role="status" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table class="player-profile-table">
+        <thead><tr>
+          <th data-i18n="standings.playerProfileCategory">成績項目</th>
+          <th data-i18n="standings.playerProfileRank">順位</th>
+          <th data-i18n="standings.playerProfileValue">記録</th>
+        </tr></thead>
+        <tbody id="playerProfileBody"></tbody>
+      </table>
+    </div>
+  </dialog>
 </section>
 
 <!-- LEAGUES -->
