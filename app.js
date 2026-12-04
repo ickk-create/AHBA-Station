@@ -2281,6 +2281,7 @@ playerNoData: "目前沒有可顯示的個人成績",
       const leagueName = season.leagues?.name ? season.leagues.name + " · " : "";
       option.textContent = leagueName + season.name + status;
     });
+    if (playerRankingMessageKey) setPlayerRankingMessage(playerRankingMessageKey);
   }
 
   function renderPlayerRankings() {
