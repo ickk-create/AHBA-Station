@@ -126,6 +126,16 @@
         playerTeam: "チーム",
         playerValue: "記録",
 playerNoData: "表示できる個人成績がありません",
+playerProfile: "選手詳細",
+playerProfileSeason: "シーズン",
+playerProfileTeam: "所属チーム",
+playerProfileCategory: "成績項目",
+playerProfileRank: "順位",
+playerProfileValue: "記録",
+playerProfileLoading: "選手の成績を読み込んでいます…",
+playerProfileNoData: "この選手の登録成績はありません",
+playerProfileError: "選手の成績を読み込めませんでした",
+playerProfileClose: "閉じる",
         playerNoSeasons: "公開中のランキングシーズンはありません",
         playerNoCategories: "このシーズンには公開中の成績カテゴリがありません",
         playerLoading: "個人成績を読み込んでいます…",
@@ -273,6 +283,16 @@ playerNoData: "表示できる個人成績がありません",
         playerTeam: "팀",
         playerValue: "기록",
 playerNoData: "표시할 개인 기록이 없습니다",
+playerProfile: "선수 상세 정보",
+playerProfileSeason: "시즌",
+playerProfileTeam: "소속 팀",
+playerProfileCategory: "기록 항목",
+playerProfileRank: "순위",
+playerProfileValue: "기록",
+playerProfileLoading: "선수 기록을 불러오는 중…",
+playerProfileNoData: "등록된 선수 기록이 없습니다",
+playerProfileError: "선수 기록을 불러오지 못했습니다",
+playerProfileClose: "닫기",
         playerNoSeasons: "공개된 순위 시즌이 없습니다",
         playerNoCategories: "이 시즌에는 공개된 기록 항목이 없습니다",
         playerLoading: "개인 기록을 불러오는 중…",
@@ -420,6 +440,16 @@ playerNoData: "표시할 개인 기록이 없습니다",
         playerTeam: "Team",
         playerValue: "Value",
 playerNoData: "No player statistics to display.",
+playerProfile: "Player Details",
+playerProfileSeason: "Season",
+playerProfileTeam: "Team",
+playerProfileCategory: "Category",
+playerProfileRank: "Rank",
+playerProfileValue: "Value",
+playerProfileLoading: "Loading player statistics…",
+playerProfileNoData: "No statistics are registered for this player.",
+playerProfileError: "Could not load player statistics.",
+playerProfileClose: "Close",
         playerNoSeasons: "There are no published ranking seasons.",
         playerNoCategories: "There are no published categories for this season.",
         playerLoading: "Loading player rankings…",
@@ -567,6 +597,16 @@ playerNoData: "No player statistics to display.",
         playerTeam: "球隊",
         playerValue: "數值",
 playerNoData: "目前沒有可顯示的個人成績",
+playerProfile: "選手詳細資料",
+playerProfileSeason: "賽季",
+playerProfileTeam: "所屬球隊",
+playerProfileCategory: "成績項目",
+playerProfileRank: "排名",
+playerProfileValue: "數值",
+playerProfileLoading: "正在載入選手成績…",
+playerProfileNoData: "目前沒有此選手的登錄成績",
+playerProfileError: "無法載入此選手的成績",
+playerProfileClose: "關閉",
         playerNoSeasons: "目前沒有已公開的排名賽季",
         playerNoCategories: "此賽季沒有已公開的成績項目",
         playerLoading: "正在載入個人成績…",
@@ -2302,7 +2342,9 @@ playerNoData: "目前沒有可顯示的個人成績",
       const numericValue = Number(row.value);
       const value = Number.isFinite(numericValue) ? numericValue.toFixed(decimals) + suffix : "-";
       const teamName = row.teams?.name || "-";
-      return '<tr><td>' + escapeHTML(row.rank_order) + '</td><td>' + escapeHTML(row.player_name) + '</td><td>' + escapeHTML(teamName) + '</td><td>' + escapeHTML(value) + '</td></tr>';
+      const teamId = row.team_id || "";
+      const playerButton = '<button type="button" class="player-profile-trigger" data-player-profile="true" data-player-name="' + escapeHTML(row.player_name) + '" data-team-id="' + escapeHTML(teamId) + '">' + escapeHTML(row.player_name) + '</button>';
+      return '<tr><td>' + escapeHTML(row.rank_order) + '</td><td>' + playerButton + '</td><td>' + escapeHTML(teamName) + '</td><td>' + escapeHTML(value) + '</td></tr>';
     }).join("");
   }
 
@@ -2343,6 +2385,60 @@ playerNoData: "目前沒有可顯示的個人成績",
       setPlayerRankingMessage("standings.playerLoadError");
     }
     renderPlayerRankings();
+  }
+
+  async function openPlayerProfile(playerName, teamId) {
+    const dialog = $("#playerProfileDialog");
+    const body = $("#playerProfileBody");
+    const status = $("#playerProfileStatus");
+    const title = $("#playerProfileName");
+    const meta = $("#playerProfileMeta");
+    const seasonId = $("#playerRankingsSeason")?.value || "";
+    const season = playerRankingSeasons.find(item => item.id === seasonId);
+    const categories = playerRankingCategories.filter(item => item.season_id === seasonId);
+    if (!dialog || !body || !status || !title || !meta || !season || !categories.length) return;
+    title.textContent = playerName;
+    const currentRow = playerRankingRows.find(row => row.player_name === playerName && (row.team_id || "") === (teamId || ""));
+    meta.textContent = t("standings.playerProfileSeason") + ": " + season.name + " · " +
+      t("standings.playerProfileTeam") + ": " + (currentRow?.teams?.name || "-");
+    status.textContent = t("standings.playerProfileLoading");
+    body.innerHTML = "";
+    if (!dialog.open) dialog.showModal();
+    try {
+      const params = new URLSearchParams({
+        select: "category_id,value,rank_order",
+        category_id: "in.(" + categories.map(item => item.id).join(",") + ")",
+        player_name: "eq." + playerName,
+        order: "rank_order.asc"
+      });
+      params.set("team_id", teamId ? "eq." + teamId : "is.null");
+      const response = await fetch(SUPABASE_URL + "/rest/v1/player_rankings?" + params.toString(), {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const rows = await response.json();
+      if (!dialog.open || title.textContent !== playerName) return;
+      const categoryById = new Map(categories.map(item => [item.id, item]));
+      const ordered = (Array.isArray(rows) ? rows : []).sort((a, b) =>
+        Number(categoryById.get(a.category_id)?.sort_order || 0) - Number(categoryById.get(b.category_id)?.sort_order || 0)
+      );
+      if (!ordered.length) {
+        status.textContent = t("standings.playerProfileNoData");
+        return;
+      }
+      status.textContent = "";
+      body.innerHTML = ordered.map(row => {
+        const category = categoryById.get(row.category_id);
+        if (!category) return "";
+        const decimals = Math.max(0, Math.min(6, Number(category.decimal_places || 0)));
+        const numericValue = Number(row.value);
+        const value = Number.isFinite(numericValue) ? numericValue.toFixed(decimals) + (category.value_suffix || "") : "-";
+        return '<tr><td>' + escapeHTML(category.label) + '</td><td>' + escapeHTML(row.rank_order) + '</td><td>' + escapeHTML(value) + '</td></tr>';
+      }).join("");
+    } catch (error) {
+      console.warn("Could not load player profile.", error);
+      status.textContent = t("standings.playerProfileError");
+    }
   }
 
   function populatePlayerRankingCategories(preferredId = "") {
@@ -2411,6 +2507,19 @@ playerNoData: "目前沒有可顯示的個人成績",
       if (categorySelect.dataset.rankingBound !== "true") {
         categorySelect.dataset.rankingBound = "true";
         categorySelect.addEventListener("change", loadPlayerRankingRows);
+      }
+      const rankingBody = $("#playerRankingsBody");
+      if (rankingBody && rankingBody.dataset.profileBound !== "true") {
+        rankingBody.dataset.profileBound = "true";
+        rankingBody.addEventListener("click", event => {
+          const trigger = event.target.closest("[data-player-profile='true']");
+          if (trigger) openPlayerProfile(trigger.dataset.playerName || "", trigger.dataset.teamId || "");
+        });
+      }
+      const profileClose = $("#playerProfileClose");
+      if (profileClose && profileClose.dataset.bound !== "true") {
+        profileClose.dataset.bound = "true";
+        profileClose.addEventListener("click", () => $("#playerProfileDialog")?.close());
       }
       await loadPlayerRankingRows();
     } catch (error) {
