@@ -124,7 +124,11 @@
         playerName: "選手",
         playerTeam: "チーム",
         playerValue: "記録",
-        playerNoData: "表示できる個人成績がありません"
+playerNoData: "表示できる個人成績がありません",
+        playerNoSeasons: "公開中のランキングシーズンはありません",
+        playerNoCategories: "このシーズンには公開中の成績カテゴリがありません",
+        playerLoading: "個人成績を読み込んでいます…",
+        playerLoadError: "個人成績を読み込めませんでした。時間をおいて再度お試しください"
 　　　　},
 
       schedule: {
@@ -266,7 +270,11 @@
         playerName: "선수",
         playerTeam: "팀",
         playerValue: "기록",
-        playerNoData: "표시할 개인 기록이 없습니다"
+playerNoData: "표시할 개인 기록이 없습니다",
+        playerNoSeasons: "공개된 순위 시즌이 없습니다",
+        playerNoCategories: "이 시즌에는 공개된 기록 항목이 없습니다",
+        playerLoading: "개인 기록을 불러오는 중…",
+        playerLoadError: "개인 기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요"
 　　　　},
 
       schedule: {
@@ -408,7 +416,11 @@
         playerName: "Player",
         playerTeam: "Team",
         playerValue: "Value",
-        playerNoData: "No player statistics to display."
+playerNoData: "No player statistics to display.",
+        playerNoSeasons: "There are no published ranking seasons.",
+        playerNoCategories: "There are no published categories for this season.",
+        playerLoading: "Loading player rankings…",
+        playerLoadError: "Could not load player rankings. Please try again later."
 　　　　},
        
       schedule: {
@@ -550,7 +562,11 @@
         playerName: "選手",
         playerTeam: "球隊",
         playerValue: "數值",
-        playerNoData: "目前沒有可顯示的個人成績"
+playerNoData: "目前沒有可顯示的個人成績",
+        playerNoSeasons: "目前沒有已公開的排名賽季",
+        playerNoCategories: "此賽季沒有已公開的成績項目",
+        playerLoading: "正在載入個人成績…",
+        playerLoadError: "無法載入個人成績，請稍後再試"
       },
 
       schedule: {
@@ -2247,6 +2263,13 @@
   let playerRankingCategories = [];
   let playerRankingRows = [];
   let playerRankingRequest = 0;
+  let playerRankingMessageKey = "standings.playerNoData";
+
+  function setPlayerRankingMessage(key) {
+    playerRankingMessageKey = key || "";
+    const node = $("#playerRankingsMessage");
+    if (node) node.textContent = key ? t(key) : "";
+  }
 
   function refreshPlayerRankingSeasonLabels() {
     const select = $("#playerRankingsSeason");
@@ -2255,7 +2278,8 @@
       const option = Array.from(select.options).find(item => item.value === season.id);
       if (!option) return;
       const status = season.is_archived ? " · " + t("standings.archivedSeasonTag") : season.is_current ? " · " + t("standings.currentSeasonTag") : "";
-      option.textContent = season.name + status;
+      const leagueName = season.leagues?.name ? season.leagues.name + " · " : "";
+      option.textContent = leagueName + season.name + status;
     });
   }
 
@@ -2263,7 +2287,7 @@
     const body = $("#playerRankingsBody");
     if (!body) return;
     if (!playerRankingRows.length) {
-      body.innerHTML = '<tr><td colspan="4" class="empty-state">' + escapeHTML(t("standings.playerNoData")) + '</td></tr>';
+      body.innerHTML = '<tr><td colspan="4" class="empty-state">' + escapeHTML(t(playerRankingMessageKey || "standings.playerNoData")) + '</td></tr>';
       return;
     }
     const category = playerRankingCategories.find(item => item.id === $("#playerRankingsCategory")?.value);
@@ -2284,8 +2308,14 @@
     const category = playerRankingCategories.find(item => item.id === categorySelect.value);
     const requestId = ++playerRankingRequest;
     playerRankingRows = [];
+    if (!category) {
+      const seasonId = $("#playerRankingsSeason")?.value || "";
+      setPlayerRankingMessage(seasonId ? "standings.playerNoCategories" : "standings.playerNoSeasons");
+      renderPlayerRankings();
+      return;
+    }
+    setPlayerRankingMessage("standings.playerLoading");
     renderPlayerRankings();
-    if (!category) return;
     try {
       const params = new URLSearchParams({
         select: "player_name,team_id,value,rank_order,teams(name)",
@@ -2300,10 +2330,12 @@
       const rows = await response.json();
       if (requestId !== playerRankingRequest) return;
       playerRankingRows = Array.isArray(rows) ? rows : [];
+      setPlayerRankingMessage(playerRankingRows.length ? "" : "standings.playerNoData");
     } catch (error) {
       if (requestId !== playerRankingRequest) return;
       console.warn("Could not load player rankings.", error);
       playerRankingRows = [];
+      setPlayerRankingMessage("standings.playerLoadError");
     }
     renderPlayerRankings();
   }
@@ -2327,6 +2359,8 @@
     } else if (categories.length) {
       select.value = categories[0].id;
     }
+    select.disabled = categories.length === 0;
+    return categories.length;
   }
 
   async function setupPlayerRankings() {
@@ -2335,7 +2369,7 @@
     if (!seasonSelect || !categorySelect) return;
     try {
       const [seasonResponse, categoryResponse] = await Promise.all([
-        fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,name,is_current,is_archived,start_date&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
+        fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,name,is_current,is_archived,start_date,leagues(name)&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
         fetch(SUPABASE_URL + "/rest/v1/ranking_categories?select=id,season_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } })
       ]);
       if (!seasonResponse.ok) throw new Error("Season request failed: " + seasonResponse.status);
@@ -2355,8 +2389,6 @@
       playerRankingSeasons.forEach(season => {
         const option = document.createElement("option");
         option.value = season.id;
-        const status = season.is_archived ? " · " + t("standings.archivedSeasonTag") : season.is_current ? " · " + t("standings.currentSeasonTag") : "";
-        option.textContent = season.name + status;
         seasonSelect.appendChild(option);
       });
       if (playerRankingSeasons.some(season => season.id === previousSeason)) {
@@ -2364,6 +2396,8 @@
       } else if (playerRankingSeasons.length) {
         seasonSelect.value = playerRankingSeasons[0].id;
       }
+      seasonSelect.disabled = playerRankingSeasons.length === 0;
+      refreshPlayerRankingSeasonLabels();
       populatePlayerRankingCategories(categorySelect.value);
       if (seasonSelect.dataset.rankingBound !== "true") {
         seasonSelect.dataset.rankingBound = "true";
@@ -2381,6 +2415,9 @@
       playerRankingRows = [];
       seasonSelect.replaceChildren();
       categorySelect.replaceChildren();
+      seasonSelect.disabled = true;
+      categorySelect.disabled = true;
+      setPlayerRankingMessage("standings.playerLoadError");
       renderPlayerRankings();
     }
   }
