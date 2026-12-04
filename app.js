@@ -113,7 +113,9 @@
 　　　　  runsScored: "RS",
 　　　　  runsAllowed: "RA",
 　　　　  diff: "DIFF",
-　　　　  noData: "順位表のデータがありません"
+　　　　  noData: "順位表のデータがありません",
+        currentSeasonTag: "現行",
+        archivedSeasonTag: "アーカイブ"
 　　　　},
 
       schedule: {
@@ -244,7 +246,9 @@
 　　　　  runsScored: "득점",
 　　　　  runsAllowed: "실점",
 　　　　  diff: "득실차",
-　　　　  noData: "순위표 데이터가 없습니다"
+　　　　  noData: "순위표 데이터가 없습니다",
+        currentSeasonTag: "현재",
+        archivedSeasonTag: "보관됨"
 　　　　},
 
       schedule: {
@@ -375,7 +379,9 @@
 　　　　  runsScored: "RS",
 　　　　  runsAllowed: "RA",
 　　　　  diff: "DIFF",
-　　　　  noData: "No standings data available."
+　　　　  noData: "No standings data available.",
+        currentSeasonTag: "Current",
+        archivedSeasonTag: "Archived"
 　　　　},
        
       schedule: {
@@ -506,7 +512,9 @@
         runsScored: "得分",
         runsAllowed: "失分",
         diff: "淨勝分",
-        noData: "暫無積分榜資料"
+        noData: "暫無積分榜資料",
+        currentSeasonTag: "目前",
+        archivedSeasonTag: "已封存"
       },
 
       schedule: {
@@ -2093,6 +2101,25 @@
       if (!Array.isArray(rows)) throw new Error("Invalid standings response");
       databaseStandings = rows;
 
+      let seasonMetadata = [];
+      try {
+        const seasonResponse = await fetch(
+          SUPABASE_URL +
+            "/rest/v1/seasons?select=id,is_current,is_archived,start_date&is_published=eq.true&order=start_date.desc",
+          { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
+        );
+        if (seasonResponse.ok) {
+          const metadata = await seasonResponse.json();
+          if (Array.isArray(metadata)) seasonMetadata = metadata;
+        }
+      } catch (metadataError) {
+        console.warn("Could not load season labels.", metadataError);
+      }
+
+      const metadataById = new Map(
+        seasonMetadata.map(season => [season.id, season])
+      );
+
       const groups = Array.from(
         new Map(rows.map(row => [
           row.season_id,
@@ -2100,10 +2127,17 @@
             season_id: row.season_id,
             league_name: row.league_name,
             season_name: row.season_name,
-            ranking_method: row.ranking_method
+            ranking_method: row.ranking_method,
+            ...(metadataById.get(row.season_id) || {})
           }
         ])).values()
       );
+
+      groups.sort((a, b) => {
+        if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
+        if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1;
+        return String(b.start_date || "").localeCompare(String(a.start_date || ""));
+      });
 
       select.replaceChildren();
       if (!groups.length) {
@@ -2115,12 +2149,22 @@
         groups.forEach(group => {
           const option = document.createElement("option");
           option.value = group.season_id;
-          option.textContent = group.league_name + " · " + group.season_name + (group.ranking_method === "points" ? " · PTS" : " · PCT");
+          const statusLabel = group.is_archived
+            ? " · " + t("standings.archivedSeasonTag")
+            : group.is_current
+              ? " · " + t("standings.currentSeasonTag")
+              : "";
+          option.textContent =
+            group.league_name + " · " + group.season_name +
+            statusLabel +
+            (group.ranking_method === "points" ? " · PTS" : " · PCT");
           select.appendChild(option);
         });
+
+        const preferredGroup = groups.find(group => group.is_current) || groups[0];
         select.value = groups.some(group => group.season_id === previous)
           ? previous
-          : groups[0].season_id;
+          : preferredGroup.season_id;
       }
 
       if (select.dataset.standingsBound !== "true") {
