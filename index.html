@@ -439,7 +439,38 @@
 
 </section>
 
-  
+<!-- PLAYER RANKINGS -->
+
+<section id="player-rankings" class="section">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow" data-i18n="standings.playerEyebrow">PLAYER RANKINGS</div>
+      <h2 data-i18n="standings.playerTitle">個人成績ランキング</h2>
+    </div>
+    <div class="ranking-filters">
+      <label class="ranking-filter">
+        <span data-i18n="standings.playerSeason">シーズン</span>
+        <select id="playerRankingsSeason"></select>
+      </label>
+      <label class="ranking-filter">
+        <span data-i18n="standings.playerCategory">成績カテゴリ</span>
+        <select id="playerRankingsCategory"></select>
+      </label>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="player-rankings-table">
+      <thead><tr>
+        <th data-i18n="standings.playerRank">順位</th>
+        <th data-i18n="standings.playerName">選手</th>
+        <th data-i18n="standings.playerTeam">チーム</th>
+        <th data-i18n="standings.playerValue">記録</th>
+      </tr></thead>
+      <tbody id="playerRankingsBody"></tbody>
+    </table>
+  </div>
+</section>
+
 <!-- LEAGUES -->
 
 <section id="leagues" class="section">
@@ -529,7 +560,7 @@
 
 
 <script src="./data.js"></script>
-<script src="./app.js?v=20261204-1"></script>
+<script src="./app.js?v=20261204-2"></script>
   
 </body>
 </html>
