@@ -115,7 +115,16 @@
 　　　　  diff: "DIFF",
 　　　　  noData: "順位表のデータがありません",
         currentSeasonTag: "現行",
-        archivedSeasonTag: "アーカイブ"
+        archivedSeasonTag: "アーカイブ",
+        playerTitle: "個人成績ランキング",
+        playerEyebrow: "PLAYER RANKINGS",
+        playerSeason: "シーズン",
+        playerCategory: "成績カテゴリ",
+        playerRank: "順位",
+        playerName: "選手",
+        playerTeam: "チーム",
+        playerValue: "記録",
+        playerNoData: "表示できる個人成績がありません"
 　　　　},
 
       schedule: {
@@ -248,7 +257,16 @@
 　　　　  diff: "득실차",
 　　　　  noData: "순위표 데이터가 없습니다",
         currentSeasonTag: "현재",
-        archivedSeasonTag: "보관됨"
+        archivedSeasonTag: "보관됨",
+        playerTitle: "개인 기록 순위",
+        playerEyebrow: "PLAYER RANKINGS",
+        playerSeason: "시즌",
+        playerCategory: "기록 항목",
+        playerRank: "순위",
+        playerName: "선수",
+        playerTeam: "팀",
+        playerValue: "기록",
+        playerNoData: "표시할 개인 기록이 없습니다"
 　　　　},
 
       schedule: {
@@ -381,7 +399,16 @@
 　　　　  diff: "DIFF",
 　　　　  noData: "No standings data available.",
         currentSeasonTag: "Current",
-        archivedSeasonTag: "Archived"
+        archivedSeasonTag: "Archived",
+        playerTitle: "Player Rankings",
+        playerEyebrow: "PLAYER RANKINGS",
+        playerSeason: "Season",
+        playerCategory: "Category",
+        playerRank: "Rank",
+        playerName: "Player",
+        playerTeam: "Team",
+        playerValue: "Value",
+        playerNoData: "No player statistics to display."
 　　　　},
        
       schedule: {
@@ -514,7 +541,16 @@
         diff: "淨勝分",
         noData: "暫無積分榜資料",
         currentSeasonTag: "目前",
-        archivedSeasonTag: "已封存"
+        archivedSeasonTag: "已封存",
+        playerTitle: "個人成績排行榜",
+        playerEyebrow: "PLAYER RANKINGS",
+        playerSeason: "賽季",
+        playerCategory: "成績項目",
+        playerRank: "排名",
+        playerName: "選手",
+        playerTeam: "球隊",
+        playerValue: "數值",
+        playerNoData: "目前沒有可顯示的個人成績"
       },
 
       schedule: {
@@ -1153,6 +1189,8 @@
       });
 
      
+    renderPlayerRankings();
+
     updateClock();
   }
 
@@ -2201,6 +2239,141 @@
   }
 
   /* ---------------------------------------------------------
+     PLAYER RANKINGS
+     --------------------------------------------------------- */
+
+  let playerRankingSeasons = [];
+  let playerRankingCategories = [];
+  let playerRankingRows = [];
+  let playerRankingRequest = 0;
+
+  function renderPlayerRankings() {
+    const body = $("#playerRankingsBody");
+    if (!body) return;
+    if (!playerRankingRows.length) {
+      body.innerHTML = '<tr><td colspan="4" class="empty-state">' + escapeHTML(t("standings.playerNoData")) + '</td></tr>';
+      return;
+    }
+    const category = playerRankingCategories.find(item => item.id === $("#playerRankingsCategory")?.value);
+    const decimals = Math.max(0, Math.min(6, Number(category?.decimal_places || 0)));
+    const suffix = category?.value_suffix || "";
+    body.innerHTML = playerRankingRows.map(row => {
+      const numericValue = Number(row.value);
+      const value = Number.isFinite(numericValue) ? numericValue.toFixed(decimals) + suffix : "-";
+      const teamName = row.teams?.name || "-";
+      return '<tr><td>' + escapeHTML(row.rank_order) + '</td><td>' + escapeHTML(row.player_name) + '</td><td>' + escapeHTML(teamName) + '</td><td>' + escapeHTML(value) + '</td></tr>';
+    }).join("");
+  }
+
+  async function loadPlayerRankingRows() {
+    const body = $("#playerRankingsBody");
+    const categorySelect = $("#playerRankingsCategory");
+    if (!body || !categorySelect) return;
+    const category = playerRankingCategories.find(item => item.id === categorySelect.value);
+    const requestId = ++playerRankingRequest;
+    playerRankingRows = [];
+    renderPlayerRankings();
+    if (!category) return;
+    try {
+      const params = new URLSearchParams({
+        select: "player_name,team_id,value,rank_order,teams(name)",
+        category_id: "eq." + category.id,
+        order: "rank_order.asc,value.desc",
+        limit: String(Math.max(1, Math.min(100, Number(category.display_limit || 10))))
+      });
+      const response = await fetch(SUPABASE_URL + "/rest/v1/player_rankings?" + params.toString(), {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const rows = await response.json();
+      if (requestId !== playerRankingRequest) return;
+      playerRankingRows = Array.isArray(rows) ? rows : [];
+    } catch (error) {
+      if (requestId !== playerRankingRequest) return;
+      console.warn("Could not load player rankings.", error);
+      playerRankingRows = [];
+    }
+    renderPlayerRankings();
+  }
+
+  function populatePlayerRankingCategories(preferredId = "") {
+    const select = $("#playerRankingsCategory");
+    if (!select) return;
+    const seasonId = $("#playerRankingsSeason")?.value || "";
+    const categories = playerRankingCategories
+      .filter(category => category.season_id === seasonId)
+      .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
+    select.replaceChildren();
+    categories.forEach(category => {
+      const option = document.createElement("option");
+      option.value = category.id;
+      option.textContent = category.label;
+      select.appendChild(option);
+    });
+    if (categories.some(category => category.id === preferredId)) {
+      select.value = preferredId;
+    } else if (categories.length) {
+      select.value = categories[0].id;
+    }
+  }
+
+  async function setupPlayerRankings() {
+    const seasonSelect = $("#playerRankingsSeason");
+    const categorySelect = $("#playerRankingsCategory");
+    if (!seasonSelect || !categorySelect) return;
+    try {
+      const [seasonResponse, categoryResponse] = await Promise.all([
+        fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,name,is_current,is_archived,start_date&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
+        fetch(SUPABASE_URL + "/rest/v1/ranking_categories?select=id,season_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } })
+      ]);
+      if (!seasonResponse.ok) throw new Error("Season request failed: " + seasonResponse.status);
+      if (!categoryResponse.ok) throw new Error("Category request failed: " + categoryResponse.status);
+      const [seasons, categories] = await Promise.all([seasonResponse.json(), categoryResponse.json()]);
+      const allowedSeasonIds = new Set((Array.isArray(categories) ? categories : []).map(item => item.season_id));
+      playerRankingCategories = Array.isArray(categories) ? categories : [];
+      playerRankingSeasons = (Array.isArray(seasons) ? seasons : [])
+        .filter(season => allowedSeasonIds.has(season.id))
+        .sort((a, b) => {
+          if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
+          if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1;
+          return String(b.start_date || "").localeCompare(String(a.start_date || ""));
+        });
+      const previousSeason = seasonSelect.value;
+      seasonSelect.replaceChildren();
+      playerRankingSeasons.forEach(season => {
+        const option = document.createElement("option");
+        option.value = season.id;
+        const status = season.is_archived ? " · " + t("standings.archivedSeasonTag") : season.is_current ? " · " + t("standings.currentSeasonTag") : "";
+        option.textContent = season.name + status;
+        seasonSelect.appendChild(option);
+      });
+      if (playerRankingSeasons.some(season => season.id === previousSeason)) {
+        seasonSelect.value = previousSeason;
+      } else if (playerRankingSeasons.length) {
+        seasonSelect.value = playerRankingSeasons[0].id;
+      }
+      populatePlayerRankingCategories(categorySelect.value);
+      if (seasonSelect.dataset.rankingBound !== "true") {
+        seasonSelect.dataset.rankingBound = "true";
+        seasonSelect.addEventListener("change", () => { populatePlayerRankingCategories(); loadPlayerRankingRows(); });
+      }
+      if (categorySelect.dataset.rankingBound !== "true") {
+        categorySelect.dataset.rankingBound = "true";
+        categorySelect.addEventListener("change", loadPlayerRankingRows);
+      }
+      await loadPlayerRankingRows();
+    } catch (error) {
+      console.warn("Could not initialize player rankings.", error);
+      playerRankingSeasons = [];
+      playerRankingCategories = [];
+      playerRankingRows = [];
+      seasonSelect.replaceChildren();
+      categorySelect.replaceChildren();
+      renderPlayerRankings();
+    }
+  }
+
+  /* ---------------------------------------------------------
      SCHEDULE
      --------------------------------------------------------- */
 
@@ -2970,6 +3143,7 @@ function createNoticeCard(notice) {
     setupFilters();
 
     setupStandingsFilter();
+    setupPlayerRankings();
 
 
     /*
