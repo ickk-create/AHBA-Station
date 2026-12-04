@@ -2308,6 +2308,7 @@ playerProfileClose: "關閉",
   let playerRankingRows = [];
   let playerRankingRequest = 0;
   let playerRankingMessageKey = "standings.playerNoData";
+  let playerProfileRequest = 0;
 
   function setPlayerRankingMessage(key) {
     playerRankingMessageKey = key || "";
@@ -2393,6 +2394,7 @@ playerProfileClose: "關閉",
     const status = $("#playerProfileStatus");
     const title = $("#playerProfileName");
     const meta = $("#playerProfileMeta");
+    const requestId = ++playerProfileRequest;
     const seasonId = $("#playerRankingsSeason")?.value || "";
     const season = playerRankingSeasons.find(item => item.id === seasonId);
     const categories = playerRankingCategories.filter(item => item.season_id === seasonId);
@@ -2417,7 +2419,7 @@ playerProfileClose: "關閉",
       });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const rows = await response.json();
-      if (!dialog.open || title.textContent !== playerName) return;
+      if (!dialog.open || requestId !== playerProfileRequest) return;
       const categoryById = new Map(categories.map(item => [item.id, item]));
       const ordered = (Array.isArray(rows) ? rows : []).sort((a, b) =>
         Number(categoryById.get(a.category_id)?.sort_order || 0) - Number(categoryById.get(b.category_id)?.sort_order || 0)
@@ -2516,10 +2518,15 @@ playerProfileClose: "關閉",
           if (trigger) openPlayerProfile(trigger.dataset.playerName || "", trigger.dataset.teamId || "");
         });
       }
+      const profileDialog = $("#playerProfileDialog");
+      if (profileDialog && profileDialog.dataset.bound !== "true") {
+        profileDialog.dataset.bound = "true";
+        profileDialog.addEventListener("close", () => { playerProfileRequest++; });
+      }
       const profileClose = $("#playerProfileClose");
       if (profileClose && profileClose.dataset.bound !== "true") {
         profileClose.dataset.bound = "true";
-        profileClose.addEventListener("click", () => $("#playerProfileDialog")?.close());
+        profileClose.addEventListener("click", () => { playerProfileRequest++; $("#playerProfileDialog")?.close(); });
       }
       await loadPlayerRankingRows();
     } catch (error) {
