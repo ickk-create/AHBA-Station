@@ -221,6 +221,7 @@
           <span class="module-arrow">↗</span>
         </a>
 
+        <a class="module-card" href="#" data-module="globalPlayers" id="globalPlayersCard"><span class="module-icon">♟</span><span class="module-text"><strong data-i18n="globalPlayers">選手マスター</strong><small data-i18n="globalPlayersDesc">AHBA共通の選手情報・選手ID管理</small></span><span class="module-arrow">↗</span></a>
         <a class="module-card" href="#" data-module="news">
           <span class="module-icon">▧</span>
           <span class="module-text">
@@ -453,6 +454,7 @@
               <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
               <form id="playerForm" class="admin-create-form league-form">
                 <h4 id="playerFormHeading">選手を追加</h4>
+                <label for="playerGlobalSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="playerGlobalSelect"></select>
                 <label id="playerNameLabel" for="playerName">選手名</label><input id="playerName" maxlength="100" required>
                 <label id="playerNumberLabel" for="playerNumber">背番号</label><input id="playerNumber" maxlength="10">
                 <label id="playerPositionLabel" for="playerPosition">ポジション</label><input id="playerPosition" maxlength="50" placeholder="例：投手、捕手、内野手">
@@ -936,6 +938,11 @@
       </section>
 
 
+      <section id="globalPlayersPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading"><div><p class="eyebrow">AHBA GLOBAL PLAYER DATABASE</p><h2 data-i18n="globalPlayersTitle">選手マスター管理</h2><p class="muted" data-i18n="globalPlayersHelp">選手IDを全リーグ・全チーム・全シーズンで共通利用します。削除せず、引退・登録解除は無効化してください。</p></div><div class="league-panel-actions"><button type="button" id="refreshGlobalPlayers" class="outline-button" data-i18n="reload">再読み込み</button><button type="button" id="closeGlobalPlayers" class="outline-button" data-i18n="close">閉じる</button></div></div>
+        <p id="globalPlayersMessage" class="muted" role="status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th data-i18n="globalPlayerName">選手名</th><th data-i18n="globalPlayerId">選手ID</th><th data-i18n="globalPlayerNationality">国籍</th><th data-i18n="globalPlayerStatus">状態</th><th data-i18n="actions">操作</th></tr></thead><tbody id="globalPlayersBody"></tbody></table></div>
+        <form id="globalPlayerForm" class="admin-create-form league-form"><h3 id="globalPlayerFormHeading" data-i18n="globalPlayerNew">選手を新規登録</h3><label for="globalPlayerName" data-i18n="globalPlayerName">選手名</label><input id="globalPlayerName" maxlength="100" required><label for="globalPlayerFormerNames" data-i18n="globalPlayerFormerNames">旧姓・別名（カンマまたは改行区切り）</label><textarea id="globalPlayerFormerNames" rows="2" maxlength="1000"></textarea><label for="globalPlayerNationality" data-i18n="globalPlayerNationality">国籍</label><input id="globalPlayerNationality" maxlength="80"><label for="globalPlayerProfile" data-i18n="globalPlayerProfile">プロフィール</label><textarea id="globalPlayerProfile" rows="3" maxlength="1000"></textarea><label class="league-publish-toggle"><input id="globalPlayerActive" type="checkbox" checked> <span data-i18n="globalPlayerActive">有効な選手</span></label><div class="league-panel-actions"><button type="submit" id="saveGlobalPlayer" class="primary-button" data-i18n="globalPlayerSave">選手を保存</button><button type="button" id="cancelGlobalPlayerEdit" class="outline-button" hidden data-i18n="cancel">キャンセル</button></div></form>
+      </section>
       <section id="rankingsManagementPanel" class="admin-create-panel league-management-panel" hidden>
         <div class="panel-heading">
           <div><p class="eyebrow">PLAYER STATISTICS</p><h2 data-i18n="rankingsPanelTitle">個人成績ランキング管理</h2><p class="muted" data-i18n="rankingsPanelDesc">シーズンごとの成績カテゴリと選手記録を登録・編集します。</p></div>
@@ -970,6 +977,7 @@
           <form id="playerRankingRecordForm" class="admin-create-form league-form">
             <h4 id="playerRankingRecordFormHeading" data-i18n="rankingRecordNew">選手記録を新規登録</h4>
             <div class="league-ops-grid">
+              <div><label for="rankingGlobalPlayerSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="rankingGlobalPlayerSelect"></select></div>
               <div><label for="rankingPlayerName" data-i18n="rankingPlayer">選手名</label><input id="rankingPlayerName" maxlength="100" required></div>
               <div><label for="rankingPlayerTeam" data-i18n="rankingTeam">チーム</label><select id="rankingPlayerTeam"></select></div>
               <div><label for="rankingPlayerValue" data-i18n="rankingValue">記録</label><input id="rankingPlayerValue" type="number" step="any" required></div>
@@ -990,7 +998,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261204-3"></script>
+<script src="./admin.js?v=20261204-4"></script>
 
 </body>
 </html>
