@@ -1898,19 +1898,45 @@ async function openCommunication() {
     } catch(error){operationMessage(t("saveTeamError")+error.message,true);} finally{button.disabled=false;}
   }
   async function saveSeasonRecord(event) {
-    event.preventDefault();const leagueId=$("operationLeagueSelect").value;
-    if(!leagueId||!canManageLeagueOperations())return;
-    const start=$("seasonStartDate").value||null,end=$("seasonEndDate").value||null;
-    if(start&&end&&start>end){operationMessage(t("dateOrderError"),true);return;}
-    const payload={league_id:leagueId,name:$("seasonName").value.trim(),start_date:start,end_date:end,is_current:$("seasonCurrent").checked,is_published:$("seasonPublished").checked};
-    if(!payload.name)return;const button=$("saveSeasonButton");button.disabled=true;
-    try{
-      if(payload.is_current){const clear=await client.from("seasons").update({is_current:false}).eq("league_id",leagueId);if(clear.error)throw clear.error;}
-      const result=editingSeasonId
-        ? await client.from("seasons").update({name:payload.name,start_date:start,end_date:end,is_current:payload.is_current,is_published:payload.is_published}).eq("id",editingSeasonId).eq("league_id",leagueId)
-        : await client.from("seasons").insert(payload);
-      if(result.error)throw result.error;resetSeasonForm();await loadLeagueOperationRecords();
-    }catch(error){operationMessage(t("saveSeasonError")+error.message,true);}finally{button.disabled=false;}
+    event.preventDefault();
+    const leagueId = $("operationLeagueSelect").value;
+    if (!leagueId || !canManageLeagueOperations()) return;
+
+    const name = $("seasonName").value.trim();
+    const start = $("seasonStartDate").value || null;
+    const end = $("seasonEndDate").value || null;
+    if (!name) {
+      operationMessage("シーズン名を入力してください。", true);
+      return;
+    }
+    if (start && end && start > end) {
+      operationMessage(t("dateOrderError"), true);
+      return;
+    }
+
+    const button = $("saveSeasonButton");
+    button.disabled = true;
+    try {
+      const { data, error } = await client.rpc("save_league_season", {
+        target_season_id: editingSeasonId,
+        target_league_id: leagueId,
+        target_name: name,
+        target_start_date: start,
+        target_end_date: end,
+        target_is_current: $("seasonCurrent").checked,
+        target_is_published: $("seasonPublished").checked
+      });
+      if (error) throw error;
+      if (!data) throw new Error("保存結果を確認できませんでした。");
+      resetSeasonForm();
+      await loadLeagueOperationRecords();
+      operationMessage("シーズン情報を保存しました。");
+    } catch (error) {
+      console.error("Season save error:", error);
+      operationMessage(t("saveSeasonError") + (error.message || t("unknownError")), true);
+    } finally {
+      button.disabled = false;
+    }
   }
 
   let editingPlayerId = null;
