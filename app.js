@@ -136,6 +136,15 @@ playerProfileLoading: "選手の成績を読み込んでいます…",
 playerProfileNoData: "この選手の登録成績はありません",
 playerProfileError: "選手の成績を読み込めませんでした",
 playerProfileClose: "閉じる",
+        playerProfileCompare: "過去シーズンと比較",
+        playerProfileCompareHint: "選手IDがないため、選手名が一致する記録を参考比較します。同姓同名の別選手が含まれる可能性があります。",
+        playerProfileCompareSeason: "比較するシーズン",
+        playerProfileCompareNoSeason: "比較できる過去シーズンはありません",
+        playerProfileCompareLoading: "過去シーズンの成績を読み込んでいます…",
+        playerProfileCompareNoData: "このシーズンに比較できる成績はありません",
+        playerProfilePrevious: "前シーズン",
+        playerProfileCurrent: "選択中",
+        playerProfileMovement: "順位変動",
         playerNoSeasons: "公開中のランキングシーズンはありません",
         playerNoCategories: "このシーズンには公開中の成績カテゴリがありません",
         playerLoading: "個人成績を読み込んでいます…",
@@ -293,6 +302,15 @@ playerProfileLoading: "선수 기록을 불러오는 중…",
 playerProfileNoData: "등록된 선수 기록이 없습니다",
 playerProfileError: "선수 기록을 불러오지 못했습니다",
 playerProfileClose: "닫기",
+        playerProfileCompare: "과거 시즌 비교",
+        playerProfileCompareHint: "선수 ID가 없어 선수 이름이 일치하는 기록을 참고용으로 비교합니다. 동명이인이 포함될 수 있습니다.",
+        playerProfileCompareSeason: "비교할 시즌",
+        playerProfileCompareNoSeason: "비교할 과거 시즌이 없습니다",
+        playerProfileCompareLoading: "과거 시즌 기록을 불러오는 중…",
+        playerProfileCompareNoData: "이 시즌에는 비교할 기록이 없습니다",
+        playerProfilePrevious: "이전 시즌",
+        playerProfileCurrent: "선택 시즌",
+        playerProfileMovement: "순위 변동",
         playerNoSeasons: "공개된 순위 시즌이 없습니다",
         playerNoCategories: "이 시즌에는 공개된 기록 항목이 없습니다",
         playerLoading: "개인 기록을 불러오는 중…",
@@ -450,6 +468,15 @@ playerProfileLoading: "Loading player statistics…",
 playerProfileNoData: "No statistics are registered for this player.",
 playerProfileError: "Could not load player statistics.",
 playerProfileClose: "Close",
+        playerProfileCompare: "Compare past seasons",
+        playerProfileCompareHint: "No player ID is available, so records are matched by player name for reference. Players with the same name may be mixed up.",
+        playerProfileCompareSeason: "Season to compare",
+        playerProfileCompareNoSeason: "No previous season is available for comparison.",
+        playerProfileCompareLoading: "Loading past-season statistics…",
+        playerProfileCompareNoData: "There are no comparable statistics for this season.",
+        playerProfilePrevious: "Previous",
+        playerProfileCurrent: "Selected",
+        playerProfileMovement: "Rank change",
         playerNoSeasons: "There are no published ranking seasons.",
         playerNoCategories: "There are no published categories for this season.",
         playerLoading: "Loading player rankings…",
@@ -607,6 +634,15 @@ playerProfileLoading: "正在載入選手成績…",
 playerProfileNoData: "目前沒有此選手的登錄成績",
 playerProfileError: "無法載入此選手的成績",
 playerProfileClose: "關閉",
+        playerProfileCompare: "比較過往賽季",
+        playerProfileCompareHint: "目前沒有選手 ID，因此僅依選手姓名比對作為參考；可能混入同名的不同選手。",
+        playerProfileCompareSeason: "比較賽季",
+        playerProfileCompareNoSeason: "沒有可供比較的過往賽季",
+        playerProfileCompareLoading: "正在載入過往賽季成績…",
+        playerProfileCompareNoData: "此賽季沒有可比較的成績",
+        playerProfilePrevious: "前一賽季",
+        playerProfileCurrent: "目前選擇",
+        playerProfileMovement: "排名變化",
         playerNoSeasons: "目前沒有已公開的排名賽季",
         playerNoCategories: "此賽季沒有已公開的成績項目",
         playerLoading: "正在載入個人成績…",
@@ -2309,6 +2345,8 @@ playerProfileClose: "關閉",
   let playerRankingRequest = 0;
   let playerRankingMessageKey = "standings.playerNoData";
   let playerProfileRequest = 0;
+  let playerProfileCompareRequest = 0;
+  let playerProfileContext = null;
 
   function setPlayerRankingMessage(key) {
     playerRankingMessageKey = key || "";
@@ -2424,11 +2462,24 @@ playerProfileClose: "關閉",
       const ordered = (Array.isArray(rows) ? rows : []).sort((a, b) =>
         Number(categoryById.get(a.category_id)?.sort_order || 0) - Number(categoryById.get(b.category_id)?.sort_order || 0)
       );
-      if (!ordered.length) {
-        status.textContent = t("standings.playerProfileNoData");
-        return;
+      playerProfileContext = { playerName, teamId, season, categories, currentRows: ordered };
+      const compareSelect = $("#playerProfileCompareSeason");
+      if (compareSelect) {
+        const previousSeasons = playerRankingSeasons.filter(item =>
+          item.id !== seasonId && item.league_id === season.league_id
+        );
+        compareSelect.replaceChildren();
+        previousSeasons.forEach(item => {
+          const option = document.createElement("option");
+          option.value = item.id;
+          option.textContent = item.name;
+          compareSelect.appendChild(option);
+        });
+        compareSelect.disabled = previousSeasons.length === 0;
+        if (previousSeasons.length) compareSelect.value = previousSeasons[0].id;
       }
-      status.textContent = "";
+      if (!ordered.length) status.textContent = t("standings.playerProfileNoData");
+      else status.textContent = "";
       body.innerHTML = ordered.map(row => {
         const category = categoryById.get(row.category_id);
         if (!category) return "";
@@ -2437,8 +2488,88 @@ playerProfileClose: "關閉",
         const value = Number.isFinite(numericValue) ? numericValue.toFixed(decimals) + (category.value_suffix || "") : "-";
         return '<tr><td>' + escapeHTML(category.label) + '</td><td>' + escapeHTML(row.rank_order) + '</td><td>' + escapeHTML(value) + '</td></tr>';
       }).join("");
+      await loadPlayerProfileComparison();
     } catch (error) {
       console.warn("Could not load player profile.", error);
+      status.textContent = t("standings.playerProfileError");
+    }
+  }
+
+  async function loadPlayerProfileComparison() {
+    const select = $("#playerProfileCompareSeason");
+    const status = $("#playerProfileCompareStatus");
+    const body = $("#playerProfileCompareBody");
+    if (!select || !status || !body || !playerProfileContext) return;
+    const context = playerProfileContext;
+    const requestId = ++playerProfileCompareRequest;
+    const compareSeasonId = select.value;
+    const previousCategories = playerRankingCategories.filter(item => item.season_id === compareSeasonId);
+    body.innerHTML = "";
+    if (!compareSeasonId || !previousCategories.length) {
+      status.textContent = t("standings.playerProfileCompareNoSeason");
+      return;
+    }
+    status.textContent = t("standings.playerProfileCompareLoading");
+    try {
+      const params = new URLSearchParams({
+        select: "category_id,value,rank_order",
+        category_id: "in.(" + previousCategories.map(item => item.id).join(",") + ")",
+        player_name: "eq." + context.playerName,
+        order: "rank_order.asc"
+      });
+      const response = await fetch(SUPABASE_URL + "/rest/v1/player_rankings?" + params.toString(), {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY }
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const rows = await response.json();
+      if (requestId !== playerProfileCompareRequest || !$("#playerProfileDialog")?.open) return;
+      const oldCategories = new Map(previousCategories.map(item => [item.category_key, item]));
+      const newCategories = new Map(context.categories.map(item => [item.category_key, item]));
+      const oldRows = new Map();
+      (Array.isArray(rows) ? rows : []).forEach(row => {
+        const category = previousCategories.find(item => item.id === row.category_id);
+        if (category) oldRows.set(category.category_key, row);
+      });
+      const newRows = new Map();
+      context.currentRows.forEach(row => {
+        const category = context.categories.find(item => item.id === row.category_id);
+        if (category) newRows.set(category.category_key, row);
+      });
+      const keys = [...new Set([...oldCategories.keys(), ...newCategories.keys()])];
+      const comparable = keys.filter(key => oldRows.has(key) || newRows.has(key));
+      if (!comparable.length) {
+        status.textContent = t("standings.playerProfileCompareNoData");
+        return;
+      }
+      const valueText = (row, category) => {
+        if (!row || !category) return "-";
+        const n = Number(row.value);
+        const decimals = Math.max(0, Math.min(6, Number(category.decimal_places || 0)));
+        return Number.isFinite(n) ? n.toFixed(decimals) + (category.value_suffix || "") : "-";
+      };
+      const rankText = row => row ? String(row.rank_order) : "-";
+      const movementText = (oldRow, newRow) => {
+        if (!oldRow || !newRow) return "-";
+        const delta = Number(oldRow.rank_order) - Number(newRow.rank_order);
+        if (!Number.isFinite(delta) || delta === 0) return "—";
+        return (delta > 0 ? "▲ " : "▼ ") + Math.abs(delta);
+      };
+      body.innerHTML = comparable.map(key => {
+        const oldCategory = oldCategories.get(key);
+        const newCategory = newCategories.get(key);
+        const oldRow = oldRows.get(key);
+        const newRow = newRows.get(key);
+        return "<tr><td>" + escapeHTML(newCategory?.label || oldCategory?.label || key) +
+          "</td><td>" + escapeHTML(rankText(oldRow)) +
+          "</td><td>" + escapeHTML(valueText(oldRow, oldCategory)) +
+          "</td><td>" + escapeHTML(rankText(newRow)) +
+          "</td><td>" + escapeHTML(valueText(newRow, newCategory)) +
+          "</td><td>" + escapeHTML(movementText(oldRow, newRow)) + "</td></tr>";
+      }).join("");
+      status.textContent = "";
+    } catch (error) {
+      if (requestId !== playerProfileCompareRequest) return;
+      console.warn("Could not load past-season player comparison.", error);
       status.textContent = t("standings.playerProfileError");
     }
   }
@@ -2472,7 +2603,7 @@ playerProfileClose: "關閉",
     if (!seasonSelect || !categorySelect) return;
     try {
       const [seasonResponse, categoryResponse] = await Promise.all([
-        fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,name,is_current,is_archived,start_date,leagues(name)&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
+        fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,name,league_id,is_current,is_archived,start_date,leagues(name)&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
         fetch(SUPABASE_URL + "/rest/v1/ranking_categories?select=id,season_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } })
       ]);
       if (!seasonResponse.ok) throw new Error("Season request failed: " + seasonResponse.status);
@@ -2521,7 +2652,12 @@ playerProfileClose: "關閉",
       const profileDialog = $("#playerProfileDialog");
       if (profileDialog && profileDialog.dataset.bound !== "true") {
         profileDialog.dataset.bound = "true";
-        profileDialog.addEventListener("close", () => { playerProfileRequest++; });
+        profileDialog.addEventListener("close", () => { playerProfileRequest++; playerProfileCompareRequest++; playerProfileContext = null; });
+      }
+      const compareSeasonSelect = $("#playerProfileCompareSeason");
+      if (compareSeasonSelect && compareSeasonSelect.dataset.bound !== "true") {
+        compareSeasonSelect.dataset.bound = "true";
+        compareSeasonSelect.addEventListener("change", loadPlayerProfileComparison);
       }
       const profileClose = $("#playerProfileClose");
       if (profileClose && profileClose.dataset.bound !== "true") {
