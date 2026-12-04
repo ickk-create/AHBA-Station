@@ -484,6 +484,28 @@
       <button type="button" id="playerProfileClose" class="player-profile-close" data-i18n="standings.playerProfileClose">閉じる</button>
     </div>
     <p id="playerProfileStatus" class="muted" role="status" aria-live="polite"></p>
+    <section class="player-profile-comparison" aria-labelledby="playerProfileCompareHeading">
+      <h4 id="playerProfileCompareHeading" data-i18n="standings.playerProfileCompare">過去シーズンと比較</h4>
+      <p class="muted player-profile-compare-hint" data-i18n="standings.playerProfileCompareHint"></p>
+      <label class="ranking-filter">
+        <span data-i18n="standings.playerProfileCompareSeason">比較するシーズン</span>
+        <select id="playerProfileCompareSeason"></select>
+      </label>
+      <p id="playerProfileCompareStatus" class="muted" role="status" aria-live="polite"></p>
+      <div class="table-wrap">
+        <table class="player-profile-table">
+          <thead><tr>
+            <th data-i18n="standings.playerProfileCategory">成績項目</th>
+            <th data-i18n="standings.playerProfilePrevious">前シーズン順位</th>
+            <th data-i18n="standings.playerProfilePrevious">前シーズン記録</th>
+            <th data-i18n="standings.playerProfileCurrent">選択中順位</th>
+            <th data-i18n="standings.playerProfileCurrent">選択中記録</th>
+            <th data-i18n="standings.playerProfileMovement">順位変動</th>
+          </tr></thead>
+          <tbody id="playerProfileCompareBody"></tbody>
+        </table>
+      </div>
+    </section>
     <div class="table-wrap">
       <table class="player-profile-table">
         <thead><tr>
@@ -586,7 +608,7 @@
 
 
 <script src="./data.js"></script>
-<script src="./app.js?v=20261204-3"></script>
+<script src="./app.js?v=20261204-4"></script>
   
 </body>
 </html>
