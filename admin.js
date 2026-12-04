@@ -2966,7 +2966,11 @@ $("messageForm").addEventListener(
 
     $("refreshRankings").addEventListener("click", loadRankingLeagues);
     $("closeRankings").addEventListener("click", () => { $("rankingsManagementPanel").hidden = true; });
-    $("rankingLeagueSelect").addEventListener("change", loadRankingOptions);
+    $("rankingLeagueSelect").addEventListener("change", () => {
+      resetRankingCategoryForm();
+      resetPlayerRankingForm();
+      loadRankingOptions();
+    });
     $("rankingSeasonSelect").addEventListener("change", () => {
       resetRankingCategoryForm();
       resetPlayerRankingForm();
