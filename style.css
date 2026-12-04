@@ -2907,3 +2907,29 @@ footer {
   .player-profile-dialog { padding: 18px 14px; }
   .player-profile-head { flex-direction: column; }
 }
+
+
+/* PLAYER PROFILE - SEASON COMPARISON */
+.player-profile-comparison {
+  margin: 24px 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line, rgba(255,255,255,.12));
+}
+.player-profile-comparison h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.player-profile-compare-hint {
+  max-width: 680px;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+#playerProfileCompareSeason {
+  min-width: 220px;
+}
+#playerProfileCompareStatus:empty {
+  display: none;
+}
+.player-profile-comparison .player-profile-table {
+  min-width: 650px !important;
+}
