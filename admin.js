@@ -591,7 +591,6 @@
       "#saveAdminEdit":"save", "#leagueForm .league-ranking-settings h4":"rankingSettingsTitle",
       "#leagueForm .league-ranking-settings > .muted":"rankingSettingsHelp",
       "#leagueForm .tie-breaker-settings h4":"tieBreakerTitle",
-      "#operationRankingMethod":"rankingMethod"
     };
     Object.entries(idMap).forEach(([selector,key]) => {
       const node=document.querySelector(selector);
