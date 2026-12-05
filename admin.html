@@ -198,7 +198,7 @@
 
       <div class="module-grid">
 
-        <a class="module-card" href="#" data-module="overview">
+        <a class="module-card" href="#" data-module="overview" id="overviewCard">
           <span class="module-icon">▦</span>
           <span class="module-text">
             <strong data-i18n="overview">運営概要</strong>
@@ -235,7 +235,7 @@
         </a>
 
         <a class="module-card" href="#" data-module="globalPlayers" id="globalPlayersCard"><span class="module-icon">♟</span><span class="module-text"><strong data-i18n="globalPlayers">選手マスター</strong><small data-i18n="globalPlayersDesc">AHBA共通の選手情報・選手ID管理</small></span><span class="module-arrow">↗</span></a>
-        <a class="module-card" href="#" data-module="news">
+        <a class="module-card" href="#" data-module="news" id="newsManagementCard">
           <span class="module-icon">▧</span>
           <span class="module-text">
             <strong data-i18n="news">ニュース管理</strong>
@@ -274,6 +274,74 @@
       </div>
 
       <div id="moduleNotice" class="module-notice" role="status" hidden></div>
+
+      <section id="overviewPanel" class="admin-create-panel" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">AHBA OVERVIEW</p><h2 data-i18n="overviewPanelTitle">運営概要</h2><p class="muted" data-i18n="overviewPanelDesc">公開中のリーグ・試合・ニュースの状況を確認します。</p></div>
+          <div class="league-panel-actions"><button type="button" id="refreshOverview" class="outline-button" data-i18n="overviewReload">再読み込み</button><button type="button" id="closeOverview" class="outline-button" data-i18n="overviewClose">閉じる</button></div>
+        </div>
+        <p id="overviewMessage" class="muted" role="status" data-i18n="overviewLoading">集計しています...</p>
+        <div class="league-ops-grid overview-metrics">
+          <article class="league-ops-card"><h3 data-i18n="overviewMetricLeagues">リーグ数</h3><strong id="overviewLeagues">—</strong></article>
+          <article class="league-ops-card"><h3 data-i18n="overviewMetricTeams">有効チーム数</h3><strong id="overviewTeams">—</strong></article>
+          <article class="league-ops-card"><h3 data-i18n="overviewMetricSeasons">公開シーズン数</h3><strong id="overviewSeasons">—</strong></article>
+          <article class="league-ops-card"><h3 data-i18n="overviewMetricScheduled">予定試合数</h3><strong id="overviewScheduledGames">—</strong></article>
+          <article class="league-ops-card"><h3 data-i18n="overviewMetricFinal">終了試合数</h3><strong id="overviewFinalGames">—</strong></article>
+          <article class="league-ops-card"><h3 data-i18n="overviewMetricPublishedNews">公開ニュース数</h3><strong id="overviewNews">—</strong></article>
+        </div>
+      </section>
+
+      <section id="newsManagementPanel" class="admin-create-panel" hidden>
+        <div class="panel-heading">
+          <div><p class="eyebrow">AHBA NEWS</p><h2 data-i18n="newsPanelTitle">ニュース管理</h2><p class="muted" data-i18n="newsPanelDesc">公式サイトのお知らせを追加・編集・公開します。</p></div>
+          <div class="league-panel-actions"><button type="button" id="refreshNews" class="outline-button" data-i18n="newsReload">再読み込み</button><button type="button" id="closeNews" class="outline-button" data-i18n="newsClose">閉じる</button></div>
+        </div>
+        <p id="newsManagementMessage" class="muted" role="status" data-i18n="newsLoading">ニュースを読み込んでいます...</p>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th data-i18n="newsDate">掲載日</th><th data-i18n="newsTitle">タイトル</th><th data-i18n="newsCategory">カテゴリ</th><th data-i18n="newsPublished">公開状態</th><th data-i18n="newsActions">操作</th></tr></thead>
+            <tbody id="newsManagementBody"></tbody>
+          </table>
+        </div>
+        <form id="newsForm" class="admin-create-form league-form">
+          <h3 id="newsFormHeading" data-i18n="newsNew">ニュースを新規作成</h3>
+          <label for="newsDate" data-i18n="newsDate">掲載日</label><input id="newsDate" type="date" required>
+          <h4 data-i18n="newsCategory">カテゴリ</h4>
+          <div class="league-ops-grid">
+            <div><label for="newsCategoryJa">日本語</label><input id="newsCategoryJa" maxlength="30" placeholder="NEWS"></div>
+            <div><label for="newsCategoryKo">한국어</label><input id="newsCategoryKo" maxlength="30" placeholder="NEWS"></div>
+            <div><label for="newsCategoryEn">English</label><input id="newsCategoryEn" maxlength="30" placeholder="NEWS"></div>
+            <div><label for="newsCategoryZh">繁體中文</label><input id="newsCategoryZh" maxlength="30" placeholder="NEWS"></div>
+          </div>
+          <h4 data-i18n="newsIssuer">発信元</h4>
+          <div class="league-ops-grid">
+            <div><label for="newsIssuerJa">日本語</label><input id="newsIssuerJa" maxlength="80" value="AHBA"></div>
+            <div><label for="newsIssuerKo">한국어</label><input id="newsIssuerKo" maxlength="80" value="AHBA"></div>
+            <div><label for="newsIssuerEn">English</label><input id="newsIssuerEn" maxlength="80" value="AHBA"></div>
+            <div><label for="newsIssuerZh">繁體中文</label><input id="newsIssuerZh" maxlength="80" value="AHBA"></div>
+          </div>
+          <h4 data-i18n="newsTitle">タイトル</h4>
+          <div class="league-ops-grid">
+            <div><label for="newsTitleJa">日本語</label><input id="newsTitleJa" maxlength="180" required></div>
+            <div><label for="newsTitleKo">한국어</label><input id="newsTitleKo" maxlength="180"></div>
+            <div><label for="newsTitleEn">English</label><input id="newsTitleEn" maxlength="180"></div>
+            <div><label for="newsTitleZh">繁體中文</label><input id="newsTitleZh" maxlength="180"></div>
+          </div>
+          <h4 data-i18n="newsBody">本文</h4>
+          <div class="league-ops-grid">
+            <div><label for="newsBodyJa">日本語</label><textarea id="newsBodyJa" rows="5" maxlength="10000" required></textarea></div>
+            <div><label for="newsBodyKo">한국어</label><textarea id="newsBodyKo" rows="5" maxlength="10000"></textarea></div>
+            <div><label for="newsBodyEn">English</label><textarea id="newsBodyEn" rows="5" maxlength="10000"></textarea></div>
+            <div><label for="newsBodyZh">繁體中文</label><textarea id="newsBodyZh" rows="5" maxlength="10000"></textarea></div>
+          </div>
+          <label for="newsImages" data-i18n="newsImages">画像（1行に1つ）</label>
+          <textarea id="newsImages" rows="3" placeholder="./images/news/example.jpg&#10;https://example.com/image.jpg"></textarea>
+          <p class="muted" data-i18n="newsImageHelp">画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。</p>
+          <label class="league-publish-toggle"><input id="newsPublished" type="checkbox" checked> <span data-i18n="newsPublished">公開する</span></label>
+          <div class="league-panel-actions"><button type="submit" id="saveNewsButton" class="primary-button" data-i18n="newsSave">ニュースを保存</button><button type="button" id="cancelNewsEdit" class="outline-button" hidden data-i18n="newsCancel">編集をキャンセル</button></div>
+        </form>
+      </section>
+
 
       <section id="accountPanel" class="admin-create-panel" hidden>
         <div class="panel-heading">
@@ -1072,7 +1140,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-6"></script>
+<script src="./admin.js?v=20261206-8"></script>
 
 </body>
 </html>
