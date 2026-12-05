@@ -111,6 +111,14 @@
             required
           >
 
+          <div
+            class="cf-turnstile"
+            data-sitekey="0x4AAAAAAGgo4uSbx9RoRJfa"
+            data-callback="ahbaTurnstileSuccess"
+            data-expired-callback="ahbaTurnstileExpired"
+            data-error-callback="ahbaTurnstileExpired"
+          ></div>
+
           <button
             class="primary-button"
             id="loginButton"
@@ -998,7 +1006,8 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./admin.js?v=20261204-4"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="./admin.js?v=20261205-1"></script>
 
 </body>
 </html>
