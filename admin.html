@@ -111,6 +111,10 @@
             required
           >
 
+          <p class="muted" data-i18n="forgotPasswordHelp">
+            パスワードを忘れた場合は、SUPER ADMINにDiscordのDMで連絡してください。
+          </p>
+
           <div
             class="cf-turnstile"
             data-sitekey="0x4AAAAAAGgo4uSbx9RoRJfa"
@@ -249,6 +253,15 @@
           <span class="module-arrow">↗</span>
         </a>
 
+        <a class="module-card" href="#" data-module="account" id="myAccountCard">
+          <span class="module-icon">⚿</span>
+          <span class="module-text">
+            <strong data-i18n="accountCardTitle">マイアカウント</strong>
+            <small data-i18n="accountCardDesc">ログイン情報・パスワード変更</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
         <a class="module-card" href="#" data-module="admins" id="adminAccountsCard">
           <span class="module-icon">♙</span>
           <span class="module-text">
@@ -261,6 +274,28 @@
       </div>
 
       <div id="moduleNotice" class="module-notice" role="status" hidden></div>
+
+      <section id="accountPanel" class="admin-create-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">MY ACCOUNT</p>
+            <h2 data-i18n="accountTitle">マイアカウント</h2>
+            <p class="muted" data-i18n="accountDesc">自分の管理者ログイン情報とパスワードを管理します。</p>
+          </div>
+        </div>
+        <p><strong data-i18n="accountLoginIdLabel">AHBAログインID：</strong> <span id="accountLoginId"></span></p>
+        <form id="changePasswordForm" class="admin-create-form">
+          <h3 data-i18n="changePasswordHeading">パスワード変更</h3>
+          <label for="currentAdminPassword" data-i18n="currentPasswordLabel">現在のパスワード</label>
+          <input id="currentAdminPassword" type="password" autocomplete="current-password" required>
+          <label for="newAdminPassword" data-i18n="newPasswordLabel">新しいパスワード（12文字以上）</label>
+          <input id="newAdminPassword" type="password" minlength="12" autocomplete="new-password" required>
+          <label for="confirmAdminPassword" data-i18n="confirmNewPasswordLabel">新しいパスワード（確認）</label>
+          <input id="confirmAdminPassword" type="password" minlength="12" autocomplete="new-password" required>
+          <button class="primary-button" id="changeAdminPasswordButton" type="submit" data-i18n="changePasswordButton">パスワードを変更</button>
+        </form>
+        <p id="accountPasswordMessage" class="module-notice" role="status" aria-live="polite" hidden></p>
+      </section>
 
       <section id="leagueManagementPanel" class="admin-create-panel league-management-panel" hidden>
         <div class="panel-heading">
@@ -579,6 +614,14 @@
             </thead>
             <tbody id="adminListBody"></tbody>
           </table>
+        </div>
+        <div id="adminRecoveryResult" class="module-notice" role="status" hidden>
+          <strong id="adminRecoveryResultTitle"></strong>
+          <p id="adminRecoveryResultText"></p>
+          <label for="adminRecoveryLinkOutput" data-i18n="recoveryLinkLabel">パスワード再設定リンク（本人にのみ共有）</label>
+          <textarea id="adminRecoveryLinkOutput" rows="3" readonly></textarea>
+          <button type="button" id="copyAdminRecoveryLink" class="outline-button" data-i18n="copyRecoveryLink">リンクをコピー</button>
+          <p class="muted" data-i18n="recoveryLinkWarning">リンクは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。</p>
         </div>
       </section>
 
