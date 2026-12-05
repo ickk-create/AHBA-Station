@@ -2840,7 +2840,7 @@ async function openCommunication() {
       const node = $(prefix + language.toUpperCase());
       if (!node) return;
       node.value = value && typeof value === "object"
-        ? (value[language] || value.ja || "")
+        ? (value[language] ?? "")
         : (value || "");
     });
   }
