@@ -565,6 +565,19 @@
 
   const adminRuntimeTranslations = {
     ja: {
+      adminLoading:"管理者一覧を読み込んでいます...", adminLoadError:"読み込みに失敗しました。", noAdmins:"登録されている管理者はいません。", unavailable:"取得できません", adminLabel:"管理者",
+      recordsCount:"{shown} 件 / 全 {total} 件", activityFetchError:"履歴の取得に失敗しました。",
+      scheduleFormatError:"試合日程は「Tuesday 21:30」の形式で入力してください。", timezoneFormatError:"タイムゾーンは「Asia/Seoul」のような正しいIANA形式で入力してください。",
+      discordUrlError:"Discord招待URLが正しくありません。", discordHttpsError:"Discord招待URLにはhttps://を使用してください。",
+      tieRequired:"同率時の順位決定項目を1つ以上選択してください。", tieDuplicate:"同じ順位決定項目を重複して選択できません。",
+      pointsRange:"勝ち点は0〜99の整数で入力してください。", tieInvalid:"同率時の順位決定項目を1つ以上、重複なく選択してください。",
+      rankingSaved:"順位決定方式・勝ち点・同率時の順位決定順を保存しました。", seasonRequired:"シーズン名を入力してください。",
+      saveResultMissing:"保存結果を確認できませんでした。", seasonSaved:"シーズン情報を保存しました。",
+      dataFetchError:"情報を取得できませんでした: ", adminFetchError:"管理者情報取得エラー: ",
+      inputCheck:"入力内容を確認してください。", chooseTeamAgain:"チームを選び直してください。", scoreRange:"0–999の整数で入力してください。",
+      conversationUpdated:"会話を更新しました。", newMessage:"新しいメッセージがあります。", newMessageTitle:"新着メッセージ：{title}"
+    },
+    ja: {
       stop:"停止", enable:"有効化", processing:"処理中...", accountCount:"{count} 件の管理者アカウント",
       adminListError:"一覧を取得できませんでした。時間をおいて再度お試しください。",
       actionCreated:"管理者作成", actionUpdated:"管理者情報編集", actionDisabled:"アカウント停止", actionEnabled:"アカウント再有効化", recoveryGenerated:"パスワード再設定リンク発行", passwordChanged:"管理者パスワード変更",
@@ -581,6 +594,19 @@
       createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"リンクを選択しました。手動でコピーしてください。",
       statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
       roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。"
+    },
+    en: {
+      adminLoading:"Loading administrator list...", adminLoadError:"Could not load administrators.", noAdmins:"No administrators are registered.", unavailable:"Unavailable", adminLabel:"Administrator",
+      recordsCount:"{shown} of {total} records", activityFetchError:"Could not retrieve the logs.",
+      scheduleFormatError:"Enter the schedule in the format “Tuesday 21:30”.", timezoneFormatError:"Enter a valid IANA time zone, such as “Asia/Seoul”.",
+      discordUrlError:"The Discord invite URL is invalid.", discordHttpsError:"Discord invite URLs must use https://.",
+      tieRequired:"Select at least one tiebreaker.", tieDuplicate:"Do not select the same tiebreaker more than once.",
+      pointsRange:"Enter whole-number points from 0 to 99.", tieInvalid:"Select at least one unique tiebreaker.",
+      rankingSaved:"Standings method, points, and tiebreaker order saved.", seasonRequired:"Enter a season name.",
+      saveResultMissing:"Could not verify the save result.", seasonSaved:"Season information saved.",
+      dataFetchError:"Could not retrieve information: ", adminFetchError:"Administrator information error: ",
+      inputCheck:"Please check your input.", chooseTeamAgain:"Please select the team again.", scoreRange:"Enter a whole number from 0 to 999.",
+      conversationUpdated:"Conversation updated.", newMessage:"You have a new message.", newMessageTitle:"New message: {title}"
     },
     en: {
       stop:"Disable", enable:"Enable", processing:"Processing...", accountCount:"{count} administrator account(s)",
@@ -601,6 +627,19 @@
       roleDenied:"You do not have permission to manage league operations.", leagueLoadError:"Could not load the league list."
     },
     ko: {
+      adminLoading:"관리자 목록을 불러오는 중...", adminLoadError:"관리자 목록을 불러오지 못했습니다.", noAdmins:"등록된 관리자가 없습니다.", unavailable:"확인할 수 없음", adminLabel:"관리자",
+      recordsCount:"전체 {total}개 중 {shown}개", activityFetchError:"기록을 가져오지 못했습니다.",
+      scheduleFormatError:"일정은 “Tuesday 21:30” 형식으로 입력하세요.", timezoneFormatError:"“Asia/Seoul”과 같은 올바른 IANA 시간대를 입력하세요.",
+      discordUrlError:"Discord 초대 URL이 올바르지 않습니다.", discordHttpsError:"Discord 초대 URL은 https://를 사용해야 합니다.",
+      tieRequired:"동률 결정 항목을 하나 이상 선택하세요.", tieDuplicate:"동일한 동률 결정 항목을 중복 선택할 수 없습니다.",
+      pointsRange:"승점은 0~99 사이의 정수로 입력하세요.", tieInvalid:"중복 없이 동률 결정 항목을 하나 이상 선택하세요.",
+      rankingSaved:"순위 결정 방식, 승점 및 동률 결정 순서를 저장했습니다.", seasonRequired:"시즌명을 입력하세요.",
+      saveResultMissing:"저장 결과를 확인할 수 없습니다.", seasonSaved:"시즌 정보를 저장했습니다.",
+      dataFetchError:"정보를 가져오지 못했습니다: ", adminFetchError:"관리자 정보 오류: ",
+      inputCheck:"입력 내용을 확인하세요.", chooseTeamAgain:"팀을 다시 선택하세요.", scoreRange:"0~999 사이의 정수를 입력하세요.",
+      conversationUpdated:"대화가 업데이트되었습니다.", newMessage:"새 메시지가 있습니다.", newMessageTitle:"새 메시지: {title}"
+    },
+    ko: {
       stop:"정지", enable:"활성화", processing:"처리 중...", accountCount:"관리자 계정 {count}개",
       adminListError:"목록을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
       actionCreated:"관리자 생성", actionUpdated:"관리자 정보 수정", actionDisabled:"계정 정지", actionEnabled:"계정 재활성화", recoveryGenerated:"비밀번호 재설정 링크 발급", passwordChanged:"관리자 비밀번호 변경",
@@ -617,6 +656,19 @@
       createButton:"관리자 계정 만들기", copied:"복사 완료", selectedCopy:"링크를 선택했습니다. 직접 복사해 주세요.",
       statusConfirmEnable:" 계정을 활성화하시겠습니까?", statusConfirmStop:" 계정을 정지하시겠습니까?", statusChangeFailed:"계정 상태를 변경하지 못했습니다.", statusCouldNot:"상태를 변경할 수 없습니다.",
       roleDenied:"리그 운영 관리 권한이 없습니다.", leagueLoadError:"리그 목록을 불러오지 못했습니다."
+    },
+    zh: {
+      adminLoading:"正在載入管理員列表...", adminLoadError:"無法載入管理員列表。", noAdmins:"目前沒有已註冊的管理員。", unavailable:"無法取得", adminLabel:"管理員",
+      recordsCount:"共 {total} 筆，顯示 {shown} 筆", activityFetchError:"無法取得紀錄。",
+      scheduleFormatError:"請使用「Tuesday 21:30」格式輸入賽程。", timezoneFormatError:"請輸入有效的 IANA 時區，例如「Asia/Seoul」。",
+      discordUrlError:"Discord 邀請網址無效。", discordHttpsError:"Discord 邀請網址必須使用 https://。",
+      tieRequired:"請至少選擇一項同分判定條件。", tieDuplicate:"不可重複選擇相同的同分判定條件。",
+      pointsRange:"請輸入 0 至 99 的整數積分。", tieInvalid:"請至少選擇一項且不可重複的同分判定條件。",
+      rankingSaved:"已儲存排名方式、積分及同分判定順序。", seasonRequired:"請輸入賽季名稱。",
+      saveResultMissing:"無法確認儲存結果。", seasonSaved:"已儲存賽季資訊。",
+      dataFetchError:"無法取得資訊：", adminFetchError:"管理員資訊錯誤：",
+      inputCheck:"請檢查輸入內容。", chooseTeamAgain:"請重新選擇球隊。", scoreRange:"請輸入 0 至 999 的整數。",
+      conversationUpdated:"對話已更新。", newMessage:"您有一則新訊息。", newMessageTitle:"新訊息：{title}"
     },
     zh: {
       stop:"停用", enable:"啟用", processing:"處理中...", accountCount:"{count} 個管理員帳戶",
@@ -874,7 +926,7 @@
     const message = $("adminListMessage");
     const body = $("adminListBody");
 
-    message.textContent = "管理者一覧を読み込んでいます...";
+    message.textContent = art("adminLoading");
     body.replaceChildren();
 
     try {
@@ -885,14 +937,14 @@
 
       if (error || !data?.success) {
         throw new Error(
-          data?.error || error?.message || "読み込みに失敗しました。"
+          data?.error || error?.message || art("adminLoadError")
         );
       }
 
       const admins = data.admins || [];
 
       if (admins.length === 0) {
-        message.textContent = "登録されている管理者はいません。";
+        message.textContent = art("noAdmins");
         return;
       }
 
@@ -900,7 +952,7 @@
         const tr = document.createElement("tr");
 
         const values = [
-          admin.login_id || "取得できません",
+          admin.login_id || art("unavailable"),
           admin.display_name || "—",
           formatAdminRoles(getAdminRoles(admin)),
           (admin.leagues || [])
@@ -939,7 +991,7 @@
         recoveryButton.textContent = t("issueRecoveryLink");
         recoveryButton.disabled = !admin.is_active;
         recoveryButton.addEventListener("click", async () => {
-          const targetLabel = admin.display_name || admin.login_id || "管理者";
+          const targetLabel = admin.display_name || admin.login_id || art("adminLabel");
           if (!window.confirm(targetLabel + t("recoveryLinkConfirm"))) return;
           recoveryButton.disabled = true;
           recoveryButton.textContent = t("issuingRecoveryLink");
@@ -1126,7 +1178,7 @@
     }
 
     message.textContent =
-      `${filteredLogs.length} 件 / 全 ${auditLogs.length} 件`;
+      art("recordsCount", { shown: filteredLogs.length, total: auditLogs.length });
 
     if (filteredLogs.length === 0) {
       message.textContent = art("noAuditMatches");
@@ -1147,7 +1199,7 @@
 
       if (error || !data?.success) {
         throw new Error(
-          data?.error || error?.message || "履歴の取得に失敗しました。"
+          data?.error || error?.message || art("activityFetchError")
         );
       }
 
@@ -1278,7 +1330,7 @@
 
     const countText = filteredLogs.length === 0
       ? art("noAuthMatches")
-      : `${filteredLogs.length} 件 / 全 ${authAuditLogs.length} 件`;
+      : art("recordsCount", { shown: filteredLogs.length, total: authAuditLogs.length });
 
     if (suspiciousAttempts.length > 0) {
       const warningText = suspiciousAttempts
@@ -1306,7 +1358,7 @@
 
       if (error || !data?.success) {
         throw new Error(
-          data?.error || error?.message || "履歴の取得に失敗しました。"
+          data?.error || error?.message || art("activityFetchError")
         );
       }
 
@@ -1521,10 +1573,10 @@ function showCommunicationNotification(conversation, message) {
       admin => admin.id === message.sender_id
     )?.display_name || t("adminFallback");
 
-  const body = String(message.body || "新しいメッセージがあります。");
+  const body = String(message.body || art("newMessage"));
 
   const notification = new Notification(
-    `新着メッセージ：${getConversationTitle(conversation)}`,
+    art("newMessageTitle", { title: getConversationTitle(conversation) }),
     {
       body: `${senderName}: ${body.slice(0, 120)}`,
       tag: `ahba-communication-${conversation.id}`
@@ -2101,19 +2153,19 @@ async function openCommunication() {
     const matchSchedule = [];
     for (const line of lines) {
       const match = line.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+([01]\d|2[0-3]):([0-5]\d)$/i);
-      if (!match) throw new Error("試合日程は「Tuesday 21:30」の形式で入力してください。");
+      if (!match) throw new Error(art("scheduleFormatError"));
       matchSchedule.push({ day: match[1][0].toUpperCase() + match[1].slice(1).toLowerCase(), time: match[2] + ":" + match[3] });
     }
     const timezone = $("leagueTimezone").value.trim();
     if (timezone) {
       try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }).format(new Date()); }
-      catch { throw new Error("タイムゾーンは「Asia/Seoul」のような正しいIANA形式で入力してください。"); }
+      catch { throw new Error(art("timezoneFormatError")); }
     }
     const discordUrl = $("leagueDiscordUrl").value.trim();
     if (discordUrl) {
       let parsed;
-      try { parsed = new URL(discordUrl); } catch { throw new Error("Discord招待URLが正しくありません。"); }
-      if (parsed.protocol !== "https:") throw new Error("Discord招待URLにはhttps://を使用してください。");
+      try { parsed = new URL(discordUrl); } catch { throw new Error(art("discordUrlError")); }
+      if (parsed.protocol !== "https:") throw new Error(art("discordHttpsError"));
     }
     return {
       country: $("leagueCountry").value.trim(), timezone, matchSchedule,
@@ -2160,11 +2212,11 @@ async function openCommunication() {
     }
 
     if (!payload.tie_breaker_order || payload.tie_breaker_order.length === 0) {
-      setLeagueMessage("同率時の順位決定項目を1つ以上選択してください。", true);
+      setLeagueMessage(art("tieRequired"), true);
       return;
     }
     if (new Set(payload.tie_breaker_order).size !== payload.tie_breaker_order.length) {
-      setLeagueMessage("同じ順位決定項目を重複して選択できません。", true);
+      setLeagueMessage(art("tieDuplicate"), true);
       return;
     }
 
@@ -2318,13 +2370,13 @@ async function openCommunication() {
     if (![payload.target_win_points, payload.target_draw_points, payload.target_loss_points].every(value =>
       Number.isInteger(value) && value >= 0 && value <= 99
     )) {
-      operationMessage("勝ち点は0〜99の整数で入力してください。", true);
+      operationMessage(art("pointsRange"), true);
       return;
     }
 
     const tieBreakers = readTieBreakerOrder("operationTieBreaker");
     if (!tieBreakers.length || new Set(tieBreakers).size !== tieBreakers.length) {
-      operationMessage("同率時の順位決定項目を1つ以上、重複なく選択してください。", true);
+      operationMessage(art("tieInvalid"), true);
       return;
     }
 
@@ -2338,7 +2390,7 @@ async function openCommunication() {
         target_tie_breaker_order: tieBreakers
       });
       if (tieError) throw tieError;
-      operationMessage("順位決定方式・勝ち点・同率時の順位決定順を保存しました。");
+      operationMessage(art("rankingSaved"));
     } catch (error) {
       console.error("Ranking settings save error:", error);
       operationMessage("順位設定を保存できませんでした: " + (error.message || t("unknownError")), true);
@@ -2368,7 +2420,7 @@ async function openCommunication() {
     const start = $("seasonStartDate").value || null;
     const end = $("seasonEndDate").value || null;
     if (!name) {
-      operationMessage("シーズン名を入力してください。", true);
+      operationMessage(art("seasonRequired"), true);
       return;
     }
     if (start && end && start > end) {
@@ -2390,10 +2442,10 @@ async function openCommunication() {
         target_is_archived: $("seasonArchived").checked
       });
       if (error) throw error;
-      if (!data) throw new Error("保存結果を確認できませんでした。");
+      if (!data) throw new Error(art("saveResultMissing"));
       resetSeasonForm();
       await loadLeagueOperationRecords();
-      operationMessage("シーズン情報を保存しました。");
+      operationMessage(art("seasonSaved"));
     } catch (error) {
       console.error("Season save error:", error);
       operationMessage(t("saveSeasonError") + (error.message || t("unknownError")), true);
@@ -2445,7 +2497,7 @@ async function openCommunication() {
       client.from("team_players").select("id,player_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name"),
       client.from("team_staff").select("id,name,role_title,assignment,profile,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name")
     ]);
-    if (players.error || staff.error) { rosterMessage("情報を取得できませんでした: " + (players.error || staff.error).message, true); return; }
+    if (players.error || staff.error) { rosterMessage(art("dataFetchError") + (players.error || staff.error).message, true); return; }
     for (const p of players.data || []) {
       const row=document.createElement("tr");
       [p.jersey_number || "—",p.name,p.position || "—",p.is_active ? t("registered") : t("notRegistered")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
@@ -2501,7 +2553,7 @@ async function openCommunication() {
     if (error) {
       console.error("Profile fetch error:", error);
       showLogin();
-      showMessage("管理者情報取得エラー: " + error.message);
+      showMessage(art("adminFetchError") + error.message);
       return;
     }
 
@@ -2894,7 +2946,7 @@ async function openCommunication() {
     if (!payload.label || !Number.isInteger(payload.sort_order) || payload.sort_order < 0 ||
         !Number.isInteger(payload.display_limit) || payload.display_limit < 1 || payload.display_limit > 100 ||
         !Number.isInteger(payload.decimal_places) || payload.decimal_places < 0 || payload.decimal_places > 6) {
-      rankingsMessage(t("rankingSaveError") + "入力内容を確認してください。", true);
+      rankingsMessage(t("rankingSaveError") + art("inputCheck"), true);
       return;
     }
     const button = $("saveRankingCategory");
@@ -2938,7 +2990,7 @@ async function openCommunication() {
     }
     const teamId = $("rankingPlayerTeam").value || null;
     if (teamId && !rankingTeams.some(team => team.id === teamId)) {
-      rankingsMessage(t("rankingSaveError") + "チームを選び直してください。", true);
+      rankingsMessage(t("rankingSaveError") + art("chooseTeamAgain"), true);
       return;
     }
     const linkedPlayer=globalPlayers.find(item=>item.id===$("rankingGlobalPlayerSelect").value);
@@ -3131,7 +3183,7 @@ async function openCommunication() {
     const parseScore = value => value === "" ? null : Number(value);
     const homeScore = parseScore(homeRaw), awayScore = parseScore(awayRaw);
     if ([homeScore, awayScore].some(value => value !== null && (!Number.isInteger(value) || value < 0 || value > 999))) {
-      gamesMessage(t("gameSaveError") + "0–999の整数で入力してください。", true); return;
+      gamesMessage(t("gameSaveError") + art("scoreRange"), true); return;
     }
     const dateValue = $("gameScheduledAt").value;
     const scheduledAt = dateValue ? new Date(dateValue) : null;
@@ -3421,7 +3473,7 @@ $("refreshConversations").addEventListener("click", async () => {
       await loadMessages(activeConversationId);
     }
 
-    communicationStatus("会話を更新しました。");
+    communicationStatus(art("conversationUpdated"));
 
   } catch (error) {
     communicationStatus(error.message);
