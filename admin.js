@@ -750,6 +750,43 @@
     }
   };
 
+  Object.assign(adminSectionTranslations.ja, {
+    countryLabel:"国・国名", timezoneLabel:"タイムゾーン（IANA形式）", scheduleLabel:"試合日程（1行に1日・時刻）", ownerLabel:"運営者・オーナー", discordUrlLabel:"Discord招待URL", discordCodeLabel:"Discordサーバーコード",
+    regionHelp:"国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。",
+    descriptionHeading:"リーグ紹介文（多言語）", rankingHeading:"順位決定方式・勝ち点設定（新規作成／編集）", rankingHelp:"既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。",
+    tieHeading:"同率時の順位決定順", scheduleHelp:"曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。",
+    operationRankingHeading:"順位決定方式・勝ち点設定", operationRankingHelp:"選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。",
+    leagueOpsRefresh:"再読み込み", close:"閉じる", cancel:"キャンセル",
+    playerPositionPlaceholder:"例：投手、捕手、内野手", staffRolePlaceholder:"例：監督、コーチ、GM", staffAssignmentPlaceholder:"例：投手、打撃、守備・走塁"
+  });
+  Object.assign(adminSectionTranslations.en, {
+    countryLabel:"Country", timezoneLabel:"Time Zone (IANA)", scheduleLabel:"Match Schedule (one day/time per line)", ownerLabel:"League Owner", discordUrlLabel:"Discord Invite URL", discordCodeLabel:"Discord Server Code",
+    regionHelp:"Country is the league's country of affiliation; region describes its operating area or geographic scope. For leagues spanning multiple countries, use a broader region.",
+    descriptionHeading:"League Description (Multilingual)", rankingHeading:"Standings & Points Settings (Create / Edit)", rankingHelp:"You can also change the standings method and points while editing an existing league.",
+    tieHeading:"Tiebreaker Order", scheduleHelp:"Use Monday–Sunday for weekdays and 24-hour time (HH:MM).",
+    operationRankingHeading:"Standings & Points Settings", operationRankingHelp:"Set the standings calculation method and points for the selected league.",
+    leagueOpsRefresh:"Refresh", close:"Close", cancel:"Cancel",
+    playerPositionPlaceholder:"e.g. Pitcher, Catcher, Infielder", staffRolePlaceholder:"e.g. Manager, Coach, GM", staffAssignmentPlaceholder:"e.g. Pitching, Hitting, Fielding / Baserunning"
+  });
+  Object.assign(adminSectionTranslations.ko, {
+    countryLabel:"국가", timezoneLabel:"시간대(IANA 형식)", scheduleLabel:"경기 일정(한 줄에 요일·시간)", ownerLabel:"운영자·오너", discordUrlLabel:"Discord 초대 URL", discordCodeLabel:"Discord 서버 코드",
+    regionHelp:"국가는 소속 국가, 지역은 활동 범위와 지리적 구분을 의미합니다. 여러 국가에 걸친 경우 더 넓은 지역으로 설정할 수 있습니다.",
+    descriptionHeading:"리그 소개문(다국어)", rankingHeading:"순위 결정 방식·승점 설정(신규 등록/수정)", rankingHelp:"기존 리그를 수정할 때도 여기에서 순위 결정 방식과 승점을 변경할 수 있습니다.",
+    tieHeading:"동률 시 순위 결정 순서", scheduleHelp:"요일은 Monday~Sunday, 시간은 24시간 형식(HH:MM)으로 입력하세요.",
+    operationRankingHeading:"순위 결정 방식·승점 설정", operationRankingHelp:"선택한 담당 리그의 순위표 계산 방식과 승점을 설정합니다.",
+    leagueOpsRefresh:"새로고침", close:"닫기", cancel:"취소",
+    playerPositionPlaceholder:"예: 투수, 포수, 내야수", staffRolePlaceholder:"예: 감독, 코치, GM", staffAssignmentPlaceholder:"예: 투수, 타격, 수비·주루"
+  });
+  Object.assign(adminSectionTranslations.zh, {
+    countryLabel:"國家", timezoneLabel:"時區（IANA 格式）", scheduleLabel:"賽程（每行輸入一個星期與時間）", ownerLabel:"營運者／負責人", discordUrlLabel:"Discord 邀請網址", discordCodeLabel:"Discord 伺服器代碼",
+    regionHelp:"國家代表所屬國，地區代表活動範圍與地理區域。若聯盟跨越多個國家，可設定較廣泛的地區。",
+    descriptionHeading:"聯盟介紹（多語言）", rankingHeading:"排名方式與積分設定（新增／編輯）", rankingHelp:"編輯既有聯盟時，也可以在此變更排名方式與積分。",
+    tieHeading:"同分時的排名判定順序", scheduleHelp:"星期請使用 Monday–Sunday，時間請使用 24 小時制（HH:MM）。",
+    operationRankingHeading:"排名方式與積分設定", operationRankingHelp:"設定目前所選聯盟的排名計算方式與積分。",
+    leagueOpsRefresh:"重新整理", close:"關閉", cancel:"取消",
+    playerPositionPlaceholder:"例如：投手、捕手、內野手", staffRolePlaceholder:"例如：總教練、教練、GM", staffAssignmentPlaceholder:"例如：投手、打擊、守備／跑壘"
+  });
+
   function applySupplementalAdminTranslations() {
     const d = adminUiTranslations[lang] || adminUiTranslations.en;
 
@@ -779,7 +816,28 @@
       const node=document.querySelector(selector);
       if(node && section[key]) node.textContent=section[key];
     });
-    const sectionPlaceholders = [["#leagueRegion","regionExample"],["#staffRole","rolePlaceholder"],["#staffAssignment","assignmentPlaceholder"]];
+    const extraSectionMap = {
+      "#leagueForm label[for='leagueCountry']":"countryLabel",
+      "#leagueForm label[for='leagueTimezone']":"timezoneLabel",
+      "#leagueForm label[for='leagueMatchSchedule']":"scheduleLabel",
+      "#leagueForm label[for='leagueOwner']":"ownerLabel",
+      "#leagueForm label[for='leagueDiscordUrl']":"discordUrlLabel",
+      "#leagueForm label[for='leagueDiscordCode']":"discordCodeLabel",
+      "#leagueForm > .muted":"regionHelp",
+      "#leagueForm > h4":"descriptionHeading",
+      ".league-ranking-settings > h4":"rankingHeading",
+      ".league-ranking-settings > p":"rankingHelp",
+      ".tie-breaker-settings h4":"tieHeading",
+      "#leagueOperationsPanel .league-ops-card > h3":"operationRankingHeading",
+      "#leagueOperationsPanel .league-ops-card > p":"operationRankingHelp",
+      "#refreshLeagueOperations":"leagueOpsRefresh",
+      "#closeLeagueOperations":"close"
+    };
+    Object.entries(extraSectionMap).forEach(([selector,key])=>{
+      const node=document.querySelector(selector);
+      if(node && section[key]) node.textContent=section[key];
+    });
+    const sectionPlaceholders = [["#leagueRegion","regionExample"],["#staffRole","staffRolePlaceholder"],["#staffAssignment","staffAssignmentPlaceholder"],["#playerPosition","playerPositionPlaceholder"]];
     sectionPlaceholders.forEach(([selector,key])=>{const node=document.querySelector(selector);if(node&&section[key])node.placeholder=section[key];});
     const headerTables = [
       ["#teamManagementBody","teamHeaders"],["#seasonManagementBody","seasonHeaders"],
