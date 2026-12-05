@@ -935,11 +935,19 @@ playerProfileClose: "關閉",
          ? D.events
          : [];
 
-     return events.find(
-       event =>
-         event &&
-         String(event.id) === String(id)
-     ) || null;
+     return (
+       events.find(
+         event =>
+           event &&
+           String(event.id) === String(id)
+       ) ||
+       databaseEvents.find(
+         event =>
+           event &&
+           String(event.id) === String(id)
+       ) ||
+       null
+     );
 
    }
 
