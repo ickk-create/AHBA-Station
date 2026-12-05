@@ -754,6 +754,16 @@
     const d = adminUiTranslations[lang] || adminUiTranslations.en;
 
     const section = adminSectionTranslations[lang] || adminSectionTranslations.en;
+
+    const basicSectionMap = {
+      "#teamNameLabel":"teamName", "#teamShortNameLabel":"shortName",
+      "#seasonNameLabel":"seasonName", "#playerNameLabel":"playerName",
+      "#playerPositionLabel":"position"
+    };
+    Object.entries(basicSectionMap).forEach(([selector,key])=>{
+      const node=document.querySelector(selector);
+      if(node && d[key]) node.textContent=d[key];
+    });
     const sectionMap = {
       "#leagueManagementMessage":"leagueLoading", "#leagueFormHeading":"leagueCreate",
       "#teamManagementTitle":"teamTitle", "#teamFormHeading":"teamCreate", "#teamActiveLabel":"teamActive", "#saveTeamButton":"teamSave",
