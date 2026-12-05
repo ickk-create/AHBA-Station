@@ -387,11 +387,11 @@
       passwordMismatch: "新しいパスワードが一致しません。", passwordCurrentRequired: "現在のパスワードを入力してください。",
       passwordChangeSuccess: "パスワードを変更しました。新しいパスワードで再度ログインしてください。",
       passwordChangeFailed: "パスワードを変更できませんでした。現在のパスワードを確認してください。",
-      issueRecoveryLink: "再設定リンク発行", recoveryLinkConfirm: "にパスワード再設定リンクを発行しますか？",
+      issueRecoveryLink: "再設定リンク発行", issuingRecoveryLink: "発行しています...", recoveryLinkConfirm: "にパスワード再設定リンクを発行しますか？",
       recoveryLinkFailed: "再設定リンクを発行できませんでした。",
       recoveryLinkIssued: "再設定リンクを発行しました。本人にのみDiscordのDMで送信してください。",
       recoveryLinkLabel: "パスワード再設定リンク（本人にのみ共有）", copyRecoveryLink: "リンクをコピー",
-      recoveryLinkCopied: "コピーしました",
+      recoveryLinkCopied: "コピーしました", recoveryLinkCopyManual: "リンクを選択しました。手動でコピーしてください。",
       recoveryLinkWarning: "リンクは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。"
     },
     en: {
@@ -405,11 +405,11 @@
       passwordMismatch: "The new passwords do not match.", passwordCurrentRequired: "Enter your current password.",
       passwordChangeSuccess: "Password changed. Please sign in again with your new password.",
       passwordChangeFailed: "Could not change the password. Check your current password.",
-      issueRecoveryLink: "Issue reset link", recoveryLinkConfirm: " — issue a password reset link?",
+      issueRecoveryLink: "Issue reset link", issuingRecoveryLink: "Issuing...", recoveryLinkConfirm: " — issue a password reset link?",
       recoveryLinkFailed: "Could not issue the reset link.",
       recoveryLinkIssued: "Reset link issued. Send it only to the administrator through Discord DM.",
       recoveryLinkLabel: "Password reset link (share only with the account owner)", copyRecoveryLink: "Copy link",
-      recoveryLinkCopied: "Copied",
+      recoveryLinkCopied: "Copied", recoveryLinkCopyManual: "The link is selected. Please copy it manually.",
       recoveryLinkWarning: "Send this link only to the account owner through Discord DM. Do not share it with anyone else."
     },
     ko: {
@@ -423,11 +423,11 @@
       passwordMismatch: "새 비밀번호가 일치하지 않습니다.", passwordCurrentRequired: "현재 비밀번호를 입력하세요.",
       passwordChangeSuccess: "비밀번호가 변경되었습니다. 새 비밀번호로 다시 로그인하세요.",
       passwordChangeFailed: "비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인하세요.",
-      issueRecoveryLink: "재설정 링크 발급", recoveryLinkConfirm: " 계정의 비밀번호 재설정 링크를 발급할까요?",
+      issueRecoveryLink: "재설정 링크 발급", issuingRecoveryLink: "발급 중...", recoveryLinkConfirm: " 계정의 비밀번호 재설정 링크를 발급할까요?",
       recoveryLinkFailed: "재설정 링크를 발급하지 못했습니다.",
       recoveryLinkIssued: "재설정 링크가 발급되었습니다. Discord DM으로 본인에게만 보내세요.",
       recoveryLinkLabel: "비밀번호 재설정 링크 (본인에게만 공유)", copyRecoveryLink: "링크 복사",
-      recoveryLinkCopied: "복사됨",
+      recoveryLinkCopied: "복사됨", recoveryLinkCopyManual: "링크를 선택했습니다. 직접 복사해 주세요.",
       recoveryLinkWarning: "링크는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요."
     },
     zh: {
@@ -441,11 +441,11 @@
       passwordMismatch: "两次输入的新密码不一致。", passwordCurrentRequired: "请输入当前密码。",
       passwordChangeSuccess: "密码已修改。请使用新密码重新登录。",
       passwordChangeFailed: "无法修改密码，请检查当前密码。",
-      issueRecoveryLink: "生成重置链接", recoveryLinkConfirm: "：确定生成密码重置链接吗？",
+      issueRecoveryLink: "生成重置链接", issuingRecoveryLink: "正在生成...", recoveryLinkConfirm: "：确定生成密码重置链接吗？",
       recoveryLinkFailed: "无法生成重置链接。",
       recoveryLinkIssued: "重置链接已生成。请仅通过 Discord 私信发送给本人。",
       recoveryLinkLabel: "密码重置链接（仅分享给本人）", copyRecoveryLink: "复制链接",
-      recoveryLinkCopied: "已复制",
+      recoveryLinkCopied: "已复制", recoveryLinkCopyManual: "已选中链接，请手动复制。",
       recoveryLinkWarning: "请仅通过 Discord 私信将链接发送给本人。不要与他人分享。"
     }
   };
@@ -729,7 +729,7 @@
           const targetLabel = admin.display_name || admin.login_id || "管理者";
           if (!window.confirm(targetLabel + t("recoveryLinkConfirm"))) return;
           recoveryButton.disabled = true;
-          recoveryButton.textContent = t("changingPassword");
+          recoveryButton.textContent = t("issuingRecoveryLink");
           try {
             const { data, error } = await client.functions.invoke(
               "admin-generate-recovery",
@@ -835,7 +835,8 @@
       user_created: "管理者作成",
       user_updated: "管理者情報編集",
       user_disabled: "アカウント停止",
-      user_enabled: "アカウント再有効化"
+      user_enabled: "アカウント再有効化",
+      password_recovery_link_generated: "パスワード再設定リンク発行"
     };
 
     const filteredLogs = auditLogs.filter(log => {
@@ -3021,6 +3022,7 @@ async function openCommunication() {
         $("communicationPanel").hidden = true;
 
         if (card.dataset.module === "account") {
+          notice.hidden = true;
           [
             "leagueManagementPanel", "leagueOperationsPanel", "gamesManagementPanel",
             "rankingsManagementPanel", "globalPlayersPanel", "communicationPanel",
@@ -3578,7 +3580,8 @@ $("messageForm").addEventListener(
       } catch (_error) {
         $("adminRecoveryLinkOutput").focus();
         $("adminRecoveryLinkOutput").select();
-        $("copyAdminRecoveryLink").textContent = t("recoveryLinkCopied");
+        alert(t("recoveryLinkCopyManual"));
+        $("copyAdminRecoveryLink").textContent = t("copyRecoveryLink");
       }
     });
 
