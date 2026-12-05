@@ -1054,8 +1054,8 @@
     };
 
     const filteredLogs = auditLogs.filter(log => {
-      const actor = (log.actor_display_name || "不明").toLowerCase();
-      const target = (log.target_display_name || "不明").toLowerCase();
+      const actor = (log.actor_display_name || art("unknown")).toLowerCase();
+      const target = (log.target_display_name || art("unknown")).toLowerCase();
 
       const matchesKeyword =
         !keyword ||
@@ -1081,7 +1081,7 @@
 
     for (const log of filteredLogs) {
       const tr = document.createElement("tr");
-      const dateText = new Date(log.created_at).toLocaleString("ja-JP");
+      const dateText = new Date(log.created_at).toLocaleString(({ja:"ja-JP",en:"en-US",ko:"ko-KR",zh:"zh-TW"})[lang] || "ja-JP");
 
       let details = "";
 
@@ -1092,27 +1092,27 @@
         details =
           `表示名: ${oldData.display_name || "—"} → ${newData.display_name || "—"} / ` +
           `権限: ${oldData.role || "—"} → ${newData.role || "—"} / ` +
-          `リーグ: ${(oldData.league_ids || []).join(", ") || "なし"} → ` +
-          `${(newData.league_ids || []).join(", ") || "なし"}`;
+          `リーグ: ${(oldData.league_ids || []).join(", ") || art("noValue")} → ` +
+          `${(newData.league_ids || []).join(", ") || art("noValue")}`;
       } else if (log.action === "user_created") {
         details =
           `表示名: ${log.details?.target_display_name || "—"} / ` +
           `権限: ${log.details?.target_role || "—"} / ` +
-          `リーグ: ${(log.details?.league_ids || []).join(", ") || "なし"}`;
+          `リーグ: ${(log.details?.league_ids || []).join(", ") || art("noValue")}`;
       } else if (
         log.action === "user_disabled" ||
         log.action === "user_enabled"
       ) {
         details =
-          `状態: ${log.details?.previous_is_active ? t("active") : "停止"} → ` +
-          `${log.details?.new_is_active ? t("active") : "停止"}`;
+          `状態: ${log.details?.previous_is_active ? t("active") : art("stop")} → ` +
+          `${log.details?.new_is_active ? t("active") : art("stop")}`;
       }
 
       const values = [
         dateText,
-        log.actor_display_name || "不明",
+        log.actor_display_name || art("unknown"),
         actionNames[log.action] || log.action,
-        log.target_display_name || "不明",
+        log.target_display_name || art("unknown"),
         details
       ];
 
@@ -1218,12 +1218,12 @@
       const tr = document.createElement("tr");
 
       const values = [
-        new Date(log.created_at).toLocaleString("ja-JP"),
-        log.actor_username || "不明",
-        log.actor_display_name || "不明",
-        (log.actor_role || "不明").replaceAll("_", " ").toUpperCase(),
+        new Date(log.created_at).toLocaleString(({ja:"ja-JP",en:"en-US",ko:"ko-KR",zh:"zh-TW"})[lang] || "ja-JP"),
+        log.actor_username || art("unknown"),
+        log.actor_display_name || art("unknown"),
+        (log.actor_role || art("unknown")).replaceAll("_", " ").toUpperCase(),
         actionNames[log.action] || log.action || "不明",
-        log.provider || "不明"
+        log.provider || art("unknown")
       ];
 
       for (const value of values) {
