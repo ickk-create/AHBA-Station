@@ -1272,8 +1272,6 @@ playerProfileClose: "關閉",
 
     renderNotices();
 
-    loadPublicNews();
-
 
     /*
      * タイムゾーンボタン
@@ -3622,6 +3620,8 @@ function createNoticeCard(notice) {
     renderLeagues();
 
     renderNotices();
+
+    loadPublicNews();
 
 
     /*
