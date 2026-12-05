@@ -372,8 +372,18 @@
 
   let client = null;
   let currentProfile = null;
+  let adminCaptchaToken = "";
 
   const $ = (id) => document.getElementById(id);
+
+  // Cloudflare Turnstile callbacks (called by the widget in admin.html).
+  window.ahbaTurnstileSuccess = (token) => {
+    adminCaptchaToken = token;
+  };
+
+  window.ahbaTurnstileExpired = () => {
+    adminCaptchaToken = "";
+  };
 
     // ======================================
   // ADMIN ROLE HELPERS
@@ -2744,12 +2754,24 @@ async function openCommunication() {
 
       const email = $("email").value.trim();
       const password = $("password").value;
+      const captchaToken = adminCaptchaToken;
 
-      
+      if (!captchaToken) {
+        const captchaMessages = {
+          ja: "認証を完了してください。",
+          en: "Please complete the verification.",
+          ko: "인증을 완료해 주세요.",
+          zh: "请完成验证。"
+        };
+        showMessage(captchaMessages[lang] || captchaMessages.ja);
+        button.disabled = false;
+        return;
+      }
+
       try {
         const { data: loginData, error: loginError } =
           await client.functions.invoke("admin-login", {
-            body: { email, password }
+            body: { email, password, captchaToken }
           });
 
         if (
@@ -2779,6 +2801,10 @@ async function openCommunication() {
         showMessage(t("loginFailed"));
 
       } finally {
+        adminCaptchaToken = "";
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
         button.disabled = false;
       }
     });
