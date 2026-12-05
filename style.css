@@ -2933,3 +2933,14 @@ footer {
 .player-profile-comparison .player-profile-table {
   min-width: 650px !important;
 }
+
+
+/* Supabase-managed game states */
+.game-status.live {
+  color: var(--accent);
+}
+
+.game-status.cancelled {
+  color: var(--muted);
+  opacity: .85;
+}
