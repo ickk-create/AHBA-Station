@@ -22,6 +22,8 @@
   const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
   let databaseStandings = null;
+  let databaseGames = [];
+  let databaseEvents = [];
 
   /* ---------------------------------------------------------
      STATE
@@ -959,85 +961,41 @@ playerProfileClose: "關閉",
 　　}
 
 
-　　function getEvents() {
+  function getEvents() {
+    const eventMap = new Map();
 
-　　  if (
-　　    Array.isArray(D.events) &&
-       D.events.length
-　　  ) {
-　　    return D.events;
-　　  }
+    (Array.isArray(D.events) ? D.events : []).forEach(event => {
+      if (event?.id) eventMap.set(String(event.id), event);
+    });
 
+    databaseEvents.forEach(event => {
+      if (event?.id && !eventMap.has(String(event.id))) {
+        eventMap.set(String(event.id), event);
+      }
+    });
 
-　　  /* 旧データ用 */
-　　  const map = new Map();
+    if (eventMap.size) return Array.from(eventMap.values());
 
-　　  (D.games || []).forEach(game => {
+    const fallbackNames = {
+      international: { ja: "国際試合", ko: "국제 경기", en: "International", zh: "國際比賽" },
+      friendly: { ja: "AHBA交流戦", ko: "AHBA 교류전", en: "AHBA Exchange", zh: "AHBA交流賽" },
+      tournament: { ja: "大会", ko: "대회", en: "Tournament", zh: "賽事" },
+      other: { ja: "その他", ko: "기타", en: "Other", zh: "其他" }
+    };
 
-　　    const id =
-　　      getGameEventId(game);
+    (D.games || []).forEach(game => {
+      const id = getGameEventId(game);
+      if (!id || eventMap.has(String(id))) return;
+      eventMap.set(String(id), {
+        id,
+        name: game?.eventName || game?.tournamentName || fallbackNames[game?.type] || fallbackNames.other
+      });
+    });
 
-　　    if (!id || map.has(id)) {
-　　      return;
-       }
-
-　　    const fallbackNames = {
-
-　　      international: {
-           ja: "国際試合",
-           ko: "국제 경기",
-           en: "International",
-           zh: "國際比賽"
-　　      },
-
-　　      friendly: {
-           ja: "AHBA交流戦",
-　　        ko: "AHBA 교류전",
-　　        en: "AHBA Exchange",
-　　        zh: "AHBA交流賽"
-　　      },
-
-　　      tournament: {
-　　        ja: "大会",
-　　        ko: "대회",
-           en: "Tournament",
-           zh: "賽事"
-　　      },
-
-　　      other: {
-　　        ja: "その他",
-           ko: "기타",
-　　        en: "Other",
-　　        zh: "其他"
-　　      }
-
-　　    };
+    return Array.from(eventMap.values());
+  }
 
 
-　　    map.set(id, {
-
-　　      id,
-
-　　      name:
-           game?.eventName ||
-           game?.tournamentName ||
-　　        fallbackNames[
-　　          game?.type
-           ] ||
-           fallbackNames.other
-
-　　    });
-
-　　  });
-
-
-　　  return Array.from(
-　　    map.values()
-　　  );
-
-　　}
-
-   
   function getGameStatus(game) {
 
     return String(
@@ -1048,13 +1006,29 @@ playerProfileClose: "關閉",
 
 
   function isFinished(game) {
+    return ["finished", "completed", "final"].includes(getGameStatus(game));
+  }
 
-    return (
-      getGameStatus(game) === "finished" ||
-      getGameStatus(game) === "completed" ||
-      getGameStatus(game) === "final"
-    );
+  function isLive(game) {
+    return getGameStatus(game) === "live";
+  }
 
+  function isCancelled(game) {
+    return getGameStatus(game) === "cancelled";
+  }
+
+  function getGameStatusLabel(game) {
+    const labels = {
+      scheduled: { ja: "予定", ko: "예정", en: "Scheduled", zh: "預定" },
+      upcoming: { ja: "予定", ko: "예정", en: "Upcoming", zh: "預定" },
+      live: { ja: "試合中", ko: "경기 중", en: "Live", zh: "進行中" },
+      final: { ja: "終了", ko: "종료", en: "Final", zh: "結束" },
+      finished: { ja: "終了", ko: "종료", en: "Finished", zh: "結束" },
+      completed: { ja: "終了", ko: "종료", en: "Completed", zh: "完成" },
+      cancelled: { ja: "中止", ko: "취소", en: "Cancelled", zh: "取消" }
+    };
+    return labels[getGameStatus(game)]?.[currentLang] ||
+      (isFinished(game) ? t("matchCenter.finished") : t("matchCenter.upcoming"));
   }
 
 
@@ -1547,7 +1521,7 @@ playerProfileClose: "關閉",
 
     const upcoming =
       games
-        .filter(game => !isFinished(game))
+        .filter(game => !isFinished(game) && !isCancelled(game) && !isLive(game))
         .filter(game => {
           const time = new Date(getGameTime(game)).getTime();
           return Number.isFinite(time) && time >= now;
@@ -1720,10 +1694,7 @@ playerProfileClose: "關閉",
       selectedStatus === "upcoming"
     ) {
 
-      games =
-        games.filter(
-          game => !isFinished(game)
-        );
+      games = games.filter(game => !isFinished(game) && !isCancelled(game));
 
     }
 
@@ -1790,6 +1761,13 @@ playerProfileClose: "關閉",
     const finished =
       isFinished(game);
 
+    const statusClass =
+      isLive(game) ? "live" :
+      isCancelled(game) ? "cancelled" :
+      finished ? "finished" : "upcoming";
+
+    const statusLabel = getGameStatusLabel(game);
+
     const round =
       displayText(
         game?.round,
@@ -1811,20 +1789,8 @@ playerProfileClose: "關閉",
             ${escapeHTML(event)}
           </span>
 
-          <span class="game-status ${
-            finished
-              ? "finished"
-              : "upcoming"
-          }">
-            ${
-              finished
-                ? escapeHTML(
-                    t("matchCenter.finished")
-                  )
-                : escapeHTML(
-                    t("matchCenter.upcoming")
-                  )
-            }
+          <span class="game-status ${statusClass}">
+            ${escapeHTML(statusLabel)}
           </span>
 
         </div>
@@ -3427,6 +3393,77 @@ function createNoticeCard(notice) {
 
 
   /* ---------------------------------------------------------
+     PUBLIC GAMES FROM SUPABASE
+     --------------------------------------------------------- */
+
+  async function loadPublicGames() {
+    try {
+      const params = new URLSearchParams({
+        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        "season.is_published": "eq.true",
+        order: "scheduled_at.asc.nullslast"
+      });
+
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
+        {
+          method: "GET",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Supabase games request failed: ${response.status}`);
+      }
+
+      const rows = await response.json();
+
+      databaseEvents = Array.from(new Map(
+        rows.filter(row => row?.league_id).map(row => [
+          String(row.league_id),
+          { id: row.league_id, name: row.league?.name || row.league_id }
+        ])
+      ).values());
+
+      databaseGames = rows.map(row => ({
+        id: row.id,
+        eventId: row.league_id,
+        eventName: row.league?.name || row.league_id,
+        type: "league",
+        time: row.scheduled_at,
+        home: row.home?.name || "—",
+        away: row.away?.name || "—",
+        homeScore: row.home_score,
+        awayScore: row.away_score,
+        status: String(row.status || "scheduled").toLowerCase(),
+        round: row.season?.name || "",
+        countsForStandings: row.counts_for_standings,
+        detail: null,
+        source: "supabase"
+      }));
+
+      const mergedGames = new Map(
+        (Array.isArray(D.games) ? D.games : [])
+          .filter(game => game?.id)
+          .map(game => [String(game.id), game])
+      );
+
+      databaseGames.forEach(game => mergedGames.set(String(game.id), game));
+      D.games = Array.from(mergedGames.values());
+
+      updateFilterTexts();
+      renderNextGame();
+      renderGames();
+    } catch (error) {
+      console.warn("Public game data could not be loaded:", error);
+    }
+  }
+
+
+  /* ---------------------------------------------------------
      INIT
      --------------------------------------------------------- */
 
@@ -3483,6 +3520,8 @@ function createNoticeCard(notice) {
     renderNextGame();
 
     renderGames();
+
+    loadPublicGames();
 
     renderStandings();
 
