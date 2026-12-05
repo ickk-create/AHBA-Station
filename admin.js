@@ -1796,8 +1796,14 @@ async function openCommunication() {
     $("leagueName").value = league.name || "";
     $("leagueShortName").value = league.short_name || "";
     $("leagueRegion").value = league.region || "";
-    $("leagueDescription").value = league.description || "";
     const publicInfo = league.public_info && typeof league.public_info === "object" ? league.public_info : {};
+    const localizedDescription = publicInfo.description && typeof publicInfo.description === "object"
+      ? publicInfo.description
+      : { ja: typeof league.description === "string" ? league.description : "" };
+    $("leagueDescriptionJa").value = localizedDescription.ja || "";
+    $("leagueDescriptionKo").value = localizedDescription.ko || "";
+    $("leagueDescriptionEn").value = localizedDescription.en || "";
+    $("leagueDescriptionZh").value = localizedDescription.zh || "";
     $("leagueCountry").value = publicInfo.country || "";
     $("leagueTimezone").value = publicInfo.timezone || "";
     $("leagueMatchSchedule").value = Array.isArray(publicInfo.matchSchedule)
@@ -1898,6 +1904,12 @@ async function openCommunication() {
     }
     return {
       country: $("leagueCountry").value.trim(), timezone, matchSchedule,
+      description: {
+        ja: $("leagueDescriptionJa").value.trim(),
+        ko: $("leagueDescriptionKo").value.trim(),
+        en: $("leagueDescriptionEn").value.trim(),
+        zh: $("leagueDescriptionZh").value.trim()
+      },
       owner: $("leagueOwner").value.trim(),
       discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() }
     };
@@ -1916,7 +1928,7 @@ async function openCommunication() {
       name: $("leagueName").value.trim(),
       short_name: $("leagueShortName").value.trim() || null,
       region: $("leagueRegion").value.trim() || null,
-      description: $("leagueDescription").value.trim() || null,
+      description: $("leagueDescriptionJa").value.trim() || null,
       public_info: null,
       status: $("leagueStatus").value,
       is_published: $("leaguePublished").checked,
