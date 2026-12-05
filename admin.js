@@ -374,12 +374,92 @@
   Object.assign(extendedTranslations.zh,{globalPlayers:"球員主檔",globalPlayersDesc:"AHBA 共用球員資料與球員 ID 管理",globalPlayersTitle:"全球球員主檔管理",globalPlayersHelp:"球員 ID 在所有聯盟、球隊及賽季共用。請停用退役球員，不要刪除。",globalPlayerName:"球員姓名",globalPlayerId:"球員 ID",globalPlayerNationality:"國籍",globalPlayerStatus:"狀態",globalPlayerFormerNames:"舊名／別名（以逗號或換行分隔）",globalPlayerProfile:"個人簡介",globalPlayerActive:"有效球員",globalPlayerNew:"新增球員",globalPlayerSave:"儲存球員",globalPlayerEdit:"編輯球員資料",globalPlayerSaved:"已儲存球員主檔。",globalPlayerLoadError:"無法載入球員：",globalPlayerSaveError:"無法儲存球員資料：",globalPlayerNone:"目前沒有已登錄的球員。",globalPlayerInactive:"停用",globalPlayerActiveStatus:"啟用",linkGlobalPlayer:"連結 AHBA 共用球員",noGlobalPlayerLink:"— 不連結（舊資料模式） —",globalPlayerPermission:"僅 SUPER ADMIN / AHBA ADMIN 可管理球員主檔。"});
   Object.keys(extendedTranslations).forEach(language => Object.assign(dictionaries[language], extendedTranslations[language]));
 
+  const passwordManagementTranslations = {
+    ja: {
+      email: "AHBAログインID",
+      forgotPasswordHelp: "パスワードを忘れた場合は、SUPER ADMINにDiscordのDMで連絡してください。",
+      accountCardTitle: "マイアカウント", accountCardDesc: "ログイン情報・パスワード変更",
+      accountTitle: "マイアカウント", accountDesc: "自分の管理者ログイン情報とパスワードを管理します。",
+      accountLoginIdLabel: "AHBAログインID：", changePasswordHeading: "パスワード変更",
+      currentPasswordLabel: "現在のパスワード", newPasswordLabel: "新しいパスワード（12文字以上）",
+      confirmNewPasswordLabel: "新しいパスワード（確認）", changePasswordButton: "パスワードを変更",
+      changingPassword: "変更しています...", passwordTooShort: "新しいパスワードは12文字以上にしてください。",
+      passwordMismatch: "新しいパスワードが一致しません。", passwordCurrentRequired: "現在のパスワードを入力してください。",
+      passwordChangeSuccess: "パスワードを変更しました。新しいパスワードで再度ログインしてください。",
+      passwordChangeFailed: "パスワードを変更できませんでした。現在のパスワードを確認してください。",
+      issueRecoveryLink: "再設定リンク発行", recoveryLinkConfirm: "にパスワード再設定リンクを発行しますか？",
+      recoveryLinkFailed: "再設定リンクを発行できませんでした。",
+      recoveryLinkIssued: "再設定リンクを発行しました。本人にのみDiscordのDMで送信してください。",
+      recoveryLinkLabel: "パスワード再設定リンク（本人にのみ共有）", copyRecoveryLink: "リンクをコピー",
+      recoveryLinkCopied: "コピーしました",
+      recoveryLinkWarning: "リンクは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。"
+    },
+    en: {
+      email: "AHBA Login ID", forgotPasswordHelp: "Forgot your password? Contact a SUPER ADMIN through Discord DM.",
+      accountCardTitle: "My Account", accountCardDesc: "Login information and password",
+      accountTitle: "My Account", accountDesc: "Manage your administrator login information and password.",
+      accountLoginIdLabel: "AHBA Login ID:", changePasswordHeading: "Change Password",
+      currentPasswordLabel: "Current password", newPasswordLabel: "New password (12 characters or more)",
+      confirmNewPasswordLabel: "Confirm new password", changePasswordButton: "Change password",
+      changingPassword: "Changing...", passwordTooShort: "Your new password must be at least 12 characters.",
+      passwordMismatch: "The new passwords do not match.", passwordCurrentRequired: "Enter your current password.",
+      passwordChangeSuccess: "Password changed. Please sign in again with your new password.",
+      passwordChangeFailed: "Could not change the password. Check your current password.",
+      issueRecoveryLink: "Issue reset link", recoveryLinkConfirm: " — issue a password reset link?",
+      recoveryLinkFailed: "Could not issue the reset link.",
+      recoveryLinkIssued: "Reset link issued. Send it only to the administrator through Discord DM.",
+      recoveryLinkLabel: "Password reset link (share only with the account owner)", copyRecoveryLink: "Copy link",
+      recoveryLinkCopied: "Copied",
+      recoveryLinkWarning: "Send this link only to the account owner through Discord DM. Do not share it with anyone else."
+    },
+    ko: {
+      email: "AHBA 로그인 ID", forgotPasswordHelp: "비밀번호를 잊으셨나요? Discord DM으로 SUPER ADMIN에게 문의하세요.",
+      accountCardTitle: "내 계정", accountCardDesc: "로그인 정보 및 비밀번호 변경",
+      accountTitle: "내 계정", accountDesc: "관리자 로그인 정보와 비밀번호를 관리합니다.",
+      accountLoginIdLabel: "AHBA 로그인 ID:", changePasswordHeading: "비밀번호 변경",
+      currentPasswordLabel: "현재 비밀번호", newPasswordLabel: "새 비밀번호 (12자 이상)",
+      confirmNewPasswordLabel: "새 비밀번호 확인", changePasswordButton: "비밀번호 변경",
+      changingPassword: "변경 중...", passwordTooShort: "새 비밀번호는 12자 이상이어야 합니다.",
+      passwordMismatch: "새 비밀번호가 일치하지 않습니다.", passwordCurrentRequired: "현재 비밀번호를 입력하세요.",
+      passwordChangeSuccess: "비밀번호가 변경되었습니다. 새 비밀번호로 다시 로그인하세요.",
+      passwordChangeFailed: "비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인하세요.",
+      issueRecoveryLink: "재설정 링크 발급", recoveryLinkConfirm: " 계정의 비밀번호 재설정 링크를 발급할까요?",
+      recoveryLinkFailed: "재설정 링크를 발급하지 못했습니다.",
+      recoveryLinkIssued: "재설정 링크가 발급되었습니다. Discord DM으로 본인에게만 보내세요.",
+      recoveryLinkLabel: "비밀번호 재설정 링크 (본인에게만 공유)", copyRecoveryLink: "링크 복사",
+      recoveryLinkCopied: "복사됨",
+      recoveryLinkWarning: "링크는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요."
+    },
+    zh: {
+      email: "AHBA 登录 ID", forgotPasswordHelp: "如果忘记密码，请通过 Discord 私信联系 SUPER ADMIN。",
+      accountCardTitle: "我的账户", accountCardDesc: "登录信息与密码管理",
+      accountTitle: "我的账户", accountDesc: "管理自己的管理员登录信息和密码。",
+      accountLoginIdLabel: "AHBA 登录 ID：", changePasswordHeading: "修改密码",
+      currentPasswordLabel: "当前密码", newPasswordLabel: "新密码（至少12个字符）",
+      confirmNewPasswordLabel: "确认新密码", changePasswordButton: "修改密码",
+      changingPassword: "正在修改...", passwordTooShort: "新密码至少需要12个字符。",
+      passwordMismatch: "两次输入的新密码不一致。", passwordCurrentRequired: "请输入当前密码。",
+      passwordChangeSuccess: "密码已修改。请使用新密码重新登录。",
+      passwordChangeFailed: "无法修改密码，请检查当前密码。",
+      issueRecoveryLink: "生成重置链接", recoveryLinkConfirm: "：确定生成密码重置链接吗？",
+      recoveryLinkFailed: "无法生成重置链接。",
+      recoveryLinkIssued: "重置链接已生成。请仅通过 Discord 私信发送给本人。",
+      recoveryLinkLabel: "密码重置链接（仅分享给本人）", copyRecoveryLink: "复制链接",
+      recoveryLinkCopied: "已复制",
+      recoveryLinkWarning: "请仅通过 Discord 私信将链接发送给本人。不要与他人分享。"
+    }
+  };
+  Object.keys(passwordManagementTranslations).forEach(language =>
+    Object.assign(dictionaries[language], passwordManagementTranslations[language])
+  );
+
   // ======================================
   // APPLICATION
   // ======================================
 
   let client = null;
   let currentProfile = null;
+  let currentLoginId = "";
   let adminCaptchaToken = "";
   let loginCooldownUntil = 0;
   let loginCooldownInterval = null;
@@ -539,6 +619,7 @@
 
   function showLogin() {
     stopCommunicationPolling();
+    $("accountPanel").hidden = true;
     $("loginView").hidden = false;
     $("dashboardView").hidden = true;
   }
@@ -546,6 +627,7 @@
 
   function showDashboard(profile, user) {
     currentProfile = profile;
+    currentLoginId = user?.email || "";
 
     const roles = getAdminRoles(profile);
 
@@ -562,6 +644,7 @@
 
     $("userRole").textContent = formatAdminRoles(roles);
 
+    $("accountLoginId").textContent = currentLoginId || "—";
     $("assignedScope").textContent =
       roles.includes("super_admin")
         ? "GLOBAL ACCESS"
@@ -634,6 +717,42 @@
         editButton.addEventListener("click", () => openAdminEdit(admin));
 
         actionCell.appendChild(editButton);
+
+        // SUPER ADMINによるパスワード再設定リンク発行
+        const recoveryButton = document.createElement("button");
+        recoveryButton.type = "button";
+        recoveryButton.className = "outline-button";
+        recoveryButton.style.marginLeft = "6px";
+        recoveryButton.textContent = t("issueRecoveryLink");
+        recoveryButton.disabled = !admin.is_active;
+        recoveryButton.addEventListener("click", async () => {
+          const targetLabel = admin.display_name || admin.login_id || "管理者";
+          if (!window.confirm(targetLabel + t("recoveryLinkConfirm"))) return;
+          recoveryButton.disabled = true;
+          recoveryButton.textContent = t("changingPassword");
+          try {
+            const { data, error } = await client.functions.invoke(
+              "admin-generate-recovery",
+              { body: { user_id: admin.id } }
+            );
+            if (error || !data?.success || !data?.recovery_link) {
+              throw new Error(data?.error || error?.message || t("recoveryLinkFailed"));
+            }
+            $("adminRecoveryResultTitle").textContent = t("issueRecoveryLink");
+            $("adminRecoveryResultText").textContent =
+              (data.display_name || targetLabel) + " / " + data.login_id + " — " + t("recoveryLinkIssued");
+            $("adminRecoveryLinkOutput").value = data.recovery_link;
+            $("adminRecoveryResult").hidden = false;
+            $("adminRecoveryResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+          } catch (error) {
+            console.error("Admin recovery link error:", error);
+            alert(error.message || t("recoveryLinkFailed"));
+          } finally {
+            recoveryButton.disabled = !admin.is_active;
+            recoveryButton.textContent = t("issueRecoveryLink");
+          }
+        });
+        actionCell.appendChild(recoveryButton);
 
         // 有効・停止切り替えボタン
         const statusButton = document.createElement("button");
@@ -2887,6 +3006,7 @@ async function openCommunication() {
     document.querySelectorAll("[data-module]").forEach(card => {
       card.addEventListener("click", event => {
         event.preventDefault();
+        $("accountPanel").hidden = true;
         const notice = $("moduleNotice");
         if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
         if (card.dataset.module !== "games") { $("gamesManagementPanel").hidden = true; }
@@ -2899,7 +3019,21 @@ async function openCommunication() {
         }
 
         $("communicationPanel").hidden = true;
-        
+
+        if (card.dataset.module === "account") {
+          [
+            "leagueManagementPanel", "leagueOperationsPanel", "gamesManagementPanel",
+            "rankingsManagementPanel", "globalPlayersPanel", "communicationPanel",
+            "adminCreatePanel", "adminListPanel", "adminAuditPanel", "adminAuthAuditPanel",
+            "adminEditPanel"
+          ].forEach(id => { if ($(id)) $(id).hidden = true; });
+          $("accountLoginId").textContent = currentLoginId || "—";
+          $("changePasswordForm").reset();
+          $("accountPasswordMessage").hidden = true;
+          $("accountPanel").hidden = false;
+          $("accountPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
 
         if (card.dataset.module === "leagues") {
           const canManageDirectory = canManageLeagueDirectory();
@@ -3385,6 +3519,68 @@ $("messageForm").addEventListener(
       }
     });
 
+
+    $("changePasswordForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const button = $("changeAdminPasswordButton");
+      const message = $("accountPasswordMessage");
+      const currentPassword = $("currentAdminPassword").value;
+      const newPassword = $("newAdminPassword").value;
+      const confirmation = $("confirmAdminPassword").value;
+
+      message.hidden = false;
+      message.dataset.state = "error";
+      if (!currentPassword) {
+        message.textContent = t("passwordCurrentRequired");
+        return;
+      }
+      if (newPassword.length < 12) {
+        message.textContent = t("passwordTooShort");
+        return;
+      }
+      if (newPassword !== confirmation) {
+        message.textContent = t("passwordMismatch");
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = t("changingPassword");
+      message.textContent = "";
+      try {
+        const { error } = await client.auth.updateUser({
+          password: newPassword,
+          current_password: currentPassword
+        });
+        if (error) throw error;
+        await client.auth.signOut({ scope: "local" });
+        currentProfile = null;
+        currentLoginId = "";
+        $("changePasswordForm").reset();
+        $("accountPanel").hidden = true;
+        showLogin();
+        showMessage(t("passwordChangeSuccess"));
+      } catch (error) {
+        console.error("Admin password change error:", error);
+        message.textContent = t("passwordChangeFailed");
+        message.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = t("changePasswordButton");
+      }
+    });
+
+    $("copyAdminRecoveryLink").addEventListener("click", async () => {
+      const link = $("adminRecoveryLinkOutput").value;
+      if (!link) return;
+      try {
+        await navigator.clipboard.writeText(link);
+        $("copyAdminRecoveryLink").textContent = t("recoveryLinkCopied");
+      } catch (_error) {
+        $("adminRecoveryLinkOutput").focus();
+        $("adminRecoveryLinkOutput").select();
+        $("copyAdminRecoveryLink").textContent = t("recoveryLinkCopied");
+      }
+    });
 
     const configured =
       SUPABASE_URL.startsWith("https://") &&
