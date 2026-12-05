@@ -1797,6 +1797,15 @@ async function openCommunication() {
     $("leagueShortName").value = league.short_name || "";
     $("leagueRegion").value = league.region || "";
     $("leagueDescription").value = league.description || "";
+    const publicInfo = league.public_info && typeof league.public_info === "object" ? league.public_info : {};
+    $("leagueCountry").value = publicInfo.country || "";
+    $("leagueTimezone").value = publicInfo.timezone || "";
+    $("leagueMatchSchedule").value = Array.isArray(publicInfo.matchSchedule)
+      ? publicInfo.matchSchedule.map(item => item.day + " " + item.time).join("\n")
+      : "";
+    $("leagueOwner").value = publicInfo.owner || "";
+    $("leagueDiscordUrl").value = publicInfo.discord?.url || "";
+    $("leagueDiscordCode").value = publicInfo.discord?.code || "";
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
     $("leagueRankingMethod").value = league.ranking_method || "win_pct";
@@ -1822,7 +1831,7 @@ async function openCommunication() {
 
     const { data, error } = await client
       .from("leagues")
-      .select("id, name, short_name, region, description, status, is_published, ranking_method, win_points, draw_points, loss_points, tie_breaker_order")
+      .select("id, name, short_name, region, description, public_info, status, is_published, ranking_method, win_points, draw_points, loss_points, tie_breaker_order")
       .order("name", { ascending: true });
 
     if (error) {
@@ -1868,6 +1877,32 @@ async function openCommunication() {
     setLeagueMessage(t("leagueCount").replace("{count}", data.length));
   }
 
+  function readLeaguePublicInfo() {
+    const lines = $("leagueMatchSchedule").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const matchSchedule = [];
+    for (const line of lines) {
+      const match = line.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+([01]\d|2[0-3]):([0-5]\d)$/i);
+      if (!match) throw new Error("試合日程は「Tuesday 21:30」の形式で入力してください。");
+      matchSchedule.push({ day: match[1][0].toUpperCase() + match[1].slice(1).toLowerCase(), time: match[2] + ":" + match[3] });
+    }
+    const timezone = $("leagueTimezone").value.trim();
+    if (timezone) {
+      try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }).format(new Date()); }
+      catch { throw new Error("タイムゾーンは「Asia/Seoul」のような正しいIANA形式で入力してください。"); }
+    }
+    const discordUrl = $("leagueDiscordUrl").value.trim();
+    if (discordUrl) {
+      let parsed;
+      try { parsed = new URL(discordUrl); } catch { throw new Error("Discord招待URLが正しくありません。"); }
+      if (parsed.protocol !== "https:") throw new Error("Discord招待URLにはhttps://を使用してください。");
+    }
+    return {
+      country: $("leagueCountry").value.trim(), timezone, matchSchedule,
+      owner: $("leagueOwner").value.trim(),
+      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() }
+    };
+  }
+
   async function saveLeagueRecord(event) {
     event.preventDefault();
 
@@ -1882,6 +1917,7 @@ async function openCommunication() {
       short_name: $("leagueShortName").value.trim() || null,
       region: $("leagueRegion").value.trim() || null,
       description: $("leagueDescription").value.trim() || null,
+      public_info: null,
       status: $("leagueStatus").value,
       is_published: $("leaguePublished").checked,
       ranking_method: $("leagueRankingMethod").value,
@@ -1890,6 +1926,13 @@ async function openCommunication() {
       loss_points: Number($("leagueLossPoints").value),
       tie_breaker_order: readTieBreakerOrder("leagueTieBreaker")
     };
+
+    try {
+      payload.public_info = readLeaguePublicInfo();
+    } catch (error) {
+      setLeagueMessage(error.message, true);
+      return;
+    }
 
     if (!payload.tie_breaker_order || payload.tie_breaker_order.length === 0) {
       setLeagueMessage("同率時の順位決定項目を1つ以上選択してください。", true);
