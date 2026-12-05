@@ -384,7 +384,7 @@
       currentPasswordLabel: "現在のパスワード", newPasswordLabel: "新しいパスワード（12文字以上）",
       confirmNewPasswordLabel: "新しいパスワード（確認）", changePasswordButton: "パスワードを変更",
       changingPassword: "変更しています...", passwordTooShort: "新しいパスワードは12文字以上にしてください。",
-      passwordMismatch: "新しいパスワードが一致しません。", passwordCurrentRequired: "現在のパスワードを入力してください。",
+      passwordMismatch: "新しいパスワードが一致しません。", passwordCurrentRequired: "現在のパスワードを入力してください。", passwordCurrentIncorrect: "現在のパスワードが正しくありません。", passwordSame: "新しいパスワードには、現在と異なるものを設定してください。", passwordChangeRateLimited: "試行回数が多いため、一時的に制限しています。あと{seconds}秒お待ちください。",
       passwordChangeSuccess: "パスワードを変更しました。新しいパスワードで再度ログインしてください。",
       passwordChangeFailed: "パスワードを変更できませんでした。現在のパスワードを確認してください。",
       issueRecoveryLink: "再設定リンク発行", issuingRecoveryLink: "発行しています...", recoveryLinkConfirm: "にパスワード再設定リンクを発行しますか？",
@@ -402,7 +402,7 @@
       currentPasswordLabel: "Current password", newPasswordLabel: "New password (12 characters or more)",
       confirmNewPasswordLabel: "Confirm new password", changePasswordButton: "Change password",
       changingPassword: "Changing...", passwordTooShort: "Your new password must be at least 12 characters.",
-      passwordMismatch: "The new passwords do not match.", passwordCurrentRequired: "Enter your current password.",
+      passwordMismatch: "The new passwords do not match.", passwordCurrentRequired: "Enter your current password.", passwordCurrentIncorrect: "Your current password is incorrect.", passwordSame: "Choose a new password different from your current one.", passwordChangeRateLimited: "Too many attempts. Please wait {seconds} seconds.",
       passwordChangeSuccess: "Password changed. Please sign in again with your new password.",
       passwordChangeFailed: "Could not change the password. Check your current password.",
       issueRecoveryLink: "Issue reset link", issuingRecoveryLink: "Issuing...", recoveryLinkConfirm: " — issue a password reset link?",
@@ -420,7 +420,7 @@
       currentPasswordLabel: "현재 비밀번호", newPasswordLabel: "새 비밀번호 (12자 이상)",
       confirmNewPasswordLabel: "새 비밀번호 확인", changePasswordButton: "비밀번호 변경",
       changingPassword: "변경 중...", passwordTooShort: "새 비밀번호는 12자 이상이어야 합니다.",
-      passwordMismatch: "새 비밀번호가 일치하지 않습니다.", passwordCurrentRequired: "현재 비밀번호를 입력하세요.",
+      passwordMismatch: "새 비밀번호가 일치하지 않습니다.", passwordCurrentRequired: "현재 비밀번호를 입력하세요.", passwordCurrentIncorrect: "현재 비밀번호가 올바르지 않습니다.", passwordSame: "현재 비밀번호와 다른 새 비밀번호를 설정하세요.", passwordChangeRateLimited: "시도가 너무 많습니다. {seconds}초 후 다시 시도하세요.",
       passwordChangeSuccess: "비밀번호가 변경되었습니다. 새 비밀번호로 다시 로그인하세요.",
       passwordChangeFailed: "비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인하세요.",
       issueRecoveryLink: "재설정 링크 발급", issuingRecoveryLink: "발급 중...", recoveryLinkConfirm: " 계정의 비밀번호 재설정 링크를 발급할까요?",
@@ -438,7 +438,7 @@
       currentPasswordLabel: "当前密码", newPasswordLabel: "新密码（至少12个字符）",
       confirmNewPasswordLabel: "确认新密码", changePasswordButton: "修改密码",
       changingPassword: "正在修改...", passwordTooShort: "新密码至少需要12个字符。",
-      passwordMismatch: "两次输入的新密码不一致。", passwordCurrentRequired: "请输入当前密码。",
+      passwordMismatch: "两次输入的新密码不一致。", passwordCurrentRequired: "请输入当前密码。", passwordCurrentIncorrect: "当前密码不正确。", passwordSame: "请设置一个与当前密码不同的新密码。", passwordChangeRateLimited: "尝试次数过多，请等待 {seconds} 秒后再试。",
       passwordChangeSuccess: "密码已修改。请使用新密码重新登录。",
       passwordChangeFailed: "无法修改密码，请检查当前密码。",
       issueRecoveryLink: "生成重置链接", issuingRecoveryLink: "正在生成...", recoveryLinkConfirm: "：确定生成密码重置链接吗？",
@@ -3544,16 +3544,46 @@ $("messageForm").addEventListener(
         message.textContent = t("passwordMismatch");
         return;
       }
+      if (newPassword === currentPassword) {
+        message.textContent = t("passwordSame");
+        return;
+      }
 
       button.disabled = true;
       button.textContent = t("changingPassword");
       message.textContent = "";
       try {
-        const { error } = await client.auth.updateUser({
-          password: newPassword,
-          current_password: currentPassword
-        });
-        if (error) throw error;
+        const { data, error } = await client.functions.invoke(
+          "admin-change-password",
+          { body: { current_password: currentPassword, new_password: newPassword } }
+        );
+        let response = data;
+        if (error?.context && typeof error.context.json === "function") {
+          try { response = await error.context.json(); } catch (_parseError) {}
+        }
+        const status = Number(error?.context?.status || error?.status || 0);
+        if (status === 429 || response?.error_code === "rate_limited") {
+          message.textContent = t("passwordChangeRateLimited").replace(
+            "{seconds}",
+            String(Math.max(1, Number(response?.retry_after_seconds) || 60))
+          );
+          message.hidden = false;
+          return;
+        }
+        if (response?.error_code === "current_password_incorrect") {
+          message.textContent = t("passwordCurrentIncorrect");
+          message.hidden = false;
+          return;
+        }
+        if (response?.error_code === "same_password") {
+          message.textContent = t("passwordSame");
+          message.hidden = false;
+          return;
+        }
+        if (error || !response?.success) {
+          throw new Error(t("passwordChangeFailed"));
+        }
+
         await client.auth.signOut({ scope: "local" });
         currentProfile = null;
         currentLoginId = "";
