@@ -334,6 +334,19 @@
           <input id="leagueRegion" type="text" maxlength="80">
           <label for="leagueDescription" data-i18n="leagueDescription">説明</label>
           <textarea id="leagueDescription" rows="3" maxlength="1000"></textarea>
+          <label for="leagueCountry">国・国名</label>
+          <input id="leagueCountry" type="text" maxlength="80" placeholder="例：韓国 / Korea">
+          <label for="leagueTimezone">タイムゾーン（IANA形式）</label>
+          <input id="leagueTimezone" type="text" maxlength="80" placeholder="例：Asia/Seoul">
+          <label for="leagueMatchSchedule">試合日程（1行に1日・時刻）</label>
+          <textarea id="leagueMatchSchedule" rows="4" maxlength="500" placeholder="Tuesday 21:30&#10;Wednesday 21:30&#10;Saturday 21:30"></textarea>
+          <p class="muted">曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。</p>
+          <label for="leagueOwner">運営者・オーナー</label>
+          <input id="leagueOwner" type="text" maxlength="100" placeholder="例：League Owner">
+          <label for="leagueDiscordUrl">Discord招待URL</label>
+          <input id="leagueDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
+          <label for="leagueDiscordCode">Discordサーバーコード</label>
+          <input id="leagueDiscordCode" type="text" maxlength="80">
           <label for="leagueStatus" data-i18n="leagueStatus">運営状態</label>
           <select id="leagueStatus">
             <option value="preparing" data-i18n="preparing">準備中</option>
@@ -1051,7 +1064,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261205-1"></script>
+<script src="./admin.js?v=20261205-2"></script>
 
 </body>
 </html>
