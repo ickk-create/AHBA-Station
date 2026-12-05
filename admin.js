@@ -45,6 +45,8 @@
       adminAccounts:"管理者アカウント",
       adminAccountsDesc:"アカウント・担当リーグ・権限",
       loginFailed:"ログインできませんでした。メールアドレスとパスワードを確認してください。",
+      loginRateLimited:"ログイン試行が続いたため、一時的に制限しています。あと{seconds}秒お待ちください。",
+      loginCooldownEnded:"ログイン制限が解除されました。再度ログインできます。",
       notConfigured:"SupabaseのPublishable Keyが設定されていません。",
       profileMissing:"このアカウントには管理者権限が登録されていません。",
       inactive:"この管理者アカウントは現在無効です。",
@@ -125,6 +127,8 @@
       adminAccounts:"Admin Accounts",
       adminAccountsDesc:"Accounts, league assignments and roles",
       loginFailed:"Sign-in failed. Check your email and password.",
+      loginRateLimited:"Too many login attempts. Please wait {seconds} seconds before trying again.",
+      loginCooldownEnded:"The temporary login restriction has ended. You can sign in again.",
       notConfigured:"Supabase Publishable Key is not configured.",
       profileMissing:"No administrator role is assigned to this account.",
       inactive:"This administrator account is inactive.",
@@ -205,6 +209,8 @@
       adminAccounts:"관리자 계정",
       adminAccountsDesc:"계정·담당 리그·권한",
       loginFailed:"로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.",
+      loginRateLimited:"로그인 시도가 많아 일시적으로 제한되었습니다. {seconds}초 후 다시 시도해 주세요.",
+      loginCooldownEnded:"로그인 제한이 해제되었습니다. 다시 로그인할 수 있습니다.",
       notConfigured:"Supabase Publishable Key가 설정되지 않았습니다.",
       profileMissing:"이 계정에 관리자 권한이 등록되어 있지 않습니다.",
       inactive:"이 관리자 계정은 비활성 상태입니다.",
@@ -285,6 +291,8 @@
       adminAccounts:"管理員帳戶",
       adminAccountsDesc:"帳戶、負責聯盟與權限",
       loginFailed:"登入失敗。請確認電子郵件與密碼。",
+      loginRateLimited:"登入嘗試次數過多，已暫時限制。請等待 {seconds} 秒後再試。",
+      loginCooldownEnded:"登入限制已解除，可以再次登入。",
       notConfigured:"尚未設定 Supabase Publishable Key。",
       profileMissing:"此帳戶尚未設定管理員權限。",
       inactive:"此管理員帳戶目前已停用。",
@@ -373,6 +381,8 @@
   let client = null;
   let currentProfile = null;
   let adminCaptchaToken = "";
+  let loginCooldownUntil = 0;
+  let loginCooldownInterval = null;
 
   const $ = (id) => document.getElementById(id);
 
@@ -492,6 +502,38 @@
 
   function showMessage(message) {
     $("loginMessage").textContent = message;
+  }
+
+  function showLoginCooldown(seconds) {
+    const button = $("loginButton");
+    const duration = Math.max(1, Math.ceil(Number(seconds) || 60));
+    loginCooldownUntil = Date.now() + duration * 1000;
+
+    if (loginCooldownInterval !== null) {
+      window.clearInterval(loginCooldownInterval);
+    }
+
+    const updateCountdown = () => {
+      const remaining = Math.max(
+        0,
+        Math.ceil((loginCooldownUntil - Date.now()) / 1000)
+      );
+
+      if (remaining <= 0) {
+        window.clearInterval(loginCooldownInterval);
+        loginCooldownInterval = null;
+        loginCooldownUntil = 0;
+        button.disabled = false;
+        showMessage(t("loginCooldownEnded"));
+        return;
+      }
+
+      button.disabled = true;
+      showMessage(t("loginRateLimited").replace("{seconds}", String(remaining)));
+    };
+
+    updateCountdown();
+    loginCooldownInterval = window.setInterval(updateCountdown, 1000);
   }
 
 
@@ -2774,6 +2816,25 @@ async function openCommunication() {
             body: { email, password, captchaToken }
           });
 
+        let errorPayload = loginData;
+
+        if (loginError?.context && typeof loginError.context.json === "function") {
+          try {
+            errorPayload = await loginError.context.json();
+          } catch (_parseError) {
+            errorPayload = loginData;
+          }
+        }
+
+        const responseStatus = Number(
+          loginError?.context?.status || loginError?.status || 0
+        );
+
+        if (responseStatus === 429) {
+          showLoginCooldown(errorPayload?.retry_after_seconds || 60);
+          return;
+        }
+
         if (
           loginError ||
           !loginData?.success ||
@@ -2805,7 +2866,7 @@ async function openCommunication() {
         if (window.turnstile) {
           window.turnstile.reset();
         }
-        button.disabled = false;
+        button.disabled = loginCooldownUntil > Date.now();
       }
     });
 
