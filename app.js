@@ -22,6 +22,8 @@
   const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
   let databaseStandings = null;
+  let databaseGames = [];
+  let databaseEvents = [];
 
   /* ---------------------------------------------------------
      STATE
@@ -188,7 +190,8 @@ playerProfileClose: "閉じる",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "管理者ログイン"
       },
 
       common: {
@@ -358,7 +361,8 @@ playerProfileClose: "닫기",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "관리자 로그인"
       },
 
       common: {
@@ -528,7 +532,8 @@ playerProfileClose: "Close",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "Admin Login"
       },
 
       common: {
@@ -698,7 +703,8 @@ playerProfileClose: "關閉",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "管理員登入"
       },
 
       common: {
@@ -933,11 +939,19 @@ playerProfileClose: "關閉",
          ? D.events
          : [];
 
-     return events.find(
-       event =>
-         event &&
-         String(event.id) === String(id)
-     ) || null;
+     return (
+       events.find(
+         event =>
+           event &&
+           String(event.id) === String(id)
+       ) ||
+       databaseEvents.find(
+         event =>
+           event &&
+           String(event.id) === String(id)
+       ) ||
+       null
+     );
 
    }
 
@@ -959,85 +973,41 @@ playerProfileClose: "關閉",
 　　}
 
 
-　　function getEvents() {
+  function getEvents() {
+    const eventMap = new Map();
 
-　　  if (
-　　    Array.isArray(D.events) &&
-       D.events.length
-　　  ) {
-　　    return D.events;
-　　  }
+    (Array.isArray(D.events) ? D.events : []).forEach(event => {
+      if (event?.id) eventMap.set(String(event.id), event);
+    });
 
+    databaseEvents.forEach(event => {
+      if (event?.id && !eventMap.has(String(event.id))) {
+        eventMap.set(String(event.id), event);
+      }
+    });
 
-　　  /* 旧データ用 */
-　　  const map = new Map();
+    if (eventMap.size) return Array.from(eventMap.values());
 
-　　  (D.games || []).forEach(game => {
+    const fallbackNames = {
+      international: { ja: "国際試合", ko: "국제 경기", en: "International", zh: "國際比賽" },
+      friendly: { ja: "AHBA交流戦", ko: "AHBA 교류전", en: "AHBA Exchange", zh: "AHBA交流賽" },
+      tournament: { ja: "大会", ko: "대회", en: "Tournament", zh: "賽事" },
+      other: { ja: "その他", ko: "기타", en: "Other", zh: "其他" }
+    };
 
-　　    const id =
-　　      getGameEventId(game);
+    (D.games || []).forEach(game => {
+      const id = getGameEventId(game);
+      if (!id || eventMap.has(String(id))) return;
+      eventMap.set(String(id), {
+        id,
+        name: game?.eventName || game?.tournamentName || fallbackNames[game?.type] || fallbackNames.other
+      });
+    });
 
-　　    if (!id || map.has(id)) {
-　　      return;
-       }
-
-　　    const fallbackNames = {
-
-　　      international: {
-           ja: "国際試合",
-           ko: "국제 경기",
-           en: "International",
-           zh: "國際比賽"
-　　      },
-
-　　      friendly: {
-           ja: "AHBA交流戦",
-　　        ko: "AHBA 교류전",
-　　        en: "AHBA Exchange",
-　　        zh: "AHBA交流賽"
-　　      },
-
-　　      tournament: {
-　　        ja: "大会",
-　　        ko: "대회",
-           en: "Tournament",
-           zh: "賽事"
-　　      },
-
-　　      other: {
-　　        ja: "その他",
-           ko: "기타",
-　　        en: "Other",
-　　        zh: "其他"
-　　      }
-
-　　    };
+    return Array.from(eventMap.values());
+  }
 
 
-　　    map.set(id, {
-
-　　      id,
-
-　　      name:
-           game?.eventName ||
-           game?.tournamentName ||
-　　        fallbackNames[
-　　          game?.type
-           ] ||
-           fallbackNames.other
-
-　　    });
-
-　　  });
-
-
-　　  return Array.from(
-　　    map.values()
-　　  );
-
-　　}
-
-   
   function getGameStatus(game) {
 
     return String(
@@ -1048,13 +1018,29 @@ playerProfileClose: "關閉",
 
 
   function isFinished(game) {
+    return ["finished", "completed", "final"].includes(getGameStatus(game));
+  }
 
-    return (
-      getGameStatus(game) === "finished" ||
-      getGameStatus(game) === "completed" ||
-      getGameStatus(game) === "final"
-    );
+  function isLive(game) {
+    return getGameStatus(game) === "live";
+  }
 
+  function isCancelled(game) {
+    return getGameStatus(game) === "cancelled";
+  }
+
+  function getGameStatusLabel(game) {
+    const labels = {
+      scheduled: { ja: "予定", ko: "예정", en: "Scheduled", zh: "預定" },
+      upcoming: { ja: "予定", ko: "예정", en: "Upcoming", zh: "預定" },
+      live: { ja: "試合中", ko: "경기 중", en: "Live", zh: "進行中" },
+      final: { ja: "終了", ko: "종료", en: "Final", zh: "結束" },
+      finished: { ja: "終了", ko: "종료", en: "Finished", zh: "結束" },
+      completed: { ja: "終了", ko: "종료", en: "Completed", zh: "完成" },
+      cancelled: { ja: "中止", ko: "취소", en: "Cancelled", zh: "取消" }
+    };
+    return labels[getGameStatus(game)]?.[currentLang] ||
+      (isFinished(game) ? t("matchCenter.finished") : t("matchCenter.upcoming"));
   }
 
 
@@ -1547,7 +1533,7 @@ playerProfileClose: "關閉",
 
     const upcoming =
       games
-        .filter(game => !isFinished(game))
+        .filter(game => !isFinished(game) && !isCancelled(game) && !isLive(game))
         .filter(game => {
           const time = new Date(getGameTime(game)).getTime();
           return Number.isFinite(time) && time >= now;
@@ -1720,10 +1706,7 @@ playerProfileClose: "關閉",
       selectedStatus === "upcoming"
     ) {
 
-      games =
-        games.filter(
-          game => !isFinished(game)
-        );
+      games = games.filter(game => !isFinished(game) && !isCancelled(game));
 
     }
 
@@ -1790,6 +1773,13 @@ playerProfileClose: "關閉",
     const finished =
       isFinished(game);
 
+    const statusClass =
+      isLive(game) ? "live" :
+      isCancelled(game) ? "cancelled" :
+      finished ? "finished" : "upcoming";
+
+    const statusLabel = getGameStatusLabel(game);
+
     const round =
       displayText(
         game?.round,
@@ -1811,20 +1801,8 @@ playerProfileClose: "關閉",
             ${escapeHTML(event)}
           </span>
 
-          <span class="game-status ${
-            finished
-              ? "finished"
-              : "upcoming"
-          }">
-            ${
-              finished
-                ? escapeHTML(
-                    t("matchCenter.finished")
-                  )
-                : escapeHTML(
-                    t("matchCenter.upcoming")
-                  )
-            }
+          <span class="game-status ${statusClass}">
+            ${escapeHTML(statusLabel)}
           </span>
 
         </div>
@@ -3427,6 +3405,155 @@ function createNoticeCard(notice) {
 
 
   /* ---------------------------------------------------------
+     PUBLIC GAMES FROM SUPABASE
+     --------------------------------------------------------- */
+
+
+  async function loadPublicNews() {
+    try {
+      const params = new URLSearchParams({
+        select: "id,date,category,issuer,title,body,images,published,created_at",
+        published: "eq.true",
+        order: "date.desc,created_at.desc"
+      });
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/news_articles?${params.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!response.ok) throw new Error(`Supabase news request failed: ${response.status}`);
+      const rows = await response.json();
+      D.notices = Array.isArray(rows) ? rows : [];
+      renderNotices();
+    } catch (error) {
+      console.warn("Public news could not be loaded; using legacy data:", error);
+    }
+  }
+
+  async function loadPublicLeagues() {
+    try {
+      const params = new URLSearchParams({ select: "id,name,short_name,region,description,public_info,is_published,status", is_published: "eq.true", order: "name.asc" });
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/leagues?${params.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!response.ok) throw new Error(`Supabase leagues request failed: ${response.status}`);
+      const rows = await response.json();
+      const legacy = new Map((Array.isArray(D.leagues) ? D.leagues : []).map(item => [String(item.id), item]));
+      const ids = rows.map(row => row.id).filter(Boolean);
+      let teamRows = [];
+      if (ids.length) {
+        const teamParams = new URLSearchParams({
+          select: "id,league_id,name,short_name,is_active",
+          is_active: "eq.true",
+          league_id: `in.(${ids.map(id => JSON.stringify(String(id))).join(",")})`,
+          order: "name.asc"
+        });
+        const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+        });
+        if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
+        teamRows = await teamResponse.json();
+      }
+      const byLeague = new Map();
+      teamRows.forEach(team => {
+        const key = String(team.league_id);
+        if (!byLeague.has(key)) byLeague.set(key, []);
+        byLeague.get(key).push({ id: team.id, name: team.name, country: "" });
+      });
+      D.leagues = rows.map(row => {
+        const fallback = legacy.get(String(row.id)) || {};
+        const info = row.public_info && typeof row.public_info === "object" ? row.public_info : {};
+        const hasInfo = Object.keys(info).length > 0;
+        const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
+        const dbTeams = byLeague.get(String(row.id)) || [];
+        return {
+          ...fallback, id: row.id,
+          name: hasInfo ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
+          region: row.region || fallback.region || "",
+          description: info.description && typeof info.description === "object"
+            ? info.description
+            : (row.description || fallback.description || ""),
+          country: info.country || fallback.country || row.region || "",
+          timezone: info.timezone || fallback.timezone || "Asia/Tokyo",
+          matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
+          owner: info.owner || fallback.owner || "",
+          discord: { ...(fallback.discord || {}), ...discord },
+          teams: dbTeams.length ? dbTeams : (fallback.teams || [])
+        };
+      });
+      renderLeagues();
+    } catch (error) {
+      console.warn("Public league data could not be loaded; using legacy data:", error);
+    }
+  }
+
+
+  async function loadPublicGames() {
+    try {
+      const params = new URLSearchParams({
+        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        "season.is_published": "eq.true",
+        order: "scheduled_at.asc.nullslast"
+      });
+
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
+        {
+          method: "GET",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Supabase games request failed: ${response.status}`);
+      }
+
+      const rows = await response.json();
+
+      databaseEvents = Array.from(new Map(
+        rows.filter(row => row?.league_id).map(row => [
+          String(row.league_id),
+          { id: row.league_id, name: row.league?.name || row.league_id }
+        ])
+      ).values());
+
+      databaseGames = rows.map(row => ({
+        id: row.id,
+        eventId: row.league_id,
+        eventName: row.league?.name || row.league_id,
+        type: "league",
+        time: row.scheduled_at,
+        home: row.home?.name || "—",
+        away: row.away?.name || "—",
+        homeScore: row.home_score,
+        awayScore: row.away_score,
+        status: String(row.status || "scheduled").toLowerCase(),
+        round: row.season?.name || "",
+        countsForStandings: row.counts_for_standings,
+        detail: null,
+        source: "supabase"
+      }));
+
+      const mergedGames = new Map(
+        (Array.isArray(D.games) ? D.games : [])
+          .filter(game => game?.id)
+          .map(game => [String(game.id), game])
+      );
+
+      databaseGames.forEach(game => mergedGames.set(String(game.id), game));
+      D.games = Array.from(mergedGames.values());
+
+      updateFilterTexts();
+      renderNextGame();
+      renderGames();
+    } catch (error) {
+      console.warn("Public game data could not be loaded:", error);
+    }
+  }
+
+
+  /* ---------------------------------------------------------
      INIT
      --------------------------------------------------------- */
 
@@ -3484,11 +3611,17 @@ function createNoticeCard(notice) {
 
     renderGames();
 
+    loadPublicLeagues();
+
+    loadPublicGames();
+
     renderStandings();
 
     renderLeagues();
 
     renderNotices();
+
+    loadPublicNews();
 
 
     /*

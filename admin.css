@@ -1057,3 +1057,18 @@ main {
 .league-ops-card textarea{resize:vertical}
 .roster-management .league-ops-card{padding:14px}
 @media(max-width:600px){.roster-selectors{grid-template-columns:1fr}}
+
+
+/* News management and operations overview */
+#newsForm > h3,
+#newsForm > h4,
+#newsForm > .league-ops-grid,
+#newsForm > .muted { grid-column: 1 / -1; }
+#newsForm .league-ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 8px; }
+#newsForm .league-ops-grid > div { min-width: 0; }
+#newsForm input[type="date"], #newsForm input[type="text"] { width: 100%; min-width: 0; }
+.overview-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.overview-metrics .league-ops-card strong { display: block; margin-top: 12px; color: var(--gold2); font: 800 30px Orbitron, sans-serif; }
+#newsManagementMessage[data-state="error"], #overviewMessage[data-state="error"] { color: #ff9a9a; }
+@media (max-width: 850px) { .overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } #newsForm .league-ops-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .overview-metrics { grid-template-columns: 1fr; } }

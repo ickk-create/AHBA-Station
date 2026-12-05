@@ -62,6 +62,29 @@
     }
   };
 
+
+  const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+
+  async function loadPublicNotices() {
+    try {
+      const params = new URLSearchParams({
+        select: "id,date,category,issuer,title,body,images,published,created_at",
+        published: "eq.true",
+        order: "date.desc,created_at.desc"
+      });
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/news_articles?${params.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!response.ok) throw new Error(`Supabase news request failed: ${response.status}`);
+      const rows = await response.json();
+      D.notices = Array.isArray(rows) ? rows : [];
+      renderPage();
+    } catch (error) {
+      console.warn("Public notices could not be loaded; using legacy data:", error);
+    }
+  }
+
   const t = () => labels[lang];
 
   function localized(value) {
@@ -304,6 +327,7 @@
   });
 
   renderPage();
+  loadPublicNotices();
   updateHeader();
   setInterval(updateHeader, 1000);
 })();
