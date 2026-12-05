@@ -553,24 +553,15 @@
 
   function getGame() {
 
-    if (
-      typeof ALLIANCE_DATA === "undefined" ||
-      !Array.isArray(ALLIANCE_DATA.games)
-    ) {
-
-      return null;
-
-    }
-
-
-    const gameId =
-      getGameId();
-
+    const gameId = getGameId();
 
     const staticGame =
-      ALLIANCE_DATA.games.find(
-        game => String(game.id) === String(gameId)
-      ) || null;
+      typeof ALLIANCE_DATA !== "undefined" &&
+      Array.isArray(ALLIANCE_DATA.games)
+        ? ALLIANCE_DATA.games.find(
+            game => String(game.id) === String(gameId)
+          ) || null
+        : null;
 
     return staticGame || databaseGame;
 
