@@ -836,7 +836,8 @@
       user_updated: "管理者情報編集",
       user_disabled: "アカウント停止",
       user_enabled: "アカウント再有効化",
-      password_recovery_link_generated: "パスワード再設定リンク発行"
+      password_recovery_link_generated: "パスワード再設定リンク発行",
+      password_changed: "管理者パスワード変更"
     };
 
     const filteredLogs = auditLogs.filter(log => {
