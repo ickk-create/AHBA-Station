@@ -3444,7 +3444,9 @@ function createNoticeCard(notice) {
           ...fallback, id: row.id,
           name: hasInfo ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
           region: row.region || fallback.region || "",
-          description: row.description || fallback.description || "",
+          description: info.description && typeof info.description === "object"
+            ? info.description
+            : (row.description || fallback.description || ""),
           country: info.country || fallback.country || row.region || "",
           timezone: info.timezone || fallback.timezone || "Asia/Tokyo",
           matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
