@@ -42,6 +42,8 @@
       rankingsDesc:"自動順位表・手入力ランキング",
       news:"ニュース管理",
       newsDesc:"お知らせ・記事の管理",
+      overviewPanelTitle:"運営概要",overviewPanelDesc:"公開中のリーグ・試合・ニュースの状況を確認します。",overviewReload:"再読み込み",overviewClose:"閉じる",overviewLoading:"集計しています...",overviewError:"運営情報を取得できませんでした: ",overviewMetricLeagues:"リーグ数",overviewMetricTeams:"有効チーム数",overviewMetricSeasons:"公開シーズン数",overviewMetricScheduled:"予定試合数",overviewMetricFinal:"終了試合数",overviewMetricPublishedNews:"公開ニュース数",
+      newsPanelTitle:"ニュース管理",newsPanelDesc:"公式サイトのお知らせを追加・編集・公開します。",newsReload:"再読み込み",newsClose:"閉じる",newsLoading:"ニュースを読み込んでいます...",newsLoadError:"ニュースを読み込めませんでした: ",newsDate:"掲載日",newsCategory:"カテゴリ",newsIssuer:"発信元",newsTitle:"タイトル",newsBody:"本文",newsImages:"画像（1行に1つ）",newsImageHelp:"画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。",newsPublished:"公開する",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"非公開",newsNew:"ニュースを新規作成",newsEdit:"ニュースを編集",newsSave:"ニュースを保存",newsCancel:"編集をキャンセル",newsDelete:"削除",newsDeleteConfirm:"このニュースを削除しますか？",newsNoRecords:"ニュースはまだありません。",newsSaved:"ニュースを保存しました。",newsDeleted:"ニュースを削除しました。",newsSaveError:"ニュースを保存できませんでした: ",newsDeleteError:"ニュースを削除できませんでした: ",newsValidation:"日本語のタイトルと本文を入力してください。"
       adminAccounts:"管理者アカウント",
       adminAccountsDesc:"アカウント・担当リーグ・権限",
       loginFailed:"ログインできませんでした。メールアドレスとパスワードを確認してください。",
@@ -124,6 +126,8 @@
       rankingsDesc:"Automatic standings and manual player rankings",
       news:"News Management",
       newsDesc:"Notices and articles",
+      overviewPanelTitle:"Operations Overview",overviewPanelDesc:"Review published leagues, games, and news across AHBA.",overviewReload:"Refresh",overviewClose:"Close",overviewLoading:"Calculating overview...",overviewError:"Could not load overview: ",overviewMetricLeagues:"Leagues",overviewMetricTeams:"Active Teams",overviewMetricSeasons:"Published Seasons",overviewMetricScheduled:"Scheduled Games",overviewMetricFinal:"Completed Games",overviewMetricPublishedNews:"Published News",
+      newsPanelTitle:"News Management",newsPanelDesc:"Create, edit, and publish notices on the official website.",newsReload:"Refresh",newsClose:"Close",newsLoading:"Loading news...",newsLoadError:"Could not load news: ",newsDate:"Date",newsCategory:"Category",newsIssuer:"Issued by",newsTitle:"Title",newsBody:"Body",newsImages:"Images (one per line)",newsImageHelp:"Enter image URLs or filenames/paths under images/news, one per line.",newsPublished:"Publish",newsActions:"Actions",newsStatusPublished:"Published",newsStatusDraft:"Draft",newsNew:"Create News Article",newsEdit:"Edit News Article",newsSave:"Save News",newsCancel:"Cancel Edit",newsDelete:"Delete",newsDeleteConfirm:"Delete this news article?",newsNoRecords:"No news articles yet.",newsSaved:"News article saved.",newsDeleted:"News article deleted.",newsSaveError:"Could not save news: ",newsDeleteError:"Could not delete news: ",newsValidation:"Enter a Japanese title and body."
       adminAccounts:"Admin Accounts",
       adminAccountsDesc:"Accounts, league assignments and roles",
       loginFailed:"Sign-in failed. Check your email and password.",
@@ -206,6 +210,8 @@
       rankingsDesc:"자동 순위표 및 수동 선수 랭킹",
       news:"뉴스 관리",
       newsDesc:"공지 및 기사 관리",
+      overviewPanelTitle:"운영 개요",overviewPanelDesc:"AHBA의 공개 리그·경기·뉴스 현황을 확인합니다.",overviewReload:"새로고침",overviewClose:"닫기",overviewLoading:"현황을 집계하고 있습니다...",overviewError:"운영 정보를 불러오지 못했습니다: ",overviewMetricLeagues:"리그 수",overviewMetricTeams:"활성 팀 수",overviewMetricSeasons:"공개 시즌 수",overviewMetricScheduled:"예정 경기 수",overviewMetricFinal:"종료 경기 수",overviewMetricPublishedNews:"공개 뉴스 수",
+      newsPanelTitle:"뉴스 관리",newsPanelDesc:"공식 사이트의 공지사항을 추가·수정·공개합니다.",newsReload:"새로고침",newsClose:"닫기",newsLoading:"뉴스를 불러오는 중...",newsLoadError:"뉴스를 불러오지 못했습니다: ",newsDate:"게시일",newsCategory:"카테고리",newsIssuer:"발신처",newsTitle:"제목",newsBody:"본문",newsImages:"이미지 (한 줄에 하나씩)",newsImageHelp:"이미지 URL 또는 images/news 폴더 내 파일명·경로를 한 줄씩 입력하세요.",newsPublished:"공개",newsActions:"작업",newsStatusPublished:"공개 중",newsStatusDraft:"비공개",newsNew:"새 뉴스 작성",newsEdit:"뉴스 수정",newsSave:"뉴스 저장",newsCancel:"수정 취소",newsDelete:"삭제",newsDeleteConfirm:"이 뉴스를 삭제하시겠습니까?",newsNoRecords:"등록된 뉴스가 없습니다.",newsSaved:"뉴스를 저장했습니다.",newsDeleted:"뉴스를 삭제했습니다.",newsSaveError:"뉴스 저장 실패: ",newsDeleteError:"뉴스 삭제 실패: ",newsValidation:"일본어 제목과 본문을 입력하세요."
       adminAccounts:"관리자 계정",
       adminAccountsDesc:"계정·담당 리그·권한",
       loginFailed:"로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.",
@@ -288,6 +294,8 @@
       rankingsDesc:"自動積分榜與手動球員排名",
       news:"新聞管理",
       newsDesc:"公告與文章管理",
+      overviewPanelTitle:"營運概況",overviewPanelDesc:"查看 AHBA 已公開的聯盟、賽事與公告狀況。",overviewReload:"重新載入",overviewClose:"關閉",overviewLoading:"正在統計資料...",overviewError:"無法取得營運資訊：",overviewMetricLeagues:"聯盟數",overviewMetricTeams:"啟用球隊數",overviewMetricSeasons:"公開賽季數",overviewMetricScheduled:"預定比賽數",overviewMetricFinal:"已結束比賽數",overviewMetricPublishedNews:"公開公告數",
+      newsPanelTitle:"新聞管理",newsPanelDesc:"新增、編輯並發布官方網站公告。",newsReload:"重新載入",newsClose:"關閉",newsLoading:"正在載入公告...",newsLoadError:"無法載入公告：",newsDate:"發布日期",newsCategory:"類別",newsIssuer:"發布方",newsTitle:"標題",newsBody:"內文",newsImages:"圖片（每行一個）",newsImageHelp:"每行輸入圖片網址，或 images/news 資料夾中的檔名／路徑。",newsPublished:"公開",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"未公開",newsNew:"新增公告",newsEdit:"編輯公告",newsSave:"儲存公告",newsCancel:"取消編輯",newsDelete:"刪除",newsDeleteConfirm:"確定要刪除此公告嗎？",newsNoRecords:"目前沒有公告。",newsSaved:"公告已儲存。",newsDeleted:"公告已刪除。",newsSaveError:"無法儲存公告：",newsDeleteError:"無法刪除公告：",newsValidation:"請輸入日文標題與內文。"
       adminAccounts:"管理員帳戶",
       adminAccountsDesc:"帳戶、負責聯盟與權限",
       loginFailed:"登入失敗。請確認電子郵件與密碼。",
@@ -1052,6 +1060,7 @@
     applyLeagueOperationsLanguage();
     applyCommunicationLanguage();
     applySupplementalAdminTranslations();
+    if ($("newsManagementPanel") && !$("newsManagementPanel").hidden) renderNewsTable();
     if (client && currentProfile && $("leagueOperationsPanel") && !$("leagueOperationsPanel").hidden) loadLeagueOperationRecords();
     if (client && currentProfile && $("communicationPanel") && !$("communicationPanel").hidden) loadConversations();
   }
@@ -1179,6 +1188,8 @@
 
     $("adminAccountsCard").hidden = !roles.includes("super_admin");
     $("globalPlayersCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
+    $("overviewCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
+    $("newsManagementCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     loadGlobalPlayers();
   }
 
@@ -2295,6 +2306,11 @@ async function openCommunication() {
 
   let editingLeagueId = null;
 
+  function canManageNews() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("ahba_admin");
+  }
+
   function canManageLeagueDirectory() {
     return getAdminRoles(currentProfile).includes("super_admin");
   }
@@ -2795,6 +2811,225 @@ async function openCommunication() {
     try{const result=editingStaffId?await client.from("team_staff").update({name:payload.name,role_title:payload.role_title,assignment:payload.assignment,profile:payload.profile,is_active:payload.is_active}).eq("id",editingStaffId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_staff").insert(payload);if(result.error)throw result.error;resetStaffForm();await loadRosterRecords();}
     catch(error){rosterMessage(t("saveStaffError")+error.message,true);}finally{button.disabled=false;}
   }
+
+
+  // ======================================
+  // AHBA NEWS MANAGEMENT
+  // ======================================
+  const newsLanguages = ["ja", "ko", "en", "zh"];
+  let newsRows = [];
+  let editingNewsId = null;
+
+  function newsMessage(message, error = false) {
+    const node = $("newsManagementMessage");
+    if (!node) return;
+    node.textContent = message || "";
+    node.dataset.state = error ? "error" : "normal";
+  }
+
+  function newsLocalizedInput(prefix) {
+    const value = {};
+    newsLanguages.forEach(language => {
+      value[language] = $(prefix + language.toUpperCase()).value.trim();
+    });
+    return value;
+  }
+
+  function setNewsLocalizedInput(prefix, value) {
+    newsLanguages.forEach(language => {
+      const node = $(prefix + language.toUpperCase());
+      if (!node) return;
+      node.value = value && typeof value === "object"
+        ? (value[language] || value.ja || "")
+        : (value || "");
+    });
+  }
+
+  function resetNewsForm() {
+    editingNewsId = null;
+    $("newsForm").reset();
+    const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $("newsDate").value = localDate;
+    ["newsIssuerJa","newsIssuerKo","newsIssuerEn","newsIssuerZh"].forEach(id => { $(id).value = "AHBA"; });
+    $("newsPublished").checked = true;
+    $("newsFormHeading").textContent = t("newsNew");
+    $("saveNewsButton").textContent = t("newsSave");
+    $("cancelNewsEdit").hidden = true;
+  }
+
+  function renderNewsTable() {
+    const body = $("newsManagementBody");
+    if (!body) return;
+    body.replaceChildren();
+    if (!newsRows.length) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 5;
+      td.textContent = t("newsNoRecords");
+      tr.appendChild(td);
+      body.appendChild(tr);
+      return;
+    }
+    for (const row of newsRows) {
+      const tr = document.createElement("tr");
+      const title = row.title && typeof row.title === "object"
+        ? (row.title[lang] || row.title.ja || row.title.en || "")
+        : (row.title || "");
+      const category = row.category && typeof row.category === "object"
+        ? (row.category[lang] || row.category.ja || row.category.en || "")
+        : (row.category || "");
+      [row.date || "—", title, category, row.published ? t("newsStatusPublished") : t("newsStatusDraft")].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      const actions = document.createElement("td");
+      const edit = document.createElement("button");
+      edit.type = "button"; edit.className = "outline-button"; edit.textContent = t("edit");
+      edit.addEventListener("click", () => fillNewsForm(row));
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "outline-button"; remove.textContent = t("newsDelete");
+      remove.addEventListener("click", () => deleteNewsArticle(row));
+      actions.append(edit, document.createTextNode(" "), remove);
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    }
+  }
+
+  function fillNewsForm(row) {
+    editingNewsId = row.id;
+    $("newsDate").value = row.date || "";
+    setNewsLocalizedInput("newsCategory", row.category);
+    const issuerName = row.issuer && typeof row.issuer === "object" ? row.issuer.name : row.issuer;
+    setNewsLocalizedInput("newsIssuer", issuerName || "AHBA");
+    setNewsLocalizedInput("newsTitle", row.title);
+    setNewsLocalizedInput("newsBody", row.body);
+    $("newsImages").value = Array.isArray(row.images) ? row.images.join("\n") : "";
+    $("newsPublished").checked = !!row.published;
+    $("newsFormHeading").textContent = t("newsEdit");
+    $("saveNewsButton").textContent = t("saveChanges");
+    $("cancelNewsEdit").hidden = false;
+    $("newsForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function loadNewsArticles() {
+    if (!client || !canManageNews()) return;
+    newsMessage(t("newsLoading"));
+    const { data, error } = await client.from("news_articles")
+      .select("id,date,category,issuer,title,body,images,published,created_at,updated_at")
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false });
+    if (error) {
+      newsMessage(t("newsLoadError") + error.message, true);
+      return;
+    }
+    newsRows = data || [];
+    renderNewsTable();
+    newsMessage(newsRows.length ? "" : t("newsNoRecords"));
+  }
+
+  async function saveNewsArticle(event) {
+    event.preventDefault();
+    if (!canManageNews()) { newsMessage(t("noPermission"), true); return; }
+    const title = newsLocalizedInput("newsTitle");
+    const body = newsLocalizedInput("newsBody");
+    if (!title.ja || !body.ja) { newsMessage(t("newsValidation"), true); return; }
+    const payload = {
+      date: $("newsDate").value,
+      category: newsLocalizedInput("newsCategory"),
+      issuer: { id: "ahba", name: newsLocalizedInput("newsIssuer") },
+      title,
+      body,
+      images: $("newsImages").value.split(/\r?\n/).map(value => value.trim()).filter(Boolean),
+      published: $("newsPublished").checked,
+      updated_at: new Date().toISOString()
+    };
+    const button = $("saveNewsButton");
+    button.disabled = true;
+    try {
+      const result = editingNewsId
+        ? await client.from("news_articles").update(payload).eq("id", editingNewsId)
+        : await client.from("news_articles").insert({ id: "news-" + crypto.randomUUID(), ...payload });
+      if (result.error) throw result.error;
+      resetNewsForm();
+      await loadNewsArticles();
+      newsMessage(t("newsSaved"));
+    } catch (error) {
+      newsMessage(t("newsSaveError") + error.message, true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function deleteNewsArticle(row) {
+    if (!canManageNews() || !window.confirm(t("newsDeleteConfirm"))) return;
+    const { error } = await client.from("news_articles").delete().eq("id", row.id);
+    if (error) { newsMessage(t("newsDeleteError") + error.message, true); return; }
+    if (editingNewsId === row.id) resetNewsForm();
+    await loadNewsArticles();
+    newsMessage(t("newsDeleted"));
+  }
+
+  function hideAdminPanels() {
+    ["accountPanel","overviewPanel","newsManagementPanel","leagueManagementPanel","leagueOperationsPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id => {
+      if ($(id)) $(id).hidden = true;
+    });
+  }
+
+  function openNewsManagement() {
+    if (!canManageNews()) { $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return; }
+    $("moduleNotice").hidden = true;
+    hideAdminPanels();
+    $("newsManagementPanel").hidden = false;
+    resetNewsForm();
+    loadNewsArticles();
+    $("newsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ======================================
+  // OPERATIONS OVERVIEW
+  // ======================================
+  async function countVisibleRows(table, filters = []) {
+    let query = client.from(table).select("id", { count: "exact", head: true });
+    filters.forEach(([method, column, value]) => { query = query[method](column, value); });
+    const { count, error } = await query;
+    if (error) throw error;
+    return count || 0;
+  }
+
+  async function loadOperationsOverview() {
+    if (!client || !canManageNews()) return;
+    $("overviewMessage").textContent = t("overviewLoading");
+    try {
+      const [leagues, teams, seasons, scheduled, finished, news] = await Promise.all([
+        countVisibleRows("leagues"),
+        countVisibleRows("teams", [["eq","is_active",true]]),
+        countVisibleRows("seasons", [["eq","is_published",true]]),
+        countVisibleRows("games", [["eq","status","scheduled"]]),
+        countVisibleRows("games", [["eq","status","final"]]),
+        countVisibleRows("news_articles", [["eq","published",true]])
+      ]);
+      $("overviewLeagues").textContent = leagues.toLocaleString();
+      $("overviewTeams").textContent = teams.toLocaleString();
+      $("overviewSeasons").textContent = seasons.toLocaleString();
+      $("overviewScheduledGames").textContent = scheduled.toLocaleString();
+      $("overviewFinalGames").textContent = finished.toLocaleString();
+      $("overviewNews").textContent = news.toLocaleString();
+      $("overviewMessage").textContent = "";
+    } catch (error) {
+      $("overviewMessage").textContent = t("overviewError") + error.message;
+    }
+  }
+
+  function openOperationsOverview() {
+    if (!canManageNews()) { $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return; }
+    $("moduleNotice").hidden = true;
+    hideAdminPanels();
+    $("overviewPanel").hidden = false;
+    loadOperationsOverview();
+    $("overviewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
 
   async function verifySession(session) {
     if (!session || !session.user) {
@@ -3659,6 +3894,9 @@ async function openCommunication() {
         if (card.dataset.module === "rankings") { openRankingsManagement(); return; }
         if (card.dataset.module === "globalPlayers") { openGlobalPlayersManagement(); return; }
 
+        if (card.dataset.module === "overview") { openOperationsOverview(); return; }
+        if (card.dataset.module === "news") { openNewsManagement(); return; }
+
         if (card.dataset.module === "games") {
           if (!canManageLeagueOperations()) {
             notice.textContent = t("gamePermissionDenied");
@@ -3809,6 +4047,13 @@ $("messageForm").addEventListener(
     $("cancelRankingCategoryEdit").addEventListener("click", resetRankingCategoryForm);
     $("playerRankingRecordForm").addEventListener("submit", savePlayerRankingRecord);
     $("cancelPlayerRankingEdit").addEventListener("click", resetPlayerRankingForm);
+
+    $("refreshOverview").addEventListener("click", loadOperationsOverview);
+    $("closeOverview").addEventListener("click", () => { $("overviewPanel").hidden = true; });
+    $("refreshNews").addEventListener("click", loadNewsArticles);
+    $("closeNews").addEventListener("click", () => { $("newsManagementPanel").hidden = true; });
+    $("newsForm").addEventListener("submit", saveNewsArticle);
+    $("cancelNewsEdit").addEventListener("click", resetNewsForm);
 
     $("refreshGames").addEventListener("click", loadGameLeagues);
     $("closeGames").addEventListener("click", () => { $("gamesManagementPanel").hidden = true; });
