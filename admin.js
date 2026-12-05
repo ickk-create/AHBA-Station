@@ -787,10 +787,122 @@
     playerPositionPlaceholder:"例如：投手、捕手、內野手", staffRolePlaceholder:"例如：總教練、教練、GM", staffAssignmentPlaceholder:"例如：投手、打擊、守備／跑壘"
   });
 
+  Object.assign(adminSectionTranslations.ja, {
+    adminCreateTitle:"管理者アカウントの新規登録", adminCreateDesc:"登録後、初期設定リンクを本人へDiscordのDMで送信してください。",
+    adminListTitle:"管理者一覧", adminListDesc:"登録されている管理者アカウントと担当リーグを確認できます。",
+    auditTitle:"管理者操作履歴", auditDesc:"管理者アカウントに関する操作の記録を確認できます。",
+    authTitle:"ログイン履歴・認証記録", authDesc:"管理者のログイン・ログアウト・認証イベントを確認できます。",
+    loadingAudit:"操作履歴を読み込んでいません。", loadingAuth:"認証履歴を読み込んでいません。",
+    keyword:"キーワード検索", actorTarget:"操作者・対象者の名前", actionType:"操作種別", eventType:"イベント種別",
+    allActions:"すべての操作", adminCreated:"管理者作成", adminUpdated:"管理者情報編集", accountDisabled:"アカウント停止", accountEnabled:"アカウント再有効化",
+    allEvents:"すべてのイベント", loginEvent:"ログイン", loginFailed:"ログイン失敗", logoutEvent:"ログアウト", tokenRefreshed:"トークン更新", tokenRevoked:"トークン失効",
+    dateRangeStart:"期間（開始日）", dateRangeEnd:"期間（終了日）", resetFilters:"条件をリセット",
+    adminHeaders:["ログインID","表示名","権限","担当リーグ","状態","操作"],
+    auditHeaders:["日時","操作者","操作","対象","変更内容"],
+    authHeaders:["日時","ログインID","表示名","権限","イベント","認証方式"],
+    loginPlaceholder:"ログインID・表示名", editTitle:"管理者情報の編集", immutableLogin:"ログインIDは変更できません。",
+    loginIdLabel:"AHBAログインID（変更不可）", displayNameLabel:"表示名（Robloxユーザー名）", roleLegend:"管理者権限（複数選択可）",
+    assignedLeagueLegend:"担当リーグ（LEAGUE ADMINのみ）", saveChanges:"変更を保存",
+    setupLinkLabel:"初期設定リンク（本人にのみ共有）", setupWarning:"リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
+    copyLink:"リンクをコピー", refresh:"再読み込み", close:"閉じる", cancel:"キャンセル"
+  });
+  Object.assign(adminSectionTranslations.en, {
+    adminCreateTitle:"Create Administrator Account", adminCreateDesc:"After registration, send the initial setup link to the user via Discord DM.",
+    adminListTitle:"Administrator List", adminListDesc:"View registered administrator accounts and their assigned leagues.",
+    auditTitle:"Administrator Activity Log", auditDesc:"Review actions performed on administrator accounts.",
+    authTitle:"Login History & Authentication Records", authDesc:"Review administrator login, logout, and authentication events.",
+    loadingAudit:"Activity logs have not been loaded.", loadingAuth:"Authentication logs have not been loaded.",
+    keyword:"Search by Keyword", actorTarget:"Operator or target name", actionType:"Action Type", eventType:"Event Type",
+    allActions:"All Actions", adminCreated:"Administrator Created", adminUpdated:"Administrator Updated", accountDisabled:"Account Disabled", accountEnabled:"Account Re-enabled",
+    allEvents:"All Events", loginEvent:"Login", loginFailed:"Login Failed", logoutEvent:"Logout", tokenRefreshed:"Token Refreshed", tokenRevoked:"Token Revoked",
+    dateRangeStart:"From Date", dateRangeEnd:"To Date", resetFilters:"Reset Filters",
+    adminHeaders:["Login ID","Display Name","Role","Assigned Leagues","Status","Actions"],
+    auditHeaders:["Date & Time","Actor","Action","Target","Changes"],
+    authHeaders:["Date & Time","Login ID","Display Name","Role","Event","Auth Method"],
+    loginPlaceholder:"Login ID or display name", editTitle:"Edit Administrator", immutableLogin:"Login IDs cannot be changed.",
+    loginIdLabel:"AHBA Login ID (Read-only)", displayNameLabel:"Display Name (Roblox Username)", roleLegend:"Administrator Roles (Select Multiple)",
+    assignedLeagueLegend:"Assigned Leagues (LEAGUE ADMIN only)", saveChanges:"Save Changes",
+    setupLinkLabel:"Initial Setup Link (Share Only with User)", setupWarning:"Do not share this link with anyone else. Expiration follows Supabase Auth settings.",
+    copyLink:"Copy Link", refresh:"Refresh", close:"Close", cancel:"Cancel"
+  });
+  Object.assign(adminSectionTranslations.ko, {
+    adminCreateTitle:"관리자 계정 신규 등록", adminCreateDesc:"등록 후 초기 설정 링크를 해당 사용자에게 Discord DM으로 보내세요.",
+    adminListTitle:"관리자 목록", adminListDesc:"등록된 관리자 계정과 담당 리그를 확인할 수 있습니다.",
+    auditTitle:"관리자 작업 기록", auditDesc:"관리자 계정과 관련된 작업 기록을 확인할 수 있습니다.",
+    authTitle:"로그인 기록 및 인증 내역", authDesc:"관리자의 로그인, 로그아웃 및 인증 이벤트를 확인할 수 있습니다.",
+    loadingAudit:"작업 기록을 불러오지 않았습니다.", loadingAuth:"인증 기록을 불러오지 않았습니다.",
+    keyword:"키워드 검색", actorTarget:"작업자 또는 대상자 이름", actionType:"작업 유형", eventType:"이벤트 유형",
+    allActions:"모든 작업", adminCreated:"관리자 생성", adminUpdated:"관리자 정보 수정", accountDisabled:"계정 비활성화", accountEnabled:"계정 재활성화",
+    allEvents:"모든 이벤트", loginEvent:"로그인", loginFailed:"로그인 실패", logoutEvent:"로그아웃", tokenRefreshed:"토큰 갱신", tokenRevoked:"토큰 취소",
+    dateRangeStart:"기간(시작일)", dateRangeEnd:"기간(종료일)", resetFilters:"조건 초기화",
+    adminHeaders:["로그인 ID","표시 이름","권한","담당 리그","상태","작업"],
+    auditHeaders:["일시","작업자","작업","대상","변경 내용"],
+    authHeaders:["일시","로그인 ID","표시 이름","권한","이벤트","인증 방식"],
+    loginPlaceholder:"로그인 ID 또는 표시 이름", editTitle:"관리자 정보 수정", immutableLogin:"로그인 ID는 변경할 수 없습니다.",
+    loginIdLabel:"AHBA 로그인 ID(변경 불가)", displayNameLabel:"표시 이름(Roblox 사용자 이름)", roleLegend:"관리자 권한(복수 선택 가능)",
+    assignedLeagueLegend:"담당 리그(LEAGUE ADMIN만)", saveChanges:"변경 사항 저장",
+    setupLinkLabel:"초기 설정 링크(본인에게만 공유)", setupWarning:"이 링크를 제3자와 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
+    copyLink:"링크 복사", refresh:"새로고침", close:"닫기", cancel:"취소"
+  });
+  Object.assign(adminSectionTranslations.zh, {
+    adminCreateTitle:"新增管理員帳戶", adminCreateDesc:"註冊後，請透過 Discord 私訊將初始設定連結傳送給使用者。",
+    adminListTitle:"管理員列表", adminListDesc:"查看已註冊的管理員帳戶及其負責的聯盟。",
+    auditTitle:"管理員操作紀錄", auditDesc:"查看管理員帳戶相關操作紀錄。",
+    authTitle:"登入紀錄與驗證事件", authDesc:"查看管理員登入、登出及驗證事件。",
+    loadingAudit:"尚未載入操作紀錄。", loadingAuth:"尚未載入驗證紀錄。",
+    keyword:"關鍵字搜尋", actorTarget:"操作者或目標名稱", actionType:"操作類型", eventType:"事件類型",
+    allActions:"所有操作", adminCreated:"建立管理員", adminUpdated:"編輯管理員資料", accountDisabled:"停用帳戶", accountEnabled:"重新啟用帳戶",
+    allEvents:"所有事件", loginEvent:"登入", loginFailed:"登入失敗", logoutEvent:"登出", tokenRefreshed:"更新權杖", tokenRevoked:"撤銷權杖",
+    dateRangeStart:"期間（開始日期）", dateRangeEnd:"期間（結束日期）", resetFilters:"重設條件",
+    adminHeaders:["登入 ID","顯示名稱","權限","負責聯盟","狀態","操作"],
+    auditHeaders:["日期時間","操作者","操作","對象","變更內容"],
+    authHeaders:["日期時間","登入 ID","顯示名稱","權限","事件","驗證方式"],
+    loginPlaceholder:"登入 ID 或顯示名稱", editTitle:"編輯管理員資料", immutableLogin:"登入 ID 無法變更。",
+    loginIdLabel:"AHBA 登入 ID（不可變更）", displayNameLabel:"顯示名稱（Roblox 使用者名稱）", roleLegend:"管理員權限（可複選）",
+    assignedLeagueLegend:"負責聯盟（僅限 LEAGUE ADMIN）", saveChanges:"儲存變更",
+    setupLinkLabel:"初始設定連結（僅提供給本人）", setupWarning:"請勿將此連結分享給第三方。有效期限依 Supabase Auth 設定為準。",
+    copyLink:"複製連結", refresh:"重新整理", close:"關閉", cancel:"取消"
+  });
+
   function applySupplementalAdminTranslations() {
     const d = adminUiTranslations[lang] || adminUiTranslations.en;
 
     const section = adminSectionTranslations[lang] || adminSectionTranslations.en;
+    const staticSectionMap = {
+      "#adminCreatePanel h2":"adminCreateTitle", "#adminCreatePanel .panel-heading .muted":"adminCreateDesc",
+      "#adminListPanel h2":"adminListTitle", "#adminListPanel .panel-heading .muted":"adminListDesc",
+      "#adminAuditPanel h2":"auditTitle", "#adminAuditPanel .panel-heading .muted":"auditDesc",
+      "#adminAuthAuditPanel h2":"authTitle", "#adminAuthAuditPanel .panel-heading .muted":"authDesc",
+      "#auditLogMessage":"loadingAudit", "#authAuditLogMessage":"loadingAuth",
+      "label[for='auditKeyword']":"keyword", "label[for='auditActionFilter']":"actionType",
+      "label[for='authAuditKeyword']":"keyword", "label[for='authAuditActionFilter']":"eventType",
+      "#auditKeyword":"actorTarget", "#authAuditKeyword":"loginPlaceholder",
+      "#resetAuditFilters":"resetFilters", "#resetAuthAuditFilters":"resetFilters",
+      "#adminEditPanel h2":"editTitle", "#adminEditPanel .panel-heading .muted":"immutableLogin",
+      "#adminEditForm label[for='editLoginId']":"loginIdLabel", "#adminEditForm label[for='editDisplayName']":"displayNameLabel",
+      "#editAdminRolesField legend":"roleLegend", "#editLeagueAssignmentField legend":"assignedLeagueLegend",
+      "#saveAdminEdit":"saveChanges"
+    };
+    Object.entries(staticSectionMap).forEach(([selector,key])=>{
+      const node=document.querySelector(selector);
+      if(node && section[key]) {
+        if(node.tagName==="INPUT") node.placeholder=section[key];
+        else node.textContent=section[key];
+      }
+    });
+    const staticTables=[["#adminListBody","adminHeaders"],["#auditLogBody","auditHeaders"],["#authAuditLogBody","authHeaders"]];
+    staticTables.forEach(([bodyId,key])=>{
+      const body=document.querySelector(bodyId), table=body&&body.closest("table");
+      if(table) Array.from(table.querySelectorAll("thead th")).forEach((th,i)=>{if(section[key]?.[i])th.textContent=section[key][i];});
+    });
+    const staticOptions=[
+      ["#auditActionFilter",[["","allActions"],["user_created","adminCreated"],["user_updated","adminUpdated"],["user_disabled","accountDisabled"],["user_enabled","accountEnabled"]]],
+      ["#authAuditActionFilter",[["","allEvents"],["login","loginEvent"],["login_failed","loginFailed"],["logout","logoutEvent"],["token_refreshed","tokenRefreshed"],["token_revoked","tokenRevoked"]]]
+    ];
+    staticOptions.forEach(([selector,items])=>{
+      const select=document.querySelector(selector);
+      if(select) items.forEach(([value,key])=>{const option=Array.from(select.options).find(item=>item.value===value);if(option&&section[key])option.textContent=section[key];});
+    });
 
     const basicSectionMap = {
       "#teamNameLabel":"teamName", "#teamShortNameLabel":"shortName",
