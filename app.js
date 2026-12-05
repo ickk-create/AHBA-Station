@@ -190,7 +190,8 @@ playerProfileClose: "閉じる",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "管理者ログイン"
       },
 
       common: {
@@ -360,7 +361,8 @@ playerProfileClose: "닫기",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "관리자 로그인"
       },
 
       common: {
@@ -530,7 +532,8 @@ playerProfileClose: "Close",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "Admin Login"
       },
 
       common: {
@@ -700,7 +703,8 @@ playerProfileClose: "關閉",
 
       footer: {
         subtitle: "Asia HCBB Baseball Alliance",
-        rights: "All Rights Reserved."
+        rights: "All Rights Reserved.",
+        adminPortal: "管理員登入"
       },
 
       common: {
