@@ -331,9 +331,17 @@
           <label for="leagueShortName" data-i18n="leagueShortName">略称</label>
           <input id="leagueShortName" type="text" maxlength="30">
           <label for="leagueRegion" data-i18n="leagueRegion">地域</label>
-          <input id="leagueRegion" type="text" maxlength="80">
-          <label for="leagueDescription" data-i18n="leagueDescription">説明</label>
-          <textarea id="leagueDescription" rows="3" maxlength="1000"></textarea>
+          <input id="leagueRegion" type="text" maxlength="80" placeholder="例：東アジア / 北米">
+          <p class="muted">国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。</p>
+          <h4>リーグ紹介文（多言語）</h4>
+          <label for="leagueDescriptionJa">日本語</label>
+          <textarea id="leagueDescriptionJa" rows="3" maxlength="1000"></textarea>
+          <label for="leagueDescriptionKo">한국어（韓国語）</label>
+          <textarea id="leagueDescriptionKo" rows="3" maxlength="1000"></textarea>
+          <label for="leagueDescriptionEn">English（英語）</label>
+          <textarea id="leagueDescriptionEn" rows="3" maxlength="1000"></textarea>
+          <label for="leagueDescriptionZh">繁體中文（繁体字中国語）</label>
+          <textarea id="leagueDescriptionZh" rows="3" maxlength="1000"></textarea>
           <label for="leagueCountry">国・国名</label>
           <input id="leagueCountry" type="text" maxlength="80" placeholder="例：韓国 / Korea">
           <label for="leagueTimezone">タイムゾーン（IANA形式）</label>
