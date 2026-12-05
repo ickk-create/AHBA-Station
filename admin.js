@@ -562,6 +562,90 @@
     }
   };
 
+
+  const adminRuntimeTranslations = {
+    ja: {
+      stop:"停止", enable:"有効化", processing:"処理中...", accountCount:"{count} 件の管理者アカウント",
+      adminListError:"一覧を取得できませんでした。時間をおいて再度お試しください。",
+      actionCreated:"管理者作成", actionUpdated:"管理者情報編集", actionDisabled:"アカウント停止", actionEnabled:"アカウント再有効化", recoveryGenerated:"パスワード再設定リンク発行", passwordChanged:"管理者パスワード変更",
+      unknown:"不明", noValue:"なし", detailDisplay:"表示名", detailRole:"権限", detailLeague:"リーグ", detailStatus:"状態",
+      noAuditMatches:"条件に一致する操作履歴はありません。", auditLoading:"操作履歴を読み込んでいます...", auditLoadError:"操作履歴を取得できませんでした。",
+      authLogin:"ログイン", authLoginFailed:"ログイン失敗", authLogout:"ログアウト", authTokenRefreshed:"トークン更新", authTokenRevoked:"トークン失効",
+      noAuthMatches:"条件に一致する認証記録はありません。", authLoading:"認証履歴を読み込んでいます...", authLoadError:"認証履歴を取得できませんでした。",
+      suspicious:"不審なログイン試行：直近5分以内に5回以上の失敗", failureCount:"{count}回",
+      chooseRoleTitle:"権限を選択してください", chooseRoleText:"管理者権限を1つ以上選択してください。",
+      chooseLeagueTitle:"担当リーグを選択してください", chooseLeagueText:"LEAGUE ADMINには担当リーグを1つ以上選択してください。",
+      saving:"保存しています...", saveFailed:"保存に失敗しました。", saved:"変更を保存しました。", saveCouldNot:"保存できませんでした。",
+      creating:"作成しています...", createFailed:"アカウントを作成できませんでした", setupLinkMissing:"有効な初期設定リンクが返されませんでした。",
+      created:"管理者アカウントを作成しました", communicationError:"通信エラー", processFailed:"処理に失敗しました。時間をおいて再度お試しください。",
+      createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"リンクを選択しました。手動でコピーしてください。",
+      statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
+      roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。"
+    },
+    en: {
+      stop:"Disable", enable:"Enable", processing:"Processing...", accountCount:"{count} administrator account(s)",
+      adminListError:"Could not load the list. Please try again later.",
+      actionCreated:"Administrator created", actionUpdated:"Administrator updated", actionDisabled:"Account disabled", actionEnabled:"Account re-enabled", recoveryGenerated:"Password reset link generated", passwordChanged:"Administrator password changed",
+      unknown:"Unknown", noValue:"None", detailDisplay:"Display name", detailRole:"Role", detailLeague:"Leagues", detailStatus:"Status",
+      noAuditMatches:"No activity logs match the selected filters.", auditLoading:"Loading activity logs...", auditLoadError:"Could not load activity logs.",
+      authLogin:"Login", authLoginFailed:"Login failed", authLogout:"Logout", authTokenRefreshed:"Token refreshed", authTokenRevoked:"Token revoked",
+      noAuthMatches:"No authentication records match the selected filters.", authLoading:"Loading authentication history...", authLoadError:"Could not load authentication history.",
+      suspicious:"Suspicious login attempts: 5 or more failures in the last 5 minutes", failureCount:"{count} attempts",
+      chooseRoleTitle:"Select a role", chooseRoleText:"Select at least one administrator role.",
+      chooseLeagueTitle:"Select assigned leagues", chooseLeagueText:"LEAGUE ADMIN must be assigned at least one league.",
+      saving:"Saving...", saveFailed:"Could not save changes.", saved:"Changes saved.", saveCouldNot:"Unable to save.",
+      creating:"Creating...", createFailed:"Could not create the account", setupLinkMissing:"A valid initial setup link was not returned.",
+      created:"Administrator account created", communicationError:"Communication error", processFailed:"The operation failed. Please try again later.",
+      createButton:"Create Administrator Account", copied:"Copied", selectedCopy:"Link selected. Please copy it manually.",
+      statusConfirmEnable:" — enable this account?", statusConfirmStop:" — disable this account?", statusChangeFailed:"Could not change the account status.", statusCouldNot:"Unable to change the status.",
+      roleDenied:"You do not have permission to manage league operations.", leagueLoadError:"Could not load the league list."
+    },
+    ko: {
+      stop:"정지", enable:"활성화", processing:"처리 중...", accountCount:"관리자 계정 {count}개",
+      adminListError:"목록을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
+      actionCreated:"관리자 생성", actionUpdated:"관리자 정보 수정", actionDisabled:"계정 정지", actionEnabled:"계정 재활성화", recoveryGenerated:"비밀번호 재설정 링크 발급", passwordChanged:"관리자 비밀번호 변경",
+      unknown:"알 수 없음", noValue:"없음", detailDisplay:"표시 이름", detailRole:"권한", detailLeague:"리그", detailStatus:"상태",
+      noAuditMatches:"조건에 맞는 작업 기록이 없습니다.", auditLoading:"작업 기록을 불러오는 중...", auditLoadError:"작업 기록을 불러오지 못했습니다.",
+      authLogin:"로그인", authLoginFailed:"로그인 실패", authLogout:"로그아웃", authTokenRefreshed:"토큰 갱신", authTokenRevoked:"토큰 폐기",
+      noAuthMatches:"조건에 맞는 인증 기록이 없습니다.", authLoading:"인증 기록을 불러오는 중...", authLoadError:"인증 기록을 불러오지 못했습니다.",
+      suspicious:"의심스러운 로그인 시도: 최근 5분 동안 5회 이상 실패", failureCount:"{count}회",
+      chooseRoleTitle:"권한을 선택하세요", chooseRoleText:"관리자 권한을 하나 이상 선택하세요.",
+      chooseLeagueTitle:"담당 리그를 선택하세요", chooseLeagueText:"LEAGUE ADMIN은 담당 리그를 하나 이상 선택해야 합니다.",
+      saving:"저장 중...", saveFailed:"변경 사항을 저장하지 못했습니다.", saved:"변경 사항을 저장했습니다.", saveCouldNot:"저장할 수 없습니다.",
+      creating:"생성 중...", createFailed:"계정을 생성하지 못했습니다", setupLinkMissing:"유효한 초기 설정 링크가 반환되지 않았습니다.",
+      created:"관리자 계정을 생성했습니다", communicationError:"통신 오류", processFailed:"작업에 실패했습니다. 잠시 후 다시 시도하세요.",
+      createButton:"관리자 계정 만들기", copied:"복사 완료", selectedCopy:"링크를 선택했습니다. 직접 복사해 주세요.",
+      statusConfirmEnable:" 계정을 활성화하시겠습니까?", statusConfirmStop:" 계정을 정지하시겠습니까?", statusChangeFailed:"계정 상태를 변경하지 못했습니다.", statusCouldNot:"상태를 변경할 수 없습니다.",
+      roleDenied:"리그 운영 관리 권한이 없습니다.", leagueLoadError:"리그 목록을 불러오지 못했습니다."
+    },
+    zh: {
+      stop:"停用", enable:"啟用", processing:"處理中...", accountCount:"{count} 個管理員帳戶",
+      adminListError:"無法載入列表，請稍後再試。",
+      actionCreated:"建立管理員", actionUpdated:"編輯管理員資料", actionDisabled:"停用帳戶", actionEnabled:"重新啟用帳戶", recoveryGenerated:"產生密碼重設連結", passwordChanged:"變更管理員密碼",
+      unknown:"未知", noValue:"無", detailDisplay:"顯示名稱", detailRole:"權限", detailLeague:"聯盟", detailStatus:"狀態",
+      noAuditMatches:"沒有符合條件的操作紀錄。", auditLoading:"正在載入操作紀錄...", auditLoadError:"無法載入操作紀錄。",
+      authLogin:"登入", authLoginFailed:"登入失敗", authLogout:"登出", authTokenRefreshed:"權杖更新", authTokenRevoked:"權杖撤銷",
+      noAuthMatches:"沒有符合條件的驗證紀錄。", authLoading:"正在載入驗證紀錄...", authLoadError:"無法載入驗證紀錄。",
+      suspicious:"可疑登入嘗試：最近 5 分鐘內失敗 5 次以上", failureCount:"{count} 次",
+      chooseRoleTitle:"請選擇權限", chooseRoleText:"請至少選擇一項管理員權限。",
+      chooseLeagueTitle:"請選擇負責聯盟", chooseLeagueText:"LEAGUE ADMIN 必須至少選擇一個負責聯盟。",
+      saving:"正在儲存...", saveFailed:"無法儲存變更。", saved:"已儲存變更。", saveCouldNot:"無法儲存。",
+      creating:"正在建立...", createFailed:"無法建立帳戶", setupLinkMissing:"未收到有效的初始設定連結。",
+      created:"已建立管理員帳戶", communicationError:"通訊錯誤", processFailed:"操作失敗，請稍後再試。",
+      createButton:"建立管理員帳戶", copied:"已複製", selectedCopy:"已選取連結，請手動複製。",
+      statusConfirmEnable:"：確定要啟用此帳戶嗎？", statusConfirmStop:"：確定要停用此帳戶嗎？", statusChangeFailed:"無法變更帳戶狀態。", statusCouldNot:"無法變更狀態。",
+      roleDenied:"您沒有管理聯盟營運的權限。", leagueLoadError:"無法載入聯盟列表。"
+    }
+  };
+  function art(key, vars = {}) {
+    const dictionary = adminRuntimeTranslations[lang] || adminRuntimeTranslations.ja;
+    let value = dictionary[key] ?? adminRuntimeTranslations.ja[key] ?? key;
+    Object.entries(vars).forEach(([name, replacement]) => {
+      value = value.replaceAll("{" + name + "}", String(replacement));
+    });
+    return value;
+  }
+
   function applySupplementalAdminTranslations() {
     const d = adminUiTranslations[lang] || adminUiTranslations.en;
     const set = (selector, key, html = false) => {
@@ -888,7 +972,7 @@
         statusButton.type = "button";
         statusButton.className = "outline-button";
         statusButton.style.marginLeft = "6px";
-        statusButton.textContent = admin.is_active ? "停止" : "有効化";
+        statusButton.textContent = admin.is_active ? art("stop") : art("enable");
 
         // 自分自身は変更不可。SUPER ADMINの停止も不可。
         const adminRoles = getAdminRoles(admin);
@@ -899,16 +983,16 @@
 
         statusButton.addEventListener("click", async () => {
           const nextStatus = !admin.is_active;
-          const actionName = nextStatus ? "有効化" : "停止";
+          const actionName = nextStatus ? art("enable") : art("stop");
 
           if (!window.confirm(
-            `${admin.display_name || admin.login_id} を${actionName}しますか？`
+            `${admin.display_name || admin.login_id}${nextStatus ? art("statusConfirmEnable") : art("statusConfirmStop")}`
           )) {
             return;
           }
 
           statusButton.disabled = true;
-          statusButton.textContent = "処理中...";
+          statusButton.textContent = art("processing");
 
           try {
             const { data, error } =
@@ -921,7 +1005,7 @@
 
             if (error || !data?.success) {
               throw new Error(
-                data?.error || error?.message || "状態の変更に失敗しました。"
+                data?.error || error?.message || art("statusChangeFailed")
               );
             }
 
@@ -929,9 +1013,9 @@
 
           } catch (error) {
             console.error("Admin status update error:", error);
-            alert(error.message || "状態を変更できませんでした。");
+            alert(error.message || art("statusCouldNot"));
             statusButton.disabled = false;
-            statusButton.textContent = admin.is_active ? "停止" : "有効化";
+            statusButton.textContent = admin.is_active ? art("stop") : art("enable");
           }
         });
 
@@ -940,11 +1024,11 @@
         body.appendChild(tr);
       }
 
-      message.textContent = `${admins.length} 件の管理者アカウント`;
+      message.textContent = art("accountCount", { count: admins.length });
     } catch (error) {
       console.error("Admin list error:", error);
       message.textContent =
-        "一覧を取得できませんでした。時間をおいて再度お試しください。";
+        art("adminListError");
     }
   }
 
@@ -961,12 +1045,12 @@
     const dateTo = $("auditDateTo").value;
 
     const actionNames = {
-      user_created: "管理者作成",
-      user_updated: "管理者情報編集",
-      user_disabled: "アカウント停止",
-      user_enabled: "アカウント再有効化",
-      password_recovery_link_generated: "パスワード再設定リンク発行",
-      password_changed: "管理者パスワード変更"
+      user_created: art("actionCreated"),
+      user_updated: art("actionUpdated"),
+      user_disabled: art("actionDisabled"),
+      user_enabled: art("actionEnabled"),
+      password_recovery_link_generated: art("recoveryGenerated"),
+      password_changed: art("passwordChanged")
     };
 
     const filteredLogs = auditLogs.filter(log => {
@@ -1045,14 +1129,14 @@
       `${filteredLogs.length} 件 / 全 ${auditLogs.length} 件`;
 
     if (filteredLogs.length === 0) {
-      message.textContent = "条件に一致する操作履歴はありません。";
+      message.textContent = art("noAuditMatches");
     }
   }
 
   async function loadAuditLogs() {
     const message = $("auditLogMessage");
 
-    message.textContent = "操作履歴を読み込んでいます...";
+    message.textContent = art("auditLoading");
     $("auditLogBody").replaceChildren();
 
     try {
@@ -1072,7 +1156,7 @@
 
     } catch (error) {
       console.error("Audit log error:", error);
-      message.textContent = "操作履歴を取得できませんでした。";
+      message.textContent = art("auditLoadError");
     }
   }
 
@@ -1088,11 +1172,11 @@
     const dateTo = $("authAuditDateTo").value;
 
     const actionNames = {
-      login: "ログイン",
-      login_failed: "ログイン失敗",
-      logout: "ログアウト",
-      token_refreshed: "トークン更新",
-      token_revoked: "トークン失効"
+      login: art("authLogin"),
+      login_failed: art("authLoginFailed"),
+      logout: art("authLogout"),
+      token_refreshed: art("authTokenRefreshed"),
+      token_revoked: art("authTokenRevoked")
     };
 
     // 検索条件による絞り込み
@@ -1193,12 +1277,12 @@
     );
 
     const countText = filteredLogs.length === 0
-      ? "条件に一致する認証記録はありません。"
+      ? art("noAuthMatches")
       : `${filteredLogs.length} 件 / 全 ${authAuditLogs.length} 件`;
 
     if (suspiciousAttempts.length > 0) {
       const warningText = suspiciousAttempts
-        .map(([loginId, count]) => `${loginId}（${count}回）`)
+        .map(([loginId, count]) => `${loginId}（${art("failureCount", { count })}）`)
         .join(" / ");
 
       message.textContent =
@@ -1211,7 +1295,7 @@
   async function loadAuthAuditLogs() {
     const message = $("authAuditLogMessage");
 
-    message.textContent = "認証履歴を読み込んでいます...";
+    message.textContent = art("authLoading");
     $("authAuditLogBody").replaceChildren();
 
     try {
@@ -1231,7 +1315,7 @@
 
     } catch (error) {
       console.error("Auth audit log error:", error);
-      message.textContent = "認証履歴を取得できませんでした。";
+      message.textContent = art("authLoadError");
     }
   }
 
@@ -1849,8 +1933,8 @@ async function openCommunication() {
       renderOptions(editContainer, "editLeagueIds");
     } catch (error) {
       console.error("League options error:", error);
-      createContainer.textContent = "リーグ一覧を取得できませんでした。";
-      editContainer.textContent = "リーグ一覧を取得できませんでした。";
+      createContainer.textContent = art("leagueLoadError");
+      editContainer.textContent = art("leagueLoadError");
     }
   }
 
@@ -3227,7 +3311,7 @@ async function openCommunication() {
           const canManageOperations = canManageLeagueOperations();
 
           if (!canManageDirectory && !canManageOperations) {
-            notice.textContent = "リーグ運営管理の権限がありません。";
+            notice.textContent = art("roleDenied");
             notice.hidden = false;
             return;
           }
@@ -3559,12 +3643,12 @@ $("messageForm").addEventListener(
         : [];
 
       if (roles.length === 0) {
-        message.textContent = "管理者権限を1つ以上選択してください。";
+        message.textContent = art("chooseRoleText");
         return;
       }
 
       if (roles.includes("league_admin") && leagueIds.length === 0) {
-        message.textContent = "LEAGUE ADMINには担当リーグを1つ以上選択してください。";
+        message.textContent = art("chooseLeagueText");
         return;
       }
 
@@ -3585,11 +3669,11 @@ $("messageForm").addEventListener(
 
         if (error || !data?.success) {
           throw new Error(
-            data?.error || error?.message || "保存に失敗しました。"
+            data?.error || error?.message || art("saveFailed")
           );
         }
 
-        message.textContent = "変更を保存しました。";
+        message.textContent = art("saved");
         $("adminEditPanel").hidden = true;
 
         await loadAdminList();
@@ -3598,7 +3682,7 @@ $("messageForm").addEventListener(
       } catch (error) {
         console.error("Admin update error:", error);
         message.textContent =
-          error.message || "保存できませんでした。";
+          error.message || art("saveCouldNot");
       } finally {
         button.disabled = false;
         button.textContent = t("saveChanges");
@@ -3623,21 +3707,21 @@ $("messageForm").addEventListener(
       result.hidden = true;
 
       if (roles.length === 0) {
-        title.textContent = "権限を選択してください";
-        resultText.textContent = "管理者権限を1つ以上選択してください。";
+        title.textContent = art("chooseRoleTitle");
+        resultText.textContent = art("chooseRoleText");
         result.hidden = false;
         return;
       }
 
       if (roles.includes("league_admin") && leagueIds.length === 0) {
-        title.textContent = "担当リーグを選択してください";
-        resultText.textContent = "LEAGUE ADMINには担当リーグを1つ以上選択してください。";
+        title.textContent = art("chooseLeagueTitle");
+        resultText.textContent = art("chooseLeagueText");
         result.hidden = false;
         return;
       }
 
       button.disabled = true;
-      button.textContent = "作成しています...";
+      button.textContent = art("creating");
 
       try {
         const { data, error } =
@@ -3651,16 +3735,16 @@ $("messageForm").addEventListener(
           });
 
         if (error || !data?.success || !data?.setup_link) {
-          title.textContent = "アカウントを作成できませんでした";
+          title.textContent = art("createFailed");
           resultText.textContent =
             data?.error || error?.message ||
-            "有効な初期設定リンクが返されませんでした。";
+            art("setupLinkMissing");
           linkOutput.value = "";
           result.hidden = false;
           return;
         }
 
-        title.textContent = "管理者アカウントを作成しました";
+        title.textContent = art("created");
         resultText.textContent =
           data.login_id + " / " + data.display_name +
           " (" + (Array.isArray(data.roles) ? data.roles.join(" + ") : data.role) + ")";
@@ -3679,15 +3763,15 @@ $("messageForm").addEventListener(
         await loadAuditLogs();
 
       } catch (_error) {
-        title.textContent = "通信エラー";
+        title.textContent = art("communicationError");
         resultText.textContent =
-          "処理に失敗しました。時間をおいて再度お試しください。";
+          art("processFailed");
         linkOutput.value = "";
         result.hidden = false;
 
       } finally {
         button.disabled = false;
-        button.textContent = "管理者アカウントを作成";
+        button.textContent = art("createButton");
       }
     });
 
@@ -3697,12 +3781,12 @@ $("messageForm").addEventListener(
 
       try {
         await navigator.clipboard.writeText(link);
-        $("copySetupLink").textContent = "コピーしました";
+        $("copySetupLink").textContent = art("copied");
       } catch (_error) {
         $("setupLinkOutput").focus();
         $("setupLinkOutput").select();
         $("copySetupLink").textContent =
-          "リンクを選択しました。手動でコピーしてください。";
+          art("selectedCopy");
       }
     });
 
