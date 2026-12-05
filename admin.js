@@ -3827,6 +3827,8 @@ async function openCommunication() {
         const notice = $("moduleNotice");
         if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
         if (card.dataset.module !== "games") { $("gamesManagementPanel").hidden = true; }
+        if (card.dataset.module !== "news") { $("newsManagementPanel").hidden = true; }
+        if (card.dataset.module !== "overview") { $("overviewPanel").hidden = true; }
         if (card.dataset.module !== "rankings") { $("rankingsManagementPanel").hidden = true; }
         if (card.dataset.module !== "globalPlayers") { $("globalPlayersPanel").hidden = true; }
 
