@@ -624,7 +624,8 @@
         status: String(row.status || "scheduled").toLowerCase() === "final"
           ? "finished"
           : String(row.status || "scheduled").toLowerCase(),
-        round: row.season?.name || "",
+        round: row.detail?.round || row.detail?.roundTitle || "",
+        seasonName: row.season?.name || "",
         detail: row.detail || null
       };
     } catch (error) {
