@@ -96,6 +96,8 @@
 　　　　  title: "試合結果・予定",
 　　　　  allLeagues: "すべてのリーグ",
 　　　　  allEvents: "すべてのリーグ・大会",
+          eventFilter: "リーグ・大会",
+          seasonFilter: "シーズン",
           allSeasons: "すべてのシーズン",
 　　　　  allStatus: "すべて",
 　　　　  upcoming: "予定",
@@ -268,6 +270,8 @@ playerProfileClose: "閉じる",
         title: "경기 정보",
         allLeagues: "모든 리그",
         allEvents: "모든 리그·대회",
+        eventFilter: "리그·대회",
+        seasonFilter: "시즌",
         allSeasons: "모든 시즌",
         allStatus: "전체",
         upcoming: "예정",
@@ -440,6 +444,8 @@ playerProfileClose: "닫기",
         title: "Games",
         allLeagues: "All Leagues",
         allEvents: "All Leagues & Tournaments",
+        eventFilter: "LEAGUE / TOURNAMENT",
+        seasonFilter: "SEASON",
         allSeasons: "All Seasons",
         allStatus: "All",
         upcoming: "Upcoming",
@@ -612,6 +618,8 @@ playerProfileClose: "Close",
         title: "比賽資訊",
         allLeagues: "所有聯賽",
         allEvents: "所有聯賽・大會",
+        eventFilter: "聯賽／大會",
+        seasonFilter: "賽季",
         allSeasons: "所有賽季",
         allStatus: "全部",
         upcoming: "即將進行",
@@ -3480,7 +3488,7 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const baseSelect = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)";
-      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published)";
+      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published),league:leagues(name,is_published)";
       const tournamentSelect = baseSelect + ",tournament:tournaments!inner(name,description,is_published)";
       const headers = {
         apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -3524,14 +3532,17 @@ function createNoticeCard(notice) {
           eventMap.set(String(row.tournament_id), {
             id: row.tournament_id,
             name: row.tournament?.name || row.tournament_id,
-            description: row.tournament?.description || ""
+            description: row.tournament?.description || "",
+            type: "tournament"
           });
         } else if (row.season_id) {
           const eventId = row.league_id;
           eventMap.set(String(eventId), {
             id: eventId,
             name: row.league?.name || eventId,
-            description: ""
+            name: row.league?.name || eventId,
+            description: "",
+            type: "league"
           });
         }
       });
@@ -3549,7 +3560,7 @@ function createNoticeCard(notice) {
           leagueId: row.league_id,
           tournamentId: row.tournament_id,
           seasonId: row.season_id,
-          type: isTournament ? "friendly" : "league",
+          type: isTournament ? "tournament" : "league",
           time: row.scheduled_at,
           home: row.home?.name || "—",
           away: row.away?.name || "—",
