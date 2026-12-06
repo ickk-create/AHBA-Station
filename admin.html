@@ -1068,18 +1068,20 @@
             <button type="button" id="closeGames" class="outline-button" data-i18n="gameClose">閉じる</button>
           </div>
         </div>
-        <label for="gameCompetitionType" data-i18n="gameCompetitionType">試合区分</label>
+        <label for="gameCompetitionType" data-i18n="gameCompetitionType">登録する試合の種類</label>
         <select id="gameCompetitionType">
           <option value="league" data-i18n="gameCompetitionLeague">リーグ戦</option>
           <option value="tournament" data-i18n="gameCompetitionTournament">大会・親善試合</option>
         </select>
-        <label for="gameLeagueSelect" data-i18n="gameTeamSourceLeague">チーム所属リーグ（管理用）</label>
+        <label for="gameLeagueSelect" data-i18n="gameTeamSourceLeague">対象リーグ（チーム選択用）</label>
         <select id="gameLeagueSelect"></select>
-        <div id="gameLeagueSeasonFields">
+        <fieldset id="gameLeagueSeasonFields" class="game-competition-section">
+          <legend data-i18n="gameLeagueSectionTitle">リーグ戦の登録</legend>
           <label for="gameSeasonSelect" data-i18n="gameSeason">シーズン</label>
           <select id="gameSeasonSelect"></select>
-        </div>
-        <div id="gameTournamentFields" hidden>
+        </fieldset>
+        <fieldset id="gameTournamentFields" class="game-competition-section" hidden>
+          <legend data-i18n="gameTournamentSectionTitle">大会・親善試合の登録</legend>
           <label for="gameTournamentSelect" data-i18n="gameTournament">大会</label>
           <select id="gameTournamentSelect"></select>
           <label for="gameTournamentName" data-i18n="gameTournamentNew">新しい大会名（新規登録時）</label>
@@ -1133,8 +1135,8 @@
             <details class="game-detail-group" open>
               <summary data-i18n="gameDetailScoreboard">スコアボード・各回得点</summary>
               <div class="league-ops-grid">
-                <div><label for="gameAwayInnings" data-i18n="gameAwayInnings">ビジター（先攻）の各回得点</label><input id="gameAwayInnings" placeholder="例：0, 1, 0, 2, 0, 0, 0, 1, 0"></div>
-                <div><label for="gameHomeInnings" data-i18n="gameHomeInnings">ホーム（後攻）の各回得点</label><input id="gameHomeInnings" placeholder="例：0, 0, 1, 0, 0, 2, 0, 0, 1"></div>
+                <div><label for="gameAwayInnings" data-i18n="gameAwayInnings">ビジター（先攻）の各回得点</label><input id="gameAwayInnings" placeholder="e.g. 0, 1, 0, 2 / 例：0, 1, 0, 2 / 예: 0, 1, 0, 2 / 例如：0, 1, 0, 2"></div>
+                <div><label for="gameHomeInnings" data-i18n="gameHomeInnings">ホーム（後攻）の各回得点</label><input id="gameHomeInnings" placeholder="e.g. 0, 0, 1, 0 / 例：0, 0, 1, 0 / 예: 0, 0, 1, 0 / 例如：0, 0, 1, 0"></div>
               </div>
               <p class="muted" data-i18n="gameInningsHelp">各回の得点を半角カンマ区切りで入力します。0は無得点です。</p>
             </details>
@@ -1145,21 +1147,21 @@
                 <div>
                   <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
                   <label class="league-publish-toggle"><input id="gameHomeDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
-                  <label for="gameHomeStarters" data-i18n="gameStarters">スタメン（1行に1人）</label>
-                  <textarea id="gameHomeStarters" rows="8" placeholder="選手名, 守備位置&#10;例：山田太郎, CF"></textarea>
-                  <label for="gameHomeBench" data-i18n="gameBench">控え選手（1行に1人）</label>
-                  <textarea id="gameHomeBench" rows="5" placeholder="選手名, 守備位置"></textarea>
+                  <label data-i18n="gameStarters">スタメン</label><div id="gameHomeStartersRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
+                  <label data-i18n="gameBench">控え選手</label><div id="gameHomeBenchRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
                 </div>
                 <div>
                   <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
                   <label class="league-publish-toggle"><input id="gameAwayDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
-                  <label for="gameAwayStarters" data-i18n="gameStarters">スタメン（1行に1人）</label>
-                  <textarea id="gameAwayStarters" rows="8" placeholder="選手名, 守備位置"></textarea>
-                  <label for="gameAwayBench" data-i18n="gameBench">控え選手（1行に1人）</label>
-                  <textarea id="gameAwayBench" rows="5" placeholder="選手名, 守備位置"></textarea>
+                  <label data-i18n="gameStarters">スタメン</label><div id="gameAwayStartersRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
+                  <label data-i18n="gameBench">控え選手</label><div id="gameAwayBenchRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
                 </div>
               </div>
-              <p class="muted" data-i18n="gameLineupHelp">「選手名, 守備位置」の形式で入力します。守備位置は省略できます。</p>
+              <p class="muted" data-i18n="gameLineupHelp">選手名とポジションをそれぞれ入力してください。ポジションは省略できます。</p>
             </details>
 
             <details class="game-detail-group">
@@ -1174,15 +1176,16 @@
 
             <details class="game-detail-group">
               <summary data-i18n="gameDetailHomeRuns">本塁打</summary>
-              <label for="gameHomeRuns" data-i18n="gameHomeRunsHelp">1行に1本：「home または away, 回, 選手名, 打点」</label>
-              <textarea id="gameHomeRuns" rows="4" placeholder="home, 3, 選手名, 1&#10;away, 5, 選手名, 2"></textarea>
+              <p class="muted" data-i18n="gameHomeRunsHelp">チーム・イニング・選手名・打点をそれぞれ選択／入力してください。</p>
+              <div id="gameHomeRunsRows" class="game-repeat-list"></div>
+              <button type="button" class="outline-button game-add-row" data-add-home-run="gameHomeRunsRows" data-i18n="gameAddHomeRun">本塁打を追加</button>
             </details>
 
             <details class="game-detail-group">
               <summary data-i18n="gameDetailProbable">予告先発</summary>
               <div class="league-ops-grid">
-                <div><h4 data-i18n="gameHomeTeam">ホームチーム</h4><label for="gameHomeProbable" data-i18n="gamePitcherName">投手名</label><input id="gameHomeProbable"><label for="gameHomeProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameHomeProbableHand"></div>
-                <div><h4 data-i18n="gameAwayTeam">ビジターチーム</h4><label for="gameAwayProbable" data-i18n="gamePitcherName">投手名</label><input id="gameAwayProbable"><label for="gameAwayProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameAwayProbableHand"></div>
+                <div><h4 data-i18n="gameHomeTeam">ホームチーム</h4><label for="gameHomeProbable" data-i18n="gamePitcherName">投手名</label><input id="gameHomeProbable"><label for="gameHomeProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameHomeProbableHand" placeholder="e.g. RHP / LHP"></div>
+                <div><h4 data-i18n="gameAwayTeam">ビジターチーム</h4><label for="gameAwayProbable" data-i18n="gamePitcherName">投手名</label><input id="gameAwayProbable"><label for="gameAwayProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameAwayProbableHand" placeholder="e.g. RHP / LHP"></div>
               </div>
             </details>
 
