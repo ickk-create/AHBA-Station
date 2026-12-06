@@ -3530,7 +3530,7 @@ function createNoticeCard(notice) {
           id: row.id,
           eventId: row.tournament_id || row.league_id,
           eventName: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
-          type: isTournament ? "tournament" : "league",
+          type: isTournament ? "friendly" : "league",
           time: row.scheduled_at,
           home: row.home?.name || "—",
           away: row.away?.name || "—",
