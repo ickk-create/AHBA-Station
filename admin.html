@@ -1334,8 +1334,10 @@
           <div class="league-panel-actions"><button type="button" id="refreshRankings" class="outline-button" data-i18n="rankingReload">再読み込み</button><button type="button" id="closeRankings" class="outline-button" data-i18n="rankingClose">閉じる</button></div>
         </div>
         <div class="league-ops-grid">
-          <div><label for="rankingLeagueSelect" data-i18n="rankingLeague">リーグ</label><select id="rankingLeagueSelect"></select></div>
-          <div><label for="rankingSeasonSelect" data-i18n="rankingSeason">シーズン</label><select id="rankingSeasonSelect"></select></div>
+          <div><label for="rankingCompetitionType" data-i18n="rankingCompetitionType">対象</label><select id="rankingCompetitionType"><option value="league" data-i18n="rankingLeague">リーグ</option><option value="tournament" data-i18n="rankingTournament">大会</option></select></div>
+          <div id="rankingLeagueField"><label for="rankingLeagueSelect" data-i18n="rankingLeague">リーグ</label><select id="rankingLeagueSelect"></select></div>
+          <div id="rankingSeasonField"><label for="rankingSeasonSelect" data-i18n="rankingSeason">シーズン</label><select id="rankingSeasonSelect"></select></div>
+          <div id="rankingTournamentField" hidden><label for="rankingTournamentSelect" data-i18n="rankingTournament">大会</label><select id="rankingTournamentSelect"></select></div>
         </div>
         <p id="rankingsManagementMessage" class="muted" role="status"></p>
         <section class="league-ops-card" style="margin:16px 0">
