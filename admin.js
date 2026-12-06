@@ -2945,7 +2945,9 @@ async function openCommunication() {
       if (newSelections.length) {
         const inserted = await client.from("season_teams").insert(newSelections.map(team_id => ({season_id:seasonId,team_id})));
         if (inserted.error) throw inserted.error;
+        for (const teamId of newSelections) operationTeamSeasonMap.set(teamId, seasonId);
       }
+      await loadSeasonTeamOptions();
       $("seasonTeamsMessage").textContent = "参加チームを保存しました。";
     } catch (error) {
       $("seasonTeamsMessage").textContent = "参加チームを保存できませんでした: " + error.message;
