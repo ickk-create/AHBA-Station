@@ -2673,7 +2673,7 @@ async function openCommunication() {
     if (robloxCommunityUrl) {
       let parsed;
       try { parsed = new URL(robloxCommunityUrl); } catch { throw new Error("RobloxコミュニティURLの形式を確認してください。"); }
-      if (parsed.protocol !== "https:" || !/(^|\\.)roblox\\.com$/i.test(parsed.hostname)) {
+      if (parsed.protocol !== "https:" || !/(^|\.)roblox\.com$/i.test(parsed.hostname)) {
         throw new Error("Roblox公式サイトのHTTPS URLを入力してください。");
       }
     }
