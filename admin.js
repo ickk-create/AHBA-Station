@@ -4421,7 +4421,7 @@ async function openCommunication() {
   }
 
   const ADMIN_MODULE_PANELS=["leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","newsManagementPanel","overviewPanel","accountPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"];
-  function hideAllAdminModulePanels(){ADMIN_MODULE_PANELS.forEach(id=>{const n=$(id);if(n)n.hidden=true;});const gameForm=$("gameForm");if(gameForm)gameForm.hidden=true;["directChatDialog","groupChatDialog","addMemberDialog"].forEach(id=>{const n=$(id);if(n)n.hidden=true;});}
+  function hideAllAdminModulePanels(){ADMIN_MODULE_PANELS.forEach(id=>{const n=$(id);if(n)n.hidden=true;});const gamesList=$("gamesListPanel");if(gamesList)gamesList.hidden=true;const gameForm=$("gameForm");if(gameForm)gameForm.hidden=true;["directChatDialog","groupChatDialog","addMemberDialog"].forEach(id=>{const n=$(id);if(n)n.hidden=true;});}
   function closeAdminPanel(panelId){if(ADMIN_MODULE_PANELS.includes(panelId))hideAllAdminModulePanels();else{const n=$(panelId);if(n)n.hidden=true;}}
   async function init() {
 
@@ -4656,6 +4656,7 @@ async function openCommunication() {
           $("leagueManagementPanel").hidden = true;
           $("leagueOperationsPanel").hidden = true;
           $("gamesManagementPanel").hidden = false;
+          $("gamesListPanel").hidden = false;
           $("gameForm").hidden = false;
           resetGameForm();
           loadGameLeagues();
