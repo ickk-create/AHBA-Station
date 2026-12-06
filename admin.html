@@ -352,6 +352,16 @@
           </div>
         </div>
         <p><strong data-i18n="accountLoginIdLabel">AHBAログインID：</strong> <span id="accountLoginId"></span></p>
+        <section id="superAdminLoginIdPanel" class="league-ranking-settings" hidden>
+          <h3 data-i18n="superAdminLoginIdHeading">SUPER ADMINログインIDの変更</h3>
+          <p class="muted" data-i18n="superAdminLoginIdDesc">現在のGmailログインIDをAHBA専用IDに変更します。変更後はメールを受信できません。パスワード再設定はDiscord経由で行います。</p>
+          <form id="changeSuperAdminLoginIdForm" class="admin-create-form">
+            <label for="currentSuperAdminLoginPassword" data-i18n="superAdminLoginIdPassword">現在のパスワード</label>
+            <input id="currentSuperAdminLoginPassword" type="password" autocomplete="current-password" required>
+            <button class="primary-button" id="changeSuperAdminLoginIdButton" type="submit" data-i18n="superAdminLoginIdButton">ログインIDを変更</button>
+          </form>
+          <p id="superAdminLoginIdMessage" class="module-notice" role="status" aria-live="polite" hidden></p>
+        </section>
         <form id="changePasswordForm" class="admin-create-form">
           <h3 data-i18n="changePasswordHeading">パスワード変更</h3>
           <label for="currentAdminPassword" data-i18n="currentPasswordLabel">現在のパスワード</label>
