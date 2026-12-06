@@ -1068,10 +1068,24 @@
             <button type="button" id="closeGames" class="outline-button" data-i18n="gameClose">閉じる</button>
           </div>
         </div>
-        <label for="gameLeagueSelect" data-i18n="gameLeague">リーグ</label>
+        <label for="gameCompetitionType" data-i18n="gameCompetitionType">試合区分</label>
+        <select id="gameCompetitionType">
+          <option value="league" data-i18n="gameCompetitionLeague">リーグ戦</option>
+          <option value="tournament" data-i18n="gameCompetitionTournament">大会・親善試合</option>
+        </select>
+        <label for="gameLeagueSelect" data-i18n="gameTeamSourceLeague">チーム所属リーグ（管理用）</label>
         <select id="gameLeagueSelect"></select>
-        <label for="gameSeasonSelect" data-i18n="gameSeason">シーズン</label>
-        <select id="gameSeasonSelect"></select>
+        <div id="gameLeagueSeasonFields">
+          <label for="gameSeasonSelect" data-i18n="gameSeason">シーズン</label>
+          <select id="gameSeasonSelect"></select>
+        </div>
+        <div id="gameTournamentFields" hidden>
+          <label for="gameTournamentSelect" data-i18n="gameTournament">大会</label>
+          <select id="gameTournamentSelect"></select>
+          <label for="gameTournamentName" data-i18n="gameTournamentNew">新しい大会名（新規登録時）</label>
+          <input id="gameTournamentName" maxlength="160" placeholder="例：AHBA International Friendly 2027">
+          <p class="muted" data-i18n="gameTournamentHelp">既存大会を選ぶか、新しい大会名を入力してください。大会はリーグ順位表・シーズンとは独立して管理されます。</p>
+        </div>
         <p id="gamesManagementMessage" class="muted" role="status"></p>
         <div class="admin-table-wrap">
           <table class="admin-table">
