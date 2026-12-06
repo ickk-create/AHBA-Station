@@ -2963,3 +2963,16 @@ footer {
   footer { align-items: flex-start; gap: 18px; flex-wrap: wrap; }
   .footer-right { justify-content: flex-start; }
 }
+
+
+/* Match round titles */
+.game-round {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(100,210,255,.16);
+  color: #64d6ff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
