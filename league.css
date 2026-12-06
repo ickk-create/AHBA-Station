@@ -662,7 +662,7 @@
 .league-filter-header { align-items:flex-end; }
 .league-section-filters .league-season-filter select { min-width:145px; }
 .league-game-card-round { margin:0 0 10px; color:#55d8ff; font-size:12px; font-weight:800; letter-spacing:.06em; }
-.league-game-card-round::before { content:"ROUND · "; color:rgba(255,255,255,.42); }
+/* Keep the exact round label entered by the league administrator. */
 .league-player-rankings-table { min-width:560px; }
 @media(max-width:800px) {
  .league-filter-header { align-items:flex-start; flex-direction:column; }
