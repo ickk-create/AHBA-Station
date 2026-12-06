@@ -395,10 +395,10 @@
   };
   Object.keys(gameStructuredInputTranslations).forEach(language => Object.assign(extendedTranslations[language], gameStructuredInputTranslations[language]));
   const gameTournamentTranslations = {
-    ja:{gamesPanelDesc:"リーグ戦・大会の試合日程、結果、詳細情報を管理します。",gameCompetitionColumn:"シーズン／大会",gameCompetitionType:"試合区分",gameCompetitionLeague:"リーグ戦",gameCompetitionTournament:"大会・親善試合",gameTeamSourceLeague:"チーム所属リーグ（管理用）",gameTournament:"大会",gameTournamentNew:"新しい大会名（新規登録時）",gameTournamentHelp:"既存大会を選ぶか、新しい大会名を入力してください。大会はリーグ順位表・シーズンとは独立して管理されます。",gameTournamentChooseOrCreate:"大会を選択するか、新しい大会名を入力してください。"},
-    en:{gamesPanelDesc:"Manage schedules, results, and details for league games and tournaments.",gameCompetitionColumn:"Season / Tournament",gameCompetitionType:"Competition Type",gameCompetitionLeague:"League Game",gameCompetitionTournament:"Tournament / Friendly",gameTeamSourceLeague:"Team Source (admin scope)",gameTournament:"Tournament",gameTournamentNew:"New Tournament Name",gameTournamentHelp:"Choose an existing tournament or enter a new name. Tournaments are managed independently from league standings and seasons.",gameTournamentChooseOrCreate:"Select a tournament or enter a new tournament name."},
-    ko:{gamesPanelDesc:"리그 경기와 대회의 일정, 결과 및 상세 정보를 관리합니다.",gameCompetitionColumn:"시즌 / 대회",gameCompetitionType:"경기 구분",gameCompetitionLeague:"리그 경기",gameCompetitionTournament:"대회 / 친선 경기",gameTeamSourceLeague:"팀 소속 리그 (관리용)",gameTournament:"대회",gameTournamentNew:"새 대회 이름",gameTournamentHelp:"기존 대회를 선택하거나 새 이름을 입력하세요. 대회는 리그 순위 및 시즌과 별도로 관리됩니다.",gameTournamentChooseOrCreate:"대회를 선택하거나 새 대회 이름을 입력하세요."},
-    zh:{gamesPanelDesc:"管理聯盟賽與各項賽事的賽程、結果及詳細資料。",gameCompetitionColumn:"賽季／賽事",gameCompetitionType:"賽事類型",gameCompetitionLeague:"聯盟賽",gameCompetitionTournament:"盃賽／友誼賽",gameTeamSourceLeague:"球隊所屬聯盟（管理用）",gameTournament:"賽事",gameTournamentNew:"新賽事名稱",gameTournamentHelp:"選擇既有賽事或輸入新名稱。賽事將獨立於聯盟排名與賽季管理。",gameTournamentChooseOrCreate:"請選擇賽事或輸入新賽事名稱。"}
+    ja:{gamesPanelDesc:"リーグ戦・大会の試合日程、結果、詳細情報を管理します。",gameCompetitionColumn:"シーズン／大会",gameCompetitionType:"試合区分",gameCompetitionLeague:"リーグ",gameCompetitionTournament:"大会",gameTeamSourceLeague:"チーム所属リーグ（管理用）",gameTournament:"大会",gameTournamentNew:"新しい大会名（新規登録時）",gameTournamentHelp:"既存大会を選ぶか、新しい大会名を入力してください。大会はリーグ順位表・シーズンとは独立して管理されます。",gameTournamentChooseOrCreate:"大会を選択するか、新しい大会名を入力してください。"},
+    en:{gamesPanelDesc:"Manage schedules, results, and details for league games and tournaments.",gameCompetitionColumn:"Season / Tournament",gameCompetitionType:"Competition Type",gameCompetitionLeague:"League",gameCompetitionTournament:"Tournament",gameTeamSourceLeague:"Team Source (admin scope)",gameTournament:"Tournament",gameTournamentNew:"New Tournament Name",gameTournamentHelp:"Choose an existing tournament or enter a new name. Tournaments are managed independently from league standings and seasons.",gameTournamentChooseOrCreate:"Select a tournament or enter a new tournament name."},
+    ko:{gamesPanelDesc:"리그 경기와 대회의 일정, 결과 및 상세 정보를 관리합니다.",gameCompetitionColumn:"시즌 / 대회",gameCompetitionType:"경기 구분",gameCompetitionLeague:"리그",gameCompetitionTournament:"대회",gameTeamSourceLeague:"팀 소속 리그 (관리용)",gameTournament:"대회",gameTournamentNew:"새 대회 이름",gameTournamentHelp:"기존 대회를 선택하거나 새 이름을 입력하세요. 대회는 리그 순위 및 시즌과 별도로 관리됩니다.",gameTournamentChooseOrCreate:"대회를 선택하거나 새 대회 이름을 입력하세요."},
+    zh:{gamesPanelDesc:"管理聯盟賽與各項賽事的賽程、結果及詳細資料。",gameCompetitionColumn:"賽季／賽事",gameCompetitionType:"賽事類型",gameCompetitionLeague:"聯盟",gameCompetitionTournament:"盃賽",gameTeamSourceLeague:"球隊所屬聯盟（管理用）",gameTournament:"賽事",gameTournamentNew:"新賽事名稱",gameTournamentHelp:"選擇既有賽事或輸入新名稱。賽事將獨立於聯盟排名與賽季管理。",gameTournamentChooseOrCreate:"請選擇賽事或輸入新賽事名稱。"}
   };
   Object.keys(gameTournamentTranslations).forEach(language => Object.assign(extendedTranslations[language], gameTournamentTranslations[language]));
   Object.keys(extendedTranslations).forEach(language => Object.assign(dictionaries[language], extendedTranslations[language]));
@@ -3440,6 +3440,7 @@ async function openCommunication() {
   let gameTournaments = [];
   let editingGameId = null;
   let gameDetailColumnAvailable = true;
+  let gameRosterBySide = { home: [], away: [] };
 
   function gamesMessage(message, error = false) {
     const node = $("gamesManagementMessage");
@@ -3465,11 +3466,51 @@ async function openCommunication() {
 
   function addLineupRow(containerId, player = "", position = "") {
     const row = document.createElement("div");
+    const side = containerId.startsWith("gameHome") ? "home" : "away";
+    const listId = side === "home" ? "gameHomeRosterOptions" : "gameAwayRosterOptions";
     row.className = "game-repeat-row";
-    row.innerHTML = '<input type="text" data-player-name maxlength="100" placeholder="Player name / 選手名 / 선수명 / 球員姓名" aria-label="Player name"><input type="text" data-player-position maxlength="30" placeholder="Position / ポジション / 포지션 / 守備位置" aria-label="Position"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    row.innerHTML = '<input type="text" data-player-name list="' + listId + '" maxlength="100" placeholder="Player name / 選手名 / 선수명 / 球員姓名" aria-label="Player name"><input type="text" data-player-position maxlength="30" placeholder="Position / ポジション / 포지션 / 守備位置" aria-label="Position"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
     row.querySelector("[data-player-name]").value = player;
     row.querySelector("[data-player-position]").value = position;
     $(containerId).appendChild(row);
+  }
+
+  function updateGameRosterOptions() {
+    for (const side of ["home", "away"]) {
+      const list = $("game" + (side === "home" ? "Home" : "Away") + "RosterOptions");
+      if (!list) continue;
+      list.replaceChildren();
+      for (const player of gameRosterBySide[side] || []) {
+        const option = document.createElement("option");
+        option.value = player.name;
+        option.label = [player.jersey_number ? "#" + player.jersey_number : "", player.position || ""].filter(Boolean).join(" · ");
+        list.appendChild(option);
+      }
+    }
+  }
+
+  function syncLineupPlayerPosition(input) {
+    const container = input.closest(".game-repeat-list");
+    if (!container) return;
+    const side = container.id.startsWith("gameHome") ? "home" : "away";
+    const selected = (gameRosterBySide[side] || []).find(player => player.name.toLocaleLowerCase() === input.value.trim().toLocaleLowerCase());
+    if (selected && selected.position) input.closest(".game-repeat-row").querySelector("[data-player-position]").value = selected.position;
+  }
+
+  async function refreshGameLineupRosters() {
+    const teamIds = { home: $("gameHomeTeam").value, away: $("gameAwayTeam").value };
+    const seasonId = $("gameCompetitionType").value === "tournament" ? gameSeasons[0]?.id : $("gameSeasonSelect").value;
+    gameRosterBySide = { home: [], away: [] };
+    if (seasonId && Object.values(teamIds).some(Boolean)) {
+      const { data, error } = await client.from("team_players")
+        .select("team_id,name,jersey_number,position,is_active")
+        .in("team_id", [...new Set(Object.values(teamIds).filter(Boolean))])
+        .eq("season_id", seasonId).eq("is_active", true).order("sort_order").order("name");
+      if (!error) {
+        for (const side of ["home", "away"]) gameRosterBySide[side] = (data || []).filter(player => player.team_id === teamIds[side]);
+      }
+    }
+    updateGameRosterOptions();
   }
   function addHomeRunRow(item = {}) {
     const row = document.createElement("div");
@@ -4080,6 +4121,7 @@ async function openCommunication() {
     fillGameSelect($("gameAwayTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
     if (activeTeams.length > 1 && $("gameAwayTeam").value === $("gameHomeTeam").value) $("gameAwayTeam").selectedIndex = 1;
     syncGameCompetitionFields();
+    await refreshGameLineupRosters();
     if ($("gameCompetitionType").value === "tournament") {
       await loadGames();
       return;
@@ -4623,11 +4665,15 @@ $("messageForm").addEventListener(
     $("refreshGames").addEventListener("click", loadGameLeagues);
     $("closeGames").addEventListener("click", () => { $("gamesManagementPanel").hidden = true; });
     $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
-    $("gameCompetitionType").addEventListener("change", () => { resetGameForm(); syncGameCompetitionFields(); loadGames(); });
-    $("gameSeasonSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
+    $("gameCompetitionType").addEventListener("change", async () => { resetGameForm(); syncGameCompetitionFields(); await refreshGameLineupRosters(); await loadGames(); });
+    $("gameSeasonSelect").addEventListener("change", async () => { resetGameForm(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameTournamentSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
+    $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
+    $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameForm").addEventListener("submit", saveGameRecord);
     $("gameForm").addEventListener("click", event => {
+      const playerInput = event.target.closest("[data-player-name]");
+      if (playerInput) syncLineupPlayerPosition(playerInput);
       const addLineup = event.target.closest("[data-add-lineup]");
       const addHomeRun = event.target.closest("[data-add-home-run]");
       const remove = event.target.closest("[data-remove-row]");
