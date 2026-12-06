@@ -1121,3 +1121,5 @@ main {
 .tournament-roster-grid input:not([type=checkbox]),.tournament-roster-grid select,.tournament-roster-grid textarea{width:100%;min-width:0;box-sizing:border-box;margin:5px 0 12px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
 .tournament-roster-grid .admin-table-wrap{margin-top:16px}
 @media(max-width:850px){.tournament-roster-grid{grid-template-columns:1fr}}
+/* 大会管理と試合管理は独立した画面。hidden 属性を必ず優先する。 */
+#gamesManagementPanel[hidden], #tournamentManagementPanel[hidden] { display: none !important; }
