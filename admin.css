@@ -1112,3 +1112,12 @@ main {
 .league-tournament-management > h3 { margin: 0 0 8px; color: var(--gold2); }
 #tournamentForm .league-ops-grid { grid-column: 1 / -1; }
 #tournamentForm input[type="date"] { width:100%; min-height:40px; padding:9px 11px; border:1px solid #31445a; border-radius:7px; background:#081523; color:var(--text); }
+
+
+/* Tournament-only roster management */
+.tournament-roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.tournament-roster-grid>section{min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(8,21,35,.38)}
+.tournament-roster-grid h4{margin:0 0 14px;color:var(--gold2)}
+.tournament-roster-grid input:not([type=checkbox]),.tournament-roster-grid select,.tournament-roster-grid textarea{width:100%;min-width:0;box-sizing:border-box;margin:5px 0 12px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
+.tournament-roster-grid .admin-table-wrap{margin-top:16px}
+@media(max-width:850px){.tournament-roster-grid{grid-template-columns:1fr}}
