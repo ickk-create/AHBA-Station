@@ -292,9 +292,6 @@
 
         <div class="news-detail-body">${escapeHTML(localized(notice.body))}</div>
 
-        <a class="btn news-back" href="${escapeHTML(backTarget.href)}">
-          ← ${escapeHTML(backTarget.label)}
-        </a>
       </article>
     `;
 
