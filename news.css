@@ -255,3 +255,15 @@
     margin-left: 0;
   }
 }
+
+
+.news-back-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.news-back-link[hidden] {
+  display: none !important;
+}
