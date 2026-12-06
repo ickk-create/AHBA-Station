@@ -563,7 +563,7 @@
           ) || null
         : null;
 
-    return staticGame || databaseGame;
+    return databaseGame || staticGame;
 
   }
 
@@ -581,7 +581,7 @@
 
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
         id: `eq.${gameId}`,
         "season.is_published": "eq.true",
         limit: "1"
@@ -619,7 +619,7 @@
           ? "finished"
           : String(row.status || "scheduled").toLowerCase(),
         round: row.season?.name || "",
-        detail: null
+        detail: row.detail || null
       };
     } catch (error) {
       console.warn("Database game details could not be loaded:", error);
