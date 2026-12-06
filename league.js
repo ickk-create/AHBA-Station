@@ -11,6 +11,13 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
   let activeLeague = null;
   let selectedSeasonId = "";
+  let selectedGamesSeasonId = "";
+  let selectedGamesTeamId = "";
+  let selectedGamesStatus = "";
+  let selectedStandingsSeasonId = "";
+  let selectedRankingSeasonId = "";
+  let selectedRankingCategoryId = "";
+  let leagueRankingRequest = 0;
 
 
   /* =======================================================
@@ -57,7 +64,7 @@
         empty:
           "参加チーム情報はありません。"
       },
-      games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止", viewDetail: "試合詳細を見る", standingsTitle: "順位表", noStandings: "このシーズンの順位表はありません。", rank: "順位", team: "チーム", played: "試合", wins: "勝", losses: "敗", draws: "分", pct: "勝率", runsFor: "得点", runsAgainst: "失点", runDiff: "得失点", points: "勝点" },
+      games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止", viewDetail: "試合詳細を見る", standingsTitle: "順位表", noStandings: "このシーズンの順位表はありません。", rank: "順位", team: "チーム", played: "試合", wins: "勝", losses: "敗", draws: "分", pct: "勝率", runsFor: "得点", runsAgainst: "失点", runDiff: "得失点", points: "勝点", season: "シーズン", allTeams: "すべてのチーム", allStatus: "すべて", rankingTitle: "個人成績ランキング", rankingCategory: "成績カテゴリ", noRanking: "このシーズンの個人成績はありません。" },
       staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
       news: { title: "リーグニュース", empty: "このリーグのニュースはまだありません。", date: "掲載日", issuer: "発信元" },
       roblox: { title: "公式Robloxコミュニティ", description: "このリーグのRobloxコミュニティに参加できます。", button: "Robloxコミュニティへ" },
@@ -118,7 +125,7 @@
         empty:
           "참가 팀 정보가 없습니다."
       },
-      games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소", viewDetail: "경기 상세 보기", standingsTitle: "순위표", noStandings: "이 시즌의 순위표가 없습니다.", rank: "순위", team: "팀", played: "경기", wins: "승", losses: "패", draws: "무", pct: "승률", runsFor: "득점", runsAgainst: "실점", runDiff: "득실차", points: "승점" },
+      games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소", viewDetail: "경기 상세 보기", standingsTitle: "순위표", noStandings: "이 시즌의 순위표가 없습니다.", rank: "순위", team: "팀", played: "경기", wins: "승", losses: "패", draws: "무", pct: "승률", runsFor: "득점", runsAgainst: "실점", runDiff: "득실차", points: "승점", season: "시즌", allTeams: "모든 팀", allStatus: "전체", rankingTitle: "개인 기록 순위", rankingCategory: "기록 항목", noRanking: "이 시즌의 개인 기록이 없습니다." },
       staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
       news: { title: "리그 뉴스", empty: "아직 이 리그의 뉴스가 없습니다.", date: "게시일", issuer: "발신처" },
       roblox: { title: "공식 Roblox 커뮤니티", description: "이 리그의 Roblox 커뮤니티에 참여할 수 있습니다.", button: "Roblox 커뮤니티로 이동" },
@@ -179,7 +186,7 @@
         empty:
           "目前沒有參賽隊伍資訊。"
       },
-      games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消", viewDetail: "查看比賽詳情", standingsTitle: "積分榜", noStandings: "本賽季沒有積分榜。", rank: "排名", team: "球隊", played: "場次", wins: "勝", losses: "敗", draws: "和", pct: "勝率", runsFor: "得分", runsAgainst: "失分", runDiff: "得失分差", points: "積分" },
+      games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消", viewDetail: "查看比賽詳情", standingsTitle: "積分榜", noStandings: "本賽季沒有積分榜。", rank: "排名", team: "球隊", played: "場次", wins: "勝", losses: "敗", draws: "和", pct: "勝率", runsFor: "得分", runsAgainst: "失分", runDiff: "得失分差", points: "積分", season: "賽季", allTeams: "所有球隊", allStatus: "全部", rankingTitle: "個人成績排名", rankingCategory: "成績項目", noRanking: "本賽季沒有個人成績。" },
       staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
       news: { title: "聯賽新聞", empty: "目前沒有此聯賽的新聞。", date: "發布日期", issuer: "發布方" },
       roblox: { title: "官方 Roblox 社群", description: "加入此聯賽的 Roblox 社群。", button: "前往 Roblox 社群" },
@@ -240,7 +247,7 @@
         empty:
           "No participating team information is available."
       },
-      games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled", viewDetail: "View match details", standingsTitle: "Standings", noStandings: "No standings are available for this season.", rank: "Rank", team: "Team", played: "GP", wins: "W", losses: "L", draws: "D", pct: "PCT", runsFor: "RS", runsAgainst: "RA", runDiff: "DIFF", points: "PTS" },
+      games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled", viewDetail: "View match details", standingsTitle: "Standings", noStandings: "No standings are available for this season.", rank: "Rank", team: "Team", played: "GP", wins: "W", losses: "L", draws: "D", pct: "PCT", runsFor: "RS", runsAgainst: "RA", runDiff: "DIFF", points: "PTS", season: "Season", allTeams: "All teams", allStatus: "All statuses", rankingTitle: "Player Rankings", rankingCategory: "Stat category", noRanking: "No player rankings are available for this season." },
       staff: { title: "League Staff", empty: "No league staff information is available." },
       news: { title: "League News", empty: "There is no news for this league yet.", date: "DATE", issuer: "ISSUED BY" },
       roblox: { title: "Official Roblox Community", description: "Join the Roblox community for this league.", button: "Visit Roblox Community" },
@@ -741,6 +748,7 @@
     renderMatchSchedule(league);
     renderLeagueGames(league);
     renderLeagueStandings(league);
+    renderLeaguePlayerRankings(league);
     renderLeagueNews(league);
     renderRobloxCommunity(league);
 
@@ -971,93 +979,141 @@
   function renderLeagueGames(league) {
     const section = $("#leagueGamesSection");
     const container = $("#leagueGamesList");
+    const seasonSelect = $("#leagueGamesSeasonSelect");
+    const teamSelect = $("#leagueGamesTeamSelect");
+    const statusSelect = $("#leagueGamesStatusSelect");
     if (!section || !container) return;
 
     const seasons = Array.isArray(league.seasons) ? league.seasons : [];
     section.hidden = seasons.length === 0;
     if (section.hidden) return;
+    const labels = leagueTranslations[currentLanguage].games;
 
-    const games = (Array.isArray(league.games) ? league.games : [])
-      .filter(game => String(game.season_id) === String(selectedSeasonId))
-      .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
+    if (seasonSelect) {
+      const previous = selectedGamesSeasonId || selectedSeasonId;
+      seasonSelect.replaceChildren();
+      seasons.forEach(season => {
+        const option = document.createElement("option");
+        option.value = season.id;
+        option.textContent = localized(season.name) || season.name || "";
+        seasonSelect.appendChild(option);
+      });
+      selectedGamesSeasonId = seasons.some(season => String(season.id) === String(previous))
+        ? String(previous)
+        : String((seasons.find(season => season.is_current) || seasons[0]).id);
+      seasonSelect.value = selectedGamesSeasonId;
+    }
+
+    const allGames = Array.isArray(league.games) ? league.games : [];
+    const seasonGames = allGames.filter(game => String(game.season_id) === String(selectedGamesSeasonId));
+    const teamMap = new Map();
+    seasonGames.forEach(game => {
+      if (game.home_team_id && game.home?.name) teamMap.set(String(game.home_team_id), game.home.name);
+      if (game.away_team_id && game.away?.name) teamMap.set(String(game.away_team_id), game.away.name);
+    });
+    if (teamSelect) {
+      const previousTeam = selectedGamesTeamId;
+      teamSelect.replaceChildren();
+      const allOption = document.createElement("option");
+      allOption.value = "";
+      allOption.textContent = labels.allTeams;
+      teamSelect.appendChild(allOption);
+      Array.from(teamMap.entries()).sort((a,b) => String(a[1]).localeCompare(String(b[1]))).forEach(([id,name]) => {
+        const option = document.createElement("option");
+        option.value = id;
+        option.textContent = name;
+        teamSelect.appendChild(option);
+      });
+      selectedGamesTeamId = teamMap.has(String(previousTeam)) ? String(previousTeam) : "";
+      teamSelect.value = selectedGamesTeamId;
+      teamSelect.disabled = teamMap.size === 0;
+    }
+    if (statusSelect) {
+      const previousStatus = selectedGamesStatus;
+      statusSelect.replaceChildren();
+      [["",labels.allStatus],["upcoming",labels.upcoming],["finished",labels.finished],["live",labels.live],["cancelled",labels.cancelled]].forEach(([value,label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        statusSelect.appendChild(option);
+      });
+      selectedGamesStatus = ["","upcoming","finished","live","cancelled"].includes(previousStatus) ? previousStatus : "";
+      statusSelect.value = selectedGamesStatus;
+    }
+
+    let games = seasonGames.filter(game => {
+      if (selectedGamesTeamId && String(game.home_team_id) !== selectedGamesTeamId && String(game.away_team_id) !== selectedGamesTeamId) return false;
+      const status = String(game.status || "scheduled").toLowerCase();
+      if (selectedGamesStatus === "finished" && !["final","finished","completed"].includes(status)) return false;
+      if (selectedGamesStatus === "upcoming" && ["final","finished","completed","cancelled","live"].includes(status)) return false;
+      if (selectedGamesStatus === "live" && status !== "live") return false;
+      if (selectedGamesStatus === "cancelled" && status !== "cancelled") return false;
+      return true;
+    }).sort((a,b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
 
     if (!games.length) {
-      container.innerHTML = `<div class="league-games-empty">${escapeHTML(leagueTranslations[currentLanguage].games.noGames)}</div>`;
+      container.innerHTML = '<div class="league-games-empty">' + escapeHTML(labels.noGames) + '</div>';
       return;
     }
 
-    const groups = new Map();
-    games.forEach(game => {
-      const rawRound = game.detail?.round || game.detail?.roundTitle || "";
-      const round = localized(rawRound);
-      const key = round || "__no_round__";
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(game);
-    });
-
     const languageSettings = languageTimeZones[currentLanguage] || languageTimeZones.ja;
-    const labels = leagueTranslations[currentLanguage].games;
-    container.innerHTML = [...groups.entries()].map(([round, items]) => `
-      <section class="league-game-group">
-        ${round !== "__no_round__" ? `<h3 class="league-game-round">${escapeHTML(round)}</h3>` : ""}
-        <div class="league-game-cards">
-          ${items.map(game => {
-            const status = String(game.status || "scheduled").toLowerCase();
-            const finished = ["final", "finished", "completed"].includes(status);
-            const live = status === "live";
-            const cancelled = status === "cancelled";
-            const statusLabel = cancelled ? labels.cancelled : live ? labels.live : finished ? labels.finished : labels.upcoming;
-            const time = game.scheduled_at
-              ? new Intl.DateTimeFormat(languageSettings.locale, {
-                  dateStyle: "medium", timeStyle: "short", timeZone: languageSettings.zone
-                }).format(new Date(game.scheduled_at))
-              : "—";
-            const score = game.home_score !== null && game.home_score !== undefined &&
-              game.away_score !== null && game.away_score !== undefined
-              ? `${game.home_score} – ${game.away_score}`
-              : "VS";
-            return `
-              <a class="league-game-card" href="game.html?id=${encodeURIComponent(game.id)}">
-                <div class="league-game-meta">
-                  <time>${escapeHTML(time)}</time>
-                  <span class="league-game-status ${finished ? "finished" : ""}">${escapeHTML(statusLabel)}</span>
-                </div>
-                <div class="league-game-teams">
-                  <span>${escapeHTML(game.home?.name || "—")}</span>
-                  <strong class="league-game-score">${escapeHTML(score)}</strong>
-                  <span>${escapeHTML(game.away?.name || "—")}</span>
-                </div>
-                <div class="league-game-detail-link">${escapeHTML(labels.viewDetail)} <span aria-hidden="true">→</span></div>
-              </a>
-            `;
-          }).join("")}
-        </div>
-      </section>
-    `).join("");
+    container.innerHTML = '<div class="league-game-cards">' + games.map(game => {
+      const status = String(game.status || "scheduled").toLowerCase();
+      const finished = ["final","finished","completed"].includes(status);
+      const live = status === "live";
+      const cancelled = status === "cancelled";
+      const statusLabel = cancelled ? labels.cancelled : live ? labels.live : finished ? labels.finished : labels.upcoming;
+      const time = game.scheduled_at ? new Intl.DateTimeFormat(languageSettings.locale, {
+        dateStyle:"medium",timeStyle:"short",timeZone:languageSettings.zone
+      }).format(new Date(game.scheduled_at)) : "—";
+      const score = game.home_score !== null && game.home_score !== undefined && game.away_score !== null && game.away_score !== undefined
+        ? game.home_score + " – " + game.away_score : "VS";
+      const round = localized(game.detail?.round || game.detail?.roundTitle || "");
+      return '<a class="league-game-card" href="game.html?id=' + encodeURIComponent(game.id) + '">' +
+        '<div class="league-game-meta"><time>' + escapeHTML(time) + '</time><span class="league-game-status ' + (finished ? "finished" : "") + '">' + escapeHTML(statusLabel) + '</span></div>' +
+        (round ? '<div class="league-game-card-round">' + escapeHTML(round) + '</div>' : "") +
+        '<div class="league-game-teams"><span>' + escapeHTML(game.home?.name || "—") + '</span><strong class="league-game-score">' + escapeHTML(score) + '</strong><span>' + escapeHTML(game.away?.name || "—") + '</span></div>' +
+        '<div class="league-game-detail-link">' + escapeHTML(labels.viewDetail) + ' <span aria-hidden="true">→</span></div></a>';
+    }).join("") + '</div>';
   }
-
 
 
   async function renderLeagueStandings(league) {
     const section = $("#leagueStandingsSection");
     const container = $("#leagueStandingsContent");
+    const seasonSelect = $("#leagueStandingsSeasonSelect");
     if (!section || !container) return;
-    const seasonId = selectedSeasonId;
-    if (!seasonId) { section.hidden = true; return; }
+    const seasons = Array.isArray(league.seasons) ? league.seasons : [];
+    if (!seasons.length) { section.hidden = true; return; }
     section.hidden = false;
+    if (seasonSelect) {
+      const previous = selectedStandingsSeasonId || selectedSeasonId;
+      seasonSelect.replaceChildren();
+      seasons.forEach(season => {
+        const option = document.createElement("option");
+        option.value = season.id;
+        option.textContent = localized(season.name) || season.name || "";
+        seasonSelect.appendChild(option);
+      });
+      selectedStandingsSeasonId = seasons.some(season => String(season.id) === String(previous))
+        ? String(previous)
+        : String((seasons.find(season => season.is_current) || seasons[0]).id);
+      seasonSelect.value = selectedStandingsSeasonId;
+    }
+    const seasonId = selectedStandingsSeasonId;
     container.innerHTML = '<div class="league-games-empty">...</div>';
     try {
       const params = new URLSearchParams({
-        select: "season_id,league_id,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method",
-        league_id: "eq." + league.id,
-        season_id: "eq." + seasonId
+        select:"season_id,league_id,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method",
+        league_id:"eq." + league.id,
+        season_id:"eq." + seasonId
       });
       const response = await fetch(SUPABASE_URL + "/rest/v1/ahba_event_standings?" + params.toString(), {
-        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+        headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer " + SUPABASE_PUBLISHABLE_KEY}
       });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const rows = await response.json();
-      if (String(selectedSeasonId) !== String(seasonId)) return;
+      if (String(selectedStandingsSeasonId) !== String(seasonId)) return;
       const labels = leagueTranslations[currentLanguage].games;
       if (!Array.isArray(rows) || !rows.length) {
         container.innerHTML = '<div class="league-games-empty">' + escapeHTML(labels.noStandings) + '</div>';
@@ -1065,24 +1121,107 @@
       }
       const method = rows[0].ranking_method || "win_pct";
       rows.sort((a,b) => {
-        const av = method === "points" ? Number(a.points || 0) : Number(a.win_pct || 0);
-        const bv = method === "points" ? Number(b.points || 0) : Number(b.win_pct || 0);
-        return bv-av || Number(b.run_diff || 0)-Number(a.run_diff || 0) || Number(b.runs_for || 0)-Number(a.runs_for || 0) || String(a.team_name || "").localeCompare(String(b.team_name || ""));
+        const av = method === "points" ? Number(a.points||0) : Number(a.win_pct||0);
+        const bv = method === "points" ? Number(b.points||0) : Number(b.win_pct||0);
+        return bv-av || Number(b.run_diff||0)-Number(a.run_diff||0) || Number(b.runs_for||0)-Number(a.runs_for||0);
       });
-      const header = [labels.rank,labels.team,labels.played,labels.wins,labels.losses,labels.draws,labels.pct,labels.runsFor,labels.runsAgainst,labels.runDiff];
-      if (method === "points") header.push(labels.points);
+      const headers = [labels.rank,labels.team,labels.played,labels.wins,labels.losses,labels.draws,labels.pct,labels.runsFor,labels.runsAgainst,labels.runDiff];
+      if (method === "points") headers.push(labels.points);
       container.innerHTML = '<div class="league-standings-table-wrap"><table class="league-standings-table"><thead><tr>' +
-        header.map(label => '<th>' + escapeHTML(label) + '</th>').join("") +
+        headers.map(label => '<th>' + escapeHTML(label) + '</th>').join("") +
         '</tr></thead><tbody>' + rows.map((row,index) => {
-          const pct = Number(row.win_pct || 0);
-          const pctText = pct <= 1 ? pct.toFixed(3).replace(/^0/,"") : pct.toFixed(3);
-          const values = [index+1,row.team_name || "—",Number(row.played||0),Number(row.wins||0),Number(row.losses||0),Number(row.draws||0),pctText,Number(row.runs_for||0),Number(row.runs_against||0),Number(row.run_diff||0)];
+          const pct = Number(row.win_pct||0);
+          const values = [index+1,row.team_name||"—",Number(row.played||0),Number(row.wins||0),Number(row.losses||0),Number(row.draws||0),pct<=1?pct.toFixed(3).replace(/^0/,""):pct.toFixed(3),Number(row.runs_for||0),Number(row.runs_against||0),Number(row.run_diff||0)];
           if (method === "points") values.push(Number(row.points||0));
-          return '<tr>' + values.map((value,i) => i === 1 ? '<th scope="row">' + escapeHTML(value) + '</th>' : '<td>' + escapeHTML(value) + '</td>').join("") + '</tr>';
+          return '<tr>' + values.map((value,i) => i===1 ? '<th scope="row">'+escapeHTML(value)+'</th>' : '<td>'+escapeHTML(value)+'</td>').join("") + '</tr>';
         }).join("") + '</tbody></table></div>';
-    } catch (error) {
-      console.warn("League standings could not be loaded:", error);
-      if (String(selectedSeasonId) === String(seasonId)) container.innerHTML = '<div class="league-games-empty">' + escapeHTML(leagueTranslations[currentLanguage].games.noStandings) + '</div>';
+    } catch(error) {
+      console.warn("League standings could not be loaded:",error);
+      if (String(selectedStandingsSeasonId)===String(seasonId)) container.innerHTML='<div class="league-games-empty">'+escapeHTML(leagueTranslations[currentLanguage].games.noStandings)+'</div>';
+    }
+  }
+
+  async function renderLeaguePlayerRankings(league) {
+    const section = $("#leaguePlayerRankingsSection");
+    const container = $("#leaguePlayerRankingsContent");
+    const seasonSelect = $("#leaguePlayerRankingsSeasonSelect");
+    const categorySelect = $("#leaguePlayerRankingsCategorySelect");
+    if (!section || !container || !seasonSelect || !categorySelect) return;
+    const seasons = Array.isArray(league.seasons) ? league.seasons : [];
+    if (!seasons.length) { section.hidden = true; return; }
+    section.hidden = false;
+    const previousSeason = selectedRankingSeasonId || selectedSeasonId;
+    seasonSelect.replaceChildren();
+    seasons.forEach(season => {
+      const option=document.createElement("option");
+      option.value=season.id;
+      option.textContent=localized(season.name)||season.name||"";
+      seasonSelect.appendChild(option);
+    });
+    selectedRankingSeasonId = seasons.some(season=>String(season.id)===String(previousSeason))
+      ? String(previousSeason) : String((seasons.find(season=>season.is_current)||seasons[0]).id);
+    seasonSelect.value=selectedRankingSeasonId;
+    const requestId=++leagueRankingRequest;
+    const labels=leagueTranslations[currentLanguage].games;
+    container.innerHTML='<div class="league-games-empty">...</div>';
+    try {
+      const categoryParams=new URLSearchParams({
+        select:"id,season_id,label,sort_order,display_limit,decimal_places,value_suffix",
+        season_id:"eq."+selectedRankingSeasonId,
+        enabled:"eq.true",
+        order:"sort_order.asc"
+      });
+      const categoryResponse=await fetch(SUPABASE_URL+"/rest/v1/ranking_categories?"+categoryParams.toString(),{
+        headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}
+      });
+      if(!categoryResponse.ok) throw new Error("Categories HTTP "+categoryResponse.status);
+      const categories=await categoryResponse.json();
+      if(requestId!==leagueRankingRequest) return;
+      categorySelect.replaceChildren();
+      categories.forEach(category=>{
+        const option=document.createElement("option");
+        option.value=category.id;
+        option.textContent=category.label;
+        categorySelect.appendChild(option);
+      });
+      selectedRankingCategoryId=categories.some(item=>String(item.id)===String(selectedRankingCategoryId))
+        ? String(selectedRankingCategoryId) : String(categories[0]?.id||"");
+      categorySelect.value=selectedRankingCategoryId;
+      categorySelect.disabled=!categories.length;
+      if(!categories.length){
+        container.innerHTML='<div class="league-games-empty">'+escapeHTML(labels.noRanking)+'</div>';
+        return;
+      }
+      const category=categories.find(item=>String(item.id)===selectedRankingCategoryId);
+      const rankingParams=new URLSearchParams({
+        select:"player_id,player_name,team_id,value,rank_order,teams(name),players(display_name)",
+        category_id:"eq."+selectedRankingCategoryId,
+        order:"rank_order.asc,value.desc",
+        limit:String(Math.max(1,Math.min(100,Number(category.display_limit||10))))
+      });
+      const rankingResponse=await fetch(SUPABASE_URL+"/rest/v1/player_rankings?"+rankingParams.toString(),{
+        headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}
+      });
+      if(!rankingResponse.ok) throw new Error("Rankings HTTP "+rankingResponse.status);
+      const rows=await rankingResponse.json();
+      if(requestId!==leagueRankingRequest) return;
+      if(!Array.isArray(rows)||!rows.length){
+        container.innerHTML='<div class="league-games-empty">'+escapeHTML(labels.noRanking)+'</div>';
+        return;
+      }
+      const decimals=Math.max(0,Math.min(6,Number(category.decimal_places||0)));
+      const suffix=category.value_suffix||"";
+      container.innerHTML='<div class="league-standings-table-wrap"><table class="league-standings-table league-player-rankings-table"><thead><tr><th>'+escapeHTML(labels.rank)+'</th><th>'+escapeHTML(currentLanguage==="ja"?"選手":currentLanguage==="ko"?"선수":currentLanguage==="zh"?"選手":"Player")+'</th><th>'+escapeHTML(labels.team)+'</th><th>'+escapeHTML(labels.rankingCategory)+'</th></tr></thead><tbody>'+
+        rows.map(row=>{
+          const player=row.players?.display_name||row.player_name||"—";
+          const value=Number(row.value);
+          const formatted=Number.isFinite(value)?value.toFixed(decimals)+suffix:"—";
+          return '<tr><td>'+escapeHTML(row.rank_order)+'</td><th scope="row">'+escapeHTML(player)+'</th><td>'+escapeHTML(row.teams?.name||"—")+'</td><td>'+escapeHTML(formatted)+'</td></tr>';
+        }).join("")+'</tbody></table></div>';
+    } catch(error) {
+      if(requestId!==leagueRankingRequest) return;
+      console.warn("League player rankings could not be loaded:",error);
+      container.innerHTML='<div class="league-games-empty">'+escapeHTML(labels.noRanking)+'</div>';
     }
   }
 
@@ -1133,7 +1272,7 @@
       if (seasonRows.length) {
         const seasonIds = seasonRows.map(season => season.id).join(",");
         const gameParams = new URLSearchParams({
-          select: "id,season_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)",
+          select: "id,season_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(id,name),away:teams!games_away_team_id_fkey(id,name)",
           league_id: `eq.${id}`,
           season_id: `in.(${seasonIds})`,
           order: "scheduled_at.asc.nullslast"
@@ -1205,6 +1344,19 @@
     }
   }
 
+
+  const leagueGamesSeasonSelect = $("#leagueGamesSeasonSelect");
+  if (leagueGamesSeasonSelect) leagueGamesSeasonSelect.addEventListener("change", () => { selectedGamesSeasonId = leagueGamesSeasonSelect.value; selectedGamesTeamId = ""; if (activeLeague) renderLeagueGames(activeLeague); });
+  const leagueGamesTeamSelect = $("#leagueGamesTeamSelect");
+  if (leagueGamesTeamSelect) leagueGamesTeamSelect.addEventListener("change", () => { selectedGamesTeamId = leagueGamesTeamSelect.value; if (activeLeague) renderLeagueGames(activeLeague); });
+  const leagueGamesStatusSelect = $("#leagueGamesStatusSelect");
+  if (leagueGamesStatusSelect) leagueGamesStatusSelect.addEventListener("change", () => { selectedGamesStatus = leagueGamesStatusSelect.value; if (activeLeague) renderLeagueGames(activeLeague); });
+  const leagueStandingsSeasonSelect = $("#leagueStandingsSeasonSelect");
+  if (leagueStandingsSeasonSelect) leagueStandingsSeasonSelect.addEventListener("change", () => { selectedStandingsSeasonId = leagueStandingsSeasonSelect.value; if (activeLeague) renderLeagueStandings(activeLeague); });
+  const leaguePlayerRankingsSeasonSelect = $("#leaguePlayerRankingsSeasonSelect");
+  if (leaguePlayerRankingsSeasonSelect) leaguePlayerRankingsSeasonSelect.addEventListener("change", () => { selectedRankingSeasonId = leaguePlayerRankingsSeasonSelect.value; selectedRankingCategoryId = ""; if (activeLeague) renderLeaguePlayerRankings(activeLeague); });
+  const leaguePlayerRankingsCategorySelect = $("#leaguePlayerRankingsCategorySelect");
+  if (leaguePlayerRankingsCategorySelect) leaguePlayerRankingsCategorySelect.addEventListener("change", () => { selectedRankingCategoryId = leaguePlayerRankingsCategorySelect.value; if (activeLeague) renderLeaguePlayerRankings(activeLeague); });
 
   const leagueSeasonSelect = $("#leagueSeasonSelect");
   if (leagueSeasonSelect) {
