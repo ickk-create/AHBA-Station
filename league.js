@@ -1101,17 +1101,22 @@
       const staffRows = await staffResponse.json();
       const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
       const robloxCommunity = info.robloxCommunity && typeof info.robloxCommunity === "object" ? info.robloxCommunity : {};
-      const newsParams = new URLSearchParams({
-        select: "id,date,category,title,body,images",
-        published: "eq.true",
-        "issuer->>id": `eq.${id}`,
-        order: "date.desc,created_at.desc"
-      });
-      const newsResponse = await fetch(`${SUPABASE_URL}/rest/v1/news_articles?${newsParams.toString()}`, {
-        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
-      });
-      if (!newsResponse.ok) throw new Error(`Supabase league news request failed: ${newsResponse.status}`);
-      const newsRows = await newsResponse.json();
+      let newsRows = [];
+      try {
+        const newsParams = new URLSearchParams({
+          select: "id,date,category,title,body,images,created_at",
+          published: "eq.true",
+          "issuer->>id": `eq.${id}`,
+          order: "date.desc,created_at.desc"
+        });
+        const newsResponse = await fetch(`${SUPABASE_URL}/rest/v1/news_articles?${newsParams.toString()}`, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+        });
+        if (!newsResponse.ok) throw new Error(`Supabase league news request failed: ${newsResponse.status}`);
+        newsRows = await newsResponse.json();
+      } catch (newsError) {
+        console.warn("League news could not be loaded:", newsError);
+      }
       const league = {
         ...fallback, id: row.id,
         name: Object.keys(info).length ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
