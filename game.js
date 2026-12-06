@@ -581,7 +581,7 @@
 
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
+        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(id,name),away:teams!games_away_team_id_fkey(id,name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
         id: `eq.${gameId}`,
         or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
         limit: "1"
@@ -619,6 +619,8 @@
         time: row.scheduled_at,
         home: row.home?.name || "—",
         away: row.away?.name || "—",
+        homeTeamId: row.home?.id || "",
+        awayTeamId: row.away?.id || "",
         homeScore: row.home_score,
         awayScore: row.away_score,
         status: String(row.status || "scheduled").toLowerCase() === "final"
@@ -1525,16 +1527,34 @@
 
     if (homeTeam) {
 
-      homeTeam.textContent =
-        game.home || "--";
+      homeTeam.replaceChildren();
+      if (game.homeTeamId) {
+        const link = document.createElement("a");
+        link.href = "./team.html?id=" + encodeURIComponent(game.homeTeamId);
+        link.className = "game-team-profile-link";
+        link.textContent = game.home || "--";
+        link.setAttribute("aria-label", (game.home || "Home team") + " team profile");
+        homeTeam.appendChild(link);
+      } else {
+        homeTeam.textContent = game.home || "--";
+      }
 
     }
 
 
     if (awayTeam) {
 
-      awayTeam.textContent =
-        game.away || "--";
+      awayTeam.replaceChildren();
+      if (game.awayTeamId) {
+        const link = document.createElement("a");
+        link.href = "./team.html?id=" + encodeURIComponent(game.awayTeamId);
+        link.className = "game-team-profile-link";
+        link.textContent = game.away || "--";
+        link.setAttribute("aria-label", (game.away || "Away team") + " team profile");
+        awayTeam.appendChild(link);
+      } else {
+        awayTeam.textContent = game.away || "--";
+      }
 
     }
 
