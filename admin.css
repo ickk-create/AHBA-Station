@@ -1072,3 +1072,16 @@ main {
 #newsManagementMessage[data-state="error"], #overviewMessage[data-state="error"] { color: #ff9a9a; }
 @media (max-width: 850px) { .overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } #newsForm .league-ops-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .overview-metrics { grid-template-columns: 1fr; } }
+
+
+/* Structured game detail editor */
+.game-detail-editor { grid-column: 1 / -1; display: grid; gap: 12px; margin-top: 8px; }
+.game-detail-editor > h3, .game-detail-editor > .muted { margin: 0; }
+.game-detail-group { min-width: 0; padding: 14px; border: 1px solid rgba(193, 164, 105, .28); border-radius: 10px; background: rgba(8, 21, 35, .42); }
+.game-detail-group > summary { cursor: pointer; color: var(--gold2); font-weight: 700; padding: 2px 0; }
+.game-detail-group[open] > summary { margin-bottom: 14px; }
+.game-detail-group h4 { margin: 8px 0; }
+.game-detail-group .league-ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.game-detail-group textarea, .game-detail-group input { width: 100%; min-width: 0; box-sizing: border-box; }
+.game-detail-group textarea { resize: vertical; }
+@media (max-width: 700px) { .game-detail-group .league-ops-grid { grid-template-columns: 1fr; } }
