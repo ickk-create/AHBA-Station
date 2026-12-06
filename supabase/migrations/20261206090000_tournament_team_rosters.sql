@@ -2,6 +2,7 @@
 alter table public.teams alter column league_id drop not null, add column tournament_id uuid references public.tournaments(id) on delete cascade;
 alter table public.teams add constraint teams_exactly_one_competition_owner check ((league_id is not null) <> (tournament_id is not null));
 create index teams_tournament_id_idx on public.teams(tournament_id) where tournament_id is not null;
+create unique index teams_tournament_id_name_key on public.teams(tournament_id,name) where tournament_id is not null;
 alter table public.team_players alter column season_id drop not null, add column tournament_id uuid references public.tournaments(id) on delete cascade;
 alter table public.team_players add constraint team_players_exactly_one_roster_scope check ((season_id is not null) <> (tournament_id is not null));
 create index team_players_tournament_roster_idx on public.team_players(tournament_id,team_id,sort_order) where tournament_id is not null;
