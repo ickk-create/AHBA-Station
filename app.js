@@ -2605,10 +2605,9 @@ playerProfileClose: "關閉",
       if (!seasonResponse.ok) throw new Error("Season request failed: " + seasonResponse.status);
       if (!categoryResponse.ok) throw new Error("Category request failed: " + categoryResponse.status);
       const [seasons, categories] = await Promise.all([seasonResponse.json(), categoryResponse.json()]);
-      const allowedSeasonIds = new Set((Array.isArray(categories) ? categories : []).map(item => item.season_id));
       playerRankingCategories = Array.isArray(categories) ? categories : [];
       playerRankingSeasons = (Array.isArray(seasons) ? seasons : [])
-        .filter(season => allowedSeasonIds.has(season.id) && season.league_id)
+        .filter(season => season.league_id)
         .sort((a, b) => {
           if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
           if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1;
