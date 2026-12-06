@@ -614,7 +614,7 @@
       const isTournament = !!row.tournament_id;
       databaseGame = {
         id: row.id,
-        type: isTournament ? "tournament" : "league",
+        type: isTournament ? "friendly" : "league",
         title: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
         time: row.scheduled_at,
         home: row.home?.name || "—",
