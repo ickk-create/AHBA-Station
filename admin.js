@@ -4417,7 +4417,7 @@ async function openCommunication() {
     }
   }
 
-  const ADMIN_MODULE_PANELS=["leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","newsManagementPanel","overviewPanel","accountPanel"];
+  const ADMIN_MODULE_PANELS=["leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","newsManagementPanel","overviewPanel","accountPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"];
   function hideAllAdminModulePanels(){ADMIN_MODULE_PANELS.forEach(id=>{const n=$(id);if(n)n.hidden=true;});["directChatDialog","groupChatDialog","addMemberDialog"].forEach(id=>{const n=$(id);if(n)n.hidden=true;});}
   function closeAdminPanel(panelId){if(ADMIN_MODULE_PANELS.includes(panelId))hideAllAdminModulePanels();else{const n=$(panelId);if(n)n.hidden=true;}}
   async function init() {
@@ -4796,7 +4796,7 @@ $("messageForm").addEventListener(
     $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
     $("gameCompetitionType").addEventListener("change", async () => { resetGameForm(); syncGameCompetitionFields(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameSeasonSelect").addEventListener("change", async () => { resetGameForm(); await refreshGameLineupRosters(); await loadGames(); });
-    $("gameTournamentSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
+    $("gameTournamentSelect").addEventListener("change", async () => { resetGameForm(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameForm").addEventListener("submit", saveGameRecord);
