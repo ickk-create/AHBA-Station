@@ -2518,6 +2518,7 @@ async function openCommunication() {
     setLeagueMessage(t("leagueCount").replace("{count}", visibleLeagues.length));
   }
 
+  let tournamentManagementCache = [];
   let editingTournamentId = null;
   function resetTournamentForm() {
     editingTournamentId = null;
@@ -2558,6 +2559,7 @@ async function openCommunication() {
       .order("start_date",{ascending:false,nullsFirst:false}).order("name");
     body.replaceChildren();
     if(error){if(msg)msg.textContent=t("tournamentLoadError")+error.message;return;}
+    tournamentManagementCache = data || [];
     for(const item of data||[]){
       const row=document.createElement("tr");
       const period=[item.start_date,item.end_date].filter(Boolean).join(" – ")||"—";
@@ -2569,6 +2571,7 @@ async function openCommunication() {
       edit.addEventListener("click",()=>editTournamentRecord(item));
       action.appendChild(edit);row.appendChild(action);body.appendChild(row);
     }
+    fillTournamentTeamTournamentSelect();
     if(msg)msg.textContent=(data||[]).length?t("tournamentCount").replace("{count}",String(data.length)):t("tournamentNoRecords");
   }
   async function saveTournamentRecord(event) {
@@ -2609,6 +2612,21 @@ async function openCommunication() {
     }catch(error){$("tournamentManagementMessage").textContent=t("tournamentSaveError")+error.message;}
     finally{button.disabled=false;}
   }
+
+  let editingTournamentTeamId=null, editingTournamentPlayerId=null, editingTournamentStaffId=null;
+  let tournamentTeamsCache=[], tournamentPlayersCache=[], tournamentStaffCache=[];
+  function tournamentTeamMessage(message,error=false){const n=$("tournamentTeamMessage");if(n){n.textContent=message||"";n.dataset.state=error?"error":"normal";}}
+  function resetTournamentTeamForm(){editingTournamentTeamId=null;$("tournamentTeamForm").reset();$("tournamentTeamActive").checked=true;$("tournamentTeamFormHeading").textContent="大会チームを追加";$("saveTournamentTeam").textContent="チームを登録";$("cancelTournamentTeamEdit").hidden=true;}
+  function resetTournamentPlayerForm(){editingTournamentPlayerId=null;["tournamentPlayerName","tournamentPlayerNumber","tournamentPlayerPosition","tournamentPlayerNationality","tournamentPlayerProfile","tournamentPlayerNotes"].forEach(id=>$(id).value="");$("tournamentPlayerBatting").value="";$("tournamentPlayerThrowing").value="";$("tournamentPlayerActive").checked=true;$("saveTournamentPlayer").textContent="選手を追加";$("cancelTournamentPlayerEdit").hidden=true;}
+  function resetTournamentStaffForm(){editingTournamentStaffId=null;["tournamentStaffName","tournamentStaffRole","tournamentStaffAssignment","tournamentStaffProfile"].forEach(id=>$(id).value="");$("tournamentStaffActive").checked=true;$("saveTournamentStaff").textContent="スタッフを追加";$("cancelTournamentStaffEdit").hidden=true;}
+  function renderTournamentRows(bodyId,rows,values,editFn,deleteFn){const body=$(bodyId);body.replaceChildren();for(const item of rows){const tr=document.createElement("tr");values(item).forEach(v=>{const td=document.createElement("td");td.textContent=v??"—";tr.appendChild(td);});const td=document.createElement("td"),edit=document.createElement("button"),del=document.createElement("button");edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent=t("edit");del.textContent=t("delete");edit.addEventListener("click",()=>editFn(item));del.addEventListener("click",()=>deleteFn(item));td.append(edit,document.createTextNode(" "),del);tr.appendChild(td);body.appendChild(tr);}}
+  function fillTournamentTeamTournamentSelect(){const s=$("tournamentTeamSelect"),prev=s.value;s.replaceChildren();for(const item of tournamentManagementCache){const o=document.createElement("option");o.value=item.id;o.textContent=item.name;s.appendChild(o);}if(tournamentManagementCache.some(x=>x.id===prev))s.value=prev;if(s.value)loadTournamentTeams();else{$("tournamentTeamsBody").replaceChildren();$("tournamentRosterTeamSelect").replaceChildren();$("tournamentPlayersBody").replaceChildren();$("tournamentStaffBody").replaceChildren();tournamentTeamMessage("先に大会を登録してください。");}}
+  async function loadTournamentTeams(){const tournamentId=$("tournamentTeamSelect").value;const body=$("tournamentTeamsBody");body.replaceChildren();$("tournamentPlayersBody").replaceChildren();$("tournamentStaffBody").replaceChildren();if(!tournamentId){tournamentTeamMessage("大会を選択してください。");return;}const {data,error}=await client.from("teams").select("id,tournament_id,name,short_name,overview,discord_url,is_active").eq("tournament_id",tournamentId).order("name");if(error){tournamentTeamMessage("大会チームを読み込めませんでした: "+error.message,true);return;}tournamentTeamsCache=data||[];renderTournamentRows("tournamentTeamsBody",tournamentTeamsCache,t=>[t.name,t.short_name||"—",t.is_active?"有効":"無効"],t=>{editingTournamentTeamId=t.id;$("tournamentTeamName").value=t.name||"";$("tournamentTeamShortName").value=t.short_name||"";$("tournamentTeamOverview").value=t.overview||"";$("tournamentTeamDiscord").value=t.discord_url||"";$("tournamentTeamActive").checked=!!t.is_active;$("tournamentTeamFormHeading").textContent="大会チームを編集";$("saveTournamentTeam").textContent="変更を保存";$("cancelTournamentTeamEdit").hidden=false;$("tournamentTeamForm").scrollIntoView({behavior:"smooth",block:"start"});},async t=>{if(!window.confirm("このチームを削除しますか？関連する選手・スタッフや試合がある場合は削除できません。"))return;const r=await client.from("teams").delete().eq("id",t.id).eq("tournament_id",tournamentId);if(r.error)tournamentTeamMessage("削除できませんでした: "+r.error.message,true);else await loadTournamentTeams();});const s=$("tournamentRosterTeamSelect"),prev=s.value;s.replaceChildren();for(const team of tournamentTeamsCache){const o=document.createElement("option");o.value=team.id;o.textContent=team.name;s.appendChild(o);}if(tournamentTeamsCache.some(t=>t.id===prev))s.value=prev;if(s.value)await loadTournamentRoster();tournamentTeamMessage("大会専用チーム "+tournamentTeamsCache.length+"件");}
+  async function saveTournamentTeamRecord(e){e.preventDefault();if(!canManageLeagueDirectory())return;const tournamentId=$("tournamentTeamSelect").value,name=$("tournamentTeamName").value.trim(),discord=$("tournamentTeamDiscord").value.trim();if(!tournamentId||!name){tournamentTeamMessage("大会とチーム名を入力してください。",true);return;}if(discord){try{if(new URL(discord).protocol!=="https:")throw 0;}catch{tournamentTeamMessage("Discordリンクはhttps://から入力してください。",true);return;}}const p={league_id:null,tournament_id:tournamentId,name,short_name:$("tournamentTeamShortName").value.trim()||null,overview:$("tournamentTeamOverview").value.trim()||null,discord_url:discord||null,is_active:$("tournamentTeamActive").checked};const r=editingTournamentTeamId?await client.from("teams").update({name:p.name,short_name:p.short_name,overview:p.overview,discord_url:p.discord_url,is_active:p.is_active}).eq("id",editingTournamentTeamId).eq("tournament_id",tournamentId):await client.from("teams").insert(p);if(r.error){tournamentTeamMessage("チームを保存できませんでした: "+r.error.message,true);return;}resetTournamentTeamForm();await loadTournamentTeams();}
+  async function loadTournamentRoster(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value;$("tournamentPlayersBody").replaceChildren();$("tournamentStaffBody").replaceChildren();if(!tournamentId||!teamId)return;const [pr,sr]=await Promise.all([client.from("team_players").select("id,team_id,tournament_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,is_active").eq("team_id",teamId).eq("tournament_id",tournamentId).order("sort_order").order("name"),client.from("team_staff").select("id,team_id,tournament_id,name,role_title,assignment,profile,is_active").eq("team_id",teamId).eq("tournament_id",tournamentId).order("sort_order").order("name")]);if(pr.error||sr.error){tournamentTeamMessage("名簿を読み込めませんでした: "+(pr.error||sr.error).message,true);return;}tournamentPlayersCache=pr.data||[];tournamentStaffCache=sr.data||[];renderTournamentRows("tournamentPlayersBody",tournamentPlayersCache,p=>[p.jersey_number||"—",p.name,p.position||"—",p.is_active?"登録中":"非登録"],p=>{editingTournamentPlayerId=p.id;$("tournamentPlayerName").value=p.name||"";$("tournamentPlayerNumber").value=p.jersey_number||"";$("tournamentPlayerPosition").value=p.position||"";$("tournamentPlayerNationality").value=p.nationality||"";$("tournamentPlayerBatting").value=p.batting_hand||"";$("tournamentPlayerThrowing").value=p.throwing_hand||"";$("tournamentPlayerProfile").value=p.profile||"";$("tournamentPlayerNotes").value=p.notes||"";$("tournamentPlayerActive").checked=!!p.is_active;$("saveTournamentPlayer").textContent="変更を保存";$("cancelTournamentPlayerEdit").hidden=false;},async p=>{if(!window.confirm("この選手を削除しますか？"))return;const r=await client.from("team_players").delete().eq("id",p.id).eq("tournament_id",tournamentId);if(r.error)tournamentTeamMessage("選手を削除できませんでした: "+r.error.message,true);else await loadTournamentRoster();});renderTournamentRows("tournamentStaffBody",tournamentStaffCache,p=>[p.name,p.role_title||"—",p.assignment||"—",p.is_active?"登録中":"非登録"],p=>{editingTournamentStaffId=p.id;$("tournamentStaffName").value=p.name||"";$("tournamentStaffRole").value=p.role_title||"";$("tournamentStaffAssignment").value=p.assignment||"";$("tournamentStaffProfile").value=p.profile||"";$("tournamentStaffActive").checked=!!p.is_active;$("saveTournamentStaff").textContent="変更を保存";$("cancelTournamentStaffEdit").hidden=false;},async p=>{if(!window.confirm("このスタッフを削除しますか？"))return;const r=await client.from("team_staff").delete().eq("id",p.id).eq("tournament_id",tournamentId);if(r.error)tournamentTeamMessage("スタッフを削除できませんでした: "+r.error.message,true);else await loadTournamentRoster();});}
+  async function saveTournamentPlayerRecord(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value,name=$("tournamentPlayerName").value.trim();if(!tournamentId||!teamId||!name){tournamentTeamMessage("チームと選手名を入力してください。",true);return;}const p={team_id:teamId,season_id:null,tournament_id:tournamentId,name,jersey_number:$("tournamentPlayerNumber").value.trim()||null,position:$("tournamentPlayerPosition").value.trim()||null,nationality:$("tournamentPlayerNationality").value.trim()||null,batting_hand:$("tournamentPlayerBatting").value||null,throwing_hand:$("tournamentPlayerThrowing").value||null,profile:$("tournamentPlayerProfile").value.trim()||null,notes:$("tournamentPlayerNotes").value.trim()||null,is_active:$("tournamentPlayerActive").checked};const r=editingTournamentPlayerId?await client.from("team_players").update({name:p.name,jersey_number:p.jersey_number,position:p.position,nationality:p.nationality,batting_hand:p.batting_hand,throwing_hand:p.throwing_hand,profile:p.profile,notes:p.notes,is_active:p.is_active}).eq("id",editingTournamentPlayerId).eq("team_id",teamId).eq("tournament_id",tournamentId):await client.from("team_players").insert(p);if(r.error){tournamentTeamMessage("選手を保存できませんでした: "+r.error.message,true);return;}resetTournamentPlayerForm();await loadTournamentRoster();}
+  async function saveTournamentStaffRecord(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value,name=$("tournamentStaffName").value.trim();if(!tournamentId||!teamId||!name){tournamentTeamMessage("チームとスタッフ氏名を入力してください。",true);return;}const p={team_id:teamId,season_id:null,tournament_id:tournamentId,name,role_title:$("tournamentStaffRole").value.trim()||null,assignment:$("tournamentStaffAssignment").value.trim()||null,profile:$("tournamentStaffProfile").value.trim()||null,is_active:$("tournamentStaffActive").checked};const r=editingTournamentStaffId?await client.from("team_staff").update({name:p.name,role_title:p.role_title,assignment:p.assignment,profile:p.profile,is_active:p.is_active}).eq("id",editingTournamentStaffId).eq("team_id",teamId).eq("tournament_id",tournamentId):await client.from("team_staff").insert(p);if(r.error){tournamentTeamMessage("スタッフを保存できませんでした: "+r.error.message,true);return;}resetTournamentStaffForm();await loadTournamentRoster();}
+
   function readLeaguePublicInfo() {
     const lines = $("leagueMatchSchedule").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
     const matchSchedule = [];
@@ -4417,10 +4435,9 @@ async function openCommunication() {
     }
   }
 
-  function closeAdminPanel(panelId){
-    const panel=$(panelId);if(panel)panel.hidden=true;
-    if(panelId==="communicationPanel"){$("directChatDialog").hidden=true;$("groupChatDialog").hidden=true;$("addMemberDialog").hidden=true;}
-  }
+  const ADMIN_MODULE_PANELS=["leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","newsManagementPanel","overviewPanel","accountPanel"];
+  function hideAllAdminModulePanels(){ADMIN_MODULE_PANELS.forEach(id=>{const n=$(id);if(n)n.hidden=true;});["directChatDialog","groupChatDialog","addMemberDialog"].forEach(id=>{const n=$(id);if(n)n.hidden=true;});}
+  function closeAdminPanel(panelId){if(ADMIN_MODULE_PANELS.includes(panelId))hideAllAdminModulePanels();else{const n=$(panelId);if(n)n.hidden=true;}}
   async function init() {
 
     applyLanguage();
@@ -4536,7 +4553,7 @@ async function openCommunication() {
     document.querySelectorAll("[data-module]").forEach(card => {
       card.addEventListener("click", event => {
         event.preventDefault();
-        $("accountPanel").hidden = true;
+        hideAllAdminModulePanels();
         const notice = $("moduleNotice");
         if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
         if (card.dataset.module !== "tournaments") { $("tournamentManagementPanel").hidden = true; }
@@ -4860,6 +4877,14 @@ $("messageForm").addEventListener(
     $("cancelLeagueEdit").addEventListener("click", resetLeagueForm);
     $("leagueForm").addEventListener("submit", saveLeagueRecord);
     $("tournamentForm").addEventListener("submit", saveTournamentRecord);
+    $("tournamentTeamForm").addEventListener("submit", saveTournamentTeamRecord);
+    $("tournamentTeamSelect").addEventListener("change",()=>{resetTournamentTeamForm();loadTournamentTeams();});
+    $("tournamentRosterTeamSelect").addEventListener("change",loadTournamentRoster);
+    $("saveTournamentPlayer").addEventListener("click",saveTournamentPlayerRecord);
+    $("saveTournamentStaff").addEventListener("click",saveTournamentStaffRecord);
+    $("cancelTournamentTeamEdit").addEventListener("click",resetTournamentTeamForm);
+    $("cancelTournamentPlayerEdit").addEventListener("click",resetTournamentPlayerForm);
+    $("cancelTournamentStaffEdit").addEventListener("click",resetTournamentStaffForm);
     $("cancelTournamentEdit").addEventListener("click", resetTournamentForm);
 
 
