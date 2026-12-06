@@ -498,25 +498,50 @@
         </form>
         <section class="league-tournament-management">
           <h3 data-i18n="tournamentManagementTitle">大会管理</h3>
-          <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録を行います。</p>
-          <div class="admin-table-wrap">
-            <table class="admin-table">
-              <thead><tr><th data-i18n="tournamentNameLabel">大会名</th><th data-i18n="tournamentOwnerLeague">所属リーグ</th><th data-i18n="tournamentPeriod">開催期間</th><th data-i18n="tournamentVisibility">公開状態</th></tr></thead>
-              <tbody id="tournamentManagementBody"></tbody>
-            </table>
-          </div>
+          <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録・編集を行います。</p>
+          <div class="admin-table-wrap"><table class="admin-table">
+            <thead><tr><th data-i18n="tournamentNameLabel">大会名</th><th data-i18n="tournamentPeriod">開催期間</th><th data-i18n="tournamentVisibility">公開状態</th><th data-i18n="tournamentActions">操作</th></tr></thead>
+            <tbody id="tournamentManagementBody"></tbody>
+          </table></div>
           <form id="tournamentForm" class="admin-create-form league-form">
-            <h3 data-i18n="tournamentCreateHeading">大会を新規登録</h3>
-            <label for="tournamentOwnerLeague" data-i18n="tournamentOwnerLeague">所属リーグ</label>
-            <select id="tournamentOwnerLeague" required></select>
+            <h3 id="tournamentFormHeading" data-i18n="tournamentCreateHeading">大会を新規登録</h3>
             <label for="tournamentName" data-i18n="tournamentNameLabel">大会名</label>
             <input id="tournamentName" type="text" maxlength="120" required placeholder="例：AHBA Championship">
+            <label for="tournamentDescription" data-i18n="tournamentDescription">大会説明</label>
+            <textarea id="tournamentDescription" rows="4" maxlength="3000" placeholder="大会の概要・開催目的・参加条件など"></textarea>
+            <label for="tournamentDiscordServerId" data-i18n="tournamentDiscordServerId">DiscordサーバーID</label>
+            <input id="tournamentDiscordServerId" type="text" maxlength="100">
+            <label for="tournamentDiscordUrl" data-i18n="tournamentDiscordUrl">Discordサーバーリンク</label>
+            <input id="tournamentDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
             <div class="league-ops-grid">
               <div><label for="tournamentStartDate" data-i18n="tournamentStartDate">開始日</label><input id="tournamentStartDate" type="date"></div>
               <div><label for="tournamentEndDate" data-i18n="tournamentEndDate">終了日</label><input id="tournamentEndDate" type="date"></div>
             </div>
+            <div class="league-ranking-settings">
+              <h4 data-i18n="tournamentRankingHeading">順位表・順位決定設定</h4>
+              <p class="muted" data-i18n="tournamentRankingDesc">この大会の順位表で使用する計算方法と同率時の順位決定順を設定します。</p>
+              <label for="tournamentRankingMethod" data-i18n="rankingMethod">順位決定方式</label>
+              <select id="tournamentRankingMethod"><option value="win_pct" data-i18n="rankingWinPct">勝率方式</option><option value="points" data-i18n="rankingPoints">勝ち点方式</option></select>
+              <div class="league-ops-grid">
+                <div><label for="tournamentWinPoints" data-i18n="winPoints">勝利時の勝ち点</label><input id="tournamentWinPoints" type="number" min="0" max="99" step="1" value="3" required></div>
+                <div><label for="tournamentDrawPoints" data-i18n="drawPoints">引分時の勝ち点</label><input id="tournamentDrawPoints" type="number" min="0" max="99" step="1" value="1" required></div>
+                <div><label for="tournamentLossPoints" data-i18n="lossPoints">敗戦時の勝ち点</label><input id="tournamentLossPoints" type="number" min="0" max="99" step="1" value="0" required></div>
+              </div>
+              <div class="tie-breaker-settings">
+                <h4 data-i18n="tieBreakerHeading">同率時の順位決定順</h4>
+                <p class="muted" data-i18n="tieBreakerHelp">同率時に優先する項目を上から選択してください。</p>
+                <div class="league-ops-grid">
+                  <div><label for="tournamentTieBreaker1" data-i18n="tieBreakerFirst">第1優先</label><select id="tournamentTieBreaker1" class="tie-breaker-select"><option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option><option value="run_diff" data-i18n="tieRunDiff">得失点差</option><option value="runs_for" data-i18n="tieRunsFor">総得点</option><option value="" data-i18n="tieNone">使用しない</option></select></div>
+                  <div><label for="tournamentTieBreaker2" data-i18n="tieBreakerSecond">第2優先</label><select id="tournamentTieBreaker2" class="tie-breaker-select"><option value="run_diff" data-i18n="tieRunDiff">得失点差</option><option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option><option value="runs_for" data-i18n="tieRunsFor">総得点</option><option value="" data-i18n="tieNone">使用しない</option></select></div>
+                  <div><label for="tournamentTieBreaker3" data-i18n="tieBreakerThird">第3優先</label><select id="tournamentTieBreaker3" class="tie-breaker-select"><option value="runs_for" data-i18n="tieRunsFor">総得点</option><option value="run_diff" data-i18n="tieRunDiff">得失点差</option><option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option><option value="" data-i18n="tieNone">使用しない</option></select></div>
+                </div>
+              </div>
+            </div>
             <label class="league-publish-toggle"><input id="tournamentPublished" type="checkbox" checked> <span data-i18n="tournamentPublished">公式サイトに公開する</span></label>
-            <div class="league-panel-actions"><button type="submit" id="saveTournamentButton" class="primary-button" data-i18n="tournamentCreateButton">大会を登録</button></div>
+            <div class="league-panel-actions">
+              <button type="submit" id="saveTournamentButton" class="primary-button" data-i18n="tournamentCreateButton">大会を登録</button>
+              <button type="button" id="cancelTournamentEdit" class="outline-button" hidden data-i18n="cancelLeagueEdit">編集をキャンセル</button>
+            </div>
             <p id="tournamentManagementMessage" class="muted" role="status"></p>
           </form>
         </section>
