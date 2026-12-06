@@ -59,6 +59,8 @@
       },
       games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止" },
       staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
+      news: { title: "リーグニュース", empty: "このリーグのニュースはまだありません。" },
+      roblox: { title: "公式Robloxコミュニティ", description: "このリーグのRobloxコミュニティに参加できます。", button: "Robloxコミュニティへ" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -118,6 +120,8 @@
       },
       games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소" },
       staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
+      news: { title: "리그 뉴스", empty: "아직 이 리그의 뉴스가 없습니다." },
+      roblox: { title: "공식 Roblox 커뮤니티", description: "이 리그의 Roblox 커뮤니티에 참여할 수 있습니다.", button: "Roblox 커뮤니티로 이동" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -177,6 +181,8 @@
       },
       games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消" },
       staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
+      news: { title: "聯賽新聞", empty: "目前沒有此聯賽的新聞。" },
+      roblox: { title: "官方 Roblox 社群", description: "加入此聯賽的 Roblox 社群。", button: "前往 Roblox 社群" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -236,6 +242,8 @@
       },
       games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled" },
       staff: { title: "League Staff", empty: "No league staff information is available." },
+      news: { title: "League News", empty: "There is no news for this league yet." },
+      roblox: { title: "Official Roblox Community", description: "Join the Roblox community for this league.", button: "Visit Roblox Community" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -732,6 +740,8 @@
 
     renderMatchSchedule(league);
     renderLeagueGames(league);
+    renderLeagueNews(league);
+    renderRobloxCommunity(league);
 
 
     /* -----------------------------------------------
@@ -896,6 +906,61 @@
   }
 
 
+  function renderRobloxCommunity(league) {
+    const section = $("#robloxCommunitySection");
+    const link = $("#robloxCommunityLink");
+    if (!section || !link) return;
+    const rawUrl = league.robloxCommunity?.url || "";
+    let validUrl = "";
+    try {
+      const parsed = new URL(rawUrl);
+      if (parsed.protocol === "https:" && /(^|\\.)roblox\\.com$/i.test(parsed.hostname)) validUrl = parsed.href;
+    } catch {}
+    section.hidden = !validUrl;
+    if (validUrl) link.href = validUrl;
+  }
+
+  function renderLeagueNews(league) {
+    const section = $("#leagueNewsSection");
+    const container = $("#leagueNewsList");
+    if (!section || !container) return;
+    const articles = Array.isArray(league.news) ? league.news : [];
+    section.hidden = articles.length === 0;
+    container.replaceChildren();
+    for (const article of articles) {
+      const card = document.createElement("article");
+      card.className = "league-news-card";
+      const imageValue = Array.isArray(article.images) ? article.images.find(value => {
+        const src = String(value || "").trim();
+        return /^https:\/\//i.test(src) || /^\.\//.test(src) || /^\/images\//.test(src);
+      }) : "";
+      if (imageValue) {
+        const image = document.createElement("img");
+        image.className = "league-news-image";
+        image.src = imageValue;
+        image.alt = "";
+        image.loading = "lazy";
+        card.appendChild(image);
+      }
+      const content = document.createElement("div");
+      content.className = "league-news-content";
+      const meta = document.createElement("div");
+      meta.className = "league-news-meta";
+      const date = document.createElement("time");
+      date.textContent = article.date || "";
+      const category = document.createElement("span");
+      category.textContent = localized(article.category) || "NEWS";
+      meta.append(date, category);
+      const heading = document.createElement("h3");
+      heading.textContent = localized(article.title) || "";
+      const body = document.createElement("p");
+      body.textContent = localized(article.body) || "";
+      content.append(meta, heading, body);
+      card.appendChild(content);
+      container.appendChild(card);
+    }
+  }
+
   function renderLeagueGames(league) {
     const section = $("#leagueGamesSection");
     const container = $("#leagueGamesList");
@@ -1035,6 +1100,18 @@
       if (!staffResponse.ok) throw new Error(`Supabase league staff request failed: ${staffResponse.status}`);
       const staffRows = await staffResponse.json();
       const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
+      const robloxCommunity = info.robloxCommunity && typeof info.robloxCommunity === "object" ? info.robloxCommunity : {};
+      const newsParams = new URLSearchParams({
+        select: "id,date,category,title,body,images",
+        published: "eq.true",
+        "issuer->>id": `eq.${id}`,
+        order: "date.desc,created_at.desc"
+      });
+      const newsResponse = await fetch(`${SUPABASE_URL}/rest/v1/news_articles?${newsParams.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!newsResponse.ok) throw new Error(`Supabase league news request failed: ${newsResponse.status}`);
+      const newsRows = await newsResponse.json();
       const league = {
         ...fallback, id: row.id,
         name: Object.keys(info).length ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
@@ -1047,6 +1124,8 @@
         matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
         owner: info.owner || fallback.owner || "",
         discord: { ...(fallback.discord || {}), ...discord },
+        robloxCommunity: { ...(fallback.robloxCommunity || {}), ...robloxCommunity },
+        news: newsRows || [],
         teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "", shortName: team.short_name, overview: team.overview, discordUrl: team.discord_url })) : (fallback.teams || []),
         seasons: seasonRows || [],
         seasonTeams: seasonTeamRows || [],
