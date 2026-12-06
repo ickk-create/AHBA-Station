@@ -111,7 +111,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "참가 팀",
         count: "팀",
-        season: "시즌"
+        season: "시즌",
         empty:
           "참가 팀 정보가 없습니다."
       },
@@ -169,7 +169,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "參賽隊伍",
         count: "隊",
-        season: "賽季"
+        season: "賽季",
         empty:
           "目前沒有參賽隊伍資訊。"
       },
@@ -227,7 +227,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "Participating Teams",
         count: "teams",
-        season: "Season"
+        season: "Season",
         empty:
           "No participating team information is available."
       },
