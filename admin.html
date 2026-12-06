@@ -1349,8 +1349,8 @@
               <div>
                 <label for="rankingCategoryKey" data-i18n="rankingKey">カテゴリキー</label>
                 <select id="rankingCategoryKey" required>
-                  <option value="">カテゴリキーを選択</option>
-                  <optgroup label="打撃">
+                  <option value="" id="rankingCategoryKeyPlaceholder">Select a category key</option>
+                  <optgroup id="rankingBattingGroup" label="Batting">
                     <option value="games_played">試合数</option>
                     <option value="plate_appearances">打席</option>
                     <option value="at_bats">打数</option>
@@ -1366,7 +1366,7 @@
                     <option value="slugging_percentage">長打率</option>
                     <option value="ops">OPS</option>
                   </optgroup>
-                  <optgroup label="投手">
+                  <optgroup id="rankingPitchingGroup" label="Pitching">
                     <option value="wins">勝利</option>
                     <option value="losses">敗戦</option>
                     <option value="saves">セーブ</option>
@@ -1378,10 +1378,10 @@
                     <option value="walks">与四球</option>
                     <option value="hits_allowed">被安打</option>
                   </optgroup>
-                  <option value="__custom__">独自カテゴリー（キーを指定）</option>
+                  <option value="__custom__" id="rankingCustomCategoryOption">Custom category (enter a key)</option>
                 </select>
-                <input id="rankingCategoryCustomKey" maxlength="40" pattern="[a-z0-9_-]+" placeholder="例：batting_average_plus" hidden>
-                <p class="muted">標準項目は一覧から選択できます。独自項目は半角英小文字・数字・_・-で入力してください。</p>
+                <input id="rankingCategoryCustomKey" maxlength="40" pattern="[a-z0-9_-]+" placeholder="e.g. batting_average_plus" hidden>
+                <p class="muted" id="rankingCategoryKeyHelp">Choose a standard item, or enter a custom key using lowercase letters, numbers, hyphens, and underscores.</p>
               </div>
               <div><label for="rankingCategoryLabel" data-i18n="rankingLabel">表示名</label><input id="rankingCategoryLabel" maxlength="60" required></div>
               <div><label for="rankingCategorySort" data-i18n="rankingSort">表示順</label><input id="rankingCategorySort" type="number" min="0" max="999" step="1" value="0" required></div>
