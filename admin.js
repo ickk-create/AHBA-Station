@@ -3898,8 +3898,13 @@ async function openCommunication() {
       const {data:assignments,error}=await client.from("league_admin_assignments").select("league_id").eq("user_id",currentProfile.id);
       if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
       const ids=(assignments||[]).map(row=>row.league_id);
-      if(!ids.length){rankingLeagues=[];fillRankingSelect($("#rankingLeagueSelect"),[],row=>row.name);}
-      else query=query.in("id",ids);
+      if(!ids.length){
+        rankingLeagues=[];
+        fillRankingSelect($("#rankingLeagueSelect"),[],row=>row.name);
+        rankingsMessage(t("noAssignedLeagues"),true);
+        return;
+      }
+      query=query.in("id",ids);
     }
     const {data,error}=await query;
     if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
@@ -4163,9 +4168,12 @@ async function openCommunication() {
 
   async function savePlayerRankingRecord(event) {
     event.preventDefault();
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
+    }
+    if($("#rankingCompetitionType").value==="tournament"&&!isGlobalRankingAdmin()){
+      rankingsMessage(t("rankingPermissionDenied"),true);return;
     }
     const categoryId = $("rankingCategorySelect").value;
     if (!categoryId) {
