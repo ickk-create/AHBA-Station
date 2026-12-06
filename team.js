@@ -3,14 +3,14 @@
   const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
   const text = {
-    ja:{roster:"選手名簿",staff:"チームスタッフ",season:"シーズン",notFound:"チームが見つかりません",notFoundDesc:"指定されたチームは存在しないか、公開されていません。",emptyPlayers:"このシーズンの選手情報はありません。",emptyStaff:"このシーズンのスタッフ情報はありません。",loading:"読み込み中...",loadError:"情報を読み込めませんでした。",back:"← リーグへ戻る",discord:"Discord"},
-    ko:{roster:"선수 명단",staff:"팀 스태프",season:"시즌",notFound:"팀을 찾을 수 없습니다",notFoundDesc:"지정된 팀이 존재하지 않거나 공개되지 않았습니다.",emptyPlayers:"이 시즌의 선수 정보가 없습니다.",emptyStaff:"이 시즌의 스태프 정보가 없습니다.",loading:"불러오는 중...",loadError:"정보를 불러오지 못했습니다.",back:"← 리그로 돌아가기",discord:"Discord"},
-    zh:{roster:"球員名單",staff:"球隊工作人員",season:"賽季",notFound:"找不到球隊",notFoundDesc:"指定的球隊不存在或尚未公開。",emptyPlayers:"此賽季沒有球員資訊。",emptyStaff:"此賽季沒有工作人員資訊。",loading:"載入中...",loadError:"無法載入資訊。",back:"← 返回聯賽",discord:"Discord"},
-    en:{roster:"Player Roster",staff:"Team Staff",season:"Season",notFound:"Team Not Found",notFoundDesc:"The specified team does not exist or is not public.",emptyPlayers:"No player information is available for this season.",emptyStaff:"No staff information is available for this season.",loading:"Loading...",loadError:"Could not load the information.",back:"← Back to League",discord:"Discord"}
+    ja:{roster:"選手名簿",staff:"チームスタッフ",season:"シーズン",notFound:"チームが見つかりません",notFoundDesc:"指定されたチームは存在しないか、公開されていません。",emptyPlayers:"このシーズンの選手情報はありません。",emptyStaff:"このシーズンのスタッフ情報はありません。",loading:"読み込み中...",loadError:"情報を読み込めませんでした。",back:"← リーグへ戻る",tournamentBack:"← 大会・試合一覧へ戻る",tournament:"大会",discord:"Discord"},
+    ko:{roster:"선수 명단",staff:"팀 스태프",season:"시즌",notFound:"팀을 찾을 수 없습니다",notFoundDesc:"지정된 팀이 존재하지 않거나 공개되지 않았습니다.",emptyPlayers:"이 시즌의 선수 정보가 없습니다.",emptyStaff:"이 시즌의 스태프 정보가 없습니다.",loading:"불러오는 중...",loadError:"정보를 불러오지 못했습니다.",back:"← 리그로 돌아가기",tournamentBack:"← 대회·경기 목록으로 돌아가기",tournament:"대회",discord:"Discord"},
+    zh:{roster:"球員名單",staff:"球隊工作人員",season:"賽季",notFound:"找不到球隊",notFoundDesc:"指定的球隊不存在或尚未公開。",emptyPlayers:"此賽季沒有球員資訊。",emptyStaff:"此賽季沒有工作人員資訊。",loading:"載入中...",loadError:"無法載入資訊。",back:"← 返回聯賽",tournamentBack:"← 返回大賽與賽事列表",tournament:"大賽",discord:"Discord"},
+    en:{roster:"Player Roster",staff:"Team Staff",season:"Season",notFound:"Team Not Found",notFoundDesc:"The specified team does not exist or is not public.",emptyPlayers:"No player information is available for this season.",emptyStaff:"No staff information is available for this season.",loading:"Loading...",loadError:"Could not load the information.",back:"← Back to League",tournamentBack:"← Back to Tournaments & Games",tournament:"Tournament",discord:"Discord"}
   };
   let lang = localStorage.getItem("asiaHCBBLanguage") || "ja";
   if (!text[lang]) lang = "ja";
-  let team = null, teamSeasonId = "", teamSeasonName = "";
+  let team = null, teamSeasonId = "", teamSeasonName = "", teamTournamentId = "";
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   const api = async (table, params) => {
@@ -26,7 +26,7 @@
     });
     $("teamBackLink").textContent=text[lang].back;
     $("teamDiscordLink").textContent=text[lang].discord;
-    $("teamSeasonName").textContent=teamSeasonName ? text[lang].season + ": " + teamSeasonName : "";
+    $("teamSeasonName").textContent=teamSeasonName ? (teamTournamentId ? text[lang].tournament : text[lang].season) + ": " + teamSeasonName : "";
     document.documentElement.lang=lang==="zh"?"zh-TW":lang;
   }
   function showCards(target, rows, emptyText, renderer){
@@ -52,36 +52,74 @@
       $("teamSeasonMessage").textContent="";
     }catch(error){console.warn(error);$("teamSeasonMessage").textContent=text[lang].loadError;}
   }
+  async function loadTournamentRoster(){
+    const tournamentId=teamTournamentId;
+    $("teamPlayersList").innerHTML=""; $("teamStaffList").innerHTML="";
+    $("teamSeasonMessage").textContent=text[lang].loading;
+    try{
+      const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
+      const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
+      const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
+      showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
+        const meta=[p.position,p.nationality].filter(Boolean).map(esc).join(" · ");
+        const hands=[p.batting_hand?"打席 "+p.batting_hand:"",p.throwing_hand?"投球 "+p.throwing_hand:""].filter(Boolean).join(" / ");
+        return '<article class="team-detail-card"><div class="team-detail-number">'+esc(p.jersey_number||"—")+'</div><h3>'+esc(p.name)+'</h3>'+(meta?'<div class="team-detail-role">'+meta+'</div>':"")+(hands?'<small>'+esc(hands)+'</small>':"")+(p.profile?'<p>'+esc(p.profile)+'</p>':"")+'</article>';
+      });
+      showCards($("teamStaffList"),staff,text[lang].emptyStaff,p=>{
+        return '<article class="team-detail-card"><h3>'+esc(p.name)+'</h3>'+(p.role_title?'<div class="team-detail-role">'+esc(p.role_title)+'</div>':"")+(p.assignment?'<p>'+esc(p.assignment)+'</p>':"")+(p.profile?'<p>'+esc(p.profile)+'</p>':"")+'</article>';
+      });
+      $("teamSeasonMessage").textContent="";
+    }catch(error){console.warn(error);$("teamSeasonMessage").textContent=text[lang].loadError;}
+  }
   async function loadTeam(){
     const id=new URLSearchParams(location.search).get("id");
     if(!id){$("teamNotFound").hidden=false;$("teamName").textContent=text[lang].notFound;return;}
     try{
-      const teamParams=new URLSearchParams({select:"id,league_id,name,short_name,overview,discord_url,is_active",id:"eq."+id,is_active:"eq.true",limit:"1"});
+      const teamParams=new URLSearchParams({select:"id,league_id,tournament_id,name,short_name,overview,discord_url,is_active",id:"eq."+id,is_active:"eq.true",limit:"1"});
       const rows=await api("teams",teamParams);
       if(!rows.length){$("teamNotFound").hidden=false;$("teamName").textContent=text[lang].notFound;return;}
       team=rows[0];
       $("teamName").textContent=team.name;
       $("teamOverview").textContent=team.overview||"";
       $("teamLeagueName").textContent=team.short_name||team.league_id;
-      const leagueParams=new URLSearchParams({select:"id,name",id:"eq."+team.league_id,is_published:"eq.true",limit:"1"});
-      const leagues=await api("leagues",leagueParams);
-      if(leagues.length){$("teamLeagueName").textContent=leagues[0].name;$("teamBackLink").href="./league.html?id="+encodeURIComponent(team.league_id);}
       if(team.discord_url){$("teamDiscordLink").href=team.discord_url;$("teamDiscordLink").hidden=false;}
-      const seasonParams=new URLSearchParams({select:"id,name,is_current,start_date",league_id:"eq."+team.league_id,is_published:"eq.true",order:"start_date.desc"});
-      const seasonRows=await api("seasons",seasonParams);
-      const membershipParams=new URLSearchParams({select:"season_id",team_id:"eq."+team.id});
-      const memberships=await api("season_teams",membershipParams);
-      const memberIds=new Set(memberships.map(row=>String(row.season_id)));
-      const teamSeasons=seasonRows.filter(season=>memberIds.has(String(season.id)));
-      const current=teamSeasons.find(season=>season.is_current);
-      const chosenSeason=current || teamSeasons[0];
-      teamSeasonId=chosenSeason ? String(chosenSeason.id) : "";
-      teamSeasonName=chosenSeason ? chosenSeason.name : "";
-      applyText();
-      if(!teamSeasonId){$("teamSeasonMessage").textContent=text[lang].emptyPlayers;return;}
-      await loadSeasonRoster();
+      if(team.league_id){
+        const leagueParams=new URLSearchParams({select:"id,name",id:"eq."+team.league_id,is_published:"eq.true",limit:"1"});
+        const leagues=await api("leagues",leagueParams);
+        if(!leagues.length){$("teamNotFound").hidden=false;return;}
+        $("teamLeagueName").textContent=leagues[0].name;
+        $("teamBackLink").href="./league.html?id="+encodeURIComponent(team.league_id);
+        const seasonParams=new URLSearchParams({select:"id,name,is_current,start_date",league_id:"eq."+team.league_id,is_published:"eq.true",order:"start_date.desc"});
+        const seasonRows=await api("seasons",seasonParams);
+        const membershipParams=new URLSearchParams({select:"season_id",team_id:"eq."+team.id});
+        const memberships=await api("season_teams",membershipParams);
+        const memberIds=new Set(memberships.map(row=>String(row.season_id)));
+        const teamSeasons=seasonRows.filter(season=>memberIds.has(String(season.id)));
+        const current=teamSeasons.find(season=>season.is_current);
+        const chosenSeason=current || teamSeasons[0];
+        teamSeasonId=chosenSeason ? String(chosenSeason.id) : "";
+        teamSeasonName=chosenSeason ? chosenSeason.name : "";
+        applyText();
+        if(!teamSeasonId){$("teamSeasonMessage").textContent=text[lang].emptyPlayers;return;}
+        await loadSeasonRoster();
+        return;
+      }
+      if(team.tournament_id){
+        const tournamentParams=new URLSearchParams({select:"id,name",id:"eq."+team.tournament_id,is_published:"eq.true",limit:"1"});
+        const tournaments=await api("tournaments",tournamentParams);
+        if(!tournaments.length){$("teamNotFound").hidden=false;return;}
+        teamTournamentId=String(team.tournament_id);
+        teamSeasonName=tournaments[0].name;
+        $("teamLeagueName").textContent=tournaments[0].name;
+        $("teamBackLink").href="./index.html#games";
+        $("teamBackLink").textContent=text[lang].tournamentBack;
+        applyText();
+        await loadTournamentRoster();
+        return;
+      }
+      $("teamNotFound").hidden=false;
     }catch(error){console.warn(error);$("teamSeasonMessage").textContent=text[lang].loadError;}
   }
-  document.addEventListener("ahba-language-change",()=>{lang=localStorage.getItem("asiaHCBBLanguage")||"ja";if(!text[lang])lang="ja";applyText();if(team)loadSeasonRoster();});
+  document.addEventListener("ahba-language-change",()=>{lang=localStorage.getItem("asiaHCBBLanguage")||"ja";if(!text[lang])lang="ja";applyText();if(team){if(teamTournamentId)loadTournamentRoster();else if(teamSeasonId)loadSeasonRoster();}});
   document.addEventListener("DOMContentLoaded",()=>{applyText();loadTeam();});
 })();
