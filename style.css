@@ -2984,3 +2984,8 @@ footer {
   justify-content: flex-end;
   margin-top: 28px;
 }
+
+/* Homepage match filter labels */
+.filters .match-filter { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.06em; }
+.filters .match-filter select { min-width:180px; }
+@media (max-width:650px) { .filters .match-filter { width:100%; } .filters .match-filter select { width:100%; min-width:0; } }
