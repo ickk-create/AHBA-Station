@@ -3576,6 +3576,7 @@ async function openCommunication() {
     $("gameTournamentFields").hidden = !tournamentMode;
     $("gameSeasonSelect").disabled = tournamentMode;
     $("gameCountsForStandings").disabled = tournamentMode;
+    $("gameStandingsToggle").hidden = tournamentMode;
     if (tournamentMode) $("gameCountsForStandings").checked = false;
     else $("gameCountsForStandings").checked = true;
   }
@@ -3589,6 +3590,7 @@ async function openCommunication() {
     $("gameFormHeading").textContent = t("gameCreate");
     $("saveGameButton").textContent = t("gameCreate");
     $("cancelGameEdit").hidden = true;
+    syncGameCompetitionFields();
   }
 
   function fillGameSelect(select, rows, label) {
