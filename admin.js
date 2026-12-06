@@ -387,6 +387,13 @@
     zh: {gameDetailHeading:"賽事詳細資料",gameDetailHelp:"只需填寫需要的項目。空白項目不會顯示於公開頁面。",gameDetailScoreboard:"記分板／各局得分",gameAwayInnings:"客隊各局得分",gameHomeInnings:"主隊各局得分",gameInningsHelp:"以半形逗號分隔各局得分，無得分請填 0。",gameDetailLineups:"先發陣容與替補",gameDhEnabled:"使用指定打擊制（DH）",gameStarters:"先發名單（每行一位）",gameBench:"替補球員（每行一位）",gameLineupHelp:"格式為「球員姓名, 守備位置」，守備位置可省略。",gameDetailPitching:"投手紀錄",gamePitchWin:"勝投",gamePitchLoss:"敗投",gamePitchSave:"救援成功",gamePitchHolds:"中繼成功（每行一位）",gameDetailHomeRuns:"全壘打",gameHomeRunsHelp:"每行一支：「home 或 away, 局數, 球員姓名, 打點」",gameDetailProbable:"預定先發投手",gamePitcherName:"投手姓名",gamePitcherHand:"投球慣用手（例：RHP / LHP）",gameDetailNotes:"賽事備註／多語言"}
   };
   Object.keys(gameDetailEditorTranslations).forEach(language => Object.assign(extendedTranslations[language], gameDetailEditorTranslations[language]));
+  const gameTournamentTranslations = {
+    ja:{gameCompetitionType:"試合区分",gameCompetitionLeague:"リーグ戦",gameCompetitionTournament:"大会・親善試合",gameTeamSourceLeague:"チーム所属リーグ（管理用）",gameTournament:"大会",gameTournamentNew:"新しい大会名（新規登録時）",gameTournamentHelp:"既存大会を選ぶか、新しい大会名を入力してください。大会はリーグ順位表・シーズンとは独立して管理されます。",gameTournamentChooseOrCreate:"大会を選択するか、新しい大会名を入力してください。"},
+    en:{gameCompetitionType:"Competition Type",gameCompetitionLeague:"League Game",gameCompetitionTournament:"Tournament / Friendly",gameTeamSourceLeague:"Team Source (admin scope)",gameTournament:"Tournament",gameTournamentNew:"New Tournament Name",gameTournamentHelp:"Choose an existing tournament or enter a new name. Tournaments are managed independently from league standings and seasons.",gameTournamentChooseOrCreate:"Select a tournament or enter a new tournament name."},
+    ko:{gameCompetitionType:"경기 구분",gameCompetitionLeague:"리그 경기",gameCompetitionTournament:"대회 / 친선 경기",gameTeamSourceLeague:"팀 소속 리그 (관리용)",gameTournament:"대회",gameTournamentNew:"새 대회 이름",gameTournamentHelp:"기존 대회를 선택하거나 새 이름을 입력하세요. 대회는 리그 순위 및 시즌과 별도로 관리됩니다.",gameTournamentChooseOrCreate:"대회를 선택하거나 새 대회 이름을 입력하세요."},
+    zh:{gameCompetitionType:"賽事類型",gameCompetitionLeague:"聯盟賽",gameCompetitionTournament:"盃賽／友誼賽",gameTeamSourceLeague:"球隊所屬聯盟（管理用）",gameTournament:"賽事",gameTournamentNew:"新賽事名稱",gameTournamentHelp:"選擇既有賽事或輸入新名稱。賽事將獨立於聯盟排名與賽季管理。",gameTournamentChooseOrCreate:"請選擇賽事或輸入新賽事名稱。"}
+  };
+  Object.keys(gameTournamentTranslations).forEach(language => Object.assign(extendedTranslations[language], gameTournamentTranslations[language]));
   Object.keys(extendedTranslations).forEach(language => Object.assign(dictionaries[language], extendedTranslations[language]));
 
   const passwordManagementTranslations = {
@@ -4585,7 +4592,9 @@ $("messageForm").addEventListener(
     $("refreshGames").addEventListener("click", loadGameLeagues);
     $("closeGames").addEventListener("click", () => { $("gamesManagementPanel").hidden = true; });
     $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
+    $("gameCompetitionType").addEventListener("change", () => { resetGameForm(); syncGameCompetitionFields(); loadGames(); });
     $("gameSeasonSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
+    $("gameTournamentSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
     $("gameForm").addEventListener("submit", saveGameRecord);
     $("cancelGameEdit").addEventListener("click", resetGameForm);
 
