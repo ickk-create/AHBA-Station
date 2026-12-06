@@ -3489,8 +3489,8 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
-        "season.is_published": "eq.true",
+        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
+        or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
         order: "scheduled_at.asc.nullslast"
       });
 
@@ -3517,28 +3517,32 @@ function createNoticeCard(notice) {
       const rows = await response.json();
 
       databaseEvents = Array.from(new Map(
-        rows.filter(row => row?.league_id).map(row => [
-          String(row.league_id),
-          { id: row.league_id, name: row.league?.name || row.league_id }
-        ])
+        rows.map(row => {
+          const eventId = row.tournament_id || row.league_id;
+          const eventName = row.tournament?.name || row.league?.name || eventId;
+          return eventId ? [String(eventId), { id: eventId, name: eventName }] : null;
+        }).filter(Boolean)
       ).values());
 
-      databaseGames = rows.map(row => ({
-        id: row.id,
-        eventId: row.league_id,
-        eventName: row.league?.name || row.league_id,
-        type: "league",
-        time: row.scheduled_at,
-        home: row.home?.name || "—",
-        away: row.away?.name || "—",
-        homeScore: row.home_score,
-        awayScore: row.away_score,
-        status: String(row.status || "scheduled").toLowerCase(),
-        round: row.season?.name || "",
-        countsForStandings: row.counts_for_standings,
-        detail: row.detail || null,
-        source: "supabase"
-      }));
+      databaseGames = rows.map(row => {
+        const isTournament = !!row.tournament_id;
+        return {
+          id: row.id,
+          eventId: row.tournament_id || row.league_id,
+          eventName: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
+          type: isTournament ? "tournament" : "league",
+          time: row.scheduled_at,
+          home: row.home?.name || "—",
+          away: row.away?.name || "—",
+          homeScore: row.home_score,
+          awayScore: row.away_score,
+          status: String(row.status || "scheduled").toLowerCase(),
+          round: row.season?.name || "",
+          countsForStandings: row.counts_for_standings,
+          detail: row.detail || null,
+          source: "supabase"
+        };
+      });
 
       // Prefer Admin-managed records; keep legacy fixtures until the migration imports them.
       D.games = databaseGames.length ? databaseGames : (Array.isArray(D.games) ? D.games : []);
