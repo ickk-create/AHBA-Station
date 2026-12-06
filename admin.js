@@ -3829,8 +3829,23 @@ async function openCommunication() {
   // ======================================
   // PLAYER RANKINGS MANAGEMENT
   // ======================================
-  let rankingLeagues = [], rankingSeasons = [], rankingTeams = [], rankingCategories = [], playerRankingRecords = [];
+  let rankingLeagues = [], rankingSeasons = [], rankingTournaments = [], rankingTeams = [], rankingCategories = [], playerRankingRecords = [];
   let editingRankingCategoryId = null, editingPlayerRankingId = null;
+
+  function canManageRankingOperations() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("league_admin") || roles.includes("ahba_admin");
+  }
+  function isGlobalRankingAdmin() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("ahba_admin");
+  }
+  function updateRankingScopeFields() {
+    const type = $("rankingCompetitionType").value || "league";
+    $("rankingLeagueField").hidden = type !== "league";
+    $("rankingSeasonField").hidden = type !== "league";
+    $("rankingTournamentField").hidden = type !== "tournament";
+  }
 
   function rankingsMessage(message, error = false) {
     const node = $("rankingsManagementMessage");
@@ -3872,102 +3887,92 @@ async function openCommunication() {
   }
 
   async function loadRankingLeagues() {
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
     }
     rankingsMessage(t("gameLoading"));
-    let query = client.from("leagues").select("id,name").order("name");
-    if (!getAdminRoles(currentProfile).includes("super_admin")) {
-      const { data: assignments, error } = await client
-        .from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
-      if (error) {
-        rankingsMessage(t("rankingLoadError") + error.message, true);
-        return;
-      }
-      const ids = (assignments || []).map(row => row.league_id);
-      if (!ids.length) {
-        rankingLeagues = [];
-        fillRankingSelect($("rankingLeagueSelect"), [], row => row.name);
-        rankingsMessage(t("noAssignedLeagues"), true);
-        return;
-      }
-      query = query.in("id", ids);
+    let query=client.from("leagues").select("id,name").order("name");
+    const roles=getAdminRoles(currentProfile);
+    if(!roles.includes("super_admin")&&!roles.includes("ahba_admin")){
+      const {data:assignments,error}=await client.from("league_admin_assignments").select("league_id").eq("user_id",currentProfile.id);
+      if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+      const ids=(assignments||[]).map(row=>row.league_id);
+      if(!ids.length){rankingLeagues=[];fillRankingSelect($("#rankingLeagueSelect"),[],row=>row.name);}
+      else query=query.in("id",ids);
     }
-    const { data, error } = await query;
-    if (error) {
-      rankingsMessage(t("rankingLoadError") + error.message, true);
-      return;
+    const {data,error}=await query;
+    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+    rankingLeagues=data||[];
+    fillRankingSelect($("#rankingLeagueSelect"),rankingLeagues,row=>row.name+" ("+row.id+")");
+    rankingTournaments=[];
+    if(isGlobalRankingAdmin()){
+      const result=await client.from("tournaments").select("id,name,status,is_published").order("name");
+      if(result.error){rankingsMessage(t("rankingLoadError")+result.error.message,true);return;}
+      rankingTournaments=result.data||[];
+      fillRankingSelect($("#rankingTournamentSelect"),rankingTournaments,row=>row.name+(row.is_published?"":" · "+t("unpublished")));
+      $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
+    }else{
+      $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=true;
+      $("#rankingCompetitionType").value="league";
     }
-    rankingLeagues = data || [];
-    fillRankingSelect($("rankingLeagueSelect"), rankingLeagues, row => row.name + " (" + row.id + ")");
-    if (!rankingLeagues.length) {
-      rankingSeasons = [];
-      fillRankingSelect($("rankingSeasonSelect"), [], row => row.name);
-      rankingsMessage(t("noManageableLeagues"), true);
-      return;
-    }
-    await loadRankingOptions();
+    updateRankingScopeFields();
+    if($("#rankingCompetitionType").value==="tournament")await loadTournamentRankingOptions();
+    else if(rankingLeagues.length)await loadRankingOptions();
+    else rankingsMessage(t("noAssignedLeagues"),true);
   }
 
   async function loadRankingOptions() {
-    const leagueId = $("rankingLeagueSelect").value;
-    if (!leagueId || !rankingLeagues.some(row => row.id === leagueId)) return;
+    if($("#rankingCompetitionType").value==="tournament"){await loadTournamentRankingOptions();return;}
+    const leagueId=$("#rankingLeagueSelect").value;
+    if(!leagueId||!rankingLeagues.some(row=>row.id===leagueId))return;
     rankingsMessage(t("gameLoading"));
-    const [seasonsResult, teamsResult] = await Promise.all([
-      client.from("seasons").select("id,league_id,name,start_date,is_archived,is_published")
-        .eq("league_id", leagueId).order("start_date", { ascending: false }),
-      client.from("teams").select("id,league_id,name,short_name,is_active")
-        .eq("league_id", leagueId).order("name")
+    const [seasonsResult,teamsResult]=await Promise.all([
+      client.from("seasons").select("id,league_id,name,start_date,is_archived,is_published").eq("league_id",leagueId).order("start_date",{ascending:false}),
+      client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id",leagueId).order("name")
     ]);
-    if (seasonsResult.error || teamsResult.error) {
-      rankingsMessage(t("rankingLoadError") + (seasonsResult.error || teamsResult.error).message, true);
-      return;
-    }
-    rankingSeasons = seasonsResult.data || [];
-    rankingTeams = teamsResult.data || [];
-    fillRankingSelect($("rankingSeasonSelect"), rankingSeasons, row => row.name + (row.is_archived ? " · " + t("archived") : ""));
-    fillRankingSelect($("rankingPlayerTeam"), rankingTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
-    const noTeam = document.createElement("option");
-    noTeam.value = "";
-    noTeam.textContent = "—";
-    $("rankingPlayerTeam").prepend(noTeam);
-    if (!rankingSeasons.length) {
-      rankingCategories = [];
-      renderRankingCategories();
-      fillRankingSelect($("rankingCategorySelect"), [], row => row.label);
-      playerRankingRecords = [];
-      renderPlayerRankingRecords();
-      rankingsMessage(t("rankingSelectSeason"), true);
-      return;
-    }
+    if(seasonsResult.error||teamsResult.error){rankingsMessage(t("rankingLoadError")+(seasonsResult.error||teamsResult.error).message,true);return;}
+    rankingSeasons=seasonsResult.data||[];rankingTeams=teamsResult.data||[];
+    fillRankingSelect($("#rankingSeasonSelect"),rankingSeasons,row=>row.name+(row.is_archived?" · "+t("archived"):""));
+    fillRankingSelect($("#rankingPlayerTeam"),rankingTeams,row=>row.name+(row.short_name?" ("+row.short_name+")":""));
+    const noTeam=document.createElement("option");noTeam.value="";noTeam.textContent="—";$("#rankingPlayerTeam").prepend(noTeam);
+    if(!rankingSeasons.length){rankingCategories=[];renderRankingCategories();fillRankingSelect($("#rankingCategorySelect"),[],row=>row.label);playerRankingRecords=[];renderPlayerRankingRecords();rankingsMessage(t("rankingSelectSeason"),true);return;}
+    await loadRankingCategories();
+  }
+
+  async function loadTournamentRankingOptions() {
+    const tournamentId=$("#rankingTournamentSelect").value;
+    if(!tournamentId||!rankingTournaments.some(row=>row.id===tournamentId))return;
+    if(!isGlobalRankingAdmin()){rankingsMessage(t("rankingPermissionDenied"),true);return;}
+    rankingsMessage(t("gameLoading"));
+    const {data,error}=await client.from("teams").select("id,tournament_id,name,short_name,is_active").eq("tournament_id",tournamentId).eq("is_active",true).order("name");
+    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+    rankingSeasons=[];rankingTeams=data||[];
+    fillRankingSelect($("#rankingPlayerTeam"),rankingTeams,row=>row.name+(row.short_name?" ("+row.short_name+")":""));
+    const noTeam=document.createElement("option");noTeam.value="";noTeam.textContent="—";$("#rankingPlayerTeam").prepend(noTeam);
     await loadRankingCategories();
   }
 
   async function loadRankingCategories() {
-    const seasonId = $("rankingSeasonSelect").value;
-    if (!seasonId || !rankingSeasons.some(row => row.id === seasonId)) return;
-    const { data, error } = await client.from("ranking_categories")
-      .select("id,season_id,category_key,label,enabled,sort_order,display_limit,decimal_places,value_suffix")
-      .eq("season_id", seasonId).order("sort_order").order("label");
-    if (error) {
-      rankingsMessage(t("rankingLoadError") + error.message, true);
-      return;
+    const type=$("#rankingCompetitionType").value||"league";
+    let query=client.from("ranking_categories").select("id,season_id,tournament_id,category_key,label,enabled,sort_order,display_limit,decimal_places,value_suffix");
+    if(type==="tournament"){
+      const tournamentId=$("#rankingTournamentSelect").value;
+      if(!tournamentId||!rankingTournaments.some(row=>row.id===tournamentId))return;
+      query=query.eq("tournament_id",tournamentId).is("season_id",null);
+    }else{
+      const seasonId=$("#rankingSeasonSelect").value;
+      if(!seasonId||!rankingSeasons.some(row=>row.id===seasonId))return;
+      query=query.eq("season_id",seasonId).is("tournament_id",null);
     }
-    rankingCategories = data || [];
-    renderRankingCategories();
-    const previous = $("rankingCategorySelect").value;
-    fillRankingSelect($("rankingCategorySelect"), rankingCategories,
-      row => row.label + (row.enabled ? "" : " · " + t("unpublished")));
-    if (rankingCategories.some(row => row.id === previous)) {
-      $("rankingCategorySelect").value = previous;
-    } else if (rankingCategories.length) {
-      $("rankingCategorySelect").value = rankingCategories[0].id;
-    } else {
-      playerRankingRecords = [];
-      renderPlayerRankingRecords();
-      resetPlayerRankingForm();
-    }
+    const {data,error}=await query.order("sort_order").order("label");
+    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+    rankingCategories=data||[];renderRankingCategories();
+    const previous=$("#rankingCategorySelect").value;
+    fillRankingSelect($("#rankingCategorySelect"),rankingCategories,row=>row.label+(row.enabled?"":" · "+t("unpublished")));
+    if(rankingCategories.some(row=>row.id===previous))$("#rankingCategorySelect").value=previous;
+    else if(rankingCategories.length)$("#rankingCategorySelect").value=rankingCategories[0].id;
+    else{playerRankingRecords=[];renderPlayerRankingRecords();resetPlayerRankingForm();}
     await loadPlayerRankingRecords();
   }
 
@@ -3998,6 +4003,16 @@ async function openCommunication() {
       button.textContent = t("edit");
       button.addEventListener("click", () => {
         editingRankingCategoryId = category.id;
+        if(category.tournament_id){
+          $("rankingCompetitionType").value="tournament";
+          $("rankingTournamentSelect").value=category.tournament_id;
+        }else{
+          $("rankingCompetitionType").value="league";
+          const season=rankingSeasons.find(item=>item.id===category.season_id);
+          if(season)$("rankingLeagueSelect").value=season.league_id;
+          $("rankingSeasonSelect").value=category.season_id;
+        }
+        updateRankingScopeFields();
         $("rankingCategoryKey").value = category.category_key;
         $("rankingCategoryKey").disabled = true;
         $("rankingCategoryLabel").value = category.label;
@@ -4098,15 +4113,15 @@ async function openCommunication() {
 
   async function saveRankingCategory(event) {
     event.preventDefault();
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
     }
-    const seasonId = $("rankingSeasonSelect").value;
-    if (!seasonId) {
-      rankingsMessage(t("rankingSelectSeason"), true);
-      return;
-    }
+    const competitionType=$("rankingCompetitionType").value||"league";
+    const seasonId=competitionType==="league"?$("rankingSeasonSelect").value:null;
+    const tournamentId=competitionType==="tournament"?$("rankingTournamentSelect").value:null;
+    if(competitionType==="league"&&!seasonId){rankingsMessage(t("rankingSelectSeason"),true);return;}
+    if(competitionType==="tournament"&&(!tournamentId||!isGlobalRankingAdmin())){rankingsMessage(t("rankingPermissionDenied"),true);return;}
     const key = $("rankingCategoryKey").value.trim();
     if (!editingRankingCategoryId && !/^[a-z0-9_-]+$/.test(key)) {
       rankingsMessage(t("rankingKeyError"), true);
@@ -4114,6 +4129,7 @@ async function openCommunication() {
     }
     const payload = {
       season_id: seasonId,
+      tournament_id: tournamentId,
       category_key: key,
       label: $("rankingCategoryLabel").value.trim(),
       sort_order: Number($("rankingCategorySort").value),
@@ -4806,6 +4822,15 @@ $("messageForm").addEventListener(
 
     $("refreshRankings").addEventListener("click", loadRankingLeagues);
     $("closeRankings").addEventListener("click",()=>closeAdminPanel("rankingsManagementPanel"));
+    $("rankingCompetitionType").addEventListener("change",()=>{
+      updateRankingScopeFields();
+      resetRankingCategoryForm();resetPlayerRankingForm();
+      if($("rankingCompetitionType").value==="tournament")loadTournamentRankingOptions();
+      else loadRankingOptions();
+    });
+    $("rankingTournamentSelect").addEventListener("change",()=>{
+      resetRankingCategoryForm();resetPlayerRankingForm();loadTournamentRankingOptions();
+    });
     $("rankingLeagueSelect").addEventListener("change", () => {
       resetRankingCategoryForm();
       resetPlayerRankingForm();
