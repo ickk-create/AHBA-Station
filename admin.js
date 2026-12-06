@@ -376,10 +376,10 @@
   };
   Object.keys(featureTranslations).forEach(language => Object.assign(dictionaries[language], featureTranslations[language]));
   const tournamentTranslations = {
-    ja:{tournamentManagementTitle:"大会管理",tournamentManagementDesc:"登録済み大会の確認と、新しい大会の登録を行います。",tournamentCreateHeading:"大会を新規登録",tournamentOwnerLeague:"所属リーグ",tournamentPeriod:"開催期間",tournamentVisibility:"公開状態",tournamentNameLabel:"大会名",tournamentStartDate:"開始日",tournamentEndDate:"終了日",tournamentPublished:"公式サイトに公開する",tournamentCreateButton:"大会を登録",tournamentLoadError:"大会一覧を読み込めませんでした: ",tournamentNoRecords:"大会はまだ登録されていません。",tournamentCount:"登録済み大会：{count}件",tournamentDateError:"終了日は開始日以降にしてください。",tournamentSaved:"大会を登録しました。",tournamentSaveError:"大会を登録できませんでした: "},
-    en:{tournamentManagementTitle:"Tournament Management",tournamentManagementDesc:"View registered tournaments and create new tournaments.",tournamentCreateHeading:"Register a New Tournament",tournamentOwnerLeague:"Associated League",tournamentPeriod:"Period",tournamentVisibility:"Visibility",tournamentNameLabel:"Tournament Name",tournamentStartDate:"Start Date",tournamentEndDate:"End Date",tournamentPublished:"Publish on official site",tournamentCreateButton:"Register Tournament",tournamentLoadError:"Could not load tournaments: ",tournamentNoRecords:"No tournaments have been registered yet.",tournamentCount:"Registered tournaments: {count}",tournamentDateError:"The end date must be on or after the start date.",tournamentSaved:"Tournament registered.",tournamentSaveError:"Could not register tournament: "},
-    ko:{tournamentManagementTitle:"대회 관리",tournamentManagementDesc:"등록된 대회를 확인하고 새 대회를 등록합니다.",tournamentCreateHeading:"새 대회 등록",tournamentOwnerLeague:"소속 리그",tournamentPeriod:"개최 기간",tournamentVisibility:"공개 상태",tournamentNameLabel:"대회명",tournamentStartDate:"시작일",tournamentEndDate:"종료일",tournamentPublished:"공식 사이트에 공개",tournamentCreateButton:"대회 등록",tournamentLoadError:"대회 목록을 불러오지 못했습니다: ",tournamentNoRecords:"등록된 대회가 없습니다.",tournamentCount:"등록된 대회: {count}개",tournamentDateError:"종료일은 시작일 이후여야 합니다.",tournamentSaved:"대회가 등록되었습니다.",tournamentSaveError:"대회를 등록하지 못했습니다: "},
-    zh:{tournamentManagementTitle:"盃賽管理",tournamentManagementDesc:"查看已登錄的盃賽並建立新盃賽。",tournamentCreateHeading:"新增盃賽",tournamentOwnerLeague:"所屬聯盟",tournamentPeriod:"舉辦期間",tournamentVisibility:"公開狀態",tournamentNameLabel:"盃賽名稱",tournamentStartDate:"開始日期",tournamentEndDate:"結束日期",tournamentPublished:"於官方網站公開",tournamentCreateButton:"登錄盃賽",tournamentLoadError:"無法載入盃賽：",tournamentNoRecords:"尚未登錄任何盃賽。",tournamentCount:"已登錄盃賽：{count} 項",tournamentDateError:"結束日期必須在開始日期之後。",tournamentSaved:"盃賽已登錄。",tournamentSaveError:"無法登錄盃賽："}
+    ja:{tournamentManagementTitle:"大会管理",tournamentManagementDesc:"登録済み大会の確認と、新しい大会の登録・編集を行います。",tournamentCreateHeading:"大会を新規登録",tournamentPeriod:"開催期間",tournamentVisibility:"公開状態",tournamentActions:"操作",tournamentNameLabel:"大会名",tournamentDescription:"大会説明",tournamentDiscordServerId:"DiscordサーバーID",tournamentDiscordUrl:"Discordサーバーリンク",tournamentStartDate:"開始日",tournamentEndDate:"終了日",tournamentPublished:"公式サイトに公開する",tournamentCreateButton:"大会を登録",tournamentEditHeading:"大会情報を編集",tournamentUpdateButton:"変更を保存",tournamentRankingHeading:"順位表・順位決定設定",tournamentRankingDesc:"この大会の順位表で使用する計算方法と同率時の順位決定順を設定します。",tournamentLoadError:"大会一覧を読み込めませんでした: ",tournamentNoRecords:"大会はまだ登録されていません。",tournamentCount:"登録済み大会：{count}件",tournamentDateError:"終了日は開始日以降にしてください。",tournamentSaved:"大会情報を保存しました。",tournamentSaveError:"大会情報を保存できませんでした: ",tournamentDiscordUrlError:"Discordリンクはhttps://から始まるURLを入力してください。",cancelLeagueEdit:"編集をキャンセル"},
+    en:{tournamentManagementTitle:"Tournament Management",tournamentManagementDesc:"View, register, and edit tournaments.",tournamentCreateHeading:"Register a New Tournament",tournamentPeriod:"Period",tournamentVisibility:"Visibility",tournamentActions:"Actions",tournamentNameLabel:"Tournament Name",tournamentDescription:"Tournament Description",tournamentDiscordServerId:"Discord Server ID",tournamentDiscordUrl:"Discord Server Link",tournamentStartDate:"Start Date",tournamentEndDate:"End Date",tournamentPublished:"Publish on official site",tournamentCreateButton:"Register Tournament",tournamentEditHeading:"Edit Tournament",tournamentUpdateButton:"Save Changes",tournamentRankingHeading:"Standings & Ranking Rules",tournamentRankingDesc:"Configure the calculation method and tie-break order for this tournament's standings.",tournamentLoadError:"Could not load tournaments: ",tournamentNoRecords:"No tournaments have been registered yet.",tournamentCount:"Registered tournaments: {count}",tournamentDateError:"The end date must be on or after the start date.",tournamentSaved:"Tournament details saved.",tournamentSaveError:"Could not save tournament: ",tournamentDiscordUrlError:"Enter a Discord URL beginning with https://.",cancelLeagueEdit:"Cancel Edit"},
+    ko:{tournamentManagementTitle:"대회 관리",tournamentManagementDesc:"등록된 대회를 확인하고 새 대회를 등록하거나 수정합니다.",tournamentCreateHeading:"새 대회 등록",tournamentPeriod:"개최 기간",tournamentVisibility:"공개 상태",tournamentActions:"작업",tournamentNameLabel:"대회명",tournamentDescription:"대회 설명",tournamentDiscordServerId:"Discord 서버 ID",tournamentDiscordUrl:"Discord 서버 링크",tournamentStartDate:"시작일",tournamentEndDate:"종료일",tournamentPublished:"공식 사이트에 공개",tournamentCreateButton:"대회 등록",tournamentEditHeading:"대회 정보 수정",tournamentUpdateButton:"변경 사항 저장",tournamentRankingHeading:"순위표 및 순위 결정 설정",tournamentRankingDesc:"대회 순위표의 계산 방식과 동률 시 순위 결정 순서를 설정합니다.",tournamentLoadError:"대회 목록을 불러오지 못했습니다: ",tournamentNoRecords:"등록된 대회가 없습니다.",tournamentCount:"등록된 대회: {count}개",tournamentDateError:"종료일은 시작일 이후여야 합니다.",tournamentSaved:"대회 정보가 저장되었습니다.",tournamentSaveError:"대회 정보를 저장하지 못했습니다: ",tournamentDiscordUrlError:"https://로 시작하는 Discord URL을 입력하세요.",cancelLeagueEdit:"수정 취소"},
+    zh:{tournamentManagementTitle:"盃賽管理",tournamentManagementDesc:"查看、登錄及編輯已建立的盃賽。",tournamentCreateHeading:"新增盃賽",tournamentPeriod:"舉辦期間",tournamentVisibility:"公開狀態",tournamentActions:"操作",tournamentNameLabel:"盃賽名稱",tournamentDescription:"盃賽說明",tournamentDiscordServerId:"Discord 伺服器 ID",tournamentDiscordUrl:"Discord 伺服器連結",tournamentStartDate:"開始日期",tournamentEndDate:"結束日期",tournamentPublished:"於官方網站公開",tournamentCreateButton:"登錄盃賽",tournamentEditHeading:"編輯盃賽資訊",tournamentUpdateButton:"儲存變更",tournamentRankingHeading:"積分榜與排名設定",tournamentRankingDesc:"設定此盃賽積分榜的計算方式與同分時的排名順序。",tournamentLoadError:"無法載入盃賽：",tournamentNoRecords:"尚未登錄任何盃賽。",tournamentCount:"已登錄盃賽：{count} 項",tournamentDateError:"結束日期必須在開始日期之後。",tournamentSaved:"盃賽資訊已儲存。",tournamentSaveError:"無法儲存盃賽資訊：",tournamentDiscordUrlError:"請輸入以 https:// 開頭的 Discord 連結。",cancelLeagueEdit:"取消編輯"}
   };
   Object.keys(tournamentTranslations).forEach(language=>Object.assign(dictionaries[language],tournamentTranslations[language]));
   const extendedTranslations = {"ja":{"adminFallback":"管理者","communicationCardDesc":"管理者間メッセージ・グループ連絡","commTitle":"管理者メッセージ","commDesc":"AHBA管理者間の連絡・情報共有","refreshConversations":"会話を更新","enableNotifications":"通知を有効にする","notificationsOptional":"ブラウザ通知は任意です。","directChat":"＋ 個人チャット","groupChat":"＋ グループ作成","noConversationsLoaded":"会話を読み込んでいません。","selectConversation":"会話を選択してください","messagesAppearHere":"メッセージがここに表示されます。","addMember":"メンバー追加","selectConversationLeft":"左側から会話を選択してください。","messagePlaceholder":"メッセージを入力...","send":"送信","directChatHeading":"個人チャットを開始","recipientAdmin":"相手の管理者","start":"開始","groupChatHeading":"グループチャットを作成","groupName":"グループ名","groupNamePlaceholder":"例：AHBA運営本部","participants":"参加メンバー","multipleAdmins":"複数の管理者を選択できます。","create":"作成","addGroupMemberHeading":"グループメンバーを追加","adminToAdd":"追加する管理者","noConversations":"会話はまだありません。","groupChatLabel":"グループチャット","directChatLabel":"個人チャット","notificationsUnsupported":"このブラウザは通知に対応していません。","notificationsEnabled":"ブラウザ通知は有効です。","notificationsEnabledButton":"通知は有効です","notificationsBlocked":"通知がブロックされています。ブラウザのサイト設定から許可してください。","notificationsTurnedOn":"ブラウザ通知を有効にしました。","notificationsNotAllowed":"通知は許可されませんでした。","notificationsFailed":"通知の設定に失敗しました。","loadingMessages":"メッセージを読み込んでいます...","conversationNotFound":"会話情報が見つかりません。","noMessages":"メッセージはまだありません。","selectRecipient":"相手の管理者を選択してください。","directReady":"個人チャットを準備しました。","enterGroupName":"グループ名を入力してください。","selectOneMember":"参加メンバーを1人以上選択してください。","groupCreated":"グループを作成しました。","selectAdminToAdd":"追加する管理者を選択してください。","memberAdded":"メンバーを追加しました。","connecting":"接続しています...","communicationFailed":"通信に失敗しました。","leaguePanelTitle":"リーグ管理","leaguePanelDesc":"リーグ基本情報の登録・編集・公開状態を管理します。","leagueIdHelp":"リーグID（登録後は変更できません）","leagueName":"リーグ名","leagueShortName":"略称","leagueRegion":"地域","leagueDescription":"説明","leagueStatus":"運営状態","preparing":"準備中","operating":"運用中","suspended":"停止中","publishOfficial":"公式サイトに公開する","leagueCreate":"リーグを登録","leagueEditHeading":"リーグ情報を編集","leagueNewHeading":"リーグを新規登録","cancelLeagueEdit":"編集をキャンセル","leagueIdPlaceholder":"例：ABC","leagueLoading":"リーグ一覧を読み込んでいます...","leagueNoRecords":"登録されているリーグはありません。","leagueCount":"{count}件のリーグを表示しています。","leaguePermission":"リーグ基本情報を管理できるのはSUPER ADMINのみです。","operationDenied":"この操作を実行する権限がありません。","enterLeagueName":"リーグ名を入力してください。","saving":"保存しています...","leagueSaved":"リーグ情報を保存しました。","leagueSaveFailed":"保存できませんでした: ","unknownError":"不明なエラー","leagueColumnId":"リーグID","leagueColumnName":"リーグ名","leagueColumnShort":"略称","leagueColumnRegion":"地域","leagueColumnStatus":"状態","leagueColumnPublished":"公開","leagueColumnActions":"操作","leagueLoadError":"リーグ一覧を取得できませんでした: "},"en":{"adminFallback":"Administrator","communicationCardDesc":"Messages and group communication for administrators","commTitle":"Administrator Messages","commDesc":"Communication and information sharing among AHBA administrators","refreshConversations":"Refresh conversations","enableNotifications":"Enable notifications","notificationsOptional":"Browser notifications are optional.","directChat":"＋ Direct chat","groupChat":"＋ Create group","noConversationsLoaded":"No conversations loaded.","selectConversation":"Select a conversation","messagesAppearHere":"Messages will appear here.","addMember":"Add member","selectConversationLeft":"Select a conversation from the left.","messagePlaceholder":"Type a message...","send":"Send","directChatHeading":"Start a direct chat","recipientAdmin":"Administrator","start":"Start","groupChatHeading":"Create a group chat","groupName":"Group name","groupNamePlaceholder":"e.g. AHBA Operations","participants":"Participants","multipleAdmins":"You can select multiple administrators.","create":"Create","addGroupMemberHeading":"Add group members","adminToAdd":"Administrator to add","noConversations":"No conversations yet.","groupChatLabel":"Group chat","directChatLabel":"Direct chat","notificationsUnsupported":"This browser does not support notifications.","notificationsEnabled":"Browser notifications are enabled.","notificationsEnabledButton":"Notifications enabled","notificationsBlocked":"Notifications are blocked. Allow them in your browser's site settings.","notificationsTurnedOn":"Browser notifications have been enabled.","notificationsNotAllowed":"Notification permission was not granted.","notificationsFailed":"Could not update notification settings.","loadingMessages":"Loading messages...","conversationNotFound":"Conversation not found.","noMessages":"No messages yet.","selectRecipient":"Select an administrator.","directReady":"Direct chat is ready.","enterGroupName":"Enter a group name.","selectOneMember":"Select at least one participant.","groupCreated":"Group created.","selectAdminToAdd":"Select an administrator to add.","memberAdded":"Member added.","connecting":"Connecting...","communicationFailed":"Communication failed.","leaguePanelTitle":"League Management","leaguePanelDesc":"Create and edit league details and manage publication settings.","leagueIdHelp":"League ID (cannot be changed after creation)","leagueName":"League Name","leagueShortName":"Short Name","leagueRegion":"Region","leagueDescription":"Description","leagueStatus":"Status","preparing":"Preparing","operating":"Active","suspended":"Suspended","publishOfficial":"Publish on the official website","leagueCreate":"Create League","leagueEditHeading":"Edit League Details","leagueNewHeading":"Register a New League","cancelLeagueEdit":"Cancel Editing","leagueIdPlaceholder":"e.g. ABC","leagueLoading":"Loading league list...","leagueNoRecords":"No leagues have been registered.","leagueCount":"Showing {count} leagues.","leaguePermission":"Only SUPER ADMIN can manage league details.","operationDenied":"You do not have permission to perform this action.","enterLeagueName":"Enter a league name.","saving":"Saving...","leagueSaved":"League details saved.","leagueSaveFailed":"Could not save: ","unknownError":"Unknown error","leagueColumnId":"League ID","leagueColumnName":"League Name","leagueColumnShort":"Short Name","leagueColumnRegion":"Region","leagueColumnStatus":"Status","leagueColumnPublished":"Published","leagueColumnActions":"Actions","leagueLoadError":"Could not load leagues: "},"ko":{"adminFallback":"관리자","communicationCardDesc":"관리자 간 메시지 및 그룹 연락","commTitle":"관리자 메시지","commDesc":"AHBA 관리자 간 연락 및 정보 공유","refreshConversations":"대화 새로고침","enableNotifications":"알림 활성화","notificationsOptional":"브라우저 알림은 선택 사항입니다.","directChat":"＋ 개인 채팅","groupChat":"＋ 그룹 만들기","noConversationsLoaded":"대화를 불러오지 않았습니다.","selectConversation":"대화를 선택하세요","messagesAppearHere":"메시지가 여기에 표시됩니다.","addMember":"멤버 추가","selectConversationLeft":"왼쪽에서 대화를 선택하세요.","messagePlaceholder":"메시지를 입력하세요...","send":"전송","directChatHeading":"개인 채팅 시작","recipientAdmin":"상대 관리자","start":"시작","groupChatHeading":"그룹 채팅 만들기","groupName":"그룹 이름","groupNamePlaceholder":"예: AHBA 운영 본부","participants":"참가자","multipleAdmins":"여러 관리자를 선택할 수 있습니다.","create":"만들기","addGroupMemberHeading":"그룹 멤버 추가","adminToAdd":"추가할 관리자","noConversations":"아직 대화가 없습니다.","groupChatLabel":"그룹 채팅","directChatLabel":"개인 채팅","notificationsUnsupported":"이 브라우저는 알림을 지원하지 않습니다.","notificationsEnabled":"브라우저 알림이 활성화되어 있습니다.","notificationsEnabledButton":"알림 활성화됨","notificationsBlocked":"알림이 차단되었습니다. 브라우저 사이트 설정에서 허용하세요.","notificationsTurnedOn":"브라우저 알림을 활성화했습니다.","notificationsNotAllowed":"알림 권한이 허용되지 않았습니다.","notificationsFailed":"알림 설정에 실패했습니다.","loadingMessages":"메시지를 불러오는 중...","conversationNotFound":"대화 정보를 찾을 수 없습니다.","noMessages":"아직 메시지가 없습니다.","selectRecipient":"상대 관리자를 선택하세요.","directReady":"개인 채팅이 준비되었습니다.","enterGroupName":"그룹 이름을 입력하세요.","selectOneMember":"참가자를 한 명 이상 선택하세요.","groupCreated":"그룹이 생성되었습니다.","selectAdminToAdd":"추가할 관리자를 선택하세요.","memberAdded":"멤버가 추가되었습니다.","connecting":"연결 중...","communicationFailed":"통신에 실패했습니다.","leaguePanelTitle":"리그 관리","leaguePanelDesc":"리그 기본 정보를 등록·수정하고 공개 상태를 관리합니다.","leagueIdHelp":"리그 ID (등록 후 변경할 수 없습니다)","leagueName":"리그명","leagueShortName":"약칭","leagueRegion":"지역","leagueDescription":"설명","leagueStatus":"운영 상태","preparing":"준비 중","operating":"운영 중","suspended":"중지됨","publishOfficial":"공식 사이트에 공개","leagueCreate":"리그 등록","leagueEditHeading":"리그 정보 수정","leagueNewHeading":"새 리그 등록","cancelLeagueEdit":"수정 취소","leagueIdPlaceholder":"예: ABC","leagueLoading":"리그 목록을 불러오는 중...","leagueNoRecords":"등록된 리그가 없습니다.","leagueCount":"리그 {count}개 표시 중","leaguePermission":"리그 기본 정보 관리는 SUPER ADMIN만 가능합니다.","operationDenied":"이 작업을 수행할 권한이 없습니다.","enterLeagueName":"리그명을 입력하세요.","saving":"저장 중...","leagueSaved":"리그 정보가 저장되었습니다.","leagueSaveFailed":"저장하지 못했습니다: ","unknownError":"알 수 없는 오류","leagueColumnId":"리그 ID","leagueColumnName":"리그명","leagueColumnShort":"약칭","leagueColumnRegion":"지역","leagueColumnStatus":"상태","leagueColumnPublished":"공개","leagueColumnActions":"작업","leagueLoadError":"리그 목록을 불러오지 못했습니다: "},"zh":{"adminFallback":"管理員","communicationCardDesc":"管理員間訊息與群組聯絡","commTitle":"管理員訊息","commDesc":"AHBA 管理員之間的聯絡與資訊共享","refreshConversations":"重新整理對話","enableNotifications":"啟用通知","notificationsOptional":"瀏覽器通知為選用功能。","directChat":"＋ 個人聊天","groupChat":"＋ 建立群組","noConversationsLoaded":"尚未載入對話。","selectConversation":"請選擇對話","messagesAppearHere":"訊息將顯示於此。","addMember":"新增成員","selectConversationLeft":"請從左側選擇對話。","messagePlaceholder":"輸入訊息...","send":"傳送","directChatHeading":"開始個人聊天","recipientAdmin":"對方管理員","start":"開始","groupChatHeading":"建立群組聊天","groupName":"群組名稱","groupNamePlaceholder":"例如：AHBA 營運總部","participants":"參與成員","multipleAdmins":"可以選擇多位管理員。","create":"建立","addGroupMemberHeading":"新增群組成員","adminToAdd":"要新增的管理員","noConversations":"目前尚無對話。","groupChatLabel":"群組聊天","directChatLabel":"個人聊天","notificationsUnsupported":"此瀏覽器不支援通知。","notificationsEnabled":"瀏覽器通知已啟用。","notificationsEnabledButton":"通知已啟用","notificationsBlocked":"通知已遭封鎖。請至瀏覽器網站設定中允許通知。","notificationsTurnedOn":"已啟用瀏覽器通知。","notificationsNotAllowed":"未獲得通知權限。","notificationsFailed":"無法更新通知設定。","loadingMessages":"正在載入訊息...","conversationNotFound":"找不到對話資訊。","noMessages":"目前尚無訊息。","selectRecipient":"請選擇對方管理員。","directReady":"個人聊天已準備就緒。","enterGroupName":"請輸入群組名稱。","selectOneMember":"請至少選擇一位參與成員。","groupCreated":"群組已建立。","selectAdminToAdd":"請選擇要新增的管理員。","memberAdded":"已新增成員。","connecting":"正在連線...","communicationFailed":"通訊失敗。","leaguePanelTitle":"聯盟管理","leaguePanelDesc":"新增、編輯聯盟基本資訊並管理公開狀態。","leagueIdHelp":"聯盟 ID（建立後無法變更）","leagueName":"聯盟名稱","leagueShortName":"簡稱","leagueRegion":"地區","leagueDescription":"說明","leagueStatus":"營運狀態","preparing":"準備中","operating":"營運中","suspended":"已停用","publishOfficial":"於官方網站公開","leagueCreate":"建立聯盟","leagueEditHeading":"編輯聯盟資訊","leagueNewHeading":"新增聯盟","cancelLeagueEdit":"取消編輯","leagueIdPlaceholder":"例如：ABC","leagueLoading":"正在載入聯盟列表...","leagueNoRecords":"目前沒有已登錄的聯盟。","leagueCount":"目前顯示 {count} 個聯盟。","leaguePermission":"只有 SUPER ADMIN 可以管理聯盟基本資訊。","operationDenied":"您沒有權限執行此操作。","enterLeagueName":"請輸入聯盟名稱。","saving":"儲存中...","leagueSaved":"聯盟資訊已儲存。","leagueSaveFailed":"無法儲存：","unknownError":"未知錯誤","leagueColumnId":"聯盟 ID","leagueColumnName":"聯盟名稱","leagueColumnShort":"簡稱","leagueColumnRegion":"地區","leagueColumnStatus":"狀態","leagueColumnPublished":"公開","leagueColumnActions":"操作","leagueLoadError":"無法載入聯盟列表："}};
@@ -2482,12 +2482,13 @@ async function openCommunication() {
       return;
     }
 
-    if (!data || data.length === 0) {
+    const visibleLeagues = (data || []).filter(league => league.id !== "international-friendly-2026");
+    if (visibleLeagues.length === 0) {
       setLeagueMessage(t("leagueNoRecords"));
       return;
     }
 
-    for (const league of data) {
+    for (const league of visibleLeagues) {
       const row = document.createElement("tr");
       const values = [
         league.id,
@@ -2516,30 +2517,98 @@ async function openCommunication() {
       body.appendChild(row);
     }
 
-    setLeagueMessage(t("leagueCount").replace("{count}", data.length));
+    setLeagueMessage(t("leagueCount").replace("{count}", visibleLeagues.length));
   }
 
-  async function loadTournamentManagement() {
-    const [lr,tr]=await Promise.all([
-      client.from("leagues").select("id,name").order("name"),
-      client.from("tournaments").select("id,name,owner_league_id,start_date,end_date,is_published").order("start_date",{ascending:false,nullsFirst:false}).order("name")
-    ]);
-    const msg=$("tournamentManagementMessage"), select=$("tournamentOwnerLeague");
-    select.replaceChildren();
-    if(lr.error||tr.error){if(msg)msg.textContent=t("tournamentLoadError")+(lr.error||tr.error).message;return;}
-    const leagues=lr.data||[];
-    for(const league of leagues){const o=document.createElement("option");o.value=league.id;o.textContent=league.name;select.appendChild(o);}
-    const names=new Map(leagues.map(x=>[x.id,x.name])),body=$("tournamentManagementBody");body.replaceChildren();
-    for(const item of tr.data||[]){const row=document.createElement("tr"),period=[item.start_date,item.end_date].filter(Boolean).join(" – ")||"—";[item.name,names.get(item.owner_league_id)||item.owner_league_id,period,item.is_published?t("published"):t("unpublished")].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});body.appendChild(row);}
-    if(msg)msg.textContent=(tr.data||[]).length?t("tournamentCount").replace("{count}",String(tr.data.length)):t("tournamentNoRecords");
+  let editingTournamentId = null;
+  function resetTournamentForm() {
+    editingTournamentId = null;
+    $("tournamentForm").reset();
+    $("tournamentPublished").checked = true;
+    $("tournamentRankingMethod").value = "win_pct";
+    $("tournamentWinPoints").value = "3";
+    $("tournamentDrawPoints").value = "1";
+    $("tournamentLossPoints").value = "0";
+    setTieBreakerOrder("tournamentTieBreaker", ["head_to_head", "run_diff", "runs_for"]);
+    $("tournamentFormHeading").textContent = t("tournamentCreateHeading");
+    $("saveTournamentButton").textContent = t("tournamentCreateButton");
+    $("cancelTournamentEdit").hidden = true;
   }
-  async function saveTournamentRecord(event){
-    event.preventDefault();if(!canManageLeagueDirectory()){$("tournamentManagementMessage").textContent=t("operationDenied");return;}
-    const owner=$("tournamentOwnerLeague").value,name=$("tournamentName").value.trim(),start=$("tournamentStartDate").value||null,end=$("tournamentEndDate").value||null;
-    if(!owner||!name)return;if(start&&end&&end<start){$("tournamentManagementMessage").textContent=t("tournamentDateError");return;}
+  function editTournamentRecord(item) {
+    editingTournamentId = item.id;
+    $("tournamentName").value = item.name || "";
+    $("tournamentDescription").value = item.description || "";
+    $("tournamentDiscordServerId").value = item.discord_server_id || "";
+    $("tournamentDiscordUrl").value = item.discord_url || "";
+    $("tournamentStartDate").value = item.start_date || "";
+    $("tournamentEndDate").value = item.end_date || "";
+    $("tournamentPublished").checked = !!item.is_published;
+    $("tournamentRankingMethod").value = item.ranking_method || "win_pct";
+    $("tournamentWinPoints").value = String(item.win_points ?? 3);
+    $("tournamentDrawPoints").value = String(item.draw_points ?? 1);
+    $("tournamentLossPoints").value = String(item.loss_points ?? 0);
+    setTieBreakerOrder("tournamentTieBreaker", item.tie_breaker_order);
+    $("tournamentFormHeading").textContent = t("tournamentEditHeading");
+    $("saveTournamentButton").textContent = t("tournamentUpdateButton");
+    $("cancelTournamentEdit").hidden = false;
+    $("tournamentForm").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  async function loadTournamentManagement() {
+    const msg = $("tournamentManagementMessage"), body = $("tournamentManagementBody");
+    const {data,error} = await client.from("tournaments")
+      .select("id,name,description,discord_server_id,discord_url,start_date,end_date,is_published,ranking_method,win_points,draw_points,loss_points,tie_breaker_order")
+      .order("start_date",{ascending:false,nullsFirst:false}).order("name");
+    body.replaceChildren();
+    if(error){if(msg)msg.textContent=t("tournamentLoadError")+error.message;return;}
+    for(const item of data||[]){
+      const row=document.createElement("tr");
+      const period=[item.start_date,item.end_date].filter(Boolean).join(" – ")||"—";
+      [item.name,period,item.is_published?t("published"):t("unpublished")].forEach(value=>{
+        const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);
+      });
+      const action=document.createElement("td"),edit=document.createElement("button");
+      edit.type="button";edit.className="outline-button";edit.textContent=t("edit");
+      edit.addEventListener("click",()=>editTournamentRecord(item));
+      action.appendChild(edit);row.appendChild(action);body.appendChild(row);
+    }
+    if(msg)msg.textContent=(data||[]).length?t("tournamentCount").replace("{count}",String(data.length)):t("tournamentNoRecords");
+  }
+  async function saveTournamentRecord(event) {
+    event.preventDefault();
+    if(!canManageLeagueDirectory()){$("tournamentManagementMessage").textContent=t("operationDenied");return;}
+    const name=$("tournamentName").value.trim();
+    const start=$("tournamentStartDate").value||null;
+    const end=$("tournamentEndDate").value||null;
+    const discordUrl=$("tournamentDiscordUrl").value.trim();
+    if(!name)return;
+    if(start&&end&&end<start){$("tournamentManagementMessage").textContent=t("tournamentDateError");return;}
+    if(discordUrl){try{const parsed=new URL(discordUrl);if(parsed.protocol!=="https:")throw new Error();}catch{$("tournamentManagementMessage").textContent=t("tournamentDiscordUrlError");return;}}
+    const tieBreakers=readTieBreakerOrder("tournamentTieBreaker");
+    if(!tieBreakers.length||new Set(tieBreakers).size!==tieBreakers.length){$("tournamentManagementMessage").textContent=art("tieInvalid");return;}
+    const payload={
+      name,description:$("tournamentDescription").value.trim()||null,
+      discord_server_id:$("tournamentDiscordServerId").value.trim()||null,
+      discord_url:discordUrl||null,start_date:start,end_date:end,
+      is_published:$("tournamentPublished").checked,
+      ranking_method:$("tournamentRankingMethod").value,
+      win_points:Number($("tournamentWinPoints").value),
+      draw_points:Number($("tournamentDrawPoints").value),
+      loss_points:Number($("tournamentLossPoints").value),
+      tie_breaker_order:tieBreakers
+    };
+    if(![payload.win_points,payload.draw_points,payload.loss_points].every(value=>Number.isInteger(value)&&value>=0&&value<=99)){
+      $("tournamentManagementMessage").textContent=art("pointsRange");return;
+    }
     const button=$("saveTournamentButton");button.disabled=true;
-    try{const {error}=await client.from("tournaments").insert({owner_league_id:owner,name,start_date:start,end_date:end,is_published:$("tournamentPublished").checked});if(error)throw error;$("tournamentForm").reset();$("tournamentPublished").checked=true;await loadTournamentManagement();$("tournamentManagementMessage").textContent=t("tournamentSaved");}
-    catch(error){$("tournamentManagementMessage").textContent=t("tournamentSaveError")+error.message;}
+    try{
+      const result=editingTournamentId
+        ? await client.from("tournaments").update(payload).eq("id",editingTournamentId)
+        : await client.from("tournaments").insert(payload);
+      if(result.error)throw result.error;
+      resetTournamentForm();
+      await loadTournamentManagement();
+      $("tournamentManagementMessage").textContent=t("tournamentSaved");
+    }catch(error){$("tournamentManagementMessage").textContent=t("tournamentSaveError")+error.message;}
     finally{button.disabled=false;}
   }
   function readLeaguePublicInfo() {
@@ -4136,7 +4205,7 @@ async function openCommunication() {
       client.from("teams").select("id,league_id,name,short_name,is_active")
         .eq("league_id", leagueId).order("name"),
       client.from("tournaments").select("id,owner_league_id,name,start_date,end_date,is_published")
-        .eq("owner_league_id", leagueId).order("start_date", { ascending: false, nullsFirst: false })
+        .order("start_date", { ascending: false, nullsFirst: false })
     ]);
     if (seasonsResult.error || teamsResult.error || tournamentsResult.error) {
       gamesMessage(t("gameLoadError") + (seasonsResult.error || teamsResult.error || tournamentsResult.error).message, true);
@@ -4200,7 +4269,7 @@ async function openCommunication() {
       return;
     }
     gamesMessage(t("gameLoading"));
-    const selection = "id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),tournament:tournaments(id,name,owner_league_id)";
+    const selection = "id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name,league_id),away:teams!games_away_team_id_fkey(name,league_id),tournament:tournaments(id,name,owner_league_id)";
     let query = client.from("games").select(selection);
     query = tournamentMode ? query.eq("tournament_id", tournamentId) : query.eq("league_id", leagueId).eq("season_id", seasonId);
     let result = await query.order("scheduled_at", { ascending: true, nullsFirst: false });
@@ -4232,7 +4301,7 @@ async function openCommunication() {
       editButton.addEventListener("click", () => {
         if (game.tournament_id) {
           $("gameCompetitionType").value = "tournament";
-          $("gameLeagueSelect").value = game.tournament?.owner_league_id || leagueId;
+          $("gameLeagueSelect").value = game.home?.league_id || game.tournament?.owner_league_id || leagueId;
           syncGameCompetitionFields();
           $("gameTournamentSelect").value = game.tournament_id;
         } else {
@@ -4305,7 +4374,7 @@ async function openCommunication() {
       tournamentId = $("gameTournamentSelect").value || null;
       if (newName) {
         const createdTournament = await client.from("tournaments")
-          .insert({ owner_league_id: ownerLeagueId, name: newName, is_published: true })
+          .insert({ name: newName, is_published: true })
           .select("id").single();
         if (createdTournament.error) {
           gamesMessage(t("gameSaveError") + createdTournament.error.message, true);
@@ -4766,6 +4835,7 @@ $("messageForm").addEventListener(
     $("cancelLeagueEdit").addEventListener("click", resetLeagueForm);
     $("leagueForm").addEventListener("submit", saveLeagueRecord);
     $("tournamentForm").addEventListener("submit", saveTournamentRecord);
+    $("cancelTournamentEdit").addEventListener("click", resetTournamentForm);
 
 
     $("closeAdminCreate").addEventListener("click",()=>closeAdminPanel("adminCreatePanel"));
