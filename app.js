@@ -3564,11 +3564,8 @@ function createNoticeCard(notice) {
     }
 
 
-    if (
-      !Array.isArray(D.games)
-    ) {
-      D.games = [];
-    }
+    // Public fixtures are sourced from Supabase so the homepage and Admin Page stay in sync.
+    D.games = [];
 
 
     if (
