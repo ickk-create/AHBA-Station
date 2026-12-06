@@ -72,7 +72,7 @@
 　　　　},
 
 　　　　filter: {
-　　　　  all: "全試合",
+　　　　  all: "すべての試合",
 　　　　  upcoming: "予定",
 　　　　  finished: "終了"
 　　　　},
@@ -250,7 +250,7 @@ playerProfileClose: "閉じる",
 　　　　},
 
 　　　　filter: {
-　　　　  all: "전체 경기",
+　　　　  all: "모든 경기",
 　　　　  upcoming: "예정",
 　　　　  finished: "종료"
 　　　　},
@@ -606,7 +606,7 @@ playerProfileClose: "Close",
       },
 
       filter: {
-        all: "全部比賽",
+        all: "所有比賽",
         upcoming: "即將進行",
         finished: "已結束"
       },
