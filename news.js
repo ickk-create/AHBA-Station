@@ -17,6 +17,7 @@
 
   const labels = {
     ja: {
+      nav: { games: "試合情報", standings: "順位表", playerRankings: "個人成績", leagues: "リーグ紹介", about: "AHBAについて" },
       list: "AHBAからのお知らせ",
       detail: "NEWS DETAILS",
       back: "お知らせ一覧へ戻る",
@@ -28,6 +29,7 @@
       imageError: "画像を表示できませんでした"
     },
     ko: {
+      nav: { games: "경기 정보", standings: "순위표", playerRankings: "개인 성적", leagues: "리그 소개", about: "AHBA 소개" },
       list: "AHBA 공지사항",
       detail: "NEWS DETAILS",
       back: "공지사항 목록으로 돌아가기",
@@ -39,6 +41,7 @@
       imageError: "이미지를 표시할 수 없습니다"
     },
     en: {
+      nav: { games: "Games", standings: "Standings", playerRankings: "Player Stats", leagues: "Leagues", about: "About AHBA" },
       list: "AHBA News",
       detail: "NEWS DETAILS",
       back: "Back to News",
@@ -50,6 +53,7 @@
       imageError: "Image could not be displayed"
     },
     zh: {
+      nav: { games: "賽事資訊", standings: "排名表", playerRankings: "個人成績", leagues: "聯盟介紹", about: "關於 AHBA" },
       list: "AHBA 公告",
       detail: "NEWS DETAILS",
       back: "返回公告列表",
@@ -275,6 +279,8 @@
 
     const backTarget = getNoticeBackTarget(notice);
     const leagueBackLink = document.getElementById("leagueBack");
+    const newsBackLink = document.getElementById("newsBack");
+    if (newsBackLink) newsBackLink.textContent = `← ${t().back}`;
     if (leagueBackLink) {
       leagueBackLink.href = backTarget.href;
       leagueBackLink.textContent = `← ${backTarget.label}`;
@@ -300,6 +306,12 @@
   }
 
   function updateHeader() {
+    document.querySelectorAll(".main-nav [data-i18n]").forEach(link => {
+      const key = link.dataset.i18n.replace("nav.", "");
+      const value = t().nav?.[key];
+      if (value) link.textContent = value;
+    });
+
     const clock = document.getElementById("clock");
     const tz = document.getElementById("tz");
 
