@@ -956,7 +956,18 @@ playerProfileClose: "關閉",
    }
 
 
-　　function getEventName(id) {
+　　function getEventDescription(id) {
+    const event = getEventById(id);
+    if (!event || !event.description) return "";
+    const value = event.description;
+    if (typeof value === "string") {
+      try { const parsed = JSON.parse(value); if (parsed && typeof parsed === "object") return displayText(parsed, ""); } catch (_) {}
+      return value;
+    }
+    return displayText(value, "");
+  }
+
+  function getEventName(id) {
 
 　　  const event =
 　　    getEventById(id);
@@ -2753,6 +2764,7 @@ playerProfileClose: "關閉",
           <div class="schedule-league">
             ${escapeHTML(event)}
           </div>
+          ${getEventDescription(getGameEventId(game)) ? '<div class="schedule-event-description">' + escapeHTML(getEventDescription(getGameEventId(game))) + '</div>' : ""}
 
 
           <div class="schedule-match">
@@ -3406,7 +3418,7 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
+        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,description,is_published)",
         or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
         order: "scheduled_at.asc.nullslast"
       });
@@ -3437,7 +3449,7 @@ function createNoticeCard(notice) {
         rows.map(row => {
           const eventId = row.tournament_id || row.league_id;
           const eventName = row.tournament?.name || row.league?.name || eventId;
-          return eventId ? [String(eventId), { id: eventId, name: eventName }] : null;
+          return eventId ? [String(eventId), { id: eventId, name: eventName, description: row.tournament?.description || "" }] : null;
         }).filter(Boolean)
       ).values());
 
