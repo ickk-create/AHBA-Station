@@ -1123,3 +1123,6 @@ main {
 @media(max-width:850px){.tournament-roster-grid{grid-template-columns:1fr}}
 /* 大会管理と試合管理は独立した画面。hidden 属性を必ず優先する。 */
 #gamesManagementPanel[hidden], #tournamentManagementPanel[hidden] { display: none !important; }
+
+/* 試合登録フォームは試合管理を開いたときだけ表示する */
+#gameForm[hidden] { display: none !important; }
