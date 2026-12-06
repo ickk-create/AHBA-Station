@@ -307,19 +307,19 @@
           <h3 id="newsFormHeading" data-i18n="newsNew">ニュースを新規作成</h3>
           <label for="newsDate" data-i18n="newsDate">掲載日</label><input id="newsDate" type="date" required>
           <h4 data-i18n="newsCategory">カテゴリ</h4>
-          <label for="newsCategorySelect">カテゴリーを選択</label>
+          <label for="newsCategorySelect" data-i18n="newsCategorySelectLabel">カテゴリを選択</label>
           <select id="newsCategorySelect">
             <option value="NEWS">NEWS</option>
             <option value="INFO">INFO</option>
             <option value="UPDATE">UPDATE</option>
-            <option value="その他">その他</option>
+            <option value="OTHER" data-i18n="newsCategoryOther">その他</option>
           </select>
           <h4 data-i18n="newsIssuer">発信元</h4>
-          <label for="newsIssuerSelect">発信元を選択</label>
+          <label for="newsIssuerSelect" data-i18n="newsIssuerSelectLabel">発信元を選択</label>
           <select id="newsIssuerSelect">
             <option value="ahba" data-name="AHBA">AHBA</option>
           </select>
-          <p class="muted">AHBAまたは登録済みリーグから選択できます。</p>
+          <p class="muted" data-i18n="newsIssuerHelp">AHBAまたは登録済みリーグから選択できます。</p>
           <h4 data-i18n="newsTitle">タイトル</h4>
           <div class="league-ops-grid">
             <div><label for="newsTitleJa">日本語</label><input id="newsTitleJa" maxlength="180" required></div>
@@ -335,7 +335,7 @@
             <div><label for="newsBodyZh">繁體中文</label><textarea id="newsBodyZh" rows="5" maxlength="10000"></textarea></div>
           </div>
           <label for="newsImages" data-i18n="newsImages">画像（1行に1つ）</label>
-          <textarea id="newsImages" rows="3" placeholder="./images/news/example.jpg&#10;https://example.com/image.jpg"></textarea>
+          <textarea id="newsImages" rows="3" placeholder="./images/news/example.jpg&#10;https://example.com/image.jpg" data-i18n-placeholder="newsImagesPlaceholder"></textarea>
           <p class="muted" data-i18n="newsImageHelp">画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。</p>
           <label class="league-publish-toggle"><input id="newsPublished" type="checkbox" checked> <span data-i18n="newsPublished">公開する</span></label>
           <div class="league-panel-actions"><button type="submit" id="saveNewsButton" class="primary-button" data-i18n="newsSave">ニュースを保存</button><button type="button" id="cancelNewsEdit" class="outline-button" hidden data-i18n="newsCancel">編集をキャンセル</button></div>
@@ -1140,7 +1140,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-15"></script>
+<script src="./admin.js?v=20261206-16"></script>
 
 </body>
 </html>
