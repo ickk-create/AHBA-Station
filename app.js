@@ -132,6 +132,7 @@
         playerTeam: "チーム",
         playerValue: "記録",
 playerNoData: "表示できる個人成績がありません",
+        playerSelectEvent: "リーグ・大会を選択してください",
 playerProfile: "選手詳細",
 playerProfileSeason: "シーズン",
 playerProfileTeam: "所属チーム",
@@ -307,6 +308,7 @@ playerProfileClose: "閉じる",
         playerTeam: "팀",
         playerValue: "기록",
 playerNoData: "표시할 개인 기록이 없습니다",
+        playerSelectEvent: "리그·대회를 선택해 주세요",
 playerProfile: "선수 상세 정보",
 playerProfileSeason: "시즌",
 playerProfileTeam: "소속 팀",
@@ -482,6 +484,7 @@ playerProfileClose: "닫기",
         playerTeam: "Team",
         playerValue: "Value",
 playerNoData: "No player statistics to display.",
+        playerSelectEvent: "Select a league or tournament first.",
 playerProfile: "Player Details",
 playerProfileSeason: "Season",
 playerProfileTeam: "Team",
@@ -657,6 +660,7 @@ playerProfileClose: "Close",
         playerTeam: "球隊",
         playerValue: "數值",
 playerNoData: "目前沒有可顯示的個人成績",
+        playerSelectEvent: "請先選擇聯賽或大會",
 playerProfile: "選手詳細資料",
 playerProfileSeason: "賽季",
 playerProfileTeam: "所屬球隊",
@@ -2010,107 +2014,36 @@ playerProfileClose: "關閉",
 
 
   function renderStandings() {
-    const body = $("#standingsBody");
-    if (!body) return;
-
-    const select = $("#standingsLeague");
-    let rows = [];
-
-    if (Array.isArray(databaseStandings)) {
-      const selectedSeason = select?.value || "";
-      rows = databaseStandings
-        .filter(row => (row.event_key || row.season_id) === selectedSeason)
-        .map(row => ({
-          team: row.team_name,
-          teamId: row.team_id,
-          headToHeadRecords: row.head_to_head_records || {},
-          played: Number(row.played || 0),
-          wins: Number(row.wins || 0),
-          losses: Number(row.losses || 0),
-          draws: Number(row.draws || 0),
-          winRate: Number(row.win_pct || 0),
-          runsFor: Number(row.runs_for || 0),
-          runsAgainst: Number(row.runs_against || 0),
-          points: Number(row.points || 0),
-          rankingMethod: row.ranking_method || "win_pct",
-          tieBreakerOrder: Array.isArray(row.tie_breaker_order) ? row.tie_breaker_order : ["head_to_head", "run_diff", "runs_for"],
-          runDiff: Number(row.run_diff || 0)
-        }))
-        ;
-
-      if (Array.isArray(databaseStandings)) {
-        const primaryValue = team =>
-          (team.rankingMethod || "win_pct") === "points"
-            ? team.points
-            : team.winRate;
-        rows.sort((a, b) => primaryValue(b) - primaryValue(a));
-
-        const orderedRows = [];
-        for (let start = 0; start < rows.length;) {
-          const primary = primaryValue(rows[start]);
-          let end = start + 1;
-          while (end < rows.length && primaryValue(rows[end]) === primary) end++;
-
-          const tiedGroup = rows.slice(start, end);
-          const order = Array.isArray(tiedGroup[0]?.tieBreakerOrder) && tiedGroup[0].tieBreakerOrder.length
-            ? tiedGroup[0].tieBreakerOrder
-            : ["head_to_head", "run_diff", "runs_for"];
-
-          const groupHeadToHeadPct = team => {
-            let wins = 0;
-            let losses = 0;
-            for (const opponent of tiedGroup) {
-              if (opponent.teamId === team.teamId) continue;
-              const record = team.headToHeadRecords?.[String(opponent.teamId)];
-              wins += Number(record?.wins || 0);
-              losses += Number(record?.losses || 0);
-            }
-            return wins + losses > 0 ? wins / (wins + losses) : 0;
-          };
-
-          tiedGroup.sort((a, b) => {
-            for (const criterion of order) {
-              let difference = 0;
-              if (criterion === "head_to_head") {
-                difference = groupHeadToHeadPct(b) - groupHeadToHeadPct(a);
-              } else if (criterion === "run_diff") {
-                difference = b.runDiff - a.runDiff;
-              } else if (criterion === "runs_for") {
-                difference = b.runsFor - a.runsFor;
-              }
-              if (difference !== 0) return difference;
-            }
-            return String(a.team).localeCompare(String(b.team));
-          });
-
-          orderedRows.push(...tiedGroup);
-          start = end;
-        }
-        rows = orderedRows;
+    const body=$("#standingsBody"); if(!body)return;
+    const eventSelect=$("#standingsEvent"), seasonSelect=$("#standingsSeason");
+    let rows=[];
+    if(Array.isArray(databaseStandings)){
+      const [type,id]=(eventSelect?.value||"").split(":",2), seasonId=seasonSelect?.value||"";
+      rows=databaseStandings.filter(row=>type==="league"
+        ? row.event_type==="league"&&String(row.league_id)===id&&String(row.season_id)===seasonId
+        : type==="tournament"&&row.event_type==="tournament"&&String(row.tournament_id)===id
+      ).map(row=>({
+        team:row.team_name,teamId:row.team_id,headToHeadRecords:row.head_to_head_records||{},
+        played:Number(row.played||0),wins:Number(row.wins||0),losses:Number(row.losses||0),draws:Number(row.draws||0),
+        winRate:Number(row.win_pct||0),runsFor:Number(row.runs_for||0),runsAgainst:Number(row.runs_against||0),
+        points:Number(row.points||0),rankingMethod:row.ranking_method||"win_pct",
+        tieBreakerOrder:Array.isArray(row.tie_breaker_order)?row.tie_breaker_order:["head_to_head","run_diff","runs_for"],
+        runDiff:Number(row.run_diff||0)
+      }));
+      const primary=t=>(t.rankingMethod||"win_pct")==="points"?t.points:t.winRate;
+      rows.sort((a,b)=>primary(b)-primary(a));
+      const ordered=[];
+      for(let start=0;start<rows.length;){
+        const p=primary(rows[start]);let end=start+1;while(end<rows.length&&primary(rows[end])===p)end++;
+        const group=rows.slice(start,end),order=Array.isArray(group[0]?.tieBreakerOrder)&&group[0].tieBreakerOrder.length?group[0].tieBreakerOrder:["head_to_head","run_diff","runs_for"];
+        const h2h=t=>{let w=0,l=0;for(const opponent of group){if(opponent.teamId===t.teamId)continue;const rec=t.headToHeadRecords?.[String(opponent.teamId)];w+=Number(rec?.wins||0);l+=Number(rec?.losses||0);}return w+l?w/(w+l):0;};
+        group.sort((a,b)=>{for(const c of order){let d=0;if(c==="head_to_head")d=h2h(b)-h2h(a);else if(c==="run_diff")d=b.runDiff-a.runDiff;else if(c==="runs_for")d=b.runsFor-a.runsFor;if(d)return d;}return String(a.team).localeCompare(String(b.team));});
+        ordered.push(...group);start=end;
       }
-    } else {
-      const events = getEvents().filter(event =>
-        Array.isArray(D.standings?.[event.id])
-      );
-      const selectedEvent = select?.value || events[0]?.id || "";
-      if (select && !select.value && events.length) select.value = events[0].id;
-      rows = getStandingsForEvent(selectedEvent);
-    }
-
-    if (!rows.length) {
-      body.innerHTML = `
-        <tr>
-          <td colspan="11" class="empty-state">
-            ${escapeHTML(t("standings.noData"))}
-          </td>
-        </tr>
-      `;
-      return;
-    }
-
-    body.innerHTML = rows
-      .map((team, index) => createStandingRow(team, index))
-      .join("");
+      rows=ordered;
+    }else{rows=getStandingsForEvent(eventSelect?.value||"");}
+    if(!rows.length){body.innerHTML='<tr><td colspan="11" class="empty-state">'+escapeHTML(t("standings.noData"))+'</td></tr>';return;}
+    body.innerHTML=rows.map((team,index)=>createStandingRow(team,index)).join("");
   }
 
   function createStandingRow(
@@ -2290,39 +2223,43 @@ playerProfileClose: "關閉",
 
 
   async function setupStandingsFilter() {
-    const select = $("#standingsLeague");
-    if (!select) return;
-    const previous = select.value;
-    try {
-      const response = await fetch(SUPABASE_URL + "/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const rows = await response.json();
-      if (!Array.isArray(rows)) throw new Error("Invalid standings response");
-      databaseStandings = rows;
-      let seasonMetadata = [];
-      try {
-        const seasonResponse = await fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,is_current,is_archived,start_date&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
-        if (seasonResponse.ok) { const metadata = await seasonResponse.json(); if (Array.isArray(metadata)) seasonMetadata = metadata; }
-      } catch (metadataError) { console.warn("Could not load season labels.", metadataError); }
-      const metadataById = new Map(seasonMetadata.map(season => [season.id, season]));
-      const groups = Array.from(new Map(rows.map(row => [row.event_key || row.season_id, { event_key: row.event_key || row.season_id, event_type: row.event_type || "league", event_name: row.event_name || row.season_name, league_name: row.league_name, season_name: row.season_name, ranking_method: row.ranking_method, ...(metadataById.get(row.season_id) || {}) }])).values());
-      groups.sort((a,b) => { if (a.event_type !== b.event_type) return a.event_type === "league" ? -1 : 1; if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1; if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1; return String(a.event_name || "").localeCompare(String(b.event_name || "")); });
-      select.replaceChildren();
-      if (!groups.length) { const option=document.createElement("option"); option.value=""; option.textContent=t("standings.noData"); select.appendChild(option); }
-      else {
-        groups.forEach(group => { const option=document.createElement("option"); option.value=group.event_key; if (group.event_type === "tournament") option.textContent=group.event_name+" · TOURNAMENT"+(group.ranking_method==="points"?" · PTS":" · PCT"); else { const statusLabel=group.is_archived?" · "+t("standings.archivedSeasonTag"):group.is_current?" · "+t("standings.currentSeasonTag"):""; option.textContent=group.league_name+" · "+group.season_name+statusLabel+(group.ranking_method==="points"?" · PTS":" · PCT"); } select.appendChild(option); });
-        const preferred=groups.find(group=>group.is_current&&group.event_type==="league")||groups[0];
-        select.value=groups.some(group=>group.event_key===previous)?previous:preferred.event_key;
-      }
-      if (select.dataset.standingsBound !== "true") { select.dataset.standingsBound = "true"; select.addEventListener("change", renderStandings); }
-      renderStandings(); return;
-    } catch (error) { console.warn("Could not load database standings; using static data.", error); databaseStandings = null; }
-    const events = getEvents().filter(event => Array.isArray(D.standings?.[event.id]));
-    select.innerHTML = events.map(event => `<option value="${escapeHTML(event.id)}">${escapeHTML(displayText(event.name,event.id))}</option>`).join("");
-    if (events.some(event => event.id === previous)) select.value = previous; else if (events.length) select.value = events[0].id;
-    if (select.dataset.standingsBound !== "true") { select.dataset.standingsBound = "true"; select.addEventListener("change", renderStandings); }
+    const eventSelect=$("#standingsEvent"),seasonSelect=$("#standingsSeason");
+    if(!eventSelect||!seasonSelect)return;
+    const prevEvent=eventSelect.value,prevSeason=seasonSelect.value;
+    try{
+      const res=await fetch(SUPABASE_URL+"/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}});
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      const rows=await res.json();if(!Array.isArray(rows))throw new Error("Invalid standings response");databaseStandings=rows;
+      const events=new Map();
+      rows.forEach(row=>{const key=row.event_type==="tournament"?"tournament:"+row.tournament_id:"league:"+row.league_id;if(!events.has(key))events.set(key,{value:key,type:row.event_type==="tournament"?"tournament":"league",id:row.event_type==="tournament"?row.tournament_id:row.league_id,name:row.event_type==="tournament"?row.event_name:row.league_name});});
+      const list=Array.from(events.values()).sort((a,b)=>a.type===b.type?String(a.name).localeCompare(String(b.name)):a.type==="league"?-1:1);
+      eventSelect.replaceChildren();list.forEach(e=>{const o=document.createElement("option");o.value=e.value;o.textContent=e.name||e.id;eventSelect.appendChild(o);});
+      if(list.some(e=>e.value===prevEvent))eventSelect.value=prevEvent;else if(list.length)eventSelect.value=list[0].value;
+      const fillSeasons=()=>{
+        const [type,id]=(eventSelect.value||"").split(":",2),seasonRows=type==="league"?rows.filter(r=>r.event_type==="league"&&String(r.league_id)===id):[];
+        const map=new Map(seasonRows.map(r=>[String(r.season_id),r.season_name]));
+        seasonSelect.replaceChildren();
+        if(type==="league"){
+          Array.from(map.entries()).sort((a,b)=>String(a[1]).localeCompare(String(b[1]))).forEach(([sid,name])=>{const o=document.createElement("option");o.value=sid;o.textContent=name||sid;seasonSelect.appendChild(o);});
+          if(map.has(prevSeason))seasonSelect.value=prevSeason;else if(map.size)seasonSelect.value=map.keys().next().value;
+          seasonSelect.disabled=!map.size;
+        }else{
+          const o=document.createElement("option");o.value="";o.textContent=({ja:"大会にシーズンはありません",ko:"대회에는 시즌이 없습니다",en:"Tournaments have no seasons",zh:"大會沒有賽季"})[currentLang];seasonSelect.appendChild(o);seasonSelect.disabled=true;
+        }
+      };
+      fillSeasons();
+      if(eventSelect.dataset.standingsBound!=="true"){eventSelect.dataset.standingsBound="true";eventSelect.addEventListener("change",()=>{fillSeasons();renderStandings();});}
+      if(seasonSelect.dataset.standingsBound!=="true"){seasonSelect.dataset.standingsBound="true";seasonSelect.addEventListener("change",renderStandings);}
+      renderStandings();return;
+    }catch(error){console.warn("Could not load database standings; using static data.",error);databaseStandings=null;}
+    const events=getEvents().filter(e=>Array.isArray(D.standings?.[e.id]));
+    eventSelect.replaceChildren();events.forEach(e=>{const o=document.createElement("option");o.value="league:"+e.id;o.textContent=displayText(e.name,e.id);eventSelect.appendChild(o);});
+    seasonSelect.replaceChildren();const o=document.createElement("option");o.value="";o.textContent=t("standings.noData");seasonSelect.appendChild(o);seasonSelect.disabled=true;
+    if(events.some(e=>"league:"+e.id===prevEvent))eventSelect.value=prevEvent;else if(events.length)eventSelect.value="league:"+events[0].id;
+    if(eventSelect.dataset.standingsBound!=="true"){eventSelect.dataset.standingsBound="true";eventSelect.addEventListener("change",renderStandings);}
     renderStandings();
   }
+
   /* ---------------------------------------------------------
      PLAYER RANKINGS
      --------------------------------------------------------- */
@@ -2353,7 +2290,7 @@ playerProfileClose: "關閉",
       option.textContent = season.name + status;
     });
     const eventSelect = $("#playerRankingsEvent");
-    if (eventSelect?.options?.length) eventSelect.options[0].textContent = currentLang === "ja" ? "すべてのリーグ" : currentLang === "ko" ? "모든 리그" : currentLang === "zh" ? "所有聯賽" : "All Leagues";
+    if (eventSelect?.options?.length) eventSelect.options[0].textContent = ({ja:"リーグ・大会を選択",ko:"리그·대회 선택",en:"Select a league or tournament",zh:"選擇聯賽或大會"})[currentLang];
     if (playerRankingMessageKey) setPlayerRankingMessage(playerRankingMessageKey);
   }
 
@@ -2387,8 +2324,7 @@ playerProfileClose: "關閉",
     const requestId = ++playerRankingRequest;
     playerRankingRows = [];
     if (!category) {
-      const seasonId = $("#playerRankingsSeason")?.value || "";
-      setPlayerRankingMessage(seasonId ? "standings.playerNoCategories" : "standings.playerNoSeasons");
+      setPlayerRankingMessage($("#playerRankingsEvent")?.value ? "standings.playerNoCategories" : "standings.playerSelectEvent");
       renderPlayerRankings();
       return;
     }
@@ -2569,146 +2505,74 @@ playerProfileClose: "關閉",
     }
   }
 
-  function populatePlayerRankingCategories(preferredId = "") {
-    const select = $("#playerRankingsCategory");
-    if (!select) return;
-    const seasonId = $("#playerRankingsSeason")?.value || "";
-    const categories = playerRankingCategories
-      .filter(category => category.season_id === seasonId)
-      .sort((a, b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
-    select.replaceChildren();
-    categories.forEach(category => {
-      const option = document.createElement("option");
-      option.value = category.id;
-      option.textContent = category.label;
-      select.appendChild(option);
-    });
-    if (categories.some(category => category.id === preferredId)) {
-      select.value = preferredId;
-    } else if (categories.length) {
-      select.value = categories[0].id;
-    }
-    select.disabled = categories.length === 0;
-    return categories.length;
+  function populatePlayerRankingCategories(preferredId="") {
+    const select=$("#playerRankingsCategory"),eventSelect=$("#playerRankingsEvent"),seasonSelect=$("#playerRankingsSeason");
+    if(!select||!eventSelect||!seasonSelect)return 0;
+    const event=playerRankingEvents.find(e=>e.id===eventSelect.value);
+    const cats=playerRankingCategories.filter(c=>event?.type==="tournament"
+      ?String(c.tournament_id)===String(event.id)
+      :event?.type==="league"&&String(c.season_id)===String(seasonSelect.value)
+    ).sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
+    select.replaceChildren();cats.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.label;select.appendChild(o);});
+    if(cats.some(c=>c.id===preferredId))select.value=preferredId;else if(cats.length)select.value=cats[0].id;
+    select.disabled=!cats.length;return cats.length;
   }
 
   async function setupPlayerRankings() {
-    const eventSelect = $("#playerRankingsEvent");
-    const seasonSelect = $("#playerRankingsSeason");
-    const categorySelect = $("#playerRankingsCategory");
-    if (!eventSelect || !seasonSelect || !categorySelect) return;
-    try {
-      const [seasonResponse, categoryResponse] = await Promise.all([
-        fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,name,league_id,is_current,is_archived,start_date,leagues(name)&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }),
-        fetch(SUPABASE_URL + "/rest/v1/ranking_categories?select=id,season_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } })
-      ]);
-      if (!seasonResponse.ok) throw new Error("Season request failed: " + seasonResponse.status);
-      if (!categoryResponse.ok) throw new Error("Category request failed: " + categoryResponse.status);
-      const [seasons, categories] = await Promise.all([seasonResponse.json(), categoryResponse.json()]);
-      playerRankingCategories = Array.isArray(categories) ? categories : [];
-      playerRankingSeasons = (Array.isArray(seasons) ? seasons : [])
-        .filter(season => season.league_id)
-        .sort((a, b) => {
-          if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
-          if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1;
-          return String(b.start_date || "").localeCompare(String(a.start_date || ""));
-        });
-      const previousEvent = eventSelect.value;
-      playerRankingEvents = Array.from(new Map(playerRankingSeasons.map(season => [
-        String(season.league_id),
-        { id: String(season.league_id), name: season.leagues?.name || String(season.league_id) }
-      ])).values()).sort((a,b) => String(a.name).localeCompare(String(b.name)));
-      eventSelect.replaceChildren();
-      const allEventOption = document.createElement("option");
-      allEventOption.value = "";
-      allEventOption.textContent = currentLang === "ja" ? "すべてのリーグ" : currentLang === "ko" ? "모든 리그" : currentLang === "zh" ? "所有聯賽" : "All Leagues";
-      eventSelect.appendChild(allEventOption);
-      playerRankingEvents.forEach(event => {
-        const option = document.createElement("option");
-        option.value = event.id;
-        option.textContent = event.name;
-        eventSelect.appendChild(option);
-      });
-      if (playerRankingEvents.some(event => event.id === previousEvent)) eventSelect.value = previousEvent;
-      else eventSelect.value = "";
-      const previousSeason = seasonSelect.value;
-      const filteredSeasons = playerRankingSeasons.filter(season => !eventSelect.value || String(season.league_id) === String(eventSelect.value));
+    const eventSelect=$("#playerRankingsEvent"),seasonSelect=$("#playerRankingsSeason"),categorySelect=$("#playerRankingsCategory");
+    if(!eventSelect||!seasonSelect||!categorySelect)return;
+    const prompts={ja:"リーグ・大会を選択",ko:"리그·대회 선택",en:"Select a league or tournament",zh:"選擇聯賽或大會"};
+    const noSeason={ja:"大会にはシーズンがありません",ko:"대회에는 시즌이 없습니다",en:"Tournaments have no seasons",zh:"大會沒有賽季"};
+    const fillSeason=()=>{
+      const event=playerRankingEvents.find(e=>e.id===eventSelect.value),previous=seasonSelect.value;
       seasonSelect.replaceChildren();
-      filteredSeasons.forEach(season => {
-        const option = document.createElement("option");
-        option.value = season.id;
-        seasonSelect.appendChild(option);
-      });
-      if (filteredSeasons.some(season => season.id === previousSeason)) {
-        seasonSelect.value = previousSeason;
-      } else if (filteredSeasons.length) {
-        const current = filteredSeasons.find(season => season.is_current);
-        seasonSelect.value = (current || filteredSeasons[0]).id;
+      if(event?.type==="league"){
+        const seasons=playerRankingSeasons.filter(s=>String(s.league_id)===String(event.id));
+        seasons.forEach(s=>{const o=document.createElement("option");o.value=s.id;seasonSelect.appendChild(o);});
+        if(seasons.some(s=>s.id===previous))seasonSelect.value=previous;
+        else if(seasons.length){const cur=seasons.find(s=>s.is_current);seasonSelect.value=(cur||seasons[0]).id;}
+        seasonSelect.disabled=!seasons.length;
+      }else{
+        const o=document.createElement("option");o.value="";o.textContent=event?.type==="tournament"?noSeason[currentLang]:"—";seasonSelect.appendChild(o);seasonSelect.disabled=true;
       }
-      eventSelect.disabled = playerRankingEvents.length === 0;
-      seasonSelect.disabled = filteredSeasons.length === 0;
       refreshPlayerRankingSeasonLabels();
-      populatePlayerRankingCategories(categorySelect.value);
-      if (eventSelect.dataset.rankingBound !== "true") {
-        eventSelect.dataset.rankingBound = "true";
-        eventSelect.addEventListener("change", () => {
-          const filtered = playerRankingSeasons.filter(season => !eventSelect.value || String(season.league_id) === String(eventSelect.value));
-          const previous = seasonSelect.value;
-          seasonSelect.replaceChildren();
-          filtered.forEach(season => { const option=document.createElement("option"); option.value=season.id; seasonSelect.appendChild(option); });
-          if (filtered.some(season=>season.id===previous)) seasonSelect.value=previous;
-          else if (filtered.length) seasonSelect.value=(filtered.find(season=>season.is_current)||filtered[0]).id;
-          seasonSelect.disabled=!filtered.length;
-          refreshPlayerRankingSeasonLabels();
-          populatePlayerRankingCategories();
-          loadPlayerRankingRows();
-        });
-      }
-      if (seasonSelect.dataset.rankingBound !== "true") {
-        seasonSelect.dataset.rankingBound = "true";
-        seasonSelect.addEventListener("change", () => { populatePlayerRankingCategories(); loadPlayerRankingRows(); });
-      }
-      if (categorySelect.dataset.rankingBound !== "true") {
-        categorySelect.dataset.rankingBound = "true";
-        categorySelect.addEventListener("change", loadPlayerRankingRows);
-      }
-      const rankingBody = $("#playerRankingsBody");
-      if (rankingBody && rankingBody.dataset.profileBound !== "true") {
-        rankingBody.dataset.profileBound = "true";
-        rankingBody.addEventListener("click", event => {
-          const trigger = event.target.closest("[data-player-profile='true']");
-          if (trigger) openPlayerProfile(trigger.dataset.playerName || "", trigger.dataset.teamId || "", trigger.dataset.playerId || "");
-        });
-      }
-      const profileDialog = $("#playerProfileDialog");
-      if (profileDialog && profileDialog.dataset.bound !== "true") {
-        profileDialog.dataset.bound = "true";
-        profileDialog.addEventListener("close", () => { playerProfileRequest++; playerProfileCompareRequest++; playerProfileContext = null; });
-      }
-      const compareSeasonSelect = $("#playerProfileCompareSeason");
-      if (compareSeasonSelect && compareSeasonSelect.dataset.bound !== "true") {
-        compareSeasonSelect.dataset.bound = "true";
-        compareSeasonSelect.addEventListener("change", loadPlayerProfileComparison);
-      }
-      const profileClose = $("#playerProfileClose");
-      if (profileClose && profileClose.dataset.bound !== "true") {
-        profileClose.dataset.bound = "true";
-        profileClose.addEventListener("click", () => { playerProfileRequest++; $("#playerProfileDialog")?.close(); });
-      }
+    };
+    try{
+      const [sr,tr,cr]=await Promise.all([
+        fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,name,league_id,is_current,is_archived,start_date,leagues(name)&is_published=eq.true&order=start_date.desc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
+        fetch(SUPABASE_URL+"/rest/v1/tournaments?select=id,name&is_published=eq.true&order=name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
+        fetch(SUPABASE_URL+"/rest/v1/ranking_categories?select=id,season_id,tournament_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
+      ]);
+      if(!sr.ok)throw new Error("Season request failed: "+sr.status);if(!tr.ok)throw new Error("Tournament request failed: "+tr.status);if(!cr.ok)throw new Error("Category request failed: "+cr.status);
+      const [seasons,tournaments,cats]=await Promise.all([sr.json(),tr.json(),cr.json()]);
+      playerRankingCategories=Array.isArray(cats)?cats:[];
+      playerRankingSeasons=(Array.isArray(seasons)?seasons:[]).filter(s=>s.league_id).sort((a,b)=>{if(!!a.is_current!==!!b.is_current)return a.is_current?-1:1;if(!!a.is_archived!==!!b.is_archived)return a.is_archived?1:-1;return String(b.start_date||"").localeCompare(String(a.start_date||""));});
+      const leagues=Array.from(new Map(playerRankingSeasons.map(s=>[String(s.league_id),{id:String(s.league_id),name:s.leagues?.name||String(s.league_id),type:"league"}])).values());
+      const tourneys=(Array.isArray(tournaments)?tournaments:[]).map(t=>({id:String(t.id),name:t.name,type:"tournament"}));
+      playerRankingEvents=[...leagues,...tourneys].sort((a,b)=>a.type===b.type?String(a.name).localeCompare(String(b.name)):a.type==="league"?-1:1);
+      const previous=eventSelect.value;eventSelect.replaceChildren();
+      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent=prompts[currentLang];eventSelect.appendChild(placeholder);
+      playerRankingEvents.forEach(e=>{const o=document.createElement("option");o.value=e.id;o.textContent=e.name+(e.type==="tournament"?" · TOURNAMENT":"");eventSelect.appendChild(o);});
+      eventSelect.value=playerRankingEvents.some(e=>e.id===previous)?previous:"";
+      fillSeason();populatePlayerRankingCategories(categorySelect.value);
+      if(eventSelect.dataset.rankingBound!=="true"){eventSelect.dataset.rankingBound="true";eventSelect.addEventListener("change",()=>{fillSeason();populatePlayerRankingCategories();loadPlayerRankingRows();});}
+      if(seasonSelect.dataset.rankingBound!=="true"){seasonSelect.dataset.rankingBound="true";seasonSelect.addEventListener("change",()=>{populatePlayerRankingCategories();loadPlayerRankingRows();});}
+      if(categorySelect.dataset.rankingBound!=="true"){categorySelect.dataset.rankingBound="true";categorySelect.addEventListener("change",loadPlayerRankingRows);}
+      const body=$("#playerRankingsBody");
+      if(body&&body.dataset.profileBound!=="true"){body.dataset.profileBound="true";body.addEventListener("click",e=>{const trigger=e.target.closest("[data-player-profile='true']");if(trigger)openPlayerProfile(trigger.dataset.playerName||"",trigger.dataset.teamId||"",trigger.dataset.playerId||"");});}
+      const dialog=$("#playerProfileDialog");
+      if(dialog&&dialog.dataset.bound!=="true"){dialog.dataset.bound="true";dialog.addEventListener("close",()=>{playerProfileRequest++;playerProfileCompareRequest++;playerProfileContext=null;});}
+      const compare=$("#playerProfileCompareSeason");
+      if(compare&&compare.dataset.bound!=="true"){compare.dataset.bound="true";compare.addEventListener("change",loadPlayerProfileComparison);}
+      const close=$("#playerProfileClose");
+      if(close&&close.dataset.bound!=="true"){close.dataset.bound="true";close.addEventListener("click",()=>{playerProfileRequest++;$("#playerProfileDialog")?.close();});}
       await loadPlayerRankingRows();
-    } catch (error) {
-      console.warn("Could not initialize player rankings.", error);
-      playerRankingSeasons = [];
-      playerRankingCategories = [];
-      playerRankingRows = [];
-      eventSelect.replaceChildren();
-      seasonSelect.replaceChildren();
-      categorySelect.replaceChildren();
-      eventSelect.disabled = true;
-      seasonSelect.disabled = true;
-      categorySelect.disabled = true;
-      setPlayerRankingMessage("standings.playerLoadError");
-      renderPlayerRankings();
+    }catch(error){
+      console.warn("Could not initialize player rankings.",error);
+      playerRankingSeasons=[];playerRankingEvents=[];playerRankingCategories=[];playerRankingRows=[];
+      eventSelect.replaceChildren();seasonSelect.replaceChildren();categorySelect.replaceChildren();
+      eventSelect.disabled=true;seasonSelect.disabled=true;categorySelect.disabled=true;
+      setPlayerRankingMessage("standings.playerLoadError");renderPlayerRankings();
     }
   }
 
