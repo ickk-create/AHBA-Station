@@ -241,6 +241,20 @@
       : `<p class="empty-state">${escapeHTML(t().empty)}</p>`;
   }
 
+  function getNoticeBackTarget(notice) {
+    const leagueId = notice?.issuer?.id;
+    if (leagueId && String(leagueId).toLowerCase() !== "ahba") {
+      return {
+        href: `./league.html?id=${encodeURIComponent(leagueId)}`,
+        label: lang === "ja" ? "リーグページへ戻る"
+          : lang === "ko" ? "리그 페이지로 돌아가기"
+          : lang === "zh" ? "返回聯賽頁面"
+          : "Back to League"
+      };
+    }
+    return { href: "./news.html", label: t().back };
+  }
+
   function renderDetail() {
     const container = document.getElementById("noticeDetail");
     if (!container) return;
@@ -259,6 +273,13 @@
       return;
     }
 
+    const backTarget = getNoticeBackTarget(notice);
+    const topBackLink = document.getElementById("newsBack");
+    if (topBackLink) {
+      topBackLink.href = backTarget.href;
+      topBackLink.textContent = `← ${backTarget.label}`;
+    }
+
     container.innerHTML = `
       <article class="news-detail-card">
         <div class="eyebrow">${escapeHTML(t().detail)}</div>
@@ -271,8 +292,8 @@
 
         <div class="news-detail-body">${escapeHTML(localized(notice.body))}</div>
 
-        <a class="btn news-back" href="./news.html">
-          ← ${escapeHTML(t().back)}
+        <a class="btn news-back" href="${escapeHTML(backTarget.href)}">
+          ← ${escapeHTML(backTarget.label)}
         </a>
       </article>
     `;
