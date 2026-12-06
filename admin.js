@@ -2607,7 +2607,8 @@ async function openCommunication() {
     const payload={
       name,description:(() => {
         const descriptions = { ja: $("tournamentDescriptionJa").value.trim(), ko: $("tournamentDescriptionKo").value.trim(), en: $("tournamentDescriptionEn").value.trim(), zh: $("tournamentDescriptionZh").value.trim() };
-        return Object.values(descriptions).some(Boolean) ? descriptions : null;
+        const filled = Object.fromEntries(Object.entries(descriptions).filter(([, value]) => value));
+        return Object.keys(filled).length ? JSON.stringify(filled) : null;
       })(),
       discord_server_id:$("tournamentDiscordServerId").value.trim()||null,
       discord_url:discordUrl||null,start_date:start,end_date:end,
