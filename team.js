@@ -24,9 +24,9 @@
     document.querySelectorAll("[data-team-i18n]").forEach(el=>{
       const key=el.dataset.teamI18n; if(text[lang][key]) el.textContent=text[lang][key];
     });
-    $("teamBackLink").textContent=text[lang].back;
+    $("teamBackLink").textContent=teamTournamentId ? text[lang].tournamentBack : text[lang].back;
     $("teamDiscordLink").textContent=text[lang].discord;
-    $("teamSeasonName").textContent=teamSeasonName ? (teamTournamentId ? text[lang].tournament : text[lang].season) + ": " + teamSeasonName : "";
+    $("teamSeasonName").textContent=teamSeasonName ? (teamTournamentId ? teamSeasonName : text[lang].season + ": " + teamSeasonName) : "";
     document.documentElement.lang=lang==="zh"?"zh-TW":lang;
   }
   function showCards(target, rows, emptyText, renderer){
@@ -110,9 +110,8 @@
         if(!tournaments.length){$("teamNotFound").hidden=false;return;}
         teamTournamentId=String(team.tournament_id);
         teamSeasonName=tournaments[0].name;
-        $("teamLeagueName").textContent=tournaments[0].name;
+        $("teamLeagueName").textContent=text[lang].tournament;
         $("teamBackLink").href="./index.html#games";
-        $("teamBackLink").textContent=text[lang].tournamentBack;
         applyText();
         await loadTournamentRoster();
         return;
