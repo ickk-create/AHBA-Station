@@ -814,7 +814,6 @@
     } else {
       teams.forEach((team, index) => {
         const teamName = localized(team.name);
-        const teamCountry = localized(team.country);
 
         teamsList.insertAdjacentHTML(
           "beforeend",
@@ -823,7 +822,6 @@
               <div class="team-number">${String(index + 1).padStart(2, "0")}</div>
               <div class="team-main">
                 <div class="team-name">${escapeHTML(teamName)}</div>
-                <div class="team-country">${escapeHTML(teamCountry)}</div>
               </div>
               <div class="league-view"><span>チーム詳細</span><span>→</span></div>
             </a>
