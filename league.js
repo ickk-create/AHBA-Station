@@ -7,6 +7,10 @@
 
   "use strict";
 
+  const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  let activeLeague = null;
+
 
   /* =======================================================
      LANGUAGE
@@ -644,13 +648,13 @@
      RENDER LEAGUE
      ======================================================= */
 
-  function renderLeague() {
+  function renderLeague(leagueOverride) {
 
     updateStaticTranslations();
 
 
     const league =
-      getLeague();
+      arguments.length ? leagueOverride : (activeLeague || getLeague());
 
 
     const notFound =
@@ -885,6 +889,50 @@
   }
 
 
+  async function loadPublicLeague() {
+    const id = getLeagueId();
+    if (!id) { renderLeague(); return; }
+    try {
+      const params = new URLSearchParams({ select: "id,name,short_name,region,description,public_info,is_published", id: `eq.${id}`, is_published: "eq.true", limit: "1" });
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/leagues?${params.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!response.ok) throw new Error(`Supabase league request failed: ${response.status}`);
+      const rows = await response.json();
+      if (!rows.length) { activeLeague = null; renderLeague(null); return; }
+      const row = rows[0], fallback = getLeague() || {};
+      const info = row.public_info && typeof row.public_info === "object" ? row.public_info : {};
+      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,is_active", league_id: `eq.${id}`, is_active: "eq.true", order: "name.asc" });
+      const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
+      const teamRows = await teamResponse.json();
+      const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
+      const league = {
+        ...fallback, id: row.id,
+        name: Object.keys(info).length ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
+        country: info.country || fallback.country || row.region || "",
+        region: row.region || fallback.region || "",
+        description: info.description && typeof info.description === "object"
+          ? info.description
+          : (row.description || fallback.description || ""),
+        timezone: info.timezone || fallback.timezone || "Asia/Tokyo",
+        matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
+        owner: info.owner || fallback.owner || "",
+        discord: { ...(fallback.discord || {}), ...discord },
+        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "" })) : (fallback.teams || [])
+      };
+      activeLeague = league;
+      renderLeague(league);
+    } catch (error) {
+      activeLeague = null;
+      console.warn("Public league detail could not be loaded; using legacy data:", error);
+      renderLeague();
+    }
+  }
+
+
   /* =======================================================
      LANGUAGE SWITCH
      ======================================================= */
@@ -969,7 +1017,7 @@
 
       updateStaticTranslations();
 
-      renderLeague();
+      loadPublicLeague();
 
       document
         .querySelectorAll(

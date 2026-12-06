@@ -7,6 +7,10 @@
 
   "use strict";
 
+  const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  let databaseGame = null;
+
 
   /* =======================================================
      LANGUAGE
@@ -549,28 +553,77 @@
 
   function getGame() {
 
-    if (
-      typeof ALLIANCE_DATA === "undefined" ||
-      !Array.isArray(ALLIANCE_DATA.games)
-    ) {
+    const gameId = getGameId();
 
-      return null;
+    const staticGame =
+      typeof ALLIANCE_DATA !== "undefined" &&
+      Array.isArray(ALLIANCE_DATA.games)
+        ? ALLIANCE_DATA.games.find(
+            game => String(game.id) === String(gameId)
+          ) || null
+        : null;
 
+    return staticGame || databaseGame;
+
+  }
+
+
+  async function loadDatabaseGame() {
+    const gameId = getGameId();
+    if (!gameId) return;
+
+    const staticMatch =
+      typeof ALLIANCE_DATA !== "undefined" &&
+      Array.isArray(ALLIANCE_DATA.games) &&
+      ALLIANCE_DATA.games.some(game => String(game.id) === String(gameId));
+
+    if (staticMatch) return;
+
+    try {
+      const params = new URLSearchParams({
+        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        id: `eq.${gameId}`,
+        "season.is_published": "eq.true",
+        limit: "1"
+      });
+
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
+        {
+          method: "GET",
+          headers: {
+            apikey: SUPABASE_PUBLISHABLE_KEY,
+            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(`Supabase game request failed: ${response.status}`);
+      }
+
+      const rows = await response.json();
+      const row = rows[0];
+      if (!row) return;
+
+      databaseGame = {
+        id: row.id,
+        type: "league",
+        title: row.league?.name || row.league_id,
+        time: row.scheduled_at,
+        home: row.home?.name || "—",
+        away: row.away?.name || "—",
+        homeScore: row.home_score,
+        awayScore: row.away_score,
+        status: String(row.status || "scheduled").toLowerCase() === "final"
+          ? "finished"
+          : String(row.status || "scheduled").toLowerCase(),
+        round: row.season?.name || "",
+        detail: null
+      };
+    } catch (error) {
+      console.warn("Database game details could not be loaded:", error);
     }
-
-
-    const gameId =
-      getGameId();
-
-
-    return (
-      ALLIANCE_DATA.games.find(
-        game =>
-          String(game.id) ===
-          String(gameId)
-      ) || null
-    );
-
   }
 
 
@@ -1579,8 +1632,9 @@
 
   document.addEventListener(
     "DOMContentLoaded",
-    () => {
+    async () => {
 
+      await loadDatabaseGame();
       applyLanguage();
 
 

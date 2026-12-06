@@ -42,6 +42,8 @@
       rankingsDesc:"自動順位表・手入力ランキング",
       news:"ニュース管理",
       newsDesc:"お知らせ・記事の管理",
+      overviewPanelTitle:"運営概要",overviewPanelDesc:"公式サイトに公開されているリーグ・チーム・試合・ニュースの状況を確認します。",overviewReload:"再読み込み",overviewClose:"閉じる",overviewLoading:"集計しています...",overviewError:"運営情報を取得できませんでした: ",overviewMetricLeagues:"公開リーグ数",overviewMetricTeams:"公開リーグの有効チーム数",overviewMetricSeasons:"公開シーズン数",overviewMetricScheduled:"公開予定試合数",overviewMetricFinal:"公開終了試合数",overviewMetricPublishedNews:"公開ニュース数",
+      newsPanelTitle:"ニュース管理",newsPanelDesc:"公式サイトのお知らせを追加・編集・公開します。",newsReload:"再読み込み",newsClose:"閉じる",newsLoading:"ニュースを読み込んでいます...",newsLoadError:"ニュースを読み込めませんでした: ",newsDate:"掲載日",newsCategory:"カテゴリ",newsIssuer:"発信元",newsTitle:"タイトル",newsBody:"本文",newsImages:"画像（1行に1つ）",newsImageHelp:"画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。",newsPublished:"公開する",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"非公開",newsNew:"ニュースを新規作成",newsEdit:"ニュースを編集",newsSave:"ニュースを保存",newsCancel:"編集をキャンセル",newsDelete:"削除",newsDeleteConfirm:"このニュースを削除しますか？",newsNoRecords:"ニュースはまだありません。",newsSaved:"ニュースを保存しました。",newsDeleted:"ニュースを削除しました。",newsSaveError:"ニュースを保存できませんでした: ",newsDeleteError:"ニュースを削除できませんでした: ",newsValidation:"日本語のタイトルと本文を入力してください。",newsCategorySelectLabel:"カテゴリを選択",newsCategoryOther:"その他",newsIssuerSelectLabel:"発信元を選択",newsIssuerHelp:"AHBAまたは登録済みリーグから選択できます。",newsImagesPlaceholder:"画像URLまたはパスを1行ずつ入力",newsDateRequired:"掲載日を入力してください。",newsSaving:"ニュースを保存しています...",newsSavingButton:"保存中...",newsExistingSuffix:"（既存データ）",
       adminAccounts:"管理者アカウント",
       adminAccountsDesc:"アカウント・担当リーグ・権限",
       loginFailed:"ログインできませんでした。メールアドレスとパスワードを確認してください。",
@@ -124,6 +126,8 @@
       rankingsDesc:"Automatic standings and manual player rankings",
       news:"News Management",
       newsDesc:"Notices and articles",
+      overviewPanelTitle:"Operations Overview",overviewPanelDesc:"Review leagues, teams, games, and news currently visible on the public website.",overviewReload:"Refresh",overviewClose:"Close",overviewLoading:"Calculating overview...",overviewError:"Could not load overview: ",overviewMetricLeagues:"Published Leagues",overviewMetricTeams:"Active Teams in Published Leagues",overviewMetricSeasons:"Published Seasons",overviewMetricScheduled:"Scheduled Games in Published Seasons",overviewMetricFinal:"Completed Games in Published Seasons",overviewMetricPublishedNews:"Published News",
+      newsPanelTitle:"News Management",newsPanelDesc:"Create, edit, and publish notices on the official website.",newsReload:"Refresh",newsClose:"Close",newsLoading:"Loading news...",newsLoadError:"Could not load news: ",newsDate:"Date",newsCategory:"Category",newsIssuer:"Issued by",newsTitle:"Title",newsBody:"Body",newsImages:"Images (one per line)",newsImageHelp:"Enter image URLs or filenames/paths under images/news, one per line.",newsPublished:"Publish",newsActions:"Actions",newsStatusPublished:"Published",newsStatusDraft:"Draft",newsNew:"Create News Article",newsEdit:"Edit News Article",newsSave:"Save News",newsCancel:"Cancel Edit",newsDelete:"Delete",newsDeleteConfirm:"Delete this news article?",newsNoRecords:"No news articles yet.",newsSaved:"News article saved.",newsDeleted:"News article deleted.",newsSaveError:"Could not save news: ",newsDeleteError:"Could not delete news: ",newsValidation:"Enter a Japanese title and body in the Japanese fields.",newsCategorySelectLabel:"Select a category",newsCategoryOther:"Other",newsIssuerSelectLabel:"Select an issuer",newsIssuerHelp:"Choose AHBA or a registered league.",newsImagesPlaceholder:"Enter one image URL or path per line",newsDateRequired:"Please select a publication date.",newsSaving:"Saving news...",newsSavingButton:"Saving...",newsExistingSuffix:" (existing data)",
       adminAccounts:"Admin Accounts",
       adminAccountsDesc:"Accounts, league assignments and roles",
       loginFailed:"Sign-in failed. Check your email and password.",
@@ -206,6 +210,8 @@
       rankingsDesc:"자동 순위표 및 수동 선수 랭킹",
       news:"뉴스 관리",
       newsDesc:"공지 및 기사 관리",
+      overviewPanelTitle:"운영 개요",overviewPanelDesc:"공식 사이트에 공개된 리그·팀·경기·뉴스 현황을 확인합니다.",overviewReload:"새로고침",overviewClose:"닫기",overviewLoading:"현황을 집계하고 있습니다...",overviewError:"운영 정보를 불러오지 못했습니다: ",overviewMetricLeagues:"공개 리그 수",overviewMetricTeams:"공개 리그의 활성 팀 수",overviewMetricSeasons:"공개 시즌 수",overviewMetricScheduled:"공개 시즌의 예정 경기 수",overviewMetricFinal:"공개 시즌의 종료 경기 수",overviewMetricPublishedNews:"공개 뉴스 수",
+      newsPanelTitle:"뉴스 관리",newsPanelDesc:"공식 사이트의 공지사항을 추가·수정·공개합니다.",newsReload:"새로고침",newsClose:"닫기",newsLoading:"뉴스를 불러오는 중...",newsLoadError:"뉴스를 불러오지 못했습니다: ",newsDate:"게시일",newsCategory:"카테고리",newsIssuer:"발신처",newsTitle:"제목",newsBody:"본문",newsImages:"이미지 (한 줄에 하나씩)",newsImageHelp:"이미지 URL 또는 images/news 폴더 내 파일명·경로를 한 줄씩 입력하세요.",newsPublished:"공개",newsActions:"작업",newsStatusPublished:"공개 중",newsStatusDraft:"비공개",newsNew:"새 뉴스 작성",newsEdit:"뉴스 수정",newsSave:"뉴스 저장",newsCancel:"수정 취소",newsDelete:"삭제",newsDeleteConfirm:"이 뉴스를 삭제하시겠습니까?",newsNoRecords:"등록된 뉴스가 없습니다.",newsSaved:"뉴스를 저장했습니다.",newsDeleted:"뉴스를 삭제했습니다.",newsSaveError:"뉴스 저장 실패: ",newsDeleteError:"뉴스 삭제 실패: ",newsValidation:"일본어 입력란에 제목과 본문을 입력하세요.",newsCategorySelectLabel:"카테고리 선택",newsCategoryOther:"기타",newsIssuerSelectLabel:"발신처 선택",newsIssuerHelp:"AHBA 또는 등록된 리그를 선택할 수 있습니다.",newsImagesPlaceholder:"이미지 URL 또는 경로를 한 줄에 하나씩 입력하세요",newsDateRequired:"게시일을 선택하세요.",newsSaving:"뉴스를 저장하고 있습니다...",newsSavingButton:"저장 중...",newsExistingSuffix:" (기존 데이터)",
       adminAccounts:"관리자 계정",
       adminAccountsDesc:"계정·담당 리그·권한",
       loginFailed:"로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.",
@@ -288,6 +294,8 @@
       rankingsDesc:"自動積分榜與手動球員排名",
       news:"新聞管理",
       newsDesc:"公告與文章管理",
+      overviewPanelTitle:"營運概況",overviewPanelDesc:"查看官方網站已公開的聯盟、球隊、賽事與公告狀況。",overviewReload:"重新載入",overviewClose:"關閉",overviewLoading:"正在統計資料...",overviewError:"無法取得營運資訊：",overviewMetricLeagues:"公開聯盟數",overviewMetricTeams:"公開聯盟的啟用球隊數",overviewMetricSeasons:"公開賽季數",overviewMetricScheduled:"公開賽季的預定比賽數",overviewMetricFinal:"公開賽季的已結束比賽數",overviewMetricPublishedNews:"公開公告數",
+      newsPanelTitle:"新聞管理",newsPanelDesc:"新增、編輯並發布官方網站公告。",newsReload:"重新載入",newsClose:"關閉",newsLoading:"正在載入公告...",newsLoadError:"無法載入公告：",newsDate:"發布日期",newsCategory:"類別",newsIssuer:"發布方",newsTitle:"標題",newsBody:"內文",newsImages:"圖片（每行一個）",newsImageHelp:"每行輸入圖片網址，或 images/news 資料夾中的檔名／路徑。",newsPublished:"公開",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"未公開",newsNew:"新增公告",newsEdit:"編輯公告",newsSave:"儲存公告",newsCancel:"取消編輯",newsDelete:"刪除",newsDeleteConfirm:"確定要刪除此公告嗎？",newsNoRecords:"目前沒有公告。",newsSaved:"公告已儲存。",newsDeleted:"公告已刪除。",newsSaveError:"無法儲存公告：",newsDeleteError:"無法刪除公告：",newsValidation:"請在日文欄位輸入標題與內文。",newsCategorySelectLabel:"選擇類別",newsCategoryOther:"其他",newsIssuerSelectLabel:"選擇發布方",newsIssuerHelp:"可選擇 AHBA 或已註冊的聯盟。",newsImagesPlaceholder:"每行輸入一個圖片網址或路徑",newsDateRequired:"請選擇發布日期。",newsSaving:"正在儲存公告...",newsSavingButton:"儲存中...",newsExistingSuffix:"（既有資料）",
       adminAccounts:"管理員帳戶",
       adminAccountsDesc:"帳戶、負責聯盟與權限",
       loginFailed:"登入失敗。請確認電子郵件與密碼。",
@@ -454,6 +462,61 @@
   );
 
   // ======================================
+
+  const superAdminLoginIdTranslations = {
+  "ja": {
+    "superAdminLoginIdHeading": "SUPER ADMINログインIDの変更",
+    "superAdminLoginIdDesc": "現在のGmailログインIDをAHBA専用IDに変更します。変更後はメールを受信できません。パスワード再設定はDiscord経由で行います。",
+    "superAdminLoginIdPassword": "現在のパスワード",
+    "superAdminLoginIdButton": "ログインIDを変更",
+    "superAdminLoginIdWorking": "変更しています...",
+    "superAdminLoginIdConfirm": "SUPER ADMINのログインIDを superadmin@auth.ahba.invalid に変更します。よろしいですか？",
+    "superAdminLoginIdSuccess": "ログインIDを変更しました。新しいIDで再ログインしてください。",
+    "superAdminLoginIdIncorrect": "現在のパスワードが正しくありません。",
+    "superAdminLoginIdTaken": "変更先のログインIDは既に使用されています。",
+    "superAdminLoginIdFailure": "ログインIDを変更できませんでした。時間をおいて再度お試しください。"
+  },
+  "en": {
+    "superAdminLoginIdHeading": "Change SUPER ADMIN Login ID",
+    "superAdminLoginIdDesc": "Replace the current Gmail login with the AHBA-only ID. This ID cannot receive email; password recovery will remain available through Discord.",
+    "superAdminLoginIdPassword": "Current password",
+    "superAdminLoginIdButton": "Change login ID",
+    "superAdminLoginIdWorking": "Changing...",
+    "superAdminLoginIdConfirm": "Change the SUPER ADMIN login ID to superadmin@auth.ahba.invalid?",
+    "superAdminLoginIdSuccess": "Login ID changed. Please sign in again using the new ID.",
+    "superAdminLoginIdIncorrect": "The current password is incorrect.",
+    "superAdminLoginIdTaken": "The target login ID is already in use.",
+    "superAdminLoginIdFailure": "Could not change the login ID. Please try again later."
+  },
+  "ko": {
+    "superAdminLoginIdHeading": "SUPER ADMIN 로그인 ID 변경",
+    "superAdminLoginIdDesc": "현재 Gmail 로그인 ID를 AHBA 전용 ID로 변경합니다. 이 ID는 이메일을 받을 수 없으며 비밀번호 재설정은 Discord를 통해 진행합니다.",
+    "superAdminLoginIdPassword": "현재 비밀번호",
+    "superAdminLoginIdButton": "로그인 ID 변경",
+    "superAdminLoginIdWorking": "변경 중...",
+    "superAdminLoginIdConfirm": "SUPER ADMIN 로그인 ID를 superadmin@auth.ahba.invalid로 변경할까요?",
+    "superAdminLoginIdSuccess": "로그인 ID가 변경되었습니다. 새 ID로 다시 로그인하세요.",
+    "superAdminLoginIdIncorrect": "현재 비밀번호가 올바르지 않습니다.",
+    "superAdminLoginIdTaken": "변경할 로그인 ID가 이미 사용 중입니다.",
+    "superAdminLoginIdFailure": "로그인 ID를 변경하지 못했습니다. 나중에 다시 시도하세요."
+  },
+  "zh": {
+    "superAdminLoginIdHeading": "變更 SUPER ADMIN 登入 ID",
+    "superAdminLoginIdDesc": "將目前的 Gmail 登入 ID 改為 AHBA 專用 ID。此 ID 無法接收電子郵件，密碼重設仍透過 Discord 進行。",
+    "superAdminLoginIdPassword": "目前密碼",
+    "superAdminLoginIdButton": "變更登入 ID",
+    "superAdminLoginIdWorking": "正在變更...",
+    "superAdminLoginIdConfirm": "要將 SUPER ADMIN 登入 ID 變更為 superadmin@auth.ahba.invalid 嗎？",
+    "superAdminLoginIdSuccess": "登入 ID 已變更。請使用新 ID 重新登入。",
+    "superAdminLoginIdIncorrect": "目前密碼不正確。",
+    "superAdminLoginIdTaken": "目標登入 ID 已被使用。",
+    "superAdminLoginIdFailure": "無法變更登入 ID，請稍後再試。"
+  }
+};
+  Object.keys(superAdminLoginIdTranslations).forEach(language =>
+    Object.assign(dictionaries[language], superAdminLoginIdTranslations[language])
+  );
+
   // APPLICATION
   // ======================================
 
@@ -509,6 +572,530 @@
   }
 
 
+
+  // Supplemental translations for Admin Page sections that are not bound to data-i18n.
+  const adminUiTranslations = {
+    ja: {
+      publicSite:"公式サイト",loginIntroTitle:"リーグ運営を、<br><span>ひとつの司令室から。</span>",loginIntroDesc:"AHBAおよび各リーグの情報を、安全に管理するための運営者専用ポータルです。",
+      regionHelp:"国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。",leagueDescriptions:"リーグ紹介文（多言語）",country:"国・国名",timezone:"タイムゾーン（IANA形式）",schedule:"試合日程（1行に1日・時刻）",scheduleHelp:"曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。",owner:"運営者・オーナー",discordUrl:"Discord招待URL",discordCode:"Discordサーバーコード",
+      rankingSettingsTitle:"順位決定方式・勝ち点設定（新規作成／編集）",rankingSettingsHelp:"既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。",tieBreakerTitle:"同率時の順位決定順",operationRankingHelp:"選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。",
+      teamName:"チーム名",shortName:"略称",seasonName:"シーズン名",period:"期間",current:"現行",published:"公開",status:"状態",actions:"操作",jersey:"背番号",playerName:"選手名",position:"ポジション",
+      adminCreateTitle:"管理者アカウントの新規登録",adminCreateDesc:"登録後、初期設定リンクを本人へDiscordのDMで送信してください。",close:"閉じる",loginId:"AHBAログインID",displayName:"表示名（Robloxユーザー名）",adminRoles:"管理者権限（複数選択可）",assignedLeagues:"担当リーグ（LEAGUE ADMINのみ）",loadingLeagues:"リーグ一覧を読み込んでいます...",createAdmin:"管理者アカウントを作成",setupLink:"初期設定リンク（本人にのみ共有）",copyLink:"リンクをコピー",setupWarning:"リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
+      adminListTitle:"管理者一覧",adminListDesc:"登録されている管理者アカウントと担当リーグを確認できます。",refresh:"再読み込み",loginIdColumn:"ログインID",displayNameColumn:"表示名",roleColumn:"権限",leagueColumn:"担当リーグ",statusColumn:"状態",actionsColumn:"操作",
+      auditTitle:"管理者操作履歴",auditDesc:"管理者アカウントに関する操作の記録を確認できます。",auditLoading:"操作履歴を読み込んでいません。",keyword:"キーワード検索",actorTarget:"操作者・対象者の名前",actionType:"操作種別",allActions:"すべての操作",adminCreated:"管理者作成",adminUpdated:"管理者情報編集",accountDisabled:"アカウント停止",accountEnabled:"アカウント再有効化",dateFrom:"期間（開始日）",dateTo:"期間（終了日）",reset:"条件をリセット",dateTime:"日時",actor:"操作者",action:"操作",target:"対象",changes:"変更内容",
+      authAuditTitle:"ログイン履歴・認証記録",authAuditDesc:"管理者のログイン・ログアウト・認証イベントを確認できます。",authAuditLoading:"認証履歴を読み込んでいません。",loginNamePlaceholder:"ログインID・表示名",eventType:"イベント種別",allEvents:"すべてのイベント",login:"ログイン",loginFailed:"ログイン失敗",logout:"ログアウト",tokenRefreshed:"トークン更新",tokenRevoked:"トークン失効",event:"イベント",authMethod:"認証方式",
+      editAdminTitle:"管理者情報の編集",loginIdImmutable:"AHBAログインID（変更不可）",cancel:"キャンセル",save:"変更を保存",roleHelp:"管理者権限（複数選択可）",leagueAssignmentHelp:"担当リーグ（LEAGUE ADMINのみ）",
+      positionPlaceholder:"例：投手、捕手、内野手",regionPlaceholder:"例：東アジア / 北米",countryPlaceholder:"例：韓国 / Korea",timezonePlaceholder:"例：Asia/Seoul",ownerPlaceholder:"例：League Owner"
+    },
+    en: {
+      publicSite:"Official Website",loginIntroTitle:"League operations,<br><span>from one command center.</span>",loginIntroDesc:"A secure portal for managing AHBA and league information.",
+      regionHelp:"Country indicates the league's home country; region describes its operating area or geographic scope. Use a broad region for leagues spanning multiple countries.",leagueDescriptions:"League Descriptions (Multilingual)",country:"Country",timezone:"Time Zone (IANA)",schedule:"Match Schedule (one day/time per line)",scheduleHelp:"Use weekday names Monday–Sunday and 24-hour time (HH:MM).",owner:"Owner / Operator",discordUrl:"Discord Invite URL",discordCode:"Discord Server Code",
+      rankingSettingsTitle:"Standings & Points Settings (Create / Edit)",rankingSettingsHelp:"You can also change the standings method and points when editing an existing league.",tieBreakerTitle:"Tiebreaker Priority",operationRankingHelp:"Set the standings calculation method and points for the selected league.",
+      teamName:"Team Name",shortName:"Short Name",seasonName:"Season Name",period:"Period",current:"Current",published:"Published",status:"Status",actions:"Actions",jersey:"No.",playerName:"Player Name",position:"Position",
+      adminCreateTitle:"Create Administrator Account",adminCreateDesc:"After creating the account, send the initial setup link to the user via Discord DM.",close:"Close",loginId:"AHBA Login ID",displayName:"Display Name (Roblox Username)",adminRoles:"Administrator Roles (Select Multiple)",assignedLeagues:"Assigned Leagues (LEAGUE ADMIN only)",loadingLeagues:"Loading leagues...",createAdmin:"Create Administrator Account",setupLink:"Initial Setup Link (share with the user only)",copyLink:"Copy Link",setupWarning:"Do not share this link with anyone else. Its expiration follows Supabase Auth settings.",
+      adminListTitle:"Administrator List",adminListDesc:"View registered administrator accounts and their assigned leagues.",refresh:"Refresh",loginIdColumn:"Login ID",displayNameColumn:"Display Name",roleColumn:"Role",leagueColumn:"Assigned Leagues",statusColumn:"Status",actionsColumn:"Actions",
+      auditTitle:"Administrator Activity Log",auditDesc:"Review actions performed on administrator accounts.",auditLoading:"Activity logs have not been loaded.",keyword:"Keyword Search",actorTarget:"Actor or target name",actionType:"Action Type",allActions:"All Actions",adminCreated:"Administrator Created",adminUpdated:"Administrator Updated",accountDisabled:"Account Disabled",accountEnabled:"Account Re-enabled",dateFrom:"From",dateTo:"To",reset:"Reset Filters",dateTime:"Date & Time",actor:"Actor",action:"Action",target:"Target",changes:"Changes",
+      authAuditTitle:"Login & Authentication History",authAuditDesc:"Review administrator login, logout, and authentication events.",authAuditLoading:"Authentication history has not been loaded.",loginNamePlaceholder:"Login ID or display name",eventType:"Event Type",allEvents:"All Events",login:"Login",loginFailed:"Login Failed",logout:"Logout",tokenRefreshed:"Token Refreshed",tokenRevoked:"Token Revoked",event:"Event",authMethod:"Authentication Method",
+      editAdminTitle:"Edit Administrator",loginIdImmutable:"AHBA Login ID (cannot be changed)",cancel:"Cancel",save:"Save Changes",roleHelp:"Administrator Roles (Select Multiple)",leagueAssignmentHelp:"Assigned Leagues (LEAGUE ADMIN only)",
+      positionPlaceholder:"e.g. Pitcher, Catcher, Infielder",regionPlaceholder:"e.g. East Asia / North America",countryPlaceholder:"e.g. Korea",timezonePlaceholder:"e.g. Asia/Seoul",ownerPlaceholder:"e.g. League Owner"
+    },
+    ko: {
+      publicSite:"공식 사이트",loginIntroTitle:"리그 운영을,<br><span>하나의 관제실에서.</span>",loginIntroDesc:"AHBA 및 각 리그 정보를 안전하게 관리하는 운영자 전용 포털입니다.",
+      regionHelp:"국가는 소속 국가를, 지역은 활동 범위와 지리적 구분을 의미합니다. 여러 국가에 걸친 리그는 넓은 지역으로 설정할 수 있습니다.",leagueDescriptions:"리그 소개 (다국어)",country:"국가",timezone:"시간대 (IANA 형식)",schedule:"경기 일정 (한 줄에 요일·시간)",scheduleHelp:"요일은 Monday~Sunday, 시간은 24시간제(HH:MM)로 입력하세요.",owner:"운영자 / 오너",discordUrl:"Discord 초대 URL",discordCode:"Discord 서버 코드",
+      rankingSettingsTitle:"순위 결정 방식 및 승점 설정 (등록 / 수정)",rankingSettingsHelp:"기존 리그를 수정할 때도 순위 결정 방식과 승점을 변경할 수 있습니다.",tieBreakerTitle:"동률 시 순위 결정 순서",operationRankingHelp:"선택한 담당 리그의 순위표 계산 방식과 승점을 설정합니다.",
+      teamName:"팀명",shortName:"약칭",seasonName:"시즌명",period:"기간",current:"현재",published:"공개",status:"상태",actions:"작업",jersey:"등번호",playerName:"선수명",position:"포지션",
+      adminCreateTitle:"관리자 계정 등록",adminCreateDesc:"계정 생성 후 초기 설정 링크를 Discord DM으로 본인에게 보내세요.",close:"닫기",loginId:"AHBA 로그인 ID",displayName:"표시 이름 (Roblox 사용자명)",adminRoles:"관리자 권한 (복수 선택 가능)",assignedLeagues:"담당 리그 (LEAGUE ADMIN만)",loadingLeagues:"리그 목록을 불러오는 중...",createAdmin:"관리자 계정 만들기",setupLink:"초기 설정 링크 (본인에게만 공유)",copyLink:"링크 복사",setupWarning:"이 링크를 다른 사람과 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
+      adminListTitle:"관리자 목록",adminListDesc:"등록된 관리자 계정과 담당 리그를 확인할 수 있습니다.",refresh:"새로고침",loginIdColumn:"로그인 ID",displayNameColumn:"표시 이름",roleColumn:"권한",leagueColumn:"담당 리그",statusColumn:"상태",actionsColumn:"작업",
+      auditTitle:"관리자 작업 기록",auditDesc:"관리자 계정과 관련된 작업 기록을 확인할 수 있습니다.",auditLoading:"작업 기록을 불러오지 않았습니다.",keyword:"키워드 검색",actorTarget:"작업자 또는 대상자 이름",actionType:"작업 유형",allActions:"모든 작업",adminCreated:"관리자 생성",adminUpdated:"관리자 정보 수정",accountDisabled:"계정 비활성화",accountEnabled:"계정 재활성화",dateFrom:"시작일",dateTo:"종료일",reset:"조건 초기화",dateTime:"일시",actor:"작업자",action:"작업",target:"대상",changes:"변경 내용",
+      authAuditTitle:"로그인 및 인증 기록",authAuditDesc:"관리자의 로그인, 로그아웃 및 인증 이벤트를 확인할 수 있습니다.",authAuditLoading:"인증 기록을 불러오지 않았습니다.",loginNamePlaceholder:"로그인 ID 또는 표시 이름",eventType:"이벤트 유형",allEvents:"모든 이벤트",login:"로그인",loginFailed:"로그인 실패",logout:"로그아웃",tokenRefreshed:"토큰 갱신",tokenRevoked:"토큰 폐기",event:"이벤트",authMethod:"인증 방식",
+      editAdminTitle:"관리자 정보 수정",loginIdImmutable:"AHBA 로그인 ID (변경 불가)",cancel:"취소",save:"변경 사항 저장",roleHelp:"관리자 권한 (복수 선택 가능)",leagueAssignmentHelp:"담당 리그 (LEAGUE ADMIN만)",
+      positionPlaceholder:"예: 투수, 포수, 내야수",regionPlaceholder:"예: 동아시아 / 북미",countryPlaceholder:"예: 대한민국",timezonePlaceholder:"예: Asia/Seoul",ownerPlaceholder:"예: 리그 오너"
+    },
+    zh: {
+      publicSite:"官方網站",loginIntroTitle:"聯盟營運，<br><span>從單一指揮中心開始。</span>",loginIntroDesc:"安全管理 AHBA 與各聯盟資訊的專用管理入口。",
+      regionHelp:"國家代表聯盟所屬國，地區則代表活動範圍或地理區域。若聯盟跨越多國，可設定較廣泛的地區。",leagueDescriptions:"聯盟介紹（多語言）",country:"國家",timezone:"時區（IANA 格式）",schedule:"賽程（每行輸入一個星期與時間）",scheduleHelp:"星期請使用 Monday–Sunday，時間請使用 24 小時制（HH:MM）。",owner:"營運者／負責人",discordUrl:"Discord 邀請網址",discordCode:"Discord 伺服器代碼",
+      rankingSettingsTitle:"排名方式與積分設定（新增／編輯）",rankingSettingsHelp:"編輯既有聯盟時，也可以在此修改排名方式與積分。",tieBreakerTitle:"同分時的排名優先順序",operationRankingHelp:"設定目前所選聯盟的排名計算方式與積分。",
+      teamName:"球隊名稱",shortName:"簡稱",seasonName:"賽季名稱",period:"期間",current:"目前",published:"公開",status:"狀態",actions:"操作",jersey:"背號",playerName:"球員姓名",position:"守備位置",
+      adminCreateTitle:"新增管理員帳戶",adminCreateDesc:"建立帳戶後，請透過 Discord 私訊將初始設定連結傳送給本人。",close:"關閉",loginId:"AHBA 登入 ID",displayName:"顯示名稱（Roblox 使用者名稱）",adminRoles:"管理員權限（可複選）",assignedLeagues:"負責聯盟（僅限 LEAGUE ADMIN）",loadingLeagues:"正在載入聯盟列表...",createAdmin:"建立管理員帳戶",setupLink:"初始設定連結（僅供本人使用）",copyLink:"複製連結",setupWarning:"請勿將連結分享給他人。有效期限依 Supabase Auth 設定為準。",
+      adminListTitle:"管理員列表",adminListDesc:"查看已登錄的管理員帳戶及其負責聯盟。",refresh:"重新載入",loginIdColumn:"登入 ID",displayNameColumn:"顯示名稱",roleColumn:"權限",leagueColumn:"負責聯盟",statusColumn:"狀態",actionsColumn:"操作",
+      auditTitle:"管理員操作紀錄",auditDesc:"查看管理員帳戶相關操作的紀錄。",auditLoading:"尚未載入操作紀錄。",keyword:"關鍵字搜尋",actorTarget:"操作者或對象名稱",actionType:"操作類型",allActions:"所有操作",adminCreated:"建立管理員",adminUpdated:"編輯管理員資料",accountDisabled:"停用帳戶",accountEnabled:"重新啟用帳戶",dateFrom:"開始日期",dateTo:"結束日期",reset:"重設條件",dateTime:"日期與時間",actor:"操作者",action:"操作",target:"對象",changes:"變更內容",
+      authAuditTitle:"登入與驗證紀錄",authAuditDesc:"查看管理員的登入、登出及驗證事件。",authAuditLoading:"尚未載入驗證紀錄。",loginNamePlaceholder:"登入 ID／顯示名稱",eventType:"事件類型",allEvents:"所有事件",login:"登入",loginFailed:"登入失敗",logout:"登出",tokenRefreshed:"權杖更新",tokenRevoked:"權杖撤銷",event:"事件",authMethod:"驗證方式",
+      editAdminTitle:"編輯管理員資料",loginIdImmutable:"AHBA 登入 ID（無法變更）",cancel:"取消",save:"儲存變更",roleHelp:"管理員權限（可複選）",leagueAssignmentHelp:"負責聯盟（僅限 LEAGUE ADMIN）",
+      positionPlaceholder:"例如：投手、捕手、內野手",regionPlaceholder:"例如：東亞／北美",countryPlaceholder:"例如：韓國",timezonePlaceholder:"例如：Asia/Seoul",ownerPlaceholder:"例如：League Owner"
+    }
+  };
+
+
+  const adminRuntimeTranslations = {
+    ja: {
+      adminLoading:"管理者一覧を読み込んでいます...", adminLoadError:"読み込みに失敗しました。", noAdmins:"登録されている管理者はいません。", unavailable:"取得できません", adminLabel:"管理者",
+      recordsCount:"{shown} 件 / 全 {total} 件", activityFetchError:"履歴の取得に失敗しました。",
+      scheduleFormatError:"試合日程は「Tuesday 21:30」の形式で入力してください。", timezoneFormatError:"タイムゾーンは「Asia/Seoul」のような正しいIANA形式で入力してください。",
+      discordUrlError:"Discord招待URLが正しくありません。", discordHttpsError:"Discord招待URLにはhttps://を使用してください。",
+      tieRequired:"同率時の順位決定項目を1つ以上選択してください。", tieDuplicate:"同じ順位決定項目を重複して選択できません。",
+      pointsRange:"勝ち点は0〜99の整数で入力してください。", tieInvalid:"同率時の順位決定項目を1つ以上、重複なく選択してください。",
+      rankingSaved:"順位決定方式・勝ち点・同率時の順位決定順を保存しました。", seasonRequired:"シーズン名を入力してください。",
+      saveResultMissing:"保存結果を確認できませんでした。", seasonSaved:"シーズン情報を保存しました。",
+      dataFetchError:"情報を取得できませんでした: ", adminFetchError:"管理者情報取得エラー: ",
+      inputCheck:"入力内容を確認してください。", chooseTeamAgain:"チームを選び直してください。", scoreRange:"0–999の整数で入力してください。",
+      conversationUpdated:"会話を更新しました。", newMessage:"新しいメッセージがあります。", newMessageTitle:"新着メッセージ：{title}"
+    },
+    ja: {
+      stop:"停止", enable:"有効化", processing:"処理中...", accountCount:"{count} 件の管理者アカウント",
+      adminListError:"一覧を取得できませんでした。時間をおいて再度お試しください。",
+      actionCreated:"管理者作成", actionUpdated:"管理者情報編集", actionDisabled:"アカウント停止", actionEnabled:"アカウント再有効化", recoveryGenerated:"パスワード再設定リンク発行", passwordChanged:"管理者パスワード変更",
+      unknown:"不明", noValue:"なし", detailDisplay:"表示名", detailRole:"権限", detailLeague:"リーグ", detailStatus:"状態",
+      noAuditMatches:"条件に一致する操作履歴はありません。", auditLoading:"操作履歴を読み込んでいます...", auditLoadError:"操作履歴を取得できませんでした。",
+      authLogin:"ログイン", authLoginFailed:"ログイン失敗", authLogout:"ログアウト", authTokenRefreshed:"トークン更新", authTokenRevoked:"トークン失効",
+      noAuthMatches:"条件に一致する認証記録はありません。", authLoading:"認証履歴を読み込んでいます...", authLoadError:"認証履歴を取得できませんでした。",
+      suspicious:"不審なログイン試行：直近5分以内に5回以上の失敗", failureCount:"{count}回",
+      chooseRoleTitle:"権限を選択してください", chooseRoleText:"管理者権限を1つ以上選択してください。",
+      chooseLeagueTitle:"担当リーグを選択してください", chooseLeagueText:"LEAGUE ADMINには担当リーグを1つ以上選択してください。",
+      saving:"保存しています...", saveFailed:"保存に失敗しました。", saved:"変更を保存しました。", saveCouldNot:"保存できませんでした。",
+      creating:"作成しています...", createFailed:"アカウントを作成できませんでした", setupLinkMissing:"有効な初期設定リンクが返されませんでした。",
+      created:"管理者アカウントを作成しました", communicationError:"通信エラー", processFailed:"処理に失敗しました。時間をおいて再度お試しください。",
+      createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"リンクを選択しました。手動でコピーしてください。",
+      statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
+      roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。"
+    },
+    en: {
+      adminLoading:"Loading administrator list...", adminLoadError:"Could not load administrators.", noAdmins:"No administrators are registered.", unavailable:"Unavailable", adminLabel:"Administrator",
+      recordsCount:"{shown} of {total} records", activityFetchError:"Could not retrieve the logs.",
+      scheduleFormatError:"Enter the schedule in the format “Tuesday 21:30”.", timezoneFormatError:"Enter a valid IANA time zone, such as “Asia/Seoul”.",
+      discordUrlError:"The Discord invite URL is invalid.", discordHttpsError:"Discord invite URLs must use https://.",
+      tieRequired:"Select at least one tiebreaker.", tieDuplicate:"Do not select the same tiebreaker more than once.",
+      pointsRange:"Enter whole-number points from 0 to 99.", tieInvalid:"Select at least one unique tiebreaker.",
+      rankingSaved:"Standings method, points, and tiebreaker order saved.", seasonRequired:"Enter a season name.",
+      saveResultMissing:"Could not verify the save result.", seasonSaved:"Season information saved.",
+      dataFetchError:"Could not retrieve information: ", adminFetchError:"Administrator information error: ",
+      inputCheck:"Please check your input.", chooseTeamAgain:"Please select the team again.", scoreRange:"Enter a whole number from 0 to 999.",
+      conversationUpdated:"Conversation updated.", newMessage:"You have a new message.", newMessageTitle:"New message: {title}"
+    },
+    en: {
+      stop:"Disable", enable:"Enable", processing:"Processing...", accountCount:"{count} administrator account(s)",
+      adminListError:"Could not load the list. Please try again later.",
+      actionCreated:"Administrator created", actionUpdated:"Administrator updated", actionDisabled:"Account disabled", actionEnabled:"Account re-enabled", recoveryGenerated:"Password reset link generated", passwordChanged:"Administrator password changed",
+      unknown:"Unknown", noValue:"None", detailDisplay:"Display name", detailRole:"Role", detailLeague:"Leagues", detailStatus:"Status",
+      noAuditMatches:"No activity logs match the selected filters.", auditLoading:"Loading activity logs...", auditLoadError:"Could not load activity logs.",
+      authLogin:"Login", authLoginFailed:"Login failed", authLogout:"Logout", authTokenRefreshed:"Token refreshed", authTokenRevoked:"Token revoked",
+      noAuthMatches:"No authentication records match the selected filters.", authLoading:"Loading authentication history...", authLoadError:"Could not load authentication history.",
+      suspicious:"Suspicious login attempts: 5 or more failures in the last 5 minutes", failureCount:"{count} attempts",
+      chooseRoleTitle:"Select a role", chooseRoleText:"Select at least one administrator role.",
+      chooseLeagueTitle:"Select assigned leagues", chooseLeagueText:"LEAGUE ADMIN must be assigned at least one league.",
+      saving:"Saving...", saveFailed:"Could not save changes.", saved:"Changes saved.", saveCouldNot:"Unable to save.",
+      creating:"Creating...", createFailed:"Could not create the account", setupLinkMissing:"A valid initial setup link was not returned.",
+      created:"Administrator account created", communicationError:"Communication error", processFailed:"The operation failed. Please try again later.",
+      createButton:"Create Administrator Account", copied:"Copied", selectedCopy:"Link selected. Please copy it manually.",
+      statusConfirmEnable:" — enable this account?", statusConfirmStop:" — disable this account?", statusChangeFailed:"Could not change the account status.", statusCouldNot:"Unable to change the status.",
+      roleDenied:"You do not have permission to manage league operations.", leagueLoadError:"Could not load the league list."
+    },
+    ko: {
+      adminLoading:"관리자 목록을 불러오는 중...", adminLoadError:"관리자 목록을 불러오지 못했습니다.", noAdmins:"등록된 관리자가 없습니다.", unavailable:"확인할 수 없음", adminLabel:"관리자",
+      recordsCount:"전체 {total}개 중 {shown}개", activityFetchError:"기록을 가져오지 못했습니다.",
+      scheduleFormatError:"일정은 “Tuesday 21:30” 형식으로 입력하세요.", timezoneFormatError:"“Asia/Seoul”과 같은 올바른 IANA 시간대를 입력하세요.",
+      discordUrlError:"Discord 초대 URL이 올바르지 않습니다.", discordHttpsError:"Discord 초대 URL은 https://를 사용해야 합니다.",
+      tieRequired:"동률 결정 항목을 하나 이상 선택하세요.", tieDuplicate:"동일한 동률 결정 항목을 중복 선택할 수 없습니다.",
+      pointsRange:"승점은 0~99 사이의 정수로 입력하세요.", tieInvalid:"중복 없이 동률 결정 항목을 하나 이상 선택하세요.",
+      rankingSaved:"순위 결정 방식, 승점 및 동률 결정 순서를 저장했습니다.", seasonRequired:"시즌명을 입력하세요.",
+      saveResultMissing:"저장 결과를 확인할 수 없습니다.", seasonSaved:"시즌 정보를 저장했습니다.",
+      dataFetchError:"정보를 가져오지 못했습니다: ", adminFetchError:"관리자 정보 오류: ",
+      inputCheck:"입력 내용을 확인하세요.", chooseTeamAgain:"팀을 다시 선택하세요.", scoreRange:"0~999 사이의 정수를 입력하세요.",
+      conversationUpdated:"대화가 업데이트되었습니다.", newMessage:"새 메시지가 있습니다.", newMessageTitle:"새 메시지: {title}"
+    },
+    ko: {
+      stop:"정지", enable:"활성화", processing:"처리 중...", accountCount:"관리자 계정 {count}개",
+      adminListError:"목록을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
+      actionCreated:"관리자 생성", actionUpdated:"관리자 정보 수정", actionDisabled:"계정 정지", actionEnabled:"계정 재활성화", recoveryGenerated:"비밀번호 재설정 링크 발급", passwordChanged:"관리자 비밀번호 변경",
+      unknown:"알 수 없음", noValue:"없음", detailDisplay:"표시 이름", detailRole:"권한", detailLeague:"리그", detailStatus:"상태",
+      noAuditMatches:"조건에 맞는 작업 기록이 없습니다.", auditLoading:"작업 기록을 불러오는 중...", auditLoadError:"작업 기록을 불러오지 못했습니다.",
+      authLogin:"로그인", authLoginFailed:"로그인 실패", authLogout:"로그아웃", authTokenRefreshed:"토큰 갱신", authTokenRevoked:"토큰 폐기",
+      noAuthMatches:"조건에 맞는 인증 기록이 없습니다.", authLoading:"인증 기록을 불러오는 중...", authLoadError:"인증 기록을 불러오지 못했습니다.",
+      suspicious:"의심스러운 로그인 시도: 최근 5분 동안 5회 이상 실패", failureCount:"{count}회",
+      chooseRoleTitle:"권한을 선택하세요", chooseRoleText:"관리자 권한을 하나 이상 선택하세요.",
+      chooseLeagueTitle:"담당 리그를 선택하세요", chooseLeagueText:"LEAGUE ADMIN은 담당 리그를 하나 이상 선택해야 합니다.",
+      saving:"저장 중...", saveFailed:"변경 사항을 저장하지 못했습니다.", saved:"변경 사항을 저장했습니다.", saveCouldNot:"저장할 수 없습니다.",
+      creating:"생성 중...", createFailed:"계정을 생성하지 못했습니다", setupLinkMissing:"유효한 초기 설정 링크가 반환되지 않았습니다.",
+      created:"관리자 계정을 생성했습니다", communicationError:"통신 오류", processFailed:"작업에 실패했습니다. 잠시 후 다시 시도하세요.",
+      createButton:"관리자 계정 만들기", copied:"복사 완료", selectedCopy:"링크를 선택했습니다. 직접 복사해 주세요.",
+      statusConfirmEnable:" 계정을 활성화하시겠습니까?", statusConfirmStop:" 계정을 정지하시겠습니까?", statusChangeFailed:"계정 상태를 변경하지 못했습니다.", statusCouldNot:"상태를 변경할 수 없습니다.",
+      roleDenied:"리그 운영 관리 권한이 없습니다.", leagueLoadError:"리그 목록을 불러오지 못했습니다."
+    },
+    zh: {
+      adminLoading:"正在載入管理員列表...", adminLoadError:"無法載入管理員列表。", noAdmins:"目前沒有已註冊的管理員。", unavailable:"無法取得", adminLabel:"管理員",
+      recordsCount:"共 {total} 筆，顯示 {shown} 筆", activityFetchError:"無法取得紀錄。",
+      scheduleFormatError:"請使用「Tuesday 21:30」格式輸入賽程。", timezoneFormatError:"請輸入有效的 IANA 時區，例如「Asia/Seoul」。",
+      discordUrlError:"Discord 邀請網址無效。", discordHttpsError:"Discord 邀請網址必須使用 https://。",
+      tieRequired:"請至少選擇一項同分判定條件。", tieDuplicate:"不可重複選擇相同的同分判定條件。",
+      pointsRange:"請輸入 0 至 99 的整數積分。", tieInvalid:"請至少選擇一項且不可重複的同分判定條件。",
+      rankingSaved:"已儲存排名方式、積分及同分判定順序。", seasonRequired:"請輸入賽季名稱。",
+      saveResultMissing:"無法確認儲存結果。", seasonSaved:"已儲存賽季資訊。",
+      dataFetchError:"無法取得資訊：", adminFetchError:"管理員資訊錯誤：",
+      inputCheck:"請檢查輸入內容。", chooseTeamAgain:"請重新選擇球隊。", scoreRange:"請輸入 0 至 999 的整數。",
+      conversationUpdated:"對話已更新。", newMessage:"您有一則新訊息。", newMessageTitle:"新訊息：{title}"
+    },
+    zh: {
+      stop:"停用", enable:"啟用", processing:"處理中...", accountCount:"{count} 個管理員帳戶",
+      adminListError:"無法載入列表，請稍後再試。",
+      actionCreated:"建立管理員", actionUpdated:"編輯管理員資料", actionDisabled:"停用帳戶", actionEnabled:"重新啟用帳戶", recoveryGenerated:"產生密碼重設連結", passwordChanged:"變更管理員密碼",
+      unknown:"未知", noValue:"無", detailDisplay:"顯示名稱", detailRole:"權限", detailLeague:"聯盟", detailStatus:"狀態",
+      noAuditMatches:"沒有符合條件的操作紀錄。", auditLoading:"正在載入操作紀錄...", auditLoadError:"無法載入操作紀錄。",
+      authLogin:"登入", authLoginFailed:"登入失敗", authLogout:"登出", authTokenRefreshed:"權杖更新", authTokenRevoked:"權杖撤銷",
+      noAuthMatches:"沒有符合條件的驗證紀錄。", authLoading:"正在載入驗證紀錄...", authLoadError:"無法載入驗證紀錄。",
+      suspicious:"可疑登入嘗試：最近 5 分鐘內失敗 5 次以上", failureCount:"{count} 次",
+      chooseRoleTitle:"請選擇權限", chooseRoleText:"請至少選擇一項管理員權限。",
+      chooseLeagueTitle:"請選擇負責聯盟", chooseLeagueText:"LEAGUE ADMIN 必須至少選擇一個負責聯盟。",
+      saving:"正在儲存...", saveFailed:"無法儲存變更。", saved:"已儲存變更。", saveCouldNot:"無法儲存。",
+      creating:"正在建立...", createFailed:"無法建立帳戶", setupLinkMissing:"未收到有效的初始設定連結。",
+      created:"已建立管理員帳戶", communicationError:"通訊錯誤", processFailed:"操作失敗，請稍後再試。",
+      createButton:"建立管理員帳戶", copied:"已複製", selectedCopy:"已選取連結，請手動複製。",
+      statusConfirmEnable:"：確定要啟用此帳戶嗎？", statusConfirmStop:"：確定要停用此帳戶嗎？", statusChangeFailed:"無法變更帳戶狀態。", statusCouldNot:"無法變更狀態。",
+      roleDenied:"您沒有管理聯盟營運的權限。", leagueLoadError:"無法載入聯盟列表。"
+    }
+  };
+  function art(key, vars = {}) {
+    const dictionary = adminRuntimeTranslations[lang] || adminRuntimeTranslations.ja;
+    let value = dictionary[key] ?? adminRuntimeTranslations.ja[key] ?? key;
+    Object.entries(vars).forEach(([name, replacement]) => {
+      value = value.replaceAll("{" + name + "}", String(replacement));
+    });
+    return value;
+  }
+
+
+  const adminSectionTranslations = {
+    ja: {
+      leagueLoading:"リーグ一覧を読み込んでいます...", leagueCreate:"リーグを新規登録", regionExample:"例：東アジア / 北米",
+      teamTitle:"チーム管理", teamCreate:"チームを新規登録", teamActive:"有効なチーム", teamSave:"チームを登録",
+      seasonTitle:"シーズン管理", seasonCreate:"シーズンを新規登録", seasonStart:"開始日", seasonEnd:"終了日", currentSeason:"現行シーズン", publishSeason:"公式サイトに公開する", archiveSeason:"アーカイブ済みにする", seasonSave:"シーズンを登録",
+      rosterTitle:"選手名簿・スタッフ管理（シーズン別）", rosterDesc:"チームとシーズンを選択して登録します。選手・スタッフがいない場合は空欄のままで問題ありません。",
+      team:"チーム", season:"シーズン", playerRoster:"選手名簿", addPlayer:"選手を追加", playerNumber:"背番号", nationality:"国籍", batting:"打席", throwing:"投球", profile:"プロフィール", playerActive:"現役・登録中", playerSave:"選手を登録",
+      staffInfo:"スタッフ情報", addStaff:"スタッフを追加", staffName:"氏名", staffRole:"役職", staffAssignment:"担当", staffActive:"在任中", staffSave:"スタッフを登録",
+      name:"氏名", role:"役職", assignment:"担当", number:"背番号", player:"選手名", position:"ポジション",
+      teamHeaders:["チーム名","略称","状態","操作"], seasonHeaders:["シーズン名","期間","現行","公開","状態","操作"],
+      playerHeaders:["背番号","選手名","ポジション","状態","操作"], staffHeaders:["氏名","役職","担当","状態","操作"],
+      rolePlaceholder:"例：監督、コーチ、GM", assignmentPlaceholder:"例：投手、打撃、守備・走塁"
+    },
+    en: {
+      leagueLoading:"Loading leagues...", leagueCreate:"Create League", regionExample:"e.g. East Asia / North America",
+      teamTitle:"Team Management", teamCreate:"Add Team", teamActive:"Active Team", teamSave:"Save Team",
+      seasonTitle:"Season Management", seasonCreate:"Create Season", seasonStart:"Start Date", seasonEnd:"End Date", currentSeason:"Current Season", publishSeason:"Publish on Official Website", archiveSeason:"Archive this season", seasonSave:"Save Season",
+      rosterTitle:"Roster & Staff Management (by Season)", rosterDesc:"Select a team and season to manage its roster. Leave the fields blank if no players or staff are available yet.",
+      team:"Team", season:"Season", playerRoster:"Player Roster", addPlayer:"Add Player", playerNumber:"Jersey Number", nationality:"Nationality", batting:"Bats", throwing:"Throws", profile:"Profile", playerActive:"Active / Registered", playerSave:"Save Player",
+      staffInfo:"Staff Information", addStaff:"Add Staff Member", staffName:"Name", staffRole:"Role", staffAssignment:"Assignment", staffActive:"Active", staffSave:"Save Staff Member",
+      name:"Name", role:"Role", assignment:"Assignment", number:"No.", player:"Player", position:"Position",
+      teamHeaders:["Team Name","Short Name","Status","Actions"], seasonHeaders:["Season","Period","Current","Published","Status","Actions"],
+      playerHeaders:["No.","Player","Position","Status","Actions"], staffHeaders:["Name","Role","Assignment","Status","Actions"],
+      rolePlaceholder:"e.g. Manager, Coach, GM", assignmentPlaceholder:"e.g. Pitching, Hitting, Fielding / Baserunning"
+    },
+    ko: {
+      leagueLoading:"리그 목록을 불러오는 중...", leagueCreate:"리그 신규 등록", regionExample:"예: 동아시아 / 북미",
+      teamTitle:"팀 관리", teamCreate:"팀 신규 등록", teamActive:"활성 팀", teamSave:"팀 등록",
+      seasonTitle:"시즌 관리", seasonCreate:"시즌 신규 등록", seasonStart:"시작일", seasonEnd:"종료일", currentSeason:"현재 시즌", publishSeason:"공식 사이트에 공개", archiveSeason:"아카이브 처리", seasonSave:"시즌 등록",
+      rosterTitle:"선수 명단 및 스태프 관리 (시즌별)", rosterDesc:"팀과 시즌을 선택해 등록하세요. 선수나 스태프가 아직 없다면 비워 두어도 됩니다.",
+      team:"팀", season:"시즌", playerRoster:"선수 명단", addPlayer:"선수 추가", playerNumber:"등번호", nationality:"국적", batting:"타격", throwing:"투구", profile:"프로필", playerActive:"현역 / 등록 중", playerSave:"선수 등록",
+      staffInfo:"스태프 정보", addStaff:"스태프 추가", staffName:"이름", staffRole:"직책", staffAssignment:"담당", staffActive:"재직 중", staffSave:"스태프 등록",
+      name:"이름", role:"직책", assignment:"담당", number:"등번호", player:"선수명", position:"포지션",
+      teamHeaders:["팀명","약칭","상태","작업"], seasonHeaders:["시즌명","기간","현재","공개","상태","작업"],
+      playerHeaders:["등번호","선수명","포지션","상태","작업"], staffHeaders:["이름","직책","담당","상태","작업"],
+      rolePlaceholder:"예: 감독, 코치, GM", assignmentPlaceholder:"예: 투수, 타격, 수비·주루"
+    },
+    zh: {
+      leagueLoading:"正在載入聯盟列表...", leagueCreate:"新增聯盟", regionExample:"例如：東亞／北美",
+      teamTitle:"球隊管理", teamCreate:"新增球隊", teamActive:"啟用球隊", teamSave:"儲存球隊",
+      seasonTitle:"賽季管理", seasonCreate:"新增賽季", seasonStart:"開始日期", seasonEnd:"結束日期", currentSeason:"目前賽季", publishSeason:"發布至官方網站", archiveSeason:"設為封存", seasonSave:"儲存賽季",
+      rosterTitle:"球員名單與工作人員管理（依賽季）", rosterDesc:"選擇球隊與賽季後進行管理。若目前尚無球員或工作人員，可先留空。",
+      team:"球隊", season:"賽季", playerRoster:"球員名單", addPlayer:"新增球員", playerNumber:"背號", nationality:"國籍", batting:"打擊", throwing:"投球", profile:"個人資料", playerActive:"現役／已登錄", playerSave:"登錄球員",
+      staffInfo:"工作人員資訊", addStaff:"新增工作人員", staffName:"姓名", staffRole:"職務", staffAssignment:"負責項目", staffActive:"在任中", staffSave:"登錄工作人員",
+      name:"姓名", role:"職務", assignment:"負責項目", number:"背號", player:"球員姓名", position:"守備位置",
+      teamHeaders:["球隊名稱","簡稱","狀態","操作"], seasonHeaders:["賽季名稱","期間","目前","公開","狀態","操作"],
+      playerHeaders:["背號","球員姓名","守備位置","狀態","操作"], staffHeaders:["姓名","職務","負責項目","狀態","操作"],
+      rolePlaceholder:"例如：總教練、教練、GM", assignmentPlaceholder:"例如：投手、打擊、守備／跑壘"
+    }
+  };
+
+  Object.assign(adminSectionTranslations.ja, {
+    countryLabel:"国・国名", timezoneLabel:"タイムゾーン（IANA形式）", scheduleLabel:"試合日程（1行に1日・時刻）", ownerLabel:"運営者・オーナー", discordUrlLabel:"Discord招待URL", discordCodeLabel:"Discordサーバーコード",
+    regionHelp:"国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。",
+    descriptionHeading:"リーグ紹介文（多言語）", rankingHeading:"順位決定方式・勝ち点設定（新規作成／編集）", rankingHelp:"既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。",
+    tieHeading:"同率時の順位決定順", scheduleHelp:"曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。",
+    operationRankingHeading:"順位決定方式・勝ち点設定", operationRankingHelp:"選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。",
+    leagueOpsRefresh:"再読み込み", close:"閉じる", cancel:"キャンセル",
+    playerPositionPlaceholder:"例：投手、捕手、内野手", staffRolePlaceholder:"例：監督、コーチ、GM", staffAssignmentPlaceholder:"例：投手、打撃、守備・走塁"
+  });
+  Object.assign(adminSectionTranslations.en, {
+    countryLabel:"Country", timezoneLabel:"Time Zone (IANA)", scheduleLabel:"Match Schedule (one day/time per line)", ownerLabel:"League Owner", discordUrlLabel:"Discord Invite URL", discordCodeLabel:"Discord Server Code",
+    regionHelp:"Country is the league's country of affiliation; region describes its operating area or geographic scope. For leagues spanning multiple countries, use a broader region.",
+    descriptionHeading:"League Description (Multilingual)", rankingHeading:"Standings & Points Settings (Create / Edit)", rankingHelp:"You can also change the standings method and points while editing an existing league.",
+    tieHeading:"Tiebreaker Order", scheduleHelp:"Use Monday–Sunday for weekdays and 24-hour time (HH:MM).",
+    operationRankingHeading:"Standings & Points Settings", operationRankingHelp:"Set the standings calculation method and points for the selected league.",
+    leagueOpsRefresh:"Refresh", close:"Close", cancel:"Cancel",
+    playerPositionPlaceholder:"e.g. Pitcher, Catcher, Infielder", staffRolePlaceholder:"e.g. Manager, Coach, GM", staffAssignmentPlaceholder:"e.g. Pitching, Hitting, Fielding / Baserunning"
+  });
+  Object.assign(adminSectionTranslations.ko, {
+    countryLabel:"국가", timezoneLabel:"시간대(IANA 형식)", scheduleLabel:"경기 일정(한 줄에 요일·시간)", ownerLabel:"운영자·오너", discordUrlLabel:"Discord 초대 URL", discordCodeLabel:"Discord 서버 코드",
+    regionHelp:"국가는 소속 국가, 지역은 활동 범위와 지리적 구분을 의미합니다. 여러 국가에 걸친 경우 더 넓은 지역으로 설정할 수 있습니다.",
+    descriptionHeading:"리그 소개문(다국어)", rankingHeading:"순위 결정 방식·승점 설정(신규 등록/수정)", rankingHelp:"기존 리그를 수정할 때도 여기에서 순위 결정 방식과 승점을 변경할 수 있습니다.",
+    tieHeading:"동률 시 순위 결정 순서", scheduleHelp:"요일은 Monday~Sunday, 시간은 24시간 형식(HH:MM)으로 입력하세요.",
+    operationRankingHeading:"순위 결정 방식·승점 설정", operationRankingHelp:"선택한 담당 리그의 순위표 계산 방식과 승점을 설정합니다.",
+    leagueOpsRefresh:"새로고침", close:"닫기", cancel:"취소",
+    playerPositionPlaceholder:"예: 투수, 포수, 내야수", staffRolePlaceholder:"예: 감독, 코치, GM", staffAssignmentPlaceholder:"예: 투수, 타격, 수비·주루"
+  });
+  Object.assign(adminSectionTranslations.zh, {
+    countryLabel:"國家", timezoneLabel:"時區（IANA 格式）", scheduleLabel:"賽程（每行輸入一個星期與時間）", ownerLabel:"營運者／負責人", discordUrlLabel:"Discord 邀請網址", discordCodeLabel:"Discord 伺服器代碼",
+    regionHelp:"國家代表所屬國，地區代表活動範圍與地理區域。若聯盟跨越多個國家，可設定較廣泛的地區。",
+    descriptionHeading:"聯盟介紹（多語言）", rankingHeading:"排名方式與積分設定（新增／編輯）", rankingHelp:"編輯既有聯盟時，也可以在此變更排名方式與積分。",
+    tieHeading:"同分時的排名判定順序", scheduleHelp:"星期請使用 Monday–Sunday，時間請使用 24 小時制（HH:MM）。",
+    operationRankingHeading:"排名方式與積分設定", operationRankingHelp:"設定目前所選聯盟的排名計算方式與積分。",
+    leagueOpsRefresh:"重新整理", close:"關閉", cancel:"取消",
+    playerPositionPlaceholder:"例如：投手、捕手、內野手", staffRolePlaceholder:"例如：總教練、教練、GM", staffAssignmentPlaceholder:"例如：投手、打擊、守備／跑壘"
+  });
+
+  Object.assign(adminSectionTranslations.ja, {
+    adminCreateTitle:"管理者アカウントの新規登録", adminCreateDesc:"登録後、初期設定リンクを本人へDiscordのDMで送信してください。",
+    adminListTitle:"管理者一覧", adminListDesc:"登録されている管理者アカウントと担当リーグを確認できます。",
+    auditTitle:"管理者操作履歴", auditDesc:"管理者アカウントに関する操作の記録を確認できます。",
+    authTitle:"ログイン履歴・認証記録", authDesc:"管理者のログイン・ログアウト・認証イベントを確認できます。",
+    loadingAudit:"操作履歴を読み込んでいません。", loadingAuth:"認証履歴を読み込んでいません。",
+    keyword:"キーワード検索", actorTarget:"操作者・対象者の名前", actionType:"操作種別", eventType:"イベント種別",
+    allActions:"すべての操作", adminCreated:"管理者作成", adminUpdated:"管理者情報編集", accountDisabled:"アカウント停止", accountEnabled:"アカウント再有効化",
+    allEvents:"すべてのイベント", loginEvent:"ログイン", loginFailed:"ログイン失敗", logoutEvent:"ログアウト", tokenRefreshed:"トークン更新", tokenRevoked:"トークン失効",
+    dateRangeStart:"期間（開始日）", dateRangeEnd:"期間（終了日）", resetFilters:"条件をリセット",
+    adminHeaders:["ログインID","表示名","権限","担当リーグ","状態","操作"],
+    auditHeaders:["日時","操作者","操作","対象","変更内容"],
+    authHeaders:["日時","ログインID","表示名","権限","イベント","認証方式"],
+    loginPlaceholder:"ログインID・表示名", editTitle:"管理者情報の編集", immutableLogin:"ログインIDは変更できません。",
+    loginIdLabel:"AHBAログインID（変更不可）", displayNameLabel:"表示名（Robloxユーザー名）", roleLegend:"管理者権限（複数選択可）",
+    assignedLeagueLegend:"担当リーグ（LEAGUE ADMINのみ）", saveChanges:"変更を保存",
+    setupLinkLabel:"初期設定リンク（本人にのみ共有）", setupWarning:"リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
+    copyLink:"リンクをコピー", refresh:"再読み込み", close:"閉じる", cancel:"キャンセル"
+  });
+  Object.assign(adminSectionTranslations.en, {
+    adminCreateTitle:"Create Administrator Account", adminCreateDesc:"After registration, send the initial setup link to the user via Discord DM.",
+    adminListTitle:"Administrator List", adminListDesc:"View registered administrator accounts and their assigned leagues.",
+    auditTitle:"Administrator Activity Log", auditDesc:"Review actions performed on administrator accounts.",
+    authTitle:"Login History & Authentication Records", authDesc:"Review administrator login, logout, and authentication events.",
+    loadingAudit:"Activity logs have not been loaded.", loadingAuth:"Authentication logs have not been loaded.",
+    keyword:"Search by Keyword", actorTarget:"Operator or target name", actionType:"Action Type", eventType:"Event Type",
+    allActions:"All Actions", adminCreated:"Administrator Created", adminUpdated:"Administrator Updated", accountDisabled:"Account Disabled", accountEnabled:"Account Re-enabled",
+    allEvents:"All Events", loginEvent:"Login", loginFailed:"Login Failed", logoutEvent:"Logout", tokenRefreshed:"Token Refreshed", tokenRevoked:"Token Revoked",
+    dateRangeStart:"From Date", dateRangeEnd:"To Date", resetFilters:"Reset Filters",
+    adminHeaders:["Login ID","Display Name","Role","Assigned Leagues","Status","Actions"],
+    auditHeaders:["Date & Time","Actor","Action","Target","Changes"],
+    authHeaders:["Date & Time","Login ID","Display Name","Role","Event","Auth Method"],
+    loginPlaceholder:"Login ID or display name", editTitle:"Edit Administrator", immutableLogin:"Login IDs cannot be changed.",
+    loginIdLabel:"AHBA Login ID (Read-only)", displayNameLabel:"Display Name (Roblox Username)", roleLegend:"Administrator Roles (Select Multiple)",
+    assignedLeagueLegend:"Assigned Leagues (LEAGUE ADMIN only)", saveChanges:"Save Changes",
+    setupLinkLabel:"Initial Setup Link (Share Only with User)", setupWarning:"Do not share this link with anyone else. Expiration follows Supabase Auth settings.",
+    copyLink:"Copy Link", refresh:"Refresh", close:"Close", cancel:"Cancel"
+  });
+  Object.assign(adminSectionTranslations.ko, {
+    adminCreateTitle:"관리자 계정 신규 등록", adminCreateDesc:"등록 후 초기 설정 링크를 해당 사용자에게 Discord DM으로 보내세요.",
+    adminListTitle:"관리자 목록", adminListDesc:"등록된 관리자 계정과 담당 리그를 확인할 수 있습니다.",
+    auditTitle:"관리자 작업 기록", auditDesc:"관리자 계정과 관련된 작업 기록을 확인할 수 있습니다.",
+    authTitle:"로그인 기록 및 인증 내역", authDesc:"관리자의 로그인, 로그아웃 및 인증 이벤트를 확인할 수 있습니다.",
+    loadingAudit:"작업 기록을 불러오지 않았습니다.", loadingAuth:"인증 기록을 불러오지 않았습니다.",
+    keyword:"키워드 검색", actorTarget:"작업자 또는 대상자 이름", actionType:"작업 유형", eventType:"이벤트 유형",
+    allActions:"모든 작업", adminCreated:"관리자 생성", adminUpdated:"관리자 정보 수정", accountDisabled:"계정 비활성화", accountEnabled:"계정 재활성화",
+    allEvents:"모든 이벤트", loginEvent:"로그인", loginFailed:"로그인 실패", logoutEvent:"로그아웃", tokenRefreshed:"토큰 갱신", tokenRevoked:"토큰 취소",
+    dateRangeStart:"기간(시작일)", dateRangeEnd:"기간(종료일)", resetFilters:"조건 초기화",
+    adminHeaders:["로그인 ID","표시 이름","권한","담당 리그","상태","작업"],
+    auditHeaders:["일시","작업자","작업","대상","변경 내용"],
+    authHeaders:["일시","로그인 ID","표시 이름","권한","이벤트","인증 방식"],
+    loginPlaceholder:"로그인 ID 또는 표시 이름", editTitle:"관리자 정보 수정", immutableLogin:"로그인 ID는 변경할 수 없습니다.",
+    loginIdLabel:"AHBA 로그인 ID(변경 불가)", displayNameLabel:"표시 이름(Roblox 사용자 이름)", roleLegend:"관리자 권한(복수 선택 가능)",
+    assignedLeagueLegend:"담당 리그(LEAGUE ADMIN만)", saveChanges:"변경 사항 저장",
+    setupLinkLabel:"초기 설정 링크(본인에게만 공유)", setupWarning:"이 링크를 제3자와 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
+    copyLink:"링크 복사", refresh:"새로고침", close:"닫기", cancel:"취소"
+  });
+  Object.assign(adminSectionTranslations.zh, {
+    adminCreateTitle:"新增管理員帳戶", adminCreateDesc:"註冊後，請透過 Discord 私訊將初始設定連結傳送給使用者。",
+    adminListTitle:"管理員列表", adminListDesc:"查看已註冊的管理員帳戶及其負責的聯盟。",
+    auditTitle:"管理員操作紀錄", auditDesc:"查看管理員帳戶相關操作紀錄。",
+    authTitle:"登入紀錄與驗證事件", authDesc:"查看管理員登入、登出及驗證事件。",
+    loadingAudit:"尚未載入操作紀錄。", loadingAuth:"尚未載入驗證紀錄。",
+    keyword:"關鍵字搜尋", actorTarget:"操作者或目標名稱", actionType:"操作類型", eventType:"事件類型",
+    allActions:"所有操作", adminCreated:"建立管理員", adminUpdated:"編輯管理員資料", accountDisabled:"停用帳戶", accountEnabled:"重新啟用帳戶",
+    allEvents:"所有事件", loginEvent:"登入", loginFailed:"登入失敗", logoutEvent:"登出", tokenRefreshed:"更新權杖", tokenRevoked:"撤銷權杖",
+    dateRangeStart:"期間（開始日期）", dateRangeEnd:"期間（結束日期）", resetFilters:"重設條件",
+    adminHeaders:["登入 ID","顯示名稱","權限","負責聯盟","狀態","操作"],
+    auditHeaders:["日期時間","操作者","操作","對象","變更內容"],
+    authHeaders:["日期時間","登入 ID","顯示名稱","權限","事件","驗證方式"],
+    loginPlaceholder:"登入 ID 或顯示名稱", editTitle:"編輯管理員資料", immutableLogin:"登入 ID 無法變更。",
+    loginIdLabel:"AHBA 登入 ID（不可變更）", displayNameLabel:"顯示名稱（Roblox 使用者名稱）", roleLegend:"管理員權限（可複選）",
+    assignedLeagueLegend:"負責聯盟（僅限 LEAGUE ADMIN）", saveChanges:"儲存變更",
+    setupLinkLabel:"初始設定連結（僅提供給本人）", setupWarning:"請勿將此連結分享給第三方。有效期限依 Supabase Auth 設定為準。",
+    copyLink:"複製連結", refresh:"重新整理", close:"關閉", cancel:"取消"
+  });
+
+  function applySupplementalAdminTranslations() {
+    const d = adminUiTranslations[lang] || adminUiTranslations.en;
+
+    const section = adminSectionTranslations[lang] || adminSectionTranslations.en;
+    const staticSectionMap = {
+      "#adminCreatePanel h2":"adminCreateTitle", "#adminCreatePanel .panel-heading .muted":"adminCreateDesc",
+      "#adminListPanel h2":"adminListTitle", "#adminListPanel .panel-heading .muted":"adminListDesc",
+      "#adminAuditPanel h2":"auditTitle", "#adminAuditPanel .panel-heading .muted":"auditDesc",
+      "#adminAuthAuditPanel h2":"authTitle", "#adminAuthAuditPanel .panel-heading .muted":"authDesc",
+      "#auditLogMessage":"loadingAudit", "#authAuditLogMessage":"loadingAuth",
+      "label[for='auditKeyword']":"keyword", "label[for='auditActionFilter']":"actionType",
+      "label[for='authAuditKeyword']":"keyword", "label[for='authAuditActionFilter']":"eventType",
+      "#auditKeyword":"actorTarget", "#authAuditKeyword":"loginPlaceholder",
+      "#resetAuditFilters":"resetFilters", "#resetAuthAuditFilters":"resetFilters",
+      "#adminEditPanel h2":"editTitle", "#adminEditPanel .panel-heading .muted":"immutableLogin",
+      "#adminEditForm label[for='editLoginId']":"loginIdLabel", "#adminEditForm label[for='editDisplayName']":"displayNameLabel",
+      "#editAdminRolesField legend":"roleLegend", "#editLeagueAssignmentField legend":"assignedLeagueLegend",
+      "#saveAdminEdit":"saveChanges"
+    };
+    Object.entries(staticSectionMap).forEach(([selector,key])=>{
+      const node=document.querySelector(selector);
+      if(node && section[key]) {
+        if(node.tagName==="INPUT") node.placeholder=section[key];
+        else node.textContent=section[key];
+      }
+    });
+    const staticTables=[["#adminListBody","adminHeaders"],["#auditLogBody","auditHeaders"],["#authAuditLogBody","authHeaders"]];
+    staticTables.forEach(([bodyId,key])=>{
+      const body=document.querySelector(bodyId), table=body&&body.closest("table");
+      if(table) Array.from(table.querySelectorAll("thead th")).forEach((th,i)=>{if(section[key]?.[i])th.textContent=section[key][i];});
+    });
+    const staticOptions=[
+      ["#auditActionFilter",[["","allActions"],["user_created","adminCreated"],["user_updated","adminUpdated"],["user_disabled","accountDisabled"],["user_enabled","accountEnabled"]]],
+      ["#authAuditActionFilter",[["","allEvents"],["login","loginEvent"],["login_failed","loginFailed"],["logout","logoutEvent"],["token_refreshed","tokenRefreshed"],["token_revoked","tokenRevoked"]]]
+    ];
+    staticOptions.forEach(([selector,items])=>{
+      const select=document.querySelector(selector);
+      if(select) items.forEach(([value,key])=>{const option=Array.from(select.options).find(item=>item.value===value);if(option&&section[key])option.textContent=section[key];});
+    });
+
+    const basicSectionMap = {
+      "#teamNameLabel":"teamName", "#teamShortNameLabel":"shortName",
+      "#seasonNameLabel":"seasonName", "#playerNameLabel":"playerName",
+      "#playerPositionLabel":"position"
+    };
+    Object.entries(basicSectionMap).forEach(([selector,key])=>{
+      const node=document.querySelector(selector);
+      if(node && d[key]) node.textContent=d[key];
+    });
+    const sectionMap = {
+      "#leagueManagementMessage":"leagueLoading", "#leagueFormHeading":"leagueCreate",
+      "#teamManagementTitle":"teamTitle", "#teamFormHeading":"teamCreate", "#teamActiveLabel":"teamActive", "#saveTeamButton":"teamSave",
+      "#seasonManagementTitle":"seasonTitle", "#seasonFormHeading":"seasonCreate", "#seasonStartDateLabel":"seasonStart", "#seasonEndDateLabel":"seasonEnd",
+      "#seasonCurrentLabel":"currentSeason", "#seasonPublishedLabel":"publishSeason", "#seasonArchivedLabel":"archiveSeason", "#saveSeasonButton":"seasonSave",
+      "#rosterStaffTitle":"rosterTitle", "#rosterStaffDesc":"rosterDesc", "#rosterTeamLabel":"team", "#rosterSeasonLabel":"season",
+      "#playerSectionTitle":"playerRoster", "#playerFormHeading":"addPlayer", "#playerNumberLabel":"playerNumber", "#playerNationalityLabel":"nationality",
+      "#playerBattingLabel":"batting", "#playerThrowingLabel":"throwing", "#playerProfileLabel":"profile", "#playerActiveLabel":"playerActive", "#savePlayerButton":"playerSave",
+      "#staffSectionTitle":"staffInfo", "#staffFormHeading":"addStaff", "#staffNameLabel":"staffName", "#staffRoleLabel":"staffRole",
+      "#staffAssignmentLabel":"staffAssignment", "#staffProfileLabel":"profile", "#staffActiveLabel":"staffActive", "#saveStaffButton":"staffSave"
+    };
+    Object.entries(sectionMap).forEach(([selector,key]) => {
+      const node=document.querySelector(selector);
+      if(node && section[key]) node.textContent=section[key];
+    });
+    const extraSectionMap = {
+      "#leagueForm label[for='leagueCountry']":"countryLabel",
+      "#leagueForm label[for='leagueTimezone']":"timezoneLabel",
+      "#leagueForm label[for='leagueMatchSchedule']":"scheduleLabel",
+      "#leagueForm label[for='leagueOwner']":"ownerLabel",
+      "#leagueForm label[for='leagueDiscordUrl']":"discordUrlLabel",
+      "#leagueForm label[for='leagueDiscordCode']":"discordCodeLabel",
+      "#leagueForm > .muted":"regionHelp",
+      "#leagueForm > h4":"descriptionHeading",
+      ".league-ranking-settings > h4":"rankingHeading",
+      ".league-ranking-settings > p":"rankingHelp",
+      ".tie-breaker-settings h4":"tieHeading",
+      "#leagueOperationsPanel .league-ops-card > h3":"operationRankingHeading",
+      "#leagueOperationsPanel .league-ops-card > p":"operationRankingHelp",
+      "#refreshLeagueOperations":"leagueOpsRefresh",
+      "#closeLeagueOperations":"close"
+    };
+    Object.entries(extraSectionMap).forEach(([selector,key])=>{
+      const node=document.querySelector(selector);
+      if(node && section[key]) node.textContent=section[key];
+    });
+    const sectionPlaceholders = [["#leagueRegion","regionExample"],["#staffRole","staffRolePlaceholder"],["#staffAssignment","staffAssignmentPlaceholder"],["#playerPosition","playerPositionPlaceholder"]];
+    sectionPlaceholders.forEach(([selector,key])=>{const node=document.querySelector(selector);if(node&&section[key])node.placeholder=section[key];});
+    const headerTables = [
+      ["#teamManagementBody","teamHeaders"],["#seasonManagementBody","seasonHeaders"],
+      ["#playerManagementBody","playerHeaders"],["#staffManagementBody","staffHeaders"]
+    ];
+    headerTables.forEach(([bodyId,key])=>{
+      const body=document.querySelector(bodyId), table=body&&body.closest("table");
+      if(table) Array.from(table.querySelectorAll("thead th")).forEach((th,i)=>{if(section[key]?.[i])th.textContent=section[key][i];});
+    });
+
+    const set = (selector, key, html = false) => {
+      const node = document.querySelector(selector);
+      if (node && d[key] !== undefined) html ? node.innerHTML = d[key] : node.textContent = d[key];
+    };
+    const idMap = {
+      "#adminCreatePanel h2":"adminCreateTitle", "#adminCreatePanel .panel-heading .muted":"adminCreateDesc",
+      "#closeAdminCreate":"close", "#adminCreateForm label[for='newLoginId']":"loginId",
+      "#adminCreateForm label[for='newDisplayName']":"displayName", "#newAdminRolesField legend":"adminRoles",
+      "#leagueAssignmentField legend":"assignedLeagues", "#leagueOptions":"loadingLeagues",
+      "#createAdminButton":"createAdmin", "#adminCreateResult label[for='setupLinkOutput']":"setupLink",
+      "#copySetupLink":"copyLink", "#adminCreateResult .muted":"setupWarning",
+      "#adminListPanel h2":"adminListTitle", "#adminListPanel .panel-heading .muted":"adminListDesc",
+      "#refreshAdminList":"refresh", "#adminAuditPanel h2":"auditTitle",
+      "#adminAuditPanel .panel-heading .muted":"auditDesc", "#auditLogMessage":"auditLoading",
+      "label[for='auditKeyword']":"keyword", "#auditKeyword":"actorTarget",
+      "label[for='auditActionFilter']":"actionType", "#resetAuditFilters":"reset",
+      "#adminAuthAuditPanel h2":"authAuditTitle", "#adminAuthAuditPanel .panel-heading .muted":"authAuditDesc",
+      "#authAuditLogMessage":"authAuditLoading", "label[for='authAuditKeyword']":"keyword",
+      "#authAuditKeyword":"loginNamePlaceholder", "label[for='authAuditActionFilter']":"eventType",
+      "#resetAuthAuditFilters":"reset", "#adminEditPanel h2":"editAdminTitle",
+      "#adminEditPanel .panel-heading .muted":"loginIdImmutable", "#closeAdminEdit":"cancel",
+      "#adminEditForm label[for='editLoginId']":"loginIdImmutable",
+      "#adminEditForm label[for='editDisplayName']":"displayName",
+      "#editAdminRolesField legend":"roleHelp", "#editLeagueAssignmentField legend":"leagueAssignmentHelp",
+      "#saveAdminEdit":"save", "#leagueForm .league-ranking-settings h4":"rankingSettingsTitle",
+      "#leagueForm .league-ranking-settings > .muted":"rankingSettingsHelp",
+      "#leagueForm .tie-breaker-settings h4":"tieBreakerTitle",
+    };
+    Object.entries(idMap).forEach(([selector,key]) => {
+      const node=document.querySelector(selector);
+      if(!node || d[key]===undefined) return;
+      if(selector==="#leagueOptions" || selector==="#editLeagueOptions") return;
+      if(node.tagName==="INPUT") node.placeholder=d[key]; else node.textContent=d[key];
+    });
+    set(".login-intro h1","loginIntroTitle",true);
+    set(".login-intro .muted","loginIntroDesc");
+    set("#leagueForm > p.muted","regionHelp");
+    set("#leagueForm > h4","leagueDescriptions");
+    set("#leagueCountry + label","country");
+    set("label[for='leagueCountry']","country");
+    set("label[for='leagueTimezone']","timezone");
+    set("label[for='leagueMatchSchedule']","schedule");
+    set("label[for='leagueOwner']","owner");
+    set("label[for='leagueDiscordUrl']","discordUrl");
+    set("label[for='leagueDiscordCode']","discordCode");
+    set("#leagueForm > p.muted:nth-of-type(2)","scheduleHelp");
+    set("#leagueOperationsPanel .league-ops-card > h3","rankingSettingsTitle");
+    set("#leagueOperationsPanel .league-ops-card > p.muted","operationRankingHelp");
+    set("#leagueOperationsPanel .tie-breaker-settings h4","tieBreakerTitle");
+    const tableHeaders = [
+      ["#adminListBody",["loginIdColumn","displayNameColumn","roleColumn","leagueColumn","statusColumn","actionsColumn"]],
+      ["#auditLogBody",["dateTime","actor","action","target","changes"]],
+      ["#authAuditLogBody",["dateTime","loginIdColumn","displayNameColumn","roleColumn","event","authMethod"]]
+    ];
+    tableHeaders.forEach(([bodyId,keys])=>{
+      const body=document.querySelector(bodyId);
+      const table=body && body.closest("table");
+      if(table) Array.from(table.querySelectorAll("thead th")).forEach((th,i)=>{if(d[keys[i]])th.textContent=d[keys[i]];});
+    });
+    const optionGroups = [
+      ["#auditActionFilter", [["","allActions"],["user_created","adminCreated"],["user_updated","adminUpdated"],["user_disabled","accountDisabled"],["user_enabled","accountEnabled"]]],
+      ["#authAuditActionFilter", [["","allEvents"],["login","login"],["login_failed","loginFailed"],["logout","logout"],["token_refreshed","tokenRefreshed"],["token_revoked","tokenRevoked"]]]
+    ];
+    optionGroups.forEach(([selector,items])=>{
+      const select=document.querySelector(selector);
+      if(select) items.forEach(([value,key])=>{const option=Array.from(select.options).find(o=>o.value===value);if(option&&d[key])option.textContent=d[key];});
+    });
+    const placeholders = [["#leagueRegion","regionPlaceholder"],["#leagueCountry","countryPlaceholder"],["#leagueTimezone","timezonePlaceholder"],["#leagueOwner","ownerPlaceholder"],["#playerPosition","positionPlaceholder"]];
+    placeholders.forEach(([selector,key])=>{const node=document.querySelector(selector);if(node&&d[key])node.placeholder=d[key];});
+    // Keep the administrator assignment loading state localized without replacing loaded choices.
+    ["#leagueOptions","#editLeagueOptions"].forEach(selector=>{const node=document.querySelector(selector);if(node&&node.childElementCount===0&&node.textContent.includes("読み込"))node.textContent=d.loadingLeagues;});
+  }
+
   function applyLanguage() {
     document.documentElement.lang = lang;
 
@@ -527,6 +1114,18 @@
     $("languageSelect").value = lang;
     applyLeagueOperationsLanguage();
     applyCommunicationLanguage();
+    applySupplementalAdminTranslations();
+    if ($("newsManagementPanel") && !$("newsManagementPanel").hidden) {
+      renderNewsTable();
+      if ($("newsFormHeading")) $("newsFormHeading").textContent = editingNewsId ? t("newsEdit") : t("newsNew");
+      if ($("saveNewsButton")) $("saveNewsButton").textContent = editingNewsId ? t("saveChanges") : t("newsSave");
+      if ($("cancelNewsEdit")) $("cancelNewsEdit").textContent = t("newsCancel");
+      const categorySelect = $("newsCategorySelect");
+      if (categorySelect) {
+        const otherOption = Array.from(categorySelect.options).find(option => option.value === "OTHER");
+        if (otherOption) otherOption.textContent = t("newsCategoryOther");
+      }
+    }
     if (client && currentProfile && $("leagueOperationsPanel") && !$("leagueOperationsPanel").hidden) loadLeagueOperationRecords();
     if (client && currentProfile && $("communicationPanel") && !$("communicationPanel").hidden) loadConversations();
   }
@@ -653,7 +1252,10 @@
           : "AHBA";
 
     $("adminAccountsCard").hidden = !roles.includes("super_admin");
+    $("superAdminLoginIdPanel").hidden = !roles.includes("super_admin");
     $("globalPlayersCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
+    $("overviewCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
+    $("newsManagementCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     loadGlobalPlayers();
   }
 
@@ -661,7 +1263,7 @@
     const message = $("adminListMessage");
     const body = $("adminListBody");
 
-    message.textContent = "管理者一覧を読み込んでいます...";
+    message.textContent = art("adminLoading");
     body.replaceChildren();
 
     try {
@@ -672,14 +1274,14 @@
 
       if (error || !data?.success) {
         throw new Error(
-          data?.error || error?.message || "読み込みに失敗しました。"
+          data?.error || error?.message || art("adminLoadError")
         );
       }
 
       const admins = data.admins || [];
 
       if (admins.length === 0) {
-        message.textContent = "登録されている管理者はいません。";
+        message.textContent = art("noAdmins");
         return;
       }
 
@@ -687,7 +1289,7 @@
         const tr = document.createElement("tr");
 
         const values = [
-          admin.login_id || "取得できません",
+          admin.login_id || art("unavailable"),
           admin.display_name || "—",
           formatAdminRoles(getAdminRoles(admin)),
           (admin.leagues || [])
@@ -726,7 +1328,7 @@
         recoveryButton.textContent = t("issueRecoveryLink");
         recoveryButton.disabled = !admin.is_active;
         recoveryButton.addEventListener("click", async () => {
-          const targetLabel = admin.display_name || admin.login_id || "管理者";
+          const targetLabel = admin.display_name || admin.login_id || art("adminLabel");
           if (!window.confirm(targetLabel + t("recoveryLinkConfirm"))) return;
           recoveryButton.disabled = true;
           recoveryButton.textContent = t("issuingRecoveryLink");
@@ -759,7 +1361,7 @@
         statusButton.type = "button";
         statusButton.className = "outline-button";
         statusButton.style.marginLeft = "6px";
-        statusButton.textContent = admin.is_active ? "停止" : "有効化";
+        statusButton.textContent = admin.is_active ? art("stop") : art("enable");
 
         // 自分自身は変更不可。SUPER ADMINの停止も不可。
         const adminRoles = getAdminRoles(admin);
@@ -770,16 +1372,16 @@
 
         statusButton.addEventListener("click", async () => {
           const nextStatus = !admin.is_active;
-          const actionName = nextStatus ? "有効化" : "停止";
+          const actionName = nextStatus ? art("enable") : art("stop");
 
           if (!window.confirm(
-            `${admin.display_name || admin.login_id} を${actionName}しますか？`
+            `${admin.display_name || admin.login_id}${nextStatus ? art("statusConfirmEnable") : art("statusConfirmStop")}`
           )) {
             return;
           }
 
           statusButton.disabled = true;
-          statusButton.textContent = "処理中...";
+          statusButton.textContent = art("processing");
 
           try {
             const { data, error } =
@@ -792,7 +1394,7 @@
 
             if (error || !data?.success) {
               throw new Error(
-                data?.error || error?.message || "状態の変更に失敗しました。"
+                data?.error || error?.message || art("statusChangeFailed")
               );
             }
 
@@ -800,9 +1402,9 @@
 
           } catch (error) {
             console.error("Admin status update error:", error);
-            alert(error.message || "状態を変更できませんでした。");
+            alert(error.message || art("statusCouldNot"));
             statusButton.disabled = false;
-            statusButton.textContent = admin.is_active ? "停止" : "有効化";
+            statusButton.textContent = admin.is_active ? art("stop") : art("enable");
           }
         });
 
@@ -811,11 +1413,11 @@
         body.appendChild(tr);
       }
 
-      message.textContent = `${admins.length} 件の管理者アカウント`;
+      message.textContent = art("accountCount", { count: admins.length });
     } catch (error) {
       console.error("Admin list error:", error);
       message.textContent =
-        "一覧を取得できませんでした。時間をおいて再度お試しください。";
+        art("adminListError");
     }
   }
 
@@ -832,17 +1434,17 @@
     const dateTo = $("auditDateTo").value;
 
     const actionNames = {
-      user_created: "管理者作成",
-      user_updated: "管理者情報編集",
-      user_disabled: "アカウント停止",
-      user_enabled: "アカウント再有効化",
-      password_recovery_link_generated: "パスワード再設定リンク発行",
-      password_changed: "管理者パスワード変更"
+      user_created: art("actionCreated"),
+      user_updated: art("actionUpdated"),
+      user_disabled: art("actionDisabled"),
+      user_enabled: art("actionEnabled"),
+      password_recovery_link_generated: art("recoveryGenerated"),
+      password_changed: art("passwordChanged")
     };
 
     const filteredLogs = auditLogs.filter(log => {
-      const actor = (log.actor_display_name || "不明").toLowerCase();
-      const target = (log.target_display_name || "不明").toLowerCase();
+      const actor = (log.actor_display_name || art("unknown")).toLowerCase();
+      const target = (log.target_display_name || art("unknown")).toLowerCase();
 
       const matchesKeyword =
         !keyword ||
@@ -868,7 +1470,7 @@
 
     for (const log of filteredLogs) {
       const tr = document.createElement("tr");
-      const dateText = new Date(log.created_at).toLocaleString("ja-JP");
+      const dateText = new Date(log.created_at).toLocaleString(({ja:"ja-JP",en:"en-US",ko:"ko-KR",zh:"zh-TW"})[lang] || "ja-JP");
 
       let details = "";
 
@@ -879,27 +1481,27 @@
         details =
           `表示名: ${oldData.display_name || "—"} → ${newData.display_name || "—"} / ` +
           `権限: ${oldData.role || "—"} → ${newData.role || "—"} / ` +
-          `リーグ: ${(oldData.league_ids || []).join(", ") || "なし"} → ` +
-          `${(newData.league_ids || []).join(", ") || "なし"}`;
+          `リーグ: ${(oldData.league_ids || []).join(", ") || art("noValue")} → ` +
+          `${(newData.league_ids || []).join(", ") || art("noValue")}`;
       } else if (log.action === "user_created") {
         details =
           `表示名: ${log.details?.target_display_name || "—"} / ` +
           `権限: ${log.details?.target_role || "—"} / ` +
-          `リーグ: ${(log.details?.league_ids || []).join(", ") || "なし"}`;
+          `リーグ: ${(log.details?.league_ids || []).join(", ") || art("noValue")}`;
       } else if (
         log.action === "user_disabled" ||
         log.action === "user_enabled"
       ) {
         details =
-          `状態: ${log.details?.previous_is_active ? t("active") : "停止"} → ` +
-          `${log.details?.new_is_active ? t("active") : "停止"}`;
+          `状態: ${log.details?.previous_is_active ? t("active") : art("stop")} → ` +
+          `${log.details?.new_is_active ? t("active") : art("stop")}`;
       }
 
       const values = [
         dateText,
-        log.actor_display_name || "不明",
+        log.actor_display_name || art("unknown"),
         actionNames[log.action] || log.action,
-        log.target_display_name || "不明",
+        log.target_display_name || art("unknown"),
         details
       ];
 
@@ -913,17 +1515,17 @@
     }
 
     message.textContent =
-      `${filteredLogs.length} 件 / 全 ${auditLogs.length} 件`;
+      art("recordsCount", { shown: filteredLogs.length, total: auditLogs.length });
 
     if (filteredLogs.length === 0) {
-      message.textContent = "条件に一致する操作履歴はありません。";
+      message.textContent = art("noAuditMatches");
     }
   }
 
   async function loadAuditLogs() {
     const message = $("auditLogMessage");
 
-    message.textContent = "操作履歴を読み込んでいます...";
+    message.textContent = art("auditLoading");
     $("auditLogBody").replaceChildren();
 
     try {
@@ -934,7 +1536,7 @@
 
       if (error || !data?.success) {
         throw new Error(
-          data?.error || error?.message || "履歴の取得に失敗しました。"
+          data?.error || error?.message || art("activityFetchError")
         );
       }
 
@@ -943,7 +1545,7 @@
 
     } catch (error) {
       console.error("Audit log error:", error);
-      message.textContent = "操作履歴を取得できませんでした。";
+      message.textContent = art("auditLoadError");
     }
   }
 
@@ -959,11 +1561,11 @@
     const dateTo = $("authAuditDateTo").value;
 
     const actionNames = {
-      login: "ログイン",
-      login_failed: "ログイン失敗",
-      logout: "ログアウト",
-      token_refreshed: "トークン更新",
-      token_revoked: "トークン失効"
+      login: art("authLogin"),
+      login_failed: art("authLoginFailed"),
+      logout: art("authLogout"),
+      token_refreshed: art("authTokenRefreshed"),
+      token_revoked: art("authTokenRevoked")
     };
 
     // 検索条件による絞り込み
@@ -1005,12 +1607,12 @@
       const tr = document.createElement("tr");
 
       const values = [
-        new Date(log.created_at).toLocaleString("ja-JP"),
-        log.actor_username || "不明",
-        log.actor_display_name || "不明",
-        (log.actor_role || "不明").replaceAll("_", " ").toUpperCase(),
+        new Date(log.created_at).toLocaleString(({ja:"ja-JP",en:"en-US",ko:"ko-KR",zh:"zh-TW"})[lang] || "ja-JP"),
+        log.actor_username || art("unknown"),
+        log.actor_display_name || art("unknown"),
+        (log.actor_role || art("unknown")).replaceAll("_", " ").toUpperCase(),
         actionNames[log.action] || log.action || "不明",
-        log.provider || "不明"
+        log.provider || art("unknown")
       ];
 
       for (const value of values) {
@@ -1064,12 +1666,12 @@
     );
 
     const countText = filteredLogs.length === 0
-      ? "条件に一致する認証記録はありません。"
-      : `${filteredLogs.length} 件 / 全 ${authAuditLogs.length} 件`;
+      ? art("noAuthMatches")
+      : art("recordsCount", { shown: filteredLogs.length, total: authAuditLogs.length });
 
     if (suspiciousAttempts.length > 0) {
       const warningText = suspiciousAttempts
-        .map(([loginId, count]) => `${loginId}（${count}回）`)
+        .map(([loginId, count]) => `${loginId}（${art("failureCount", { count })}）`)
         .join(" / ");
 
       message.textContent =
@@ -1082,7 +1684,7 @@
   async function loadAuthAuditLogs() {
     const message = $("authAuditLogMessage");
 
-    message.textContent = "認証履歴を読み込んでいます...";
+    message.textContent = art("authLoading");
     $("authAuditLogBody").replaceChildren();
 
     try {
@@ -1093,7 +1695,7 @@
 
       if (error || !data?.success) {
         throw new Error(
-          data?.error || error?.message || "履歴の取得に失敗しました。"
+          data?.error || error?.message || art("activityFetchError")
         );
       }
 
@@ -1102,7 +1704,7 @@
 
     } catch (error) {
       console.error("Auth audit log error:", error);
-      message.textContent = "認証履歴を取得できませんでした。";
+      message.textContent = art("authLoadError");
     }
   }
 
@@ -1308,10 +1910,10 @@ function showCommunicationNotification(conversation, message) {
       admin => admin.id === message.sender_id
     )?.display_name || t("adminFallback");
 
-  const body = String(message.body || "新しいメッセージがあります。");
+  const body = String(message.body || art("newMessage"));
 
   const notification = new Notification(
-    `新着メッセージ：${getConversationTitle(conversation)}`,
+    art("newMessageTitle", { title: getConversationTitle(conversation) }),
     {
       body: `${senderName}: ${body.slice(0, 120)}`,
       tag: `ahba-communication-${conversation.id}`
@@ -1720,8 +2322,8 @@ async function openCommunication() {
       renderOptions(editContainer, "editLeagueIds");
     } catch (error) {
       console.error("League options error:", error);
-      createContainer.textContent = "リーグ一覧を取得できませんでした。";
-      editContainer.textContent = "リーグ一覧を取得できませんでした。";
+      createContainer.textContent = art("leagueLoadError");
+      editContainer.textContent = art("leagueLoadError");
     }
   }
 
@@ -1770,6 +2372,11 @@ async function openCommunication() {
 
   let editingLeagueId = null;
 
+  function canManageNews() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("ahba_admin");
+  }
+
   function canManageLeagueDirectory() {
     return getAdminRoles(currentProfile).includes("super_admin");
   }
@@ -1796,7 +2403,22 @@ async function openCommunication() {
     $("leagueName").value = league.name || "";
     $("leagueShortName").value = league.short_name || "";
     $("leagueRegion").value = league.region || "";
-    $("leagueDescription").value = league.description || "";
+    const publicInfo = league.public_info && typeof league.public_info === "object" ? league.public_info : {};
+    const localizedDescription = publicInfo.description && typeof publicInfo.description === "object"
+      ? publicInfo.description
+      : { ja: typeof league.description === "string" ? league.description : "" };
+    $("leagueDescriptionJa").value = localizedDescription.ja || "";
+    $("leagueDescriptionKo").value = localizedDescription.ko || "";
+    $("leagueDescriptionEn").value = localizedDescription.en || "";
+    $("leagueDescriptionZh").value = localizedDescription.zh || "";
+    $("leagueCountry").value = publicInfo.country || "";
+    $("leagueTimezone").value = publicInfo.timezone || "";
+    $("leagueMatchSchedule").value = Array.isArray(publicInfo.matchSchedule)
+      ? publicInfo.matchSchedule.map(item => item.day + " " + item.time).join("\n")
+      : "";
+    $("leagueOwner").value = publicInfo.owner || "";
+    $("leagueDiscordUrl").value = publicInfo.discord?.url || "";
+    $("leagueDiscordCode").value = publicInfo.discord?.code || "";
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
     $("leagueRankingMethod").value = league.ranking_method || "win_pct";
@@ -1822,7 +2444,7 @@ async function openCommunication() {
 
     const { data, error } = await client
       .from("leagues")
-      .select("id, name, short_name, region, description, status, is_published, ranking_method, win_points, draw_points, loss_points, tie_breaker_order")
+      .select("id, name, short_name, region, description, public_info, status, is_published, ranking_method, win_points, draw_points, loss_points, tie_breaker_order")
       .order("name", { ascending: true });
 
     if (error) {
@@ -1868,6 +2490,38 @@ async function openCommunication() {
     setLeagueMessage(t("leagueCount").replace("{count}", data.length));
   }
 
+  function readLeaguePublicInfo() {
+    const lines = $("leagueMatchSchedule").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const matchSchedule = [];
+    for (const line of lines) {
+      const match = line.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+([01]\d|2[0-3]):([0-5]\d)$/i);
+      if (!match) throw new Error(art("scheduleFormatError"));
+      matchSchedule.push({ day: match[1][0].toUpperCase() + match[1].slice(1).toLowerCase(), time: match[2] + ":" + match[3] });
+    }
+    const timezone = $("leagueTimezone").value.trim();
+    if (timezone) {
+      try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }).format(new Date()); }
+      catch { throw new Error(art("timezoneFormatError")); }
+    }
+    const discordUrl = $("leagueDiscordUrl").value.trim();
+    if (discordUrl) {
+      let parsed;
+      try { parsed = new URL(discordUrl); } catch { throw new Error(art("discordUrlError")); }
+      if (parsed.protocol !== "https:") throw new Error(art("discordHttpsError"));
+    }
+    return {
+      country: $("leagueCountry").value.trim(), timezone, matchSchedule,
+      description: {
+        ja: $("leagueDescriptionJa").value.trim(),
+        ko: $("leagueDescriptionKo").value.trim(),
+        en: $("leagueDescriptionEn").value.trim(),
+        zh: $("leagueDescriptionZh").value.trim()
+      },
+      owner: $("leagueOwner").value.trim(),
+      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() }
+    };
+  }
+
   async function saveLeagueRecord(event) {
     event.preventDefault();
 
@@ -1881,7 +2535,8 @@ async function openCommunication() {
       name: $("leagueName").value.trim(),
       short_name: $("leagueShortName").value.trim() || null,
       region: $("leagueRegion").value.trim() || null,
-      description: $("leagueDescription").value.trim() || null,
+      description: $("leagueDescriptionJa").value.trim() || null,
+      public_info: null,
       status: $("leagueStatus").value,
       is_published: $("leaguePublished").checked,
       ranking_method: $("leagueRankingMethod").value,
@@ -1891,12 +2546,19 @@ async function openCommunication() {
       tie_breaker_order: readTieBreakerOrder("leagueTieBreaker")
     };
 
+    try {
+      payload.public_info = readLeaguePublicInfo();
+    } catch (error) {
+      setLeagueMessage(error.message, true);
+      return;
+    }
+
     if (!payload.tie_breaker_order || payload.tie_breaker_order.length === 0) {
-      setLeagueMessage("同率時の順位決定項目を1つ以上選択してください。", true);
+      setLeagueMessage(art("tieRequired"), true);
       return;
     }
     if (new Set(payload.tie_breaker_order).size !== payload.tie_breaker_order.length) {
-      setLeagueMessage("同じ順位決定項目を重複して選択できません。", true);
+      setLeagueMessage(art("tieDuplicate"), true);
       return;
     }
 
@@ -2050,13 +2712,13 @@ async function openCommunication() {
     if (![payload.target_win_points, payload.target_draw_points, payload.target_loss_points].every(value =>
       Number.isInteger(value) && value >= 0 && value <= 99
     )) {
-      operationMessage("勝ち点は0〜99の整数で入力してください。", true);
+      operationMessage(art("pointsRange"), true);
       return;
     }
 
     const tieBreakers = readTieBreakerOrder("operationTieBreaker");
     if (!tieBreakers.length || new Set(tieBreakers).size !== tieBreakers.length) {
-      operationMessage("同率時の順位決定項目を1つ以上、重複なく選択してください。", true);
+      operationMessage(art("tieInvalid"), true);
       return;
     }
 
@@ -2070,7 +2732,7 @@ async function openCommunication() {
         target_tie_breaker_order: tieBreakers
       });
       if (tieError) throw tieError;
-      operationMessage("順位決定方式・勝ち点・同率時の順位決定順を保存しました。");
+      operationMessage(art("rankingSaved"));
     } catch (error) {
       console.error("Ranking settings save error:", error);
       operationMessage("順位設定を保存できませんでした: " + (error.message || t("unknownError")), true);
@@ -2100,7 +2762,7 @@ async function openCommunication() {
     const start = $("seasonStartDate").value || null;
     const end = $("seasonEndDate").value || null;
     if (!name) {
-      operationMessage("シーズン名を入力してください。", true);
+      operationMessage(art("seasonRequired"), true);
       return;
     }
     if (start && end && start > end) {
@@ -2122,10 +2784,10 @@ async function openCommunication() {
         target_is_archived: $("seasonArchived").checked
       });
       if (error) throw error;
-      if (!data) throw new Error("保存結果を確認できませんでした。");
+      if (!data) throw new Error(art("saveResultMissing"));
       resetSeasonForm();
       await loadLeagueOperationRecords();
-      operationMessage("シーズン情報を保存しました。");
+      operationMessage(art("seasonSaved"));
     } catch (error) {
       console.error("Season save error:", error);
       operationMessage(t("saveSeasonError") + (error.message || t("unknownError")), true);
@@ -2177,7 +2839,7 @@ async function openCommunication() {
       client.from("team_players").select("id,player_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name"),
       client.from("team_staff").select("id,name,role_title,assignment,profile,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name")
     ]);
-    if (players.error || staff.error) { rosterMessage("情報を取得できませんでした: " + (players.error || staff.error).message, true); return; }
+    if (players.error || staff.error) { rosterMessage(art("dataFetchError") + (players.error || staff.error).message, true); return; }
     for (const p of players.data || []) {
       const row=document.createElement("tr");
       [p.jersey_number || "—",p.name,p.position || "—",p.is_active ? t("registered") : t("notRegistered")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
@@ -2216,6 +2878,348 @@ async function openCommunication() {
     catch(error){rosterMessage(t("saveStaffError")+error.message,true);}finally{button.disabled=false;}
   }
 
+
+  // ======================================
+  // AHBA NEWS MANAGEMENT
+  // ======================================
+  const newsLanguages = ["ja", "ko", "en", "zh"];
+  let newsRows = [];
+  let editingNewsId = null;
+
+  async function loadNewsIssuerOptions() {
+    const select = $("newsIssuerSelect");
+    if (!select) return;
+    const { data, error } = await client.from("leagues")
+      .select("id,name,short_name")
+      .order("name", { ascending: true });
+    if (error) {
+      console.warn("News issuer league options could not be loaded:", error);
+      return;
+    }
+    const selectedValue = select.value || "ahba";
+    select.replaceChildren();
+    const ahba = document.createElement("option");
+    ahba.value = "ahba";
+    ahba.textContent = "AHBA";
+    ahba.dataset.name = "AHBA";
+    select.appendChild(ahba);
+    (data || []).forEach(league => {
+      const option = document.createElement("option");
+      option.value = String(league.id);
+      option.textContent = league.short_name
+        ? league.name + " (" + league.short_name + ")"
+        : league.name;
+      option.dataset.name = league.name || league.short_name || String(league.id);
+      select.appendChild(option);
+    });
+    select.value = Array.from(select.options).some(option => option.value === selectedValue)
+      ? selectedValue
+      : "ahba";
+  }
+
+  function newsCategoryValue(value) {
+    if (value && typeof value === "object") {
+      const values = [value[lang], value.ja, value.en, value.ko, value.zh].filter(Boolean);
+      value = values[0] || "NEWS";
+    }
+    const raw = String(value || "NEWS");
+    if (["OTHER", "その他", "기타", "Other", "其他"].includes(raw)) return "OTHER";
+    return raw;
+  }
+
+  function localizedNewsCategory(value) {
+    const category = newsCategoryValue(value);
+    if (category === "OTHER") return t("newsCategoryOther");
+    return category;
+  }
+
+  function setNewsCategory(value) {
+    const select = $("newsCategorySelect");
+    const category = newsCategoryValue(value);
+    let option = Array.from(select.options).find(item => item.value === category);
+    if (!option) {
+      option = document.createElement("option");
+      option.value = category;
+      option.textContent = String(category) + t("newsExistingSuffix");
+      select.appendChild(option);
+    }
+    select.value = category;
+  }
+
+  function setNewsIssuer(value) {
+    const select = $("newsIssuerSelect");
+    const issuer = value && typeof value === "object" ? value : {};
+    const issuerId = String(issuer.id || "ahba");
+    const rawName = issuer.name;
+    const issuerName = rawName && typeof rawName === "object"
+      ? (rawName.ja || rawName.en || rawName.ko || rawName.zh || "AHBA")
+      : (rawName || "AHBA");
+    let option = Array.from(select.options).find(item => item.value === issuerId);
+    if (!option) {
+      option = document.createElement("option");
+      option.value = issuerId;
+      option.textContent = String(issuerName) + t("newsExistingSuffix");
+      option.dataset.name = String(issuerName);
+      select.appendChild(option);
+    }
+    select.value = issuerId;
+  }
+
+  function newsMessage(message, error = false) {
+    const node = $("newsManagementMessage");
+    if (!node) return;
+    node.textContent = message || "";
+    node.dataset.state = error ? "error" : "normal";
+  }
+
+  function newsLocalizedInput(prefix) {
+    const value = {};
+    newsLanguages.forEach(language => {
+      value[language] = $(prefix + language.charAt(0).toUpperCase() + language.slice(1)).value.trim();
+    });
+    return value;
+  }
+
+  function setNewsLocalizedInput(prefix, value) {
+    newsLanguages.forEach(language => {
+      const node = $(prefix + language.charAt(0).toUpperCase() + language.slice(1));
+      if (!node) return;
+      node.value = value && typeof value === "object"
+        ? (value[language] ?? "")
+        : (value || "");
+    });
+  }
+
+  function resetNewsForm() {
+    editingNewsId = null;
+    $("newsForm").reset();
+    const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $("newsDate").value = localDate;
+    $("newsCategorySelect").value = "NEWS";
+    $("newsIssuerSelect").value = "ahba";
+    $("newsPublished").checked = true;
+    $("newsFormHeading").textContent = t("newsNew");
+    $("saveNewsButton").textContent = t("newsSave");
+    $("cancelNewsEdit").hidden = true;
+  }
+
+  function renderNewsTable() {
+    const body = $("newsManagementBody");
+    if (!body) return;
+    body.replaceChildren();
+    if (!newsRows.length) {
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 6;
+      td.textContent = t("newsNoRecords");
+      tr.appendChild(td);
+      body.appendChild(tr);
+      return;
+    }
+    for (const row of newsRows) {
+      const tr = document.createElement("tr");
+      const title = row.title && typeof row.title === "object"
+        ? (row.title[lang] || row.title.ja || row.title.en || "")
+        : (row.title || "");
+      const category = localizedNewsCategory(row.category);
+      const issuerValue = row.issuer && typeof row.issuer === "object"
+        ? (row.issuer.name ?? row.issuer)
+        : row.issuer;
+      const issuer = issuerValue && typeof issuerValue === "object"
+        ? (issuerValue[lang] || issuerValue.ja || issuerValue.en || "")
+        : (issuerValue || "");
+      [row.date || "—", title, category, issuer, row.published ? t("newsStatusPublished") : t("newsStatusDraft")].forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      const actions = document.createElement("td");
+      const edit = document.createElement("button");
+      edit.type = "button"; edit.className = "outline-button"; edit.textContent = t("edit");
+      edit.addEventListener("click", () => fillNewsForm(row));
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.className = "outline-button"; remove.textContent = t("newsDelete");
+      remove.addEventListener("click", () => deleteNewsArticle(row));
+      actions.append(edit, document.createTextNode(" "), remove);
+      tr.appendChild(actions);
+      body.appendChild(tr);
+    }
+  }
+
+  function fillNewsForm(row) {
+    editingNewsId = row.id;
+    $("newsDate").value = row.date || "";
+    setNewsCategory(row.category);
+    setNewsIssuer(row.issuer);
+    setNewsLocalizedInput("newsTitle", row.title);
+    setNewsLocalizedInput("newsBody", row.body);
+    $("newsImages").value = Array.isArray(row.images) ? row.images.join("\n") : "";
+    $("newsPublished").checked = !!row.published;
+    $("newsFormHeading").textContent = t("newsEdit");
+    $("saveNewsButton").textContent = t("saveChanges");
+    $("cancelNewsEdit").hidden = false;
+    $("newsForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  async function loadNewsArticles() {
+    if (!client || !canManageNews()) return;
+    newsMessage(t("newsLoading"));
+    const { data, error } = await client.from("news_articles")
+      .select("id,date,category,issuer,title,body,images,published,created_at,updated_at")
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false });
+    if (error) {
+      newsMessage(t("newsLoadError") + error.message, true);
+      return;
+    }
+    newsRows = data || [];
+    renderNewsTable();
+    newsMessage(newsRows.length ? "" : t("newsNoRecords"));
+  }
+
+  async function saveNewsArticle(event) {
+    event.preventDefault();
+    if (!canManageNews()) { newsMessage(t("noPermission"), true); return; }
+    const title = newsLocalizedInput("newsTitle");
+    const body = newsLocalizedInput("newsBody");
+    if (!$("newsDate").value) {
+      newsMessage(t("newsDateRequired"), true);
+      $("newsDate").focus();
+      return;
+    }
+    if (!title.ja || !body.ja) {
+      newsMessage(t("newsValidation"), true);
+      (!title.ja ? $("newsTitleJa") : $("newsBodyJa")).focus();
+      return;
+    }
+    const categoryValue = $("newsCategorySelect").value || "NEWS";
+    const categoryTranslations = categoryValue === "OTHER"
+      ? { ja: "その他", ko: "기타", en: "Other", zh: "其他" }
+      : Object.fromEntries(newsLanguages.map(language => [language, categoryValue]));
+    const issuerSelect = $("newsIssuerSelect");
+    const selectedIssuer = issuerSelect.selectedOptions[0];
+    const issuerName = selectedIssuer?.dataset.name || selectedIssuer?.textContent || "AHBA";
+    const payload = {
+      date: $("newsDate").value,
+      category: categoryTranslations,
+      issuer: {
+        id: issuerSelect.value || "ahba",
+        name: Object.fromEntries(newsLanguages.map(language => [language, issuerName]))
+      },
+      title,
+      body,
+      images: $("newsImages").value.split(/\r?\n/).map(value => value.trim()).filter(Boolean),
+      published: $("newsPublished").checked,
+      updated_at: new Date().toISOString()
+    };
+    const button = $("saveNewsButton");
+    button.disabled = true;
+    button.textContent = t("newsSavingButton");
+    newsMessage(t("newsSaving"), false);
+    try {
+      const result = editingNewsId
+        ? await client.from("news_articles").update(payload).eq("id", editingNewsId)
+        : await client.from("news_articles").insert({ id: "news-" + crypto.randomUUID(), ...payload });
+      if (result.error) throw result.error;
+      resetNewsForm();
+      await loadNewsArticles();
+      newsMessage(t("newsSaved"));
+    } catch (error) {
+      newsMessage(t("newsSaveError") + error.message, true);
+    } finally {
+      button.disabled = false;
+      button.textContent = editingNewsId ? t("saveChanges") : t("newsSave");
+    }
+  }
+
+  async function deleteNewsArticle(row) {
+    if (!canManageNews() || !window.confirm(t("newsDeleteConfirm"))) return;
+    const { error } = await client.from("news_articles").delete().eq("id", row.id);
+    if (error) { newsMessage(t("newsDeleteError") + error.message, true); return; }
+    if (editingNewsId === row.id) resetNewsForm();
+    await loadNewsArticles();
+    newsMessage(t("newsDeleted"));
+  }
+
+  function hideAdminPanels() {
+    ["accountPanel","overviewPanel","newsManagementPanel","leagueManagementPanel","leagueOperationsPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id => {
+      if ($(id)) $(id).hidden = true;
+    });
+  }
+
+  async function openNewsManagement() {
+    if (!canManageNews()) { $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return; }
+    $("moduleNotice").hidden = true;
+    hideAdminPanels();
+    $("newsManagementPanel").hidden = false;
+    await loadNewsIssuerOptions();
+    resetNewsForm();
+    await loadNewsArticles();
+    $("newsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // ======================================
+  // OPERATIONS OVERVIEW
+  // ======================================
+  async function countVisibleRows(table, filters = []) {
+    let query = client.from(table).select("id", { count: "exact", head: true });
+    filters.forEach(([method, column, value]) => { query = query[method](column, value); });
+    const { count, error } = await query;
+    if (error) throw error;
+    return count || 0;
+  }
+
+  async function countRowsIn(table, column, values, filters = []) {
+    if (!Array.isArray(values) || values.length === 0) return 0;
+    let query = client.from(table).select("id", { count: "exact", head: true }).in(column, values);
+    filters.forEach(([method, filterColumn, value]) => { query = query[method](filterColumn, value); });
+    const { count, error } = await query;
+    if (error) throw error;
+    return count || 0;
+  }
+
+  async function loadOperationsOverview() {
+    if (!client || !canManageNews()) return;
+    $("overviewMessage").textContent = t("overviewLoading");
+    try {
+      const [publishedLeagueResult, publishedSeasonResult, news] = await Promise.all([
+        client.from("leagues").select("id").eq("is_published", true),
+        client.from("seasons").select("id").eq("is_published", true),
+        countVisibleRows("news_articles", [["eq","published",true]])
+      ]);
+      if (publishedLeagueResult.error) throw publishedLeagueResult.error;
+      if (publishedSeasonResult.error) throw publishedSeasonResult.error;
+
+      const publishedLeagueIds = (publishedLeagueResult.data || []).map(row => row.id);
+      const publishedSeasonIds = (publishedSeasonResult.data || []).map(row => row.id);
+      const [teams, scheduled, finished] = await Promise.all([
+        countRowsIn("teams", "league_id", publishedLeagueIds, [["eq","is_active",true]]),
+        countRowsIn("games", "season_id", publishedSeasonIds, [["eq","status","scheduled"]]),
+        countRowsIn("games", "season_id", publishedSeasonIds, [["eq","status","final"]])
+      ]);
+
+      $("overviewLeagues").textContent = publishedLeagueIds.length.toLocaleString();
+      $("overviewTeams").textContent = teams.toLocaleString();
+      $("overviewSeasons").textContent = publishedSeasonIds.length.toLocaleString();
+      $("overviewScheduledGames").textContent = scheduled.toLocaleString();
+      $("overviewFinalGames").textContent = finished.toLocaleString();
+      $("overviewNews").textContent = news.toLocaleString();
+      $("overviewMessage").textContent = "";
+    } catch (error) {
+      $("overviewMessage").textContent = t("overviewError") + error.message;
+    }
+  }
+
+  function openOperationsOverview() {
+    if (!canManageNews()) { $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return; }
+    $("moduleNotice").hidden = true;
+    hideAdminPanels();
+    $("overviewPanel").hidden = false;
+    loadOperationsOverview();
+    $("overviewPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+
   async function verifySession(session) {
     if (!session || !session.user) {
       currentProfile = null;
@@ -2233,7 +3237,7 @@ async function openCommunication() {
     if (error) {
       console.error("Profile fetch error:", error);
       showLogin();
-      showMessage("管理者情報取得エラー: " + error.message);
+      showMessage(art("adminFetchError") + error.message);
       return;
     }
 
@@ -2626,7 +3630,7 @@ async function openCommunication() {
     if (!payload.label || !Number.isInteger(payload.sort_order) || payload.sort_order < 0 ||
         !Number.isInteger(payload.display_limit) || payload.display_limit < 1 || payload.display_limit > 100 ||
         !Number.isInteger(payload.decimal_places) || payload.decimal_places < 0 || payload.decimal_places > 6) {
-      rankingsMessage(t("rankingSaveError") + "入力内容を確認してください。", true);
+      rankingsMessage(t("rankingSaveError") + art("inputCheck"), true);
       return;
     }
     const button = $("saveRankingCategory");
@@ -2670,7 +3674,7 @@ async function openCommunication() {
     }
     const teamId = $("rankingPlayerTeam").value || null;
     if (teamId && !rankingTeams.some(team => team.id === teamId)) {
-      rankingsMessage(t("rankingSaveError") + "チームを選び直してください。", true);
+      rankingsMessage(t("rankingSaveError") + art("chooseTeamAgain"), true);
       return;
     }
     const linkedPlayer=globalPlayers.find(item=>item.id===$("rankingGlobalPlayerSelect").value);
@@ -2863,7 +3867,7 @@ async function openCommunication() {
     const parseScore = value => value === "" ? null : Number(value);
     const homeScore = parseScore(homeRaw), awayScore = parseScore(awayRaw);
     if ([homeScore, awayScore].some(value => value !== null && (!Number.isInteger(value) || value < 0 || value > 999))) {
-      gamesMessage(t("gameSaveError") + "0–999の整数で入力してください。", true); return;
+      gamesMessage(t("gameSaveError") + art("scoreRange"), true); return;
     }
     const dateValue = $("gameScheduledAt").value;
     const scheduledAt = dateValue ? new Date(dateValue) : null;
@@ -3012,6 +4016,8 @@ async function openCommunication() {
         const notice = $("moduleNotice");
         if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
         if (card.dataset.module !== "games") { $("gamesManagementPanel").hidden = true; }
+        if (card.dataset.module !== "news") { $("newsManagementPanel").hidden = true; }
+        if (card.dataset.module !== "overview") { $("overviewPanel").hidden = true; }
         if (card.dataset.module !== "rankings") { $("rankingsManagementPanel").hidden = true; }
         if (card.dataset.module !== "globalPlayers") { $("globalPlayersPanel").hidden = true; }
 
@@ -3032,6 +4038,8 @@ async function openCommunication() {
           ].forEach(id => { if ($(id)) $(id).hidden = true; });
           $("accountLoginId").textContent = currentLoginId || "—";
           $("changePasswordForm").reset();
+          $("changeSuperAdminLoginIdForm").reset();
+          $("superAdminLoginIdMessage").hidden = true;
           $("accountPasswordMessage").hidden = true;
           $("accountPanel").hidden = false;
           $("accountPanel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3043,7 +4051,7 @@ async function openCommunication() {
           const canManageOperations = canManageLeagueOperations();
 
           if (!canManageDirectory && !canManageOperations) {
-            notice.textContent = "リーグ運営管理の権限がありません。";
+            notice.textContent = art("roleDenied");
             notice.hidden = false;
             return;
           }
@@ -3078,6 +4086,9 @@ async function openCommunication() {
 
         if (card.dataset.module === "rankings") { openRankingsManagement(); return; }
         if (card.dataset.module === "globalPlayers") { openGlobalPlayersManagement(); return; }
+
+        if (card.dataset.module === "overview") { openOperationsOverview(); return; }
+        if (card.dataset.module === "news") { openNewsManagement(); return; }
 
         if (card.dataset.module === "games") {
           if (!canManageLeagueOperations()) {
@@ -3153,7 +4164,7 @@ $("refreshConversations").addEventListener("click", async () => {
       await loadMessages(activeConversationId);
     }
 
-    communicationStatus("会話を更新しました。");
+    communicationStatus(art("conversationUpdated"));
 
   } catch (error) {
     communicationStatus(error.message);
@@ -3229,6 +4240,13 @@ $("messageForm").addEventListener(
     $("cancelRankingCategoryEdit").addEventListener("click", resetRankingCategoryForm);
     $("playerRankingRecordForm").addEventListener("submit", savePlayerRankingRecord);
     $("cancelPlayerRankingEdit").addEventListener("click", resetPlayerRankingForm);
+
+    $("refreshOverview").addEventListener("click", loadOperationsOverview);
+    $("closeOverview").addEventListener("click", () => { $("overviewPanel").hidden = true; });
+    $("refreshNews").addEventListener("click", loadNewsArticles);
+    $("closeNews").addEventListener("click", () => { $("newsManagementPanel").hidden = true; });
+    $("newsForm").addEventListener("submit", saveNewsArticle);
+    $("cancelNewsEdit").addEventListener("click", resetNewsForm);
 
     $("refreshGames").addEventListener("click", loadGameLeagues);
     $("closeGames").addEventListener("click", () => { $("gamesManagementPanel").hidden = true; });
@@ -3375,12 +4393,12 @@ $("messageForm").addEventListener(
         : [];
 
       if (roles.length === 0) {
-        message.textContent = "管理者権限を1つ以上選択してください。";
+        message.textContent = art("chooseRoleText");
         return;
       }
 
       if (roles.includes("league_admin") && leagueIds.length === 0) {
-        message.textContent = "LEAGUE ADMINには担当リーグを1つ以上選択してください。";
+        message.textContent = art("chooseLeagueText");
         return;
       }
 
@@ -3401,11 +4419,11 @@ $("messageForm").addEventListener(
 
         if (error || !data?.success) {
           throw new Error(
-            data?.error || error?.message || "保存に失敗しました。"
+            data?.error || error?.message || art("saveFailed")
           );
         }
 
-        message.textContent = "変更を保存しました。";
+        message.textContent = art("saved");
         $("adminEditPanel").hidden = true;
 
         await loadAdminList();
@@ -3414,7 +4432,7 @@ $("messageForm").addEventListener(
       } catch (error) {
         console.error("Admin update error:", error);
         message.textContent =
-          error.message || "保存できませんでした。";
+          error.message || art("saveCouldNot");
       } finally {
         button.disabled = false;
         button.textContent = t("saveChanges");
@@ -3439,21 +4457,21 @@ $("messageForm").addEventListener(
       result.hidden = true;
 
       if (roles.length === 0) {
-        title.textContent = "権限を選択してください";
-        resultText.textContent = "管理者権限を1つ以上選択してください。";
+        title.textContent = art("chooseRoleTitle");
+        resultText.textContent = art("chooseRoleText");
         result.hidden = false;
         return;
       }
 
       if (roles.includes("league_admin") && leagueIds.length === 0) {
-        title.textContent = "担当リーグを選択してください";
-        resultText.textContent = "LEAGUE ADMINには担当リーグを1つ以上選択してください。";
+        title.textContent = art("chooseLeagueTitle");
+        resultText.textContent = art("chooseLeagueText");
         result.hidden = false;
         return;
       }
 
       button.disabled = true;
-      button.textContent = "作成しています...";
+      button.textContent = art("creating");
 
       try {
         const { data, error } =
@@ -3467,16 +4485,16 @@ $("messageForm").addEventListener(
           });
 
         if (error || !data?.success || !data?.setup_link) {
-          title.textContent = "アカウントを作成できませんでした";
+          title.textContent = art("createFailed");
           resultText.textContent =
             data?.error || error?.message ||
-            "有効な初期設定リンクが返されませんでした。";
+            art("setupLinkMissing");
           linkOutput.value = "";
           result.hidden = false;
           return;
         }
 
-        title.textContent = "管理者アカウントを作成しました";
+        title.textContent = art("created");
         resultText.textContent =
           data.login_id + " / " + data.display_name +
           " (" + (Array.isArray(data.roles) ? data.roles.join(" + ") : data.role) + ")";
@@ -3495,15 +4513,15 @@ $("messageForm").addEventListener(
         await loadAuditLogs();
 
       } catch (_error) {
-        title.textContent = "通信エラー";
+        title.textContent = art("communicationError");
         resultText.textContent =
-          "処理に失敗しました。時間をおいて再度お試しください。";
+          art("processFailed");
         linkOutput.value = "";
         result.hidden = false;
 
       } finally {
         button.disabled = false;
-        button.textContent = "管理者アカウントを作成";
+        button.textContent = art("createButton");
       }
     });
 
@@ -3513,12 +4531,12 @@ $("messageForm").addEventListener(
 
       try {
         await navigator.clipboard.writeText(link);
-        $("copySetupLink").textContent = "コピーしました";
+        $("copySetupLink").textContent = art("copied");
       } catch (_error) {
         $("setupLinkOutput").focus();
         $("setupLinkOutput").select();
         $("copySetupLink").textContent =
-          "リンクを選択しました。手動でコピーしてください。";
+          art("selectedCopy");
       }
     });
 
@@ -3599,6 +4617,61 @@ $("messageForm").addEventListener(
       } finally {
         button.disabled = false;
         button.textContent = t("changePasswordButton");
+      }
+    });
+
+    $("changeSuperAdminLoginIdForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!getAdminRoles(currentProfile).includes("super_admin")) return;
+      const button = $("changeSuperAdminLoginIdButton");
+      const message = $("superAdminLoginIdMessage");
+      const currentPassword = $("currentSuperAdminLoginPassword").value;
+      if (!currentPassword) {
+        message.textContent = t("superAdminLoginIdIncorrect");
+        message.hidden = false;
+        return;
+      }
+      if (!window.confirm(t("superAdminLoginIdConfirm"))) return;
+      button.disabled = true;
+      button.textContent = t("superAdminLoginIdWorking");
+      message.hidden = true;
+      try {
+        const { data, error } = await client.functions.invoke(
+          "admin-change-login-id",
+          { body: { current_password: currentPassword } }
+        );
+        let result = data;
+        if (error?.context && typeof error.context.json === "function") {
+          try { result = await error.context.json(); } catch (_parseError) {}
+        }
+        if (result?.error_code === "current_password_incorrect") {
+          message.textContent = t("superAdminLoginIdIncorrect");
+          message.hidden = false;
+          return;
+        }
+        if (result?.error_code === "target_login_id_taken") {
+          message.textContent = t("superAdminLoginIdTaken");
+          message.hidden = false;
+          return;
+        }
+        if (error || !result?.success) {
+          throw new Error(result?.error_code || "login_id_update_failed");
+        }
+        $("email").value = result.login_id;
+        $("currentSuperAdminLoginPassword").value = "";
+        await client.auth.signOut({ scope: "local" });
+        currentProfile = null;
+        currentLoginId = "";
+        $("accountPanel").hidden = true;
+        showLogin();
+        showMessage(t("superAdminLoginIdSuccess"));
+      } catch (error) {
+        console.error("SUPER ADMIN login ID change error:", error);
+        message.textContent = t("superAdminLoginIdFailure");
+        message.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = t("superAdminLoginIdButton");
       }
     });
 
