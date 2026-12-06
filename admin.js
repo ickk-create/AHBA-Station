@@ -1253,6 +1253,9 @@
 
 
   function showDashboard(profile, user) {
+    // ログイン直後は管理モジュールをすべて閉じ、ダッシュボードのみ表示する。
+    hideAdminPanels();
+    hideAllAdminModulePanels();
     currentProfile = profile;
     currentLoginId = user?.email || "";
 
@@ -3394,7 +3397,7 @@ async function openCommunication() {
   }
 
   function hideAdminPanels() {
-    ["accountPanel","overviewPanel","newsManagementPanel","leagueManagementPanel","leagueOperationsPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id => {
+    ["accountPanel","overviewPanel","newsManagementPanel","leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id => {
       if ($(id)) $(id).hidden = true;
     });
   }
