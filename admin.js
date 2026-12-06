@@ -3615,16 +3615,15 @@ async function openCommunication() {
 
   async function refreshGameLineupRosters() {
     const teamIds = { home: $("gameHomeTeam").value, away: $("gameAwayTeam").value };
-    const seasonId = $("gameCompetitionType").value === "tournament" ? gameSeasons[0]?.id : $("gameSeasonSelect").value;
+    const tournamentMode = $("gameCompetitionType").value === "tournament";
+    const scopeId = tournamentMode ? $("gameTournamentSelect").value : $("gameSeasonSelect").value;
     gameRosterBySide = { home: [], away: [] };
-    if (seasonId && Object.values(teamIds).some(Boolean)) {
-      const { data, error } = await client.from("team_players")
-        .select("team_id,name,jersey_number,position,is_active")
-        .in("team_id", [...new Set(Object.values(teamIds).filter(Boolean))])
-        .eq("season_id", seasonId).eq("is_active", true).order("sort_order").order("name");
-      if (!error) {
-        for (const side of ["home", "away"]) gameRosterBySide[side] = (data || []).filter(player => player.team_id === teamIds[side]);
-      }
+    if (scopeId && Object.values(teamIds).some(Boolean)) {
+      let query = client.from("team_players").select("team_id,name,jersey_number,position,is_active")
+        .in("team_id", [...new Set(Object.values(teamIds).filter(Boolean))]).eq("is_active", true);
+      query = tournamentMode ? query.eq("tournament_id", scopeId) : query.eq("season_id", scopeId);
+      const { data, error } = await query.order("sort_order").order("name");
+      if (!error) for (const side of ["home", "away"]) gameRosterBySide[side] = (data || []).filter(player => player.team_id === teamIds[side]);
     }
     updateGameRosterOptions();
   }
@@ -4210,47 +4209,33 @@ async function openCommunication() {
     await loadGameOptions();
   }
 
+  function refreshGameTeamOptions() {
+    const tournamentMode = $("gameCompetitionType").value === "tournament";
+    const scopeId = tournamentMode ? $("gameTournamentSelect").value : $("gameLeagueSelect").value;
+    const activeTeams = gameTeams.filter(row => row.is_active && (tournamentMode ? row.tournament_id === scopeId : row.league_id === scopeId));
+    fillGameSelect($("gameHomeTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
+    fillGameSelect($("gameAwayTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
+    if (activeTeams.length > 1 && $("gameAwayTeam").value === $("gameHomeTeam").value) $("gameAwayTeam").selectedIndex = 1;
+  }
   async function loadGameOptions() {
     const leagueId = $("gameLeagueSelect").value;
     if (!leagueId || !gameLeagues.some(row => row.id === leagueId)) return;
     gamesMessage(t("gameLoading"));
     const [seasonsResult, teamsResult, tournamentsResult] = await Promise.all([
-      client.from("seasons").select("id,league_id,name,start_date,end_date")
-        .eq("league_id", leagueId).order("start_date", { ascending: false }),
-      client.from("teams").select("id,league_id,name,short_name,is_active")
-        .eq("league_id", leagueId).order("name"),
-      client.from("tournaments").select("id,owner_league_id,name,start_date,end_date,is_published")
-        .order("start_date", { ascending: false, nullsFirst: false })
+      client.from("seasons").select("id,league_id,name,start_date,end_date").eq("league_id", leagueId).order("start_date", { ascending: false }),
+      client.from("teams").select("id,league_id,tournament_id,name,short_name,is_active").order("name"),
+      client.from("tournaments").select("id,owner_league_id,name,start_date,end_date,is_published").order("start_date", { ascending: false, nullsFirst: false })
     ]);
     if (seasonsResult.error || teamsResult.error || tournamentsResult.error) {
-      gamesMessage(t("gameLoadError") + (seasonsResult.error || teamsResult.error || tournamentsResult.error).message, true);
-      return;
+      gamesMessage(t("gameLoadError") + (seasonsResult.error || teamsResult.error || tournamentsResult.error).message, true); return;
     }
-    gameSeasons = seasonsResult.data || [];
-    gameTeams = teamsResult.data || [];
-    gameTournaments = tournamentsResult.data || [];
-    fillGameSelect($("gameSeasonSelect"), gameSeasons, row => row.name);
-    fillGameSelect($("gameTournamentSelect"), gameTournaments, row => row.name);
-    const activeTeams = gameTeams.filter(row => row.is_active);
-    fillGameSelect($("gameHomeTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
-    fillGameSelect($("gameAwayTeam"), activeTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
-    if (activeTeams.length > 1 && $("gameAwayTeam").value === $("gameHomeTeam").value) $("gameAwayTeam").selectedIndex = 1;
-    syncGameCompetitionFields();
-    await refreshGameLineupRosters();
-    if ($("gameCompetitionType").value === "tournament") {
-      await loadGames();
-      return;
-    }
-    if (!gameSeasons.length) {
-      gamesMessage(t("noRecords") + " / " + t("gameSeason"), true);
-      $("gamesManagementBody").replaceChildren();
-      return;
-    }
-    if (activeTeams.length < 2) {
-      gamesMessage(t("gameSelectTeams"), true);
-      $("gamesManagementBody").replaceChildren();
-      return;
-    }
+    gameSeasons=seasonsResult.data||[]; gameTeams=teamsResult.data||[]; gameTournaments=tournamentsResult.data||[];
+    fillGameSelect($("gameSeasonSelect"),gameSeasons,row=>row.name);
+    fillGameSelect($("gameTournamentSelect"),gameTournaments,row=>row.name);
+    syncGameCompetitionFields(); refreshGameTeamOptions(); await refreshGameLineupRosters();
+    if ($("gameCompetitionType").value === "tournament") { await loadGames(); return; }
+    if (!gameSeasons.length) { gamesMessage(t("noRecords")+" / "+t("gameSeason"),true);$("gamesManagementBody").replaceChildren();return; }
+    if (gameTeams.filter(row=>row.is_active&&row.league_id===leagueId).length<2) { gamesMessage(t("gameSelectTeams"),true);$("gamesManagementBody").replaceChildren();return; }
     await loadGames();
   }
 
@@ -4272,7 +4257,7 @@ async function openCommunication() {
     const leagueId = $("gameLeagueSelect").value;
     const seasonId = $("gameSeasonSelect").value;
     const tournamentId = $("gameTournamentSelect").value;
-    if (!leagueId) return;
+    if (!tournamentMode && !leagueId) return;
     if (tournamentMode && !tournamentId) {
       $("gamesManagementBody").replaceChildren();
       gamesMessage(t("gameTournamentChooseOrCreate"));
@@ -4284,14 +4269,14 @@ async function openCommunication() {
       return;
     }
     gamesMessage(t("gameLoading"));
-    const selection = "id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name,league_id),away:teams!games_away_team_id_fkey(name,league_id),tournament:tournaments(id,name,owner_league_id)";
+    const selection = "id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name,league_id,tournament_id),away:teams!games_away_team_id_fkey(name,league_id,tournament_id),tournament:tournaments(id,name,owner_league_id)";
     let query = client.from("games").select(selection);
     query = tournamentMode ? query.eq("tournament_id", tournamentId) : query.eq("league_id", leagueId).eq("season_id", seasonId);
     let result = await query.order("scheduled_at", { ascending: true, nullsFirst: false });
     gameDetailColumnAvailable = !result.error;
     if (result.error) {
       let fallback = client.from("games")
-        .select("id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),tournament:tournaments(id,name,owner_league_id)");
+        .select("id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name,league_id,tournament_id),away:teams!games_away_team_id_fkey(name,league_id,tournament_id),tournament:tournaments(id,name,owner_league_id)");
       fallback = tournamentMode ? fallback.eq("tournament_id", tournamentId) : fallback.eq("league_id", leagueId).eq("season_id", seasonId);
       result = await fallback.order("scheduled_at", { ascending: true, nullsFirst: false });
     }
@@ -4352,11 +4337,16 @@ async function openCommunication() {
     const homeId = $("gameHomeTeam").value;
     const awayId = $("gameAwayTeam").value;
     const season = gameSeasons.find(row => row.id === seasonId);
+    const tournamentIdSelected = $("gameTournamentSelect").value;
     const home = gameTeams.find(row => row.id === homeId && row.is_active);
     const away = gameTeams.find(row => row.id === awayId && row.is_active);
-    if (!gameLeagues.some(row => row.id === ownerLeagueId) ||
-        (!tournamentMode && (!season || season.league_id !== ownerLeagueId)) ||
-        !home || !away || home.league_id !== ownerLeagueId || away.league_id !== ownerLeagueId || homeId === awayId) {
+    const validCompetition = tournamentMode
+      ? gameTournaments.some(row => row.id === tournamentIdSelected)
+      : gameLeagues.some(row => row.id === ownerLeagueId) && season && season.league_id === ownerLeagueId;
+    const validTeamScope = tournamentMode
+      ? home?.tournament_id === tournamentIdSelected && away?.tournament_id === tournamentIdSelected
+      : home?.league_id === ownerLeagueId && away?.league_id === ownerLeagueId;
+    if (!validCompetition || !home || !away || !validTeamScope || homeId === awayId) {
       gamesMessage(t("gameSelectTeams"), true); return;
     }
     const status = $("gameStatus").value;
@@ -4389,23 +4379,15 @@ async function openCommunication() {
       tournamentId = $("gameTournamentSelect").value || null;
       if (newName) {
         const roles = getAdminRoles(currentProfile);
-        if (!roles.includes("super_admin") && !roles.includes("ahba_admin")) {
-          gamesMessage(t("operationDenied"), true);
-          return;
-        }
-        const createdTournament = await client.from("tournaments")
-          .insert({ name: newName, is_published: true })
-          .select("id").single();
-        if (createdTournament.error) {
-          gamesMessage(t("gameSaveError") + createdTournament.error.message, true);
-          return;
-        }
-        tournamentId = createdTournament.data.id;
-      }
-      if (!tournamentId) {
-        gamesMessage(t("gameTournamentChooseOrCreate"), true);
+        if (!roles.includes("super_admin") && !roles.includes("ahba_admin")) { gamesMessage(t("operationDenied"), true); return; }
+        const createdTournament = await client.from("tournaments").insert({ name:newName, is_published:true }).select("id").single();
+        if (createdTournament.error) { gamesMessage(t("gameSaveError")+createdTournament.error.message,true); return; }
+        $("gameTournamentSelect").value = createdTournament.data.id;
+        await loadGameOptions();
+        gamesMessage("大会を作成しました。大会管理で専用チームを登録してから試合を登録してください。");
         return;
       }
+      if (!tournamentId) { gamesMessage(t("gameTournamentChooseOrCreate"), true); return; }
     }
 
     const payload = {
