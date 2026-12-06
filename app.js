@@ -1942,7 +1942,7 @@ playerProfileClose: "關閉",
     if (Array.isArray(databaseStandings)) {
       const selectedSeason = select?.value || "";
       rows = databaseStandings
-        .filter(row => row.season_id === selectedSeason)
+        .filter(row => (row.event_key || row.season_id) === selectedSeason)
         .map(row => ({
           team: row.team_name,
           teamId: row.team_id,
@@ -2215,120 +2215,37 @@ playerProfileClose: "關閉",
   async function setupStandingsFilter() {
     const select = $("#standingsLeague");
     if (!select) return;
-
     const previous = select.value;
-
     try {
-      const response = await fetch(
-        SUPABASE_URL +
-          "/rest/v1/ahba_standings?select=season_id,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=season_id.asc,team_name.asc",
-        { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
-      );
+      const response = await fetch(SUPABASE_URL + "/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
       if (!response.ok) throw new Error("HTTP " + response.status);
-
       const rows = await response.json();
       if (!Array.isArray(rows)) throw new Error("Invalid standings response");
       databaseStandings = rows;
-
       let seasonMetadata = [];
       try {
-        const seasonResponse = await fetch(
-          SUPABASE_URL +
-            "/rest/v1/seasons?select=id,is_current,is_archived,start_date&is_published=eq.true&order=start_date.desc",
-          { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } }
-        );
-        if (seasonResponse.ok) {
-          const metadata = await seasonResponse.json();
-          if (Array.isArray(metadata)) seasonMetadata = metadata;
-        }
-      } catch (metadataError) {
-        console.warn("Could not load season labels.", metadataError);
-      }
-
-      const metadataById = new Map(
-        seasonMetadata.map(season => [season.id, season])
-      );
-
-      const groups = Array.from(
-        new Map(rows.map(row => [
-          row.season_id,
-          {
-            season_id: row.season_id,
-            league_name: row.league_name,
-            season_name: row.season_name,
-            ranking_method: row.ranking_method,
-            ...(metadataById.get(row.season_id) || {})
-          }
-        ])).values()
-      );
-
-      groups.sort((a, b) => {
-        if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
-        if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1;
-        return String(b.start_date || "").localeCompare(String(a.start_date || ""));
-      });
-
+        const seasonResponse = await fetch(SUPABASE_URL + "/rest/v1/seasons?select=id,is_current,is_archived,start_date&is_published=eq.true&order=start_date.desc", { headers: { apikey: SUPABASE_PUBLISHABLE_KEY } });
+        if (seasonResponse.ok) { const metadata = await seasonResponse.json(); if (Array.isArray(metadata)) seasonMetadata = metadata; }
+      } catch (metadataError) { console.warn("Could not load season labels.", metadataError); }
+      const metadataById = new Map(seasonMetadata.map(season => [season.id, season]));
+      const groups = Array.from(new Map(rows.map(row => [row.event_key || row.season_id, { event_key: row.event_key || row.season_id, event_type: row.event_type || "league", event_name: row.event_name || row.season_name, league_name: row.league_name, season_name: row.season_name, ranking_method: row.ranking_method, ...(metadataById.get(row.season_id) || {}) }])).values());
+      groups.sort((a,b) => { if (a.event_type !== b.event_type) return a.event_type === "league" ? -1 : 1; if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1; if (!!a.is_archived !== !!b.is_archived) return a.is_archived ? 1 : -1; return String(a.event_name || "").localeCompare(String(b.event_name || "")); });
       select.replaceChildren();
-      if (!groups.length) {
-        const option = document.createElement("option");
-        option.value = "";
-        option.textContent = t("standings.noData");
-        select.appendChild(option);
-      } else {
-        groups.forEach(group => {
-          const option = document.createElement("option");
-          option.value = group.season_id;
-          const statusLabel = group.is_archived
-            ? " · " + t("standings.archivedSeasonTag")
-            : group.is_current
-              ? " · " + t("standings.currentSeasonTag")
-              : "";
-          option.textContent =
-            group.league_name + " · " + group.season_name +
-            statusLabel +
-            (group.ranking_method === "points" ? " · PTS" : " · PCT");
-          select.appendChild(option);
-        });
-
-        const preferredGroup = groups.find(group => group.is_current) || groups[0];
-        select.value = groups.some(group => group.season_id === previous)
-          ? previous
-          : preferredGroup.season_id;
+      if (!groups.length) { const option=document.createElement("option"); option.value=""; option.textContent=t("standings.noData"); select.appendChild(option); }
+      else {
+        groups.forEach(group => { const option=document.createElement("option"); option.value=group.event_key; if (group.event_type === "tournament") option.textContent=group.event_name+" · TOURNAMENT"+(group.ranking_method==="points"?" · PTS":" · PCT"); else { const statusLabel=group.is_archived?" · "+t("standings.archivedSeasonTag"):group.is_current?" · "+t("standings.currentSeasonTag"):""; option.textContent=group.league_name+" · "+group.season_name+statusLabel+(group.ranking_method==="points"?" · PTS":" · PCT"); } select.appendChild(option); });
+        const preferred=groups.find(group=>group.is_current&&group.event_type==="league")||groups[0];
+        select.value=groups.some(group=>group.event_key===previous)?previous:preferred.event_key;
       }
-
-      if (select.dataset.standingsBound !== "true") {
-        select.dataset.standingsBound = "true";
-        select.addEventListener("change", renderStandings);
-      }
-      renderStandings();
-      return;
-    } catch (error) {
-      console.warn("Could not load database standings; using static data.", error);
-      databaseStandings = null;
-    }
-
-    const events = getEvents().filter(event =>
-      Array.isArray(D.standings?.[event.id])
-    );
-    select.innerHTML = events.map(event => `
-      <option value="${escapeHTML(event.id)}">
-        ${escapeHTML(displayText(event.name, event.id))}
-      </option>
-    `).join("");
-
-    if (events.some(event => event.id === previous)) {
-      select.value = previous;
-    } else if (events.length) {
-      select.value = events[0].id;
-    }
-
-    if (select.dataset.standingsBound !== "true") {
-      select.dataset.standingsBound = "true";
-      select.addEventListener("change", renderStandings);
-    }
+      if (select.dataset.standingsBound !== "true") { select.dataset.standingsBound = "true"; select.addEventListener("change", renderStandings); }
+      renderStandings(); return;
+    } catch (error) { console.warn("Could not load database standings; using static data.", error); databaseStandings = null; }
+    const events = getEvents().filter(event => Array.isArray(D.standings?.[event.id]));
+    select.innerHTML = events.map(event => `<option value="${escapeHTML(event.id)}">${escapeHTML(displayText(event.name,event.id))}</option>`).join("");
+    if (events.some(event => event.id === previous)) select.value = previous; else if (events.length) select.value = events[0].id;
+    if (select.dataset.standingsBound !== "true") { select.dataset.standingsBound = "true"; select.addEventListener("change", renderStandings); }
     renderStandings();
   }
-
   /* ---------------------------------------------------------
      PLAYER RANKINGS
      --------------------------------------------------------- */
@@ -3489,12 +3406,12 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
-        "season.is_published": "eq.true",
+        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
+        or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
         order: "scheduled_at.asc.nullslast"
       });
 
-      const response = await fetch(
+      let response = await fetch(
         `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
         {
           method: "GET",
@@ -3505,44 +3422,47 @@ function createNoticeCard(notice) {
         }
       );
 
-      if (!response.ok) {
-        throw new Error(`Supabase games request failed: ${response.status}`);
+      if (!response.ok && response.status === 400) {
+        params.set("select", params.get("select").replace(",detail,", ","));
+        response = await fetch(SUPABASE_URL + "/rest/v1/games?" + params.toString(), {
+          method: "GET",
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+        });
       }
+      if (!response.ok) throw new Error(`Supabase games request failed: ${response.status}`);
 
       const rows = await response.json();
 
       databaseEvents = Array.from(new Map(
-        rows.filter(row => row?.league_id).map(row => [
-          String(row.league_id),
-          { id: row.league_id, name: row.league?.name || row.league_id }
-        ])
+        rows.map(row => {
+          const eventId = row.tournament_id || row.league_id;
+          const eventName = row.tournament?.name || row.league?.name || eventId;
+          return eventId ? [String(eventId), { id: eventId, name: eventName }] : null;
+        }).filter(Boolean)
       ).values());
 
-      databaseGames = rows.map(row => ({
-        id: row.id,
-        eventId: row.league_id,
-        eventName: row.league?.name || row.league_id,
-        type: "league",
-        time: row.scheduled_at,
-        home: row.home?.name || "—",
-        away: row.away?.name || "—",
-        homeScore: row.home_score,
-        awayScore: row.away_score,
-        status: String(row.status || "scheduled").toLowerCase(),
-        round: row.season?.name || "",
-        countsForStandings: row.counts_for_standings,
-        detail: null,
-        source: "supabase"
-      }));
+      databaseGames = rows.map(row => {
+        const isTournament = !!row.tournament_id;
+        return {
+          id: row.id,
+          eventId: row.tournament_id || row.league_id,
+          eventName: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
+          type: isTournament ? "friendly" : "league",
+          time: row.scheduled_at,
+          home: row.home?.name || "—",
+          away: row.away?.name || "—",
+          homeScore: row.home_score,
+          awayScore: row.away_score,
+          status: String(row.status || "scheduled").toLowerCase(),
+          round: row.season?.name || "",
+          countsForStandings: row.counts_for_standings,
+          detail: row.detail || null,
+          source: "supabase"
+        };
+      });
 
-      const mergedGames = new Map(
-        (Array.isArray(D.games) ? D.games : [])
-          .filter(game => game?.id)
-          .map(game => [String(game.id), game])
-      );
-
-      databaseGames.forEach(game => mergedGames.set(String(game.id), game));
-      D.games = Array.from(mergedGames.values());
+      // Prefer Admin-managed records; keep legacy fixtures until the migration imports them.
+      D.games = databaseGames.length ? databaseGames : (Array.isArray(D.games) ? D.games : []);
 
       updateFilterTexts();
       renderNextGame();
@@ -3569,11 +3489,7 @@ function createNoticeCard(notice) {
     }
 
 
-    if (
-      !Array.isArray(D.games)
-    ) {
-      D.games = [];
-    }
+    if (!Array.isArray(D.games)) D.games = [];
 
 
     if (

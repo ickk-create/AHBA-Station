@@ -334,7 +334,7 @@
 
   <section class="section">
 
-    <div class="section-header">
+    <div class="section-header league-teams-header">
 
       <div>
 
@@ -350,6 +350,10 @@
 
       </div>
 
+      <label class="league-season-filter" for="leagueSeasonSelect">
+        <span data-league-i18n="teams.season">シーズン</span>
+        <select id="leagueSeasonSelect" aria-label="シーズン"></select>
+      </label>
     </div>
 
 
@@ -361,6 +365,11 @@
   </section>
 
 
+
+  <section class="section" id="leagueStaffSection">
+    <div class="section-header"><div><div class="eyebrow">LEAGUE STAFF</div><h2 data-league-i18n="staff.title">リーグスタッフ</h2></div></div>
+    <div class="teams-grid" id="leagueStaffList"></div>
+  </section>
 
   <!-- =====================================================
        DISCORD
@@ -476,7 +485,7 @@
 
 <script src="data.js"></script>
 <script src="header.js"></script>
-<script src="league.js?v=20261205-3"></script>
+<script src="league.js?v=20261206-4"></script>
 
 </body>
 

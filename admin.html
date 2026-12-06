@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./admin.css?v=20261206-1">
+  <link rel="stylesheet" href="./admin.css?v=20261206-4">
   <style>
     .league-ranking-settings {
       margin: 18px 0;
@@ -211,7 +211,16 @@
           <span class="module-icon">♜</span>
           <span class="module-text">
             <strong data-i18n="leagues">リーグ管理</strong>
-            <small data-i18n="leaguesDesc">リーグ・チーム・シーズン</small>
+            <small data-i18n="leaguesDesc">リーグ情報・チーム・シーズン</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="tournaments" id="tournamentsCard">
+          <span class="module-icon">🏆</span>
+          <span class="module-text">
+            <strong data-i18n="tournamentManagementTitle">大会管理</strong>
+            <small data-i18n="tournamentManagementDesc">大会情報・順位表設定</small>
           </span>
           <span class="module-arrow">↗</span>
         </a>
@@ -496,12 +505,110 @@
             <button type="button" id="cancelLeagueEdit" class="outline-button" hidden data-i18n="cancelLeagueEdit">編集をキャンセル</button>
           </div>
         </form>
+
       </section>
 
 
 
+      <section id="tournamentManagementPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">TOURNAMENT MANAGEMENT</p>
+            <h2 data-i18n="tournamentManagementTitle">大会管理</h2>
+            <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録・編集を行います。</p>
+          </div>
+          <div class="league-panel-actions">
+            <button type="button" id="refreshTournaments" class="outline-button" data-i18n="reload">再読み込み</button>
+            <button type="button" id="closeTournamentManagement" class="outline-button" data-i18n="close">閉じる</button>
+          </div>
+        </div>
+        <section class="league-tournament-management">
+          <h3 data-i18n="tournamentManagementTitle">大会管理</h3>
+          <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録・編集を行います。</p>
+          <div class="admin-table-wrap"><table class="admin-table">
+            <thead><tr><th data-i18n="tournamentNameLabel">大会名</th><th data-i18n="tournamentPeriod">開催期間</th><th data-i18n="tournamentVisibility">公開状態</th><th data-i18n="tournamentActions">操作</th></tr></thead>
+            <tbody id="tournamentManagementBody"></tbody>
+          </table></div>
+          <form id="tournamentForm" class="admin-create-form league-form">
+            <h3 id="tournamentFormHeading" data-i18n="tournamentCreateHeading">大会を新規登録</h3>
+            <label for="tournamentName" data-i18n="tournamentNameLabel">大会名</label>
+            <input id="tournamentName" type="text" maxlength="120" required placeholder="例：AHBA Championship">
+            <label for="tournamentDescription" data-i18n="tournamentDescription">大会説明</label>
+            <textarea id="tournamentDescription" rows="4" maxlength="3000" placeholder="大会の概要・開催目的・参加条件など"></textarea>
+            <label for="tournamentDiscordServerId" data-i18n="tournamentDiscordServerId">DiscordサーバーID</label>
+            <input id="tournamentDiscordServerId" type="text" maxlength="100">
+            <label for="tournamentDiscordUrl" data-i18n="tournamentDiscordUrl">Discordサーバーリンク</label>
+            <input id="tournamentDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
+            <div class="league-ops-grid">
+              <div><label for="tournamentStartDate" data-i18n="tournamentStartDate">開始日</label><input id="tournamentStartDate" type="date"></div>
+              <div><label for="tournamentEndDate" data-i18n="tournamentEndDate">終了日</label><input id="tournamentEndDate" type="date"></div>
+            </div>
+            <div class="league-ranking-settings">
+              <h4 data-i18n="tournamentRankingHeading">順位表・順位決定設定</h4>
+              <p class="muted" data-i18n="tournamentRankingDesc">この大会の順位表で使用する計算方法と同率時の順位決定順を設定します。</p>
+              <label for="tournamentRankingMethod" data-i18n="rankingMethod">順位決定方式</label>
+              <select id="tournamentRankingMethod"><option value="win_pct" data-i18n="rankingWinPct">勝率方式</option><option value="points" data-i18n="rankingPoints">勝ち点方式</option></select>
+              <div class="league-ops-grid">
+                <div><label for="tournamentWinPoints" data-i18n="winPoints">勝利時の勝ち点</label><input id="tournamentWinPoints" type="number" min="0" max="99" step="1" value="3" required></div>
+                <div><label for="tournamentDrawPoints" data-i18n="drawPoints">引分時の勝ち点</label><input id="tournamentDrawPoints" type="number" min="0" max="99" step="1" value="1" required></div>
+                <div><label for="tournamentLossPoints" data-i18n="lossPoints">敗戦時の勝ち点</label><input id="tournamentLossPoints" type="number" min="0" max="99" step="1" value="0" required></div>
+              </div>
+              <div class="tie-breaker-settings">
+                <h4 data-i18n="tieBreakerHeading">同率時の順位決定順</h4>
+                <p class="muted" data-i18n="tieBreakerHelp">同率時に優先する項目を上から選択してください。</p>
+                <div class="league-ops-grid">
+                  <div><label for="tournamentTieBreaker1" data-i18n="tieBreakerFirst">第1優先</label><select id="tournamentTieBreaker1" class="tie-breaker-select"><option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option><option value="run_diff" data-i18n="tieRunDiff">得失点差</option><option value="runs_for" data-i18n="tieRunsFor">総得点</option><option value="" data-i18n="tieNone">使用しない</option></select></div>
+                  <div><label for="tournamentTieBreaker2" data-i18n="tieBreakerSecond">第2優先</label><select id="tournamentTieBreaker2" class="tie-breaker-select"><option value="run_diff" data-i18n="tieRunDiff">得失点差</option><option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option><option value="runs_for" data-i18n="tieRunsFor">総得点</option><option value="" data-i18n="tieNone">使用しない</option></select></div>
+                  <div><label for="tournamentTieBreaker3" data-i18n="tieBreakerThird">第3優先</label><select id="tournamentTieBreaker3" class="tie-breaker-select"><option value="runs_for" data-i18n="tieRunsFor">総得点</option><option value="run_diff" data-i18n="tieRunDiff">得失点差</option><option value="head_to_head" data-i18n="tieHeadToHead">直接対決勝率</option><option value="" data-i18n="tieNone">使用しない</option></select></div>
+                </div>
+              </div>
+            </div>
+            <label class="league-publish-toggle"><input id="tournamentPublished" type="checkbox" checked> <span data-i18n="tournamentPublished">公式サイトに公開する</span></label>
+            <div class="league-panel-actions">
+              <button type="submit" id="saveTournamentButton" class="primary-button" data-i18n="tournamentCreateButton">大会を登録</button>
+              <button type="button" id="cancelTournamentEdit" class="outline-button" hidden data-i18n="cancelLeagueEdit">編集をキャンセル</button>
+            </div>
+            <p id="tournamentManagementMessage" class="muted" role="status"></p>
+          </form>
+        </section>
+
+        <section class="league-tournament-management tournament-team-manager">
+          <h3>大会専用チーム管理</h3><p class="muted">この大会だけで使用するチーム、選手名簿、チームスタッフを登録します。</p>
+          <label for="tournamentTeamSelect">管理する大会</label><select id="tournamentTeamSelect"></select>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentTeamsBody"></tbody></table></div>
+          <form id="tournamentTeamForm" class="admin-create-form league-form">
+            <h4 id="tournamentTeamFormHeading">大会チームを追加</h4>
+            <label for="tournamentTeamName">チーム名</label><input id="tournamentTeamName" maxlength="120" required>
+            <label for="tournamentTeamShortName">略称</label><input id="tournamentTeamShortName" maxlength="40">
+            <label for="tournamentTeamOverview">チーム紹介</label><textarea id="tournamentTeamOverview" rows="3" maxlength="3000"></textarea>
+            <label for="tournamentTeamDiscord">Discordリンク</label><input id="tournamentTeamDiscord" type="url" maxlength="300">
+            <label class="league-publish-toggle"><input id="tournamentTeamActive" type="checkbox" checked><span>有効にする</span></label>
+            <div class="league-panel-actions"><button type="submit" id="saveTournamentTeam" class="primary-button">チームを登録</button><button type="button" id="cancelTournamentTeamEdit" class="outline-button" hidden>編集をキャンセル</button></div>
+          </form>
+          <div class="tournament-roster-grid">
+            <section><h4>選手名簿</h4>
+              <label for="tournamentRosterTeamSelect">対象チーム</label><select id="tournamentRosterTeamSelect"></select>
+              <label for="tournamentPlayerName">選手名</label><input id="tournamentPlayerName" maxlength="120">
+              <div class="league-ops-grid"><div><label for="tournamentPlayerNumber">背番号</label><input id="tournamentPlayerNumber" maxlength="12"></div><div><label for="tournamentPlayerPosition">ポジション</label><input id="tournamentPlayerPosition" maxlength="60"></div></div>
+              <div class="league-ops-grid"><div><label for="tournamentPlayerNationality">国籍</label><input id="tournamentPlayerNationality" maxlength="80"></div><div><label for="tournamentPlayerBatting">打席</label><select id="tournamentPlayerBatting"><option value="">—</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select></div><div><label for="tournamentPlayerThrowing">投球</label><select id="tournamentPlayerThrowing"><option value="">—</option><option value="R">右</option><option value="L">左</option></select></div></div>
+              <label for="tournamentPlayerProfile">プロフィール</label><textarea id="tournamentPlayerProfile" rows="2"></textarea><label for="tournamentPlayerNotes">備考</label><textarea id="tournamentPlayerNotes" rows="2"></textarea>
+              <label class="league-publish-toggle"><input id="tournamentPlayerActive" type="checkbox" checked><span>登録中</span></label>
+              <button type="button" id="saveTournamentPlayer" class="primary-button">選手を追加</button><button type="button" id="cancelTournamentPlayerEdit" class="outline-button" hidden>編集をキャンセル</button>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentPlayersBody"></tbody></table></div>
+            </section>
+            <section><h4>チームスタッフ</h4>
+              <label for="tournamentStaffName">氏名</label><input id="tournamentStaffName" maxlength="120"><label for="tournamentStaffRole">役職</label><input id="tournamentStaffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+              <label for="tournamentStaffAssignment">担当</label><input id="tournamentStaffAssignment" maxlength="160"><label for="tournamentStaffProfile">プロフィール</label><textarea id="tournamentStaffProfile" rows="3"></textarea>
+              <label class="league-publish-toggle"><input id="tournamentStaffActive" type="checkbox" checked><span>登録中</span></label>
+              <button type="button" id="saveTournamentStaff" class="primary-button">スタッフを追加</button><button type="button" id="cancelTournamentStaffEdit" class="outline-button" hidden>編集をキャンセル</button>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>氏名</th><th>役職</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentStaffBody"></tbody></table></div>
+            </section>
+          </div><p id="tournamentTeamMessage" class="muted" role="status"></p>
+        </section>
+      </section>
+
       <section id="leagueOperationsPanel" class="admin-create-panel league-management-panel" hidden>
-        <div class="panel-heading"><div><p class="eyebrow">LEAGUE OPERATIONS</p><h2><span data-i18n="leagueOpsTitle">担当リーグ運営</span></h2><p class="muted"><span data-i18n="leagueOpsDesc">担当リーグのチーム・シーズン情報を管理します。</span></p></div>
+        <div class="panel-heading"><div><p class="eyebrow">LEAGUE OPERATIONS</p><h2><span data-i18n="leagueOpsTitle">担当大会・リーグ運営</span></h2><p class="muted"><span data-i18n="leagueOpsDesc">担当リーグのチーム・シーズン情報を管理します。</span></p></div>
           <div class="league-panel-actions"><button type="button" id="refreshLeagueOperations" class="outline-button">再読み込み</button><button type="button" id="closeLeagueOperations" class="outline-button">閉じる</button></div>
         </div>
         <label for="operationLeagueSelect" data-i18n="leagueSelect">管理対象リーグ</label><select id="operationLeagueSelect"></select>
@@ -564,7 +671,10 @@
             <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>状態</th><th>操作</th></tr></thead><tbody id="teamManagementBody"></tbody></table></div>
             <form id="teamForm" class="admin-create-form league-form"><h4 id="teamFormHeading">チームを新規登録</h4>
               <label id="teamNameLabel" for="teamName">チーム名</label><input id="teamName" maxlength="100" required>
+              <label id="teamSeasonLabel" for="teamSeasonSelect">所属シーズン</label><select id="teamSeasonSelect" required></select>
               <label id="teamShortNameLabel" for="teamShortName">略称</label><input id="teamShortName" maxlength="30">
+              <label id="teamOverviewLabel" for="teamOverview">チーム紹介・概要</label><textarea id="teamOverview" rows="3" maxlength="3000" placeholder="チームの特徴、方針、沿革など"></textarea>
+              <label id="teamDiscordUrlLabel" for="teamDiscordUrl">チームDiscord招待URL</label><input id="teamDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
               <label class="league-publish-toggle"><input id="teamActive" type="checkbox" checked> <span id="teamActiveLabel">有効なチーム</span></label>
               <div class="league-panel-actions"><button type="submit" id="saveTeamButton" class="primary-button">チームを登録</button><button type="button" id="cancelTeamEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
@@ -578,6 +688,7 @@
               <label class="league-publish-toggle"><input id="seasonCurrent" type="checkbox"> <span id="seasonCurrentLabel">現行シーズン</span></label>
               <label class="league-publish-toggle"><input id="seasonPublished" type="checkbox"> <span id="seasonPublishedLabel">公式サイトに公開する</span></label>
               <label class="league-publish-toggle"><input id="seasonArchived" type="checkbox"> <span id="seasonArchivedLabel">アーカイブ済みにする</span></label>
+              <p class="muted">新しいシーズンを登録すると、直近のアーカイブ済みシーズンからチーム・選手名簿・チームスタッフを自動で引き継ぎます。リーグスタッフは引き継ぎ操作不要です。</p>
               <div class="league-panel-actions"><button type="submit" id="saveSeasonButton" class="primary-button">シーズンを登録</button><button type="button" id="cancelSeasonEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
           </section>
@@ -594,7 +705,7 @@
           <div class="league-ops-grid">
             <section class="league-ops-card">
               <h4 id="playerSectionTitle">選手名簿</h4>
-              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>備考</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
               <form id="playerForm" class="admin-create-form league-form">
                 <h4 id="playerFormHeading">選手を追加</h4>
                 <label for="playerGlobalSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="playerGlobalSelect"></select>
@@ -605,6 +716,7 @@
                 <label id="playerBattingLabel" for="playerBatting">打席</label><select id="playerBatting"><option value="">未設定</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select>
                 <label id="playerThrowingLabel" for="playerThrowing">投球</label><select id="playerThrowing"><option value="">未設定</option><option value="R">右</option><option value="L">左</option></select>
                 <label id="playerProfileLabel" for="playerProfile">プロフィール</label><textarea id="playerProfile" rows="2" maxlength="1000"></textarea>
+                <label id="playerNotesLabel" for="playerNotes">備考</label><textarea id="playerNotes" rows="2" maxlength="2000" placeholder="運営用メモ・特記事項など"></textarea>
                 <label class="league-publish-toggle"><input id="playerActive" type="checkbox" checked> <span id="playerActiveLabel">現役・登録中</span></label>
                 <div class="league-panel-actions"><button type="submit" id="savePlayerButton" class="primary-button">選手を登録</button><button type="button" id="cancelPlayerEdit" class="outline-button" hidden>キャンセル</button></div>
               </form>
@@ -615,7 +727,7 @@
               <form id="staffForm" class="admin-create-form league-form">
                 <h4 id="staffFormHeading">スタッフを追加</h4>
                 <label id="staffNameLabel" for="staffName">氏名</label><input id="staffName" maxlength="100" required>
-                <label id="staffRoleLabel" for="staffRole">役職</label><input id="staffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+                <label id="staffRoleLabel" for="staffRole">役職名（自由記述）</label><input id="staffRole" maxlength="100" placeholder="役職名を自由に入力">
                 <label id="staffAssignmentLabel" for="staffAssignment">担当</label><input id="staffAssignment" maxlength="100" placeholder="例：投手、打撃、守備・走塁">
                 <label id="staffProfileLabel" for="staffProfile">プロフィール</label><textarea id="staffProfile" rows="2" maxlength="1000"></textarea>
                 <label class="league-publish-toggle"><input id="staffActive" type="checkbox" checked> <span id="staffActiveLabel">在任中</span></label>
@@ -623,6 +735,32 @@
               </form>
             </section>
           </div>
+        </section>
+
+        <section class="league-ops-card" id="seasonTeamsPanel">
+          <h3 id="seasonTeamsTitle">シーズン参加チーム</h3>
+          <p id="seasonTeamsDesc" class="muted">各シーズンに参加するチームを登録します。既存の選手・スタッフ名簿の紐付けは保持されます。</p>
+          <label id="participationSeasonLabel" for="participationSeasonSelect">対象シーズン</label>
+          <select id="participationSeasonSelect"></select>
+          <div id="seasonTeamOptions" class="league-ops-grid"></div>
+          <div class="league-panel-actions"><button type="button" id="saveSeasonTeamsButton" class="primary-button">参加チームを保存</button></div>
+          <p id="seasonTeamsMessage" class="muted" role="status"></p>
+        </section>
+
+        <section class="league-ops-card" id="leagueStaffPanel">
+          <h3 id="leagueStaffTitle">リーグスタッフ管理</h3>
+          <p id="leagueStaffDesc" class="muted">リーグ運営スタッフを登録します。シーズンをまたいで共通で管理されます。</p>
+          <div class="admin-table-wrap"><table class="admin-table" id="leagueStaffTable"><thead><tr><th>氏名</th><th>役職名</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="leagueStaffManagementBody"></tbody></table></div>
+          <form id="leagueStaffForm" class="admin-create-form league-form">
+            <h4 id="leagueStaffFormHeading">リーグスタッフを追加</h4>
+            <label id="leagueStaffNameLabel" for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
+            <label id="leagueStaffRoleLabel" for="leagueStaffRole">役職名（自由記述）</label><input id="leagueStaffRole" maxlength="120" placeholder="例：リーグ代表、運営責任者、審判統括">
+            <label id="leagueStaffAssignmentLabel" for="leagueStaffAssignment">担当</label><input id="leagueStaffAssignment" maxlength="120">
+            <label id="leagueStaffProfileLabel" for="leagueStaffProfile">プロフィール・紹介</label><textarea id="leagueStaffProfile" rows="2" maxlength="1500"></textarea>
+            <label class="league-publish-toggle"><input id="leagueStaffActive" type="checkbox" checked> <span id="leagueStaffActiveLabel">在任中</span></label>
+            <div class="league-panel-actions"><button type="submit" id="saveLeagueStaffButton" class="primary-button">スタッフを登録</button><button type="button" id="cancelLeagueStaffEdit" class="outline-button" hidden>キャンセル</button></div>
+          </form>
+          <p id="leagueStaffMessage" class="muted" role="status"></p>
         </section>
       </section>
 
@@ -1037,22 +1175,38 @@
             <button type="button" id="closeGames" class="outline-button" data-i18n="gameClose">閉じる</button>
           </div>
         </div>
-        <label for="gameLeagueSelect" data-i18n="gameLeague">リーグ</label>
+        <label for="gameCompetitionType" data-i18n="gameCompetitionType">登録する試合の種類</label>
+        <select id="gameCompetitionType">
+          <option value="league" data-i18n="gameCompetitionLeague">リーグ</option>
+          <option value="tournament" data-i18n="gameCompetitionTournament">大会</option>
+        </select>
+        <label for="gameLeagueSelect" data-i18n="gameTeamSourceLeague">チーム所属リーグ</label>
         <select id="gameLeagueSelect"></select>
-        <label for="gameSeasonSelect" data-i18n="gameSeason">シーズン</label>
-        <select id="gameSeasonSelect"></select>
+        <fieldset id="gameLeagueSeasonFields" class="game-competition-section">
+          <legend data-i18n="gameLeagueSectionTitle">リーグ戦の登録</legend>
+          <label for="gameSeasonSelect" data-i18n="gameSeason">シーズン</label>
+          <select id="gameSeasonSelect"></select>
+        </fieldset>
+        <fieldset id="gameTournamentFields" class="game-competition-section" hidden>
+          <legend data-i18n="gameTournamentSectionTitle">大会・親善試合の登録</legend>
+          <label for="gameTournamentSelect" data-i18n="gameTournament">大会</label>
+          <select id="gameTournamentSelect"></select>
+          <label for="gameTournamentName" data-i18n="gameTournamentNew">新しい大会名（新規登録時）</label>
+          <input id="gameTournamentName" maxlength="160" placeholder="例：AHBA International Friendly 2027">
+          <p class="muted" data-i18n="gameTournamentHelp">既存大会を選ぶか、新しい大会名を入力してください。大会はリーグ順位表・シーズンとは独立して管理されます。</p>
+        </div>
         <p id="gamesManagementMessage" class="muted" role="status"></p>
-        <div class="admin-table-wrap">
+        <div id="gamesListPanel" class="admin-table-wrap" hidden>
           <table class="admin-table">
             <thead><tr>
-              <th data-i18n="gameDate">日時</th><th data-i18n="gameSeason">シーズン</th>
+              <th data-i18n="gameDate">日時</th><th data-i18n="gameCompetitionColumn">シーズン／大会</th>
               <th data-i18n="gameHomeTeam">ホーム</th><th data-i18n="gameAwayTeam">ビジター</th>
               <th data-i18n="gameStatus">状態</th><th data-i18n="standingsCount">順位反映</th><th data-i18n="actions">操作</th>
             </tr></thead>
             <tbody id="gamesManagementBody"></tbody>
           </table>
         </div>
-        <form id="gameForm" class="admin-create-form league-form">
+        <form id="gameForm" class="admin-create-form league-form" hidden>
           <h3 id="gameFormHeading" data-i18n="gameCreate">試合を登録</h3>
           <label for="gameScheduledAt" data-i18n="gameDate">試合日時</label>
           <input id="gameScheduledAt" type="datetime-local" required>
@@ -1077,10 +1231,79 @@
               <input id="gameAwayScore" type="number" min="0" max="999" inputmode="numeric">
             </div>
           </div>
-          <label class="league-publish-toggle">
+          <label id="gameStandingsToggle" class="league-publish-toggle">
             <input id="gameCountsForStandings" type="checkbox" checked>
             <span data-i18n="gameCountsForStandings">順位表に反映する</span>
           </label>
+          <div class="game-detail-editor">
+            <h3 data-i18n="gameDetailHeading">試合詳細</h3>
+            <p class="muted" data-i18n="gameDetailHelp">必要な項目だけ入力できます。空欄の項目は公開ページに表示されません。</p>
+
+            <details class="game-detail-group" open>
+              <summary data-i18n="gameDetailScoreboard">スコアボード・各回得点</summary>
+              <div class="league-ops-grid">
+                <div><label for="gameAwayInnings" data-i18n="gameAwayInnings">ビジター（先攻）の各回得点</label><input id="gameAwayInnings" placeholder="e.g. 0, 1, 0, 2 / 例：0, 1, 0, 2 / 예: 0, 1, 0, 2 / 例如：0, 1, 0, 2"></div>
+                <div><label for="gameHomeInnings" data-i18n="gameHomeInnings">ホーム（後攻）の各回得点</label><input id="gameHomeInnings" placeholder="e.g. 0, 0, 1, 0 / 例：0, 0, 1, 0 / 예: 0, 0, 1, 0 / 例如：0, 0, 1, 0"></div>
+              </div>
+              <p class="muted" data-i18n="gameInningsHelp">各回の得点を半角カンマ区切りで入力します。0は無得点です。</p>
+            </details>
+
+            <details class="game-detail-group">
+              <summary data-i18n="gameDetailLineups">スタメン・控え</summary>
+              <div class="league-ops-grid">
+                <div>
+                  <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
+                  <label class="league-publish-toggle"><input id="gameHomeDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
+                  <label data-i18n="gameStarters">スタメン</label><datalist id="gameHomeRosterOptions"></datalist><div id="gameHomeStartersRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
+                  <label data-i18n="gameBench">控え選手</label><div id="gameHomeBenchRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
+                </div>
+                <div>
+                  <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
+                  <label class="league-publish-toggle"><input id="gameAwayDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
+                  <label data-i18n="gameStarters">スタメン</label><datalist id="gameAwayRosterOptions"></datalist><div id="gameAwayStartersRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
+                  <label data-i18n="gameBench">控え選手</label><div id="gameAwayBenchRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
+                </div>
+              </div>
+              <p class="muted" data-i18n="gameLineupHelp">選手名とポジションをそれぞれ入力してください。ポジションは省略できます。</p>
+            </details>
+
+            <details class="game-detail-group">
+              <summary data-i18n="gameDetailPitching">投手記録</summary>
+              <div class="league-ops-grid">
+                <div><label for="gamePitchWin" data-i18n="gamePitchWin">勝利投手</label><input id="gamePitchWin"></div>
+                <div><label for="gamePitchLoss" data-i18n="gamePitchLoss">敗戦投手</label><input id="gamePitchLoss"></div>
+                <div><label for="gamePitchSave" data-i18n="gamePitchSave">セーブ</label><input id="gamePitchSave"></div>
+                <div><label for="gamePitchHolds" data-i18n="gamePitchHolds">ホールド（1行に1人）</label><textarea id="gamePitchHolds" rows="3"></textarea></div>
+              </div>
+            </details>
+
+            <details class="game-detail-group">
+              <summary data-i18n="gameDetailHomeRuns">本塁打</summary>
+              <p class="muted" data-i18n="gameHomeRunsHelp">チーム・イニング・選手名・打点をそれぞれ選択／入力してください。</p>
+              <div id="gameHomeRunsRows" class="game-repeat-list"></div>
+              <button type="button" class="outline-button game-add-row" data-add-home-run="gameHomeRunsRows" data-i18n="gameAddHomeRun">本塁打を追加</button>
+            </details>
+
+            <details class="game-detail-group">
+              <summary data-i18n="gameDetailProbable">予告先発</summary>
+              <div class="league-ops-grid">
+                <div><h4 data-i18n="gameHomeTeam">ホームチーム</h4><label for="gameHomeProbable" data-i18n="gamePitcherName">投手名</label><input id="gameHomeProbable"><label for="gameHomeProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameHomeProbableHand" placeholder="e.g. RHP / LHP"></div>
+                <div><h4 data-i18n="gameAwayTeam">ビジターチーム</h4><label for="gameAwayProbable" data-i18n="gamePitcherName">投手名</label><input id="gameAwayProbable"><label for="gameAwayProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameAwayProbableHand" placeholder="e.g. RHP / LHP"></div>
+              </div>
+            </details>
+
+            <details class="game-detail-group">
+              <summary data-i18n="gameDetailNotes">試合メモ・多言語</summary>
+              <label for="gameNoteJa">日本語</label><textarea id="gameNoteJa" rows="3"></textarea>
+              <label for="gameNoteEn">English</label><textarea id="gameNoteEn" rows="3"></textarea>
+              <label for="gameNoteKo">한국어</label><textarea id="gameNoteKo" rows="3"></textarea>
+              <label for="gameNoteZh">繁體中文</label><textarea id="gameNoteZh" rows="3"></textarea>
+            </details>
+          </div>
           <div class="league-panel-actions">
             <button type="submit" id="saveGameButton" class="primary-button" data-i18n="gameCreate">試合を登録</button>
             <button type="button" id="cancelGameEdit" class="outline-button" hidden data-i18n="gameCancelEdit">編集をキャンセル</button>
@@ -1150,7 +1373,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-17"></script>
+<script src="./admin.js?v=20261206-28"></script>
 
 </body>
 </html>

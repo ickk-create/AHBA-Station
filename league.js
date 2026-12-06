@@ -10,6 +10,7 @@
   const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
   let activeLeague = null;
+  let selectedSeasonId = "";
 
 
   /* =======================================================
@@ -52,9 +53,11 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "参加チーム",
         count: "チーム",
+        season: "シーズン",
         empty:
           "参加チーム情報はありません。"
       },
+      staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -108,9 +111,11 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "참가 팀",
         count: "팀",
+        season: "시즌",
         empty:
           "참가 팀 정보가 없습니다."
       },
+      staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
 
       discord: {
         eyebrow: "DISCORD",
@@ -164,9 +169,11 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "參賽隊伍",
         count: "隊",
+        season: "賽季",
         empty:
           "目前沒有參賽隊伍資訊。"
       },
+      staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -220,9 +227,11 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "Participating Teams",
         count: "teams",
+        season: "Season",
         empty:
           "No participating team information is available."
       },
+      staff: { title: "League Staff", empty: "No league staff information is available." },
 
       discord: {
         eyebrow: "DISCORD",
@@ -742,106 +751,99 @@
        TEAMS
        ----------------------------------------------- */
 
-    const teams =
+    const allTeams =
       Array.isArray(league.teams)
         ? league.teams
         : [];
+    const seasons =
+      Array.isArray(league.seasons)
+        ? league.seasons
+        : [];
+    const seasonTeams =
+      Array.isArray(league.seasonTeams)
+        ? league.seasonTeams
+        : [];
+    const seasonSelect = $("#leagueSeasonSelect");
 
+    if (seasonSelect) {
+      seasonSelect.innerHTML = "";
+      seasons.forEach(season => {
+        const option = document.createElement("option");
+        option.value = season.id;
+        option.textContent = localized(season.name) || season.name || "";
+        seasonSelect.appendChild(option);
+      });
+      const seasonFilter = seasonSelect.closest(".league-season-filter");
+      if (seasonFilter) seasonFilter.hidden = seasons.length === 0;
+      if (seasons.length) {
+        if (!seasons.some(season => String(season.id) === String(selectedSeasonId))) {
+          const currentSeason = seasons.find(season => season.is_current);
+          selectedSeasonId = String((currentSeason || seasons[0]).id);
+        }
+        seasonSelect.value = selectedSeasonId;
+      }
+    }
+
+    const hasSeasonData = seasons.length > 0;
+    const teams = selectedSeasonId && hasSeasonData
+      ? allTeams.filter(team =>
+          seasonTeams.some(link =>
+            String(link.team_id) === String(team.id) &&
+            String(link.season_id) === String(selectedSeasonId)
+          )
+        )
+      : allTeams;
 
     const teamCountLabel =
-      leagueTranslations[
-        currentLanguage
-      ].teams.count;
+      leagueTranslations[currentLanguage].teams.count;
 
-
-    if (
+    $("#leagueTeamCount").textContent =
       currentLanguage === "en"
-    ) {
+        ? `${teams.length} ${teamCountLabel}`
+        : `${teams.length}${teamCountLabel}`;
 
-      $("#leagueTeamCount").textContent =
-        `${teams.length} ${teamCountLabel}`;
-
-    } else {
-
-      $("#leagueTeamCount").textContent =
-        `${teams.length}${teamCountLabel}`;
-
-    }
-
-
-    const teamsList =
-      $("#teamsList");
-
-
+    const teamsList = $("#teamsList");
     teamsList.innerHTML = "";
 
-
-    if (
-      teams.length === 0
-    ) {
-
+    if (teams.length === 0) {
       teamsList.innerHTML = `
         <div class="empty-result">
-          ${escapeHTML(
-            leagueTranslations[
-              currentLanguage
-            ].teams.empty
-          )}
+          ${escapeHTML(leagueTranslations[currentLanguage].teams.empty)}
         </div>
       `;
-
     } else {
+      teams.forEach((team, index) => {
+        const teamName = localized(team.name);
 
-      teams.forEach(
-        (team, index) => {
-
-          const teamName =
-            localized(
-              team.name
-            );
-
-          const teamCountry =
-            localized(
-              team.country
-            );
-
-
-          teamsList.insertAdjacentHTML(
-            "beforeend",
-            `
-              <div class="team-card">
-
-                <div class="team-number">
-                  ${String(
-                    index + 1
-                  ).padStart(2, "0")}
-                </div>
-
-                <div class="team-main">
-
-                  <div class="team-name">
-                    ${escapeHTML(
-                      teamName
-                    )}
-                  </div>
-
-                  <div class="team-country">
-                    ${escapeHTML(
-                      teamCountry
-                    )}
-                  </div>
-
-                </div>
-
+        teamsList.insertAdjacentHTML(
+          "beforeend",
+          `
+            <a class="team-card league-link" href="team.html?id=${encodeURIComponent(team.id || "")}">
+              <div class="team-number">${String(index + 1).padStart(2, "0")}</div>
+              <div class="team-main">
+                <div class="team-name">${escapeHTML(teamName)}</div>
               </div>
-            `
-          );
-
-        }
-      );
-
+              <div class="league-view"><span>チーム詳細</span><span>→</span></div>
+            </a>
+          `
+        );
+      });
     }
 
+    const staffList = $("#leagueStaffList");
+    if (staffList) {
+      const staff = Array.isArray(league.staff) ? league.staff : [];
+      staffList.innerHTML = staff.length ? staff.map(person => `
+        <article class="team-card">
+          <div class="team-main">
+            <div class="team-name">${escapeHTML(person.name || "")}</div>
+            <div class="team-country">${escapeHTML(person.role_title || "")}</div>
+            ${person.assignment ? `<p>${escapeHTML(person.assignment)}</p>` : ""}
+            ${person.profile ? `<p>${escapeHTML(person.profile)}</p>` : ""}
+          </div>
+        </article>
+      `).join("") : `<div class="empty-result">${escapeHTML(leagueTranslations[currentLanguage].staff.empty)}</div>`;
+    }
 
     /* -----------------------------------------------
        DISCORD
@@ -902,12 +904,42 @@
       if (!rows.length) { activeLeague = null; renderLeague(null); return; }
       const row = rows[0], fallback = getLeague() || {};
       const info = row.public_info && typeof row.public_info === "object" ? row.public_info : {};
-      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,is_active", league_id: `eq.${id}`, is_active: "eq.true", order: "name.asc" });
+      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,overview,discord_url,is_active", league_id: `eq.${id}`, is_active: "eq.true", order: "name.asc" });
       const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
       });
       if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
       const teamRows = await teamResponse.json();
+      const seasonParams = new URLSearchParams({
+        select: "id,name,is_current,start_date",
+        league_id: `eq.${id}`,
+        is_published: "eq.true",
+        order: "start_date.desc"
+      });
+      const seasonResponse = await fetch(`${SUPABASE_URL}/rest/v1/seasons?${seasonParams.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!seasonResponse.ok) throw new Error(`Supabase seasons request failed: ${seasonResponse.status}`);
+      const seasonRows = await seasonResponse.json();
+      let seasonTeamRows = [];
+      if (seasonRows.length) {
+        const seasonIds = seasonRows.map(season => season.id).join(",");
+        const membershipParams = new URLSearchParams({
+          select: "season_id,team_id",
+          season_id: `in.(${seasonIds})`
+        });
+        const membershipResponse = await fetch(`${SUPABASE_URL}/rest/v1/season_teams?${membershipParams.toString()}`, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+        });
+        if (!membershipResponse.ok) throw new Error(`Supabase season teams request failed: ${membershipResponse.status}`);
+        seasonTeamRows = await membershipResponse.json();
+      }
+      const staffParams = new URLSearchParams({ select: "id,name,role_title,assignment,profile,season_id", league_id: `eq.${id}`, is_active: "eq.true", order: "sort_order.asc,name.asc" });
+      const staffResponse = await fetch(`${SUPABASE_URL}/rest/v1/league_staff?${staffParams.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!staffResponse.ok) throw new Error(`Supabase league staff request failed: ${staffResponse.status}`);
+      const staffRows = await staffResponse.json();
       const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
       const league = {
         ...fallback, id: row.id,
@@ -921,9 +953,14 @@
         matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
         owner: info.owner || fallback.owner || "",
         discord: { ...(fallback.discord || {}), ...discord },
-        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "" })) : (fallback.teams || [])
+        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "", shortName: team.short_name, overview: team.overview, discordUrl: team.discord_url })) : (fallback.teams || []),
+        seasons: seasonRows || [],
+        seasonTeams: seasonTeamRows || [],
+        staff: staffRows || []
       };
       activeLeague = league;
+      const currentSeason = seasonRows.find(season => season.is_current);
+      selectedSeasonId = seasonRows.length ? String((currentSeason || seasonRows[0]).id) : "";
       renderLeague(league);
     } catch (error) {
       activeLeague = null;
@@ -932,6 +969,14 @@
     }
   }
 
+
+  const leagueSeasonSelect = $("#leagueSeasonSelect");
+  if (leagueSeasonSelect) {
+    leagueSeasonSelect.addEventListener("change", () => {
+      selectedSeasonId = leagueSeasonSelect.value;
+      renderLeague();
+    });
+  }
 
   /* =======================================================
      LANGUAGE SWITCH

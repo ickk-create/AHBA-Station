@@ -548,3 +548,45 @@
     padding: 14px;
   }
 }
+
+
+/* Season filter beside the participating teams heading */
+.league-teams-header {
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.league-season-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,.55);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.league-season-filter select {
+  min-width: 180px;
+  padding: 10px 13px;
+  border: 1px solid rgba(85,216,255,.2);
+  border-radius: 9px;
+  color: #fff;
+  background: #101a29;
+  font: inherit;
+}
+.league-season-filter select:focus {
+  outline: 2px solid rgba(85,216,255,.45);
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .league-teams-header {
+    align-items: flex-start;
+  }
+  .league-season-filter {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .league-season-filter select {
+    flex: 1;
+    min-width: 0;
+  }
+}

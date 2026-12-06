@@ -1072,3 +1072,57 @@ main {
 #newsManagementMessage[data-state="error"], #overviewMessage[data-state="error"] { color: #ff9a9a; }
 @media (max-width: 850px) { .overview-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } #newsForm .league-ops-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .overview-metrics { grid-template-columns: 1fr; } }
+
+
+/* Structured game detail editor */
+.game-detail-editor { grid-column: 1 / -1; display: grid; gap: 12px; margin-top: 8px; }
+.game-detail-editor > h3, .game-detail-editor > .muted { margin: 0; }
+.game-detail-group { min-width: 0; padding: 14px; border: 1px solid rgba(193, 164, 105, .28); border-radius: 10px; background: rgba(8, 21, 35, .42); }
+.game-detail-group > summary { cursor: pointer; color: var(--gold2); font-weight: 700; padding: 2px 0; }
+.game-detail-group[open] > summary { margin-bottom: 14px; }
+.game-detail-group h4 { margin: 8px 0; }
+.game-detail-group .league-ops-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.game-detail-group textarea, .game-detail-group input { width: 100%; min-width: 0; box-sizing: border-box; }
+.game-detail-group textarea { resize: vertical; }
+@media (max-width: 700px) { .game-detail-group .league-ops-grid { grid-template-columns: 1fr; } }
+
+/* Structured game-entry rows */
+.game-competition-section{display:grid;gap:10px;margin:14px 0;padding:16px;border:1px solid rgba(193,164,105,.3);border-radius:10px;background:rgba(8,21,35,.35)}
+.game-competition-section legend{padding:0 8px;color:var(--gold2);font-weight:700}
+.game-repeat-list{display:grid;gap:8px;margin:8px 0 10px}
+.game-repeat-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(110px,1fr) auto;gap:8px;align-items:center}
+.game-home-run-row{grid-template-columns:minmax(120px,1fr) minmax(90px,.7fr) minmax(140px,1.3fr) minmax(90px,.7fr) auto}
+.game-repeat-row input,.game-repeat-row select{width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
+.game-remove-row{min-width:38px;min-height:38px;padding:6px 10px}
+.game-add-row{justify-self:start;margin:0 0 12px}
+@media(max-width:700px){.game-repeat-row,.game-home-run-row{grid-template-columns:repeat(2,minmax(0,1fr))}.game-repeat-row .game-remove-row{grid-column:2;justify-self:end}}
+
+/* Game-entry spacing and roster-assisted lineup */
+.game-detail-group .game-repeat-list + .game-add-row { margin-top: 10px; margin-bottom: 22px; }
+.game-detail-group .game-repeat-list { margin-bottom: 12px; }
+.game-detail-group .game-repeat-list + .game-add-row + label { margin-top: 14px; }
+.game-detail-group .league-ops-grid > div { min-width: 0; }
+
+/* Clear separation between starting lineup and bench */
+#gameHomeStartersRows + .game-add-row,
+#gameAwayStartersRows + .game-add-row { margin-bottom: 28px !important; }
+#gameHomeBenchRows, #gameAwayBenchRows { margin-top: 14px; }
+.game-detail-group .game-add-row + label { display:block; margin-top: 22px !important; padding-top: 14px; border-top: 1px solid rgba(193,164,105,.22); }
+.league-tournament-management { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+.league-tournament-management > h3 { margin: 0 0 8px; color: var(--gold2); }
+#tournamentForm .league-ops-grid { grid-column: 1 / -1; }
+#tournamentForm input[type="date"] { width:100%; min-height:40px; padding:9px 11px; border:1px solid #31445a; border-radius:7px; background:#081523; color:var(--text); }
+
+
+/* Tournament-only roster management */
+.tournament-roster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+.tournament-roster-grid>section{min-width:0;padding:18px;border:1px solid var(--line);border-radius:12px;background:rgba(8,21,35,.38)}
+.tournament-roster-grid h4{margin:0 0 14px;color:var(--gold2)}
+.tournament-roster-grid input:not([type=checkbox]),.tournament-roster-grid select,.tournament-roster-grid textarea{width:100%;min-width:0;box-sizing:border-box;margin:5px 0 12px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
+.tournament-roster-grid .admin-table-wrap{margin-top:16px}
+@media(max-width:850px){.tournament-roster-grid{grid-template-columns:1fr}}
+/* 大会管理と試合管理は独立した画面。hidden 属性を必ず優先する。 */
+#gamesManagementPanel[hidden], #tournamentManagementPanel[hidden] { display: none !important; }
+
+/* 試合登録フォームは試合管理を開いたときだけ表示する */
+#gameForm[hidden] { display: none !important; }

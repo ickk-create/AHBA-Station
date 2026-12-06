@@ -563,7 +563,7 @@
           ) || null
         : null;
 
-    return staticGame || databaseGame;
+    return databaseGame || staticGame;
 
   }
 
@@ -581,13 +581,13 @@
 
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
         id: `eq.${gameId}`,
-        "season.is_published": "eq.true",
+        or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
         limit: "1"
       });
 
-      const response = await fetch(
+      let response = await fetch(
         `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
         {
           method: "GET",
@@ -598,18 +598,24 @@
         }
       );
 
-      if (!response.ok) {
-        throw new Error(`Supabase game request failed: ${response.status}`);
+      if (!response.ok && response.status === 400) {
+        params.set("select", params.get("select").replace(",detail,", ","));
+        response = await fetch(SUPABASE_URL + "/rest/v1/games?" + params.toString(), {
+          method: "GET",
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+        });
       }
+      if (!response.ok) throw new Error(`Supabase game request failed: ${response.status}`);
 
       const rows = await response.json();
       const row = rows[0];
       if (!row) return;
 
+      const isTournament = !!row.tournament_id;
       databaseGame = {
         id: row.id,
-        type: "league",
-        title: row.league?.name || row.league_id,
+        type: isTournament ? "friendly" : "league",
+        title: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
         time: row.scheduled_at,
         home: row.home?.name || "—",
         away: row.away?.name || "—",
@@ -619,7 +625,7 @@
           ? "finished"
           : String(row.status || "scheduled").toLowerCase(),
         round: row.season?.name || "",
-        detail: null
+        detail: row.detail || null
       };
     } catch (error) {
       console.warn("Database game details could not be loaded:", error);
