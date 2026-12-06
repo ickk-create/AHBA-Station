@@ -3417,6 +3417,7 @@ async function openCommunication() {
   let gameSeasons = [];
   let gameTeams = [];
   let editingGameId = null;
+  let gameDetailColumnAvailable = true;
 
   function gamesMessage(message, error = false) {
     const node = $("gamesManagementMessage");
@@ -3920,10 +3921,18 @@ async function openCommunication() {
     const seasonId = $("gameSeasonSelect").value;
     if (!leagueId || !seasonId) return;
     gamesMessage(t("gameLoading"));
-    const { data, error } = await client.from("games")
+    let result = await client.from("games")
       .select("id,league_id,season_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)")
       .eq("league_id", leagueId).eq("season_id", seasonId)
       .order("scheduled_at", { ascending: true, nullsFirst: false });
+    gameDetailColumnAvailable = !result.error;
+    if (result.error) {
+      result = await client.from("games")
+        .select("id,league_id,season_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)")
+        .eq("league_id", leagueId).eq("season_id", seasonId)
+        .order("scheduled_at", { ascending: true, nullsFirst: false });
+    }
+    const { data, error } = result;
     if (error) { gamesMessage(t("gameLoadError") + error.message, true); return; }
     const body = $("gamesManagementBody");
     body.replaceChildren();
@@ -4002,13 +4011,17 @@ async function openCommunication() {
         return;
       }
     }
+    if (detailRaw && !gameDetailColumnAvailable) {
+      gamesMessage(t("gameSaveError") + "試合詳細データ機能のデータベース更新がまだ反映されていません。", true);
+      return;
+    }
     const payload = {
       league_id: leagueId, season_id: seasonId, home_team_id: homeId, away_team_id: awayId,
       scheduled_at: scheduledAt.toISOString(), status,
       home_score: homeScore, away_score: awayScore,
-      counts_for_standings: $("gameCountsForStandings").checked,
-      detail
+      counts_for_standings: $("gameCountsForStandings").checked
     };
+    if (gameDetailColumnAvailable) payload.detail = detail;
     const button = $("saveGameButton");
     button.disabled = true;
     try {
