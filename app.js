@@ -3417,48 +3417,71 @@ function createNoticeCard(notice) {
 
   async function loadPublicGames() {
     try {
-      const params = new URLSearchParams({
-        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,description,is_published)",
-        or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
+      const select = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),season:seasons!inner(name,is_published),tournament:tournaments!inner(name,description,is_published)";
+      const headers = {
+        apikey: SUPABASE_PUBLISHABLE_KEY,
+        Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+      };
+
+      // League games and tournament games are fetched separately.
+      // PostgREST cannot reliably apply an OR filter across two embedded relations.
+      const seasonParams = new URLSearchParams({
+        select,
+        "season.is_published": "eq.true",
+        league_id: "not.is.null",
+        tournament_id: "is.null",
+        order: "scheduled_at.asc.nullslast"
+      });
+      const tournamentParams = new URLSearchParams({
+        select,
+        "tournament.is_published": "eq.true",
+        tournament_id: "not.is.null",
         order: "scheduled_at.asc.nullslast"
       });
 
-      let response = await fetch(
-        `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
-        {
-          method: "GET",
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          }
+      const [seasonResponse, tournamentResponse] = await Promise.all([
+        fetch(`${SUPABASE_URL}/rest/v1/games?${seasonParams.toString()}`, { method: "GET", headers }),
+        fetch(`${SUPABASE_URL}/rest/v1/games?${tournamentParams.toString()}`, { method: "GET", headers })
+      ]);
+
+      if (!seasonResponse.ok) throw new Error(`Published season games request failed: ${seasonResponse.status}`);
+      if (!tournamentResponse.ok) throw new Error(`Published tournament games request failed: ${tournamentResponse.status}`);
+
+      const [seasonRows, tournamentRows] = await Promise.all([
+        seasonResponse.json(),
+        tournamentResponse.json()
+      ]);
+      const rows = [...(seasonRows || []), ...(tournamentRows || [])]
+        .sort((a, b) => new Date(a.scheduled_at || 0) - new Date(b.scheduled_at || 0));
+
+      const eventMap = new Map();
+      rows.forEach(row => {
+        if (row.tournament_id) {
+          eventMap.set(String(row.tournament_id), {
+            id: row.tournament_id,
+            name: row.tournament?.name || row.tournament_id,
+            description: row.tournament?.description || ""
+          });
+        } else if (row.season_id) {
+          const eventId = `season:${row.season_id}`;
+          eventMap.set(eventId, {
+            id: eventId,
+            name: `Season ${row.season?.name || ""}`.trim(),
+            description: ""
+          });
         }
-      );
-
-      if (!response.ok && response.status === 400) {
-        params.set("select", params.get("select").replace(",detail,", ","));
-        response = await fetch(SUPABASE_URL + "/rest/v1/games?" + params.toString(), {
-          method: "GET",
-          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
-        });
-      }
-      if (!response.ok) throw new Error(`Supabase games request failed: ${response.status}`);
-
-      const rows = await response.json();
-
-      databaseEvents = Array.from(new Map(
-        rows.map(row => {
-          const eventId = row.tournament_id || row.league_id;
-          const eventName = row.tournament?.name || row.league?.name || eventId;
-          return eventId ? [String(eventId), { id: eventId, name: eventName, description: row.tournament?.description || "" }] : null;
-        }).filter(Boolean)
-      ).values());
+      });
+      databaseEvents = Array.from(eventMap.values());
 
       databaseGames = rows.map(row => {
         const isTournament = !!row.tournament_id;
+        const eventId = isTournament ? row.tournament_id : `season:${row.season_id}`;
         return {
           id: row.id,
-          eventId: row.tournament_id || row.league_id,
-          eventName: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
+          eventId,
+          eventName: isTournament
+            ? (row.tournament?.name || row.tournament_id)
+            : `Season ${row.season?.name || ""}`.trim(),
           type: isTournament ? "friendly" : "league",
           time: row.scheduled_at,
           home: row.home?.name || "—",
@@ -3484,7 +3507,6 @@ function createNoticeCard(notice) {
       console.warn("Public game data could not be loaded:", error);
     }
   }
-
 
   /* ---------------------------------------------------------
      INIT
