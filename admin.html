@@ -571,6 +571,40 @@
             <p id="tournamentManagementMessage" class="muted" role="status"></p>
           </form>
         </section>
+
+        <section class="league-tournament-management tournament-team-manager">
+          <h3>大会専用チーム管理</h3><p class="muted">この大会だけで使用するチーム、選手名簿、チームスタッフを登録します。</p>
+          <label for="tournamentTeamSelect">管理する大会</label><select id="tournamentTeamSelect"></select>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentTeamsBody"></tbody></table></div>
+          <form id="tournamentTeamForm" class="admin-create-form league-form">
+            <h4 id="tournamentTeamFormHeading">大会チームを追加</h4>
+            <label for="tournamentTeamName">チーム名</label><input id="tournamentTeamName" maxlength="120" required>
+            <label for="tournamentTeamShortName">略称</label><input id="tournamentTeamShortName" maxlength="40">
+            <label for="tournamentTeamOverview">チーム紹介</label><textarea id="tournamentTeamOverview" rows="3" maxlength="3000"></textarea>
+            <label for="tournamentTeamDiscord">Discordリンク</label><input id="tournamentTeamDiscord" type="url" maxlength="300">
+            <label class="league-publish-toggle"><input id="tournamentTeamActive" type="checkbox" checked><span>有効にする</span></label>
+            <div class="league-panel-actions"><button type="submit" id="saveTournamentTeam" class="primary-button">チームを登録</button><button type="button" id="cancelTournamentTeamEdit" class="outline-button" hidden>編集をキャンセル</button></div>
+          </form>
+          <div class="tournament-roster-grid">
+            <section><h4>選手名簿</h4>
+              <label for="tournamentRosterTeamSelect">対象チーム</label><select id="tournamentRosterTeamSelect"></select>
+              <label for="tournamentPlayerName">選手名</label><input id="tournamentPlayerName" maxlength="120">
+              <div class="league-ops-grid"><div><label for="tournamentPlayerNumber">背番号</label><input id="tournamentPlayerNumber" maxlength="12"></div><div><label for="tournamentPlayerPosition">ポジション</label><input id="tournamentPlayerPosition" maxlength="60"></div></div>
+              <div class="league-ops-grid"><div><label for="tournamentPlayerNationality">国籍</label><input id="tournamentPlayerNationality" maxlength="80"></div><div><label for="tournamentPlayerBatting">打席</label><select id="tournamentPlayerBatting"><option value="">—</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select></div><div><label for="tournamentPlayerThrowing">投球</label><select id="tournamentPlayerThrowing"><option value="">—</option><option value="R">右</option><option value="L">左</option></select></div></div>
+              <label for="tournamentPlayerProfile">プロフィール</label><textarea id="tournamentPlayerProfile" rows="2"></textarea><label for="tournamentPlayerNotes">備考</label><textarea id="tournamentPlayerNotes" rows="2"></textarea>
+              <label class="league-publish-toggle"><input id="tournamentPlayerActive" type="checkbox" checked><span>登録中</span></label>
+              <button type="button" id="saveTournamentPlayer" class="primary-button">選手を追加</button><button type="button" id="cancelTournamentPlayerEdit" class="outline-button" hidden>編集をキャンセル</button>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentPlayersBody"></tbody></table></div>
+            </section>
+            <section><h4>チームスタッフ</h4>
+              <label for="tournamentStaffName">氏名</label><input id="tournamentStaffName" maxlength="120"><label for="tournamentStaffRole">役職</label><input id="tournamentStaffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+              <label for="tournamentStaffAssignment">担当</label><input id="tournamentStaffAssignment" maxlength="160"><label for="tournamentStaffProfile">プロフィール</label><textarea id="tournamentStaffProfile" rows="3"></textarea>
+              <label class="league-publish-toggle"><input id="tournamentStaffActive" type="checkbox" checked><span>登録中</span></label>
+              <button type="button" id="saveTournamentStaff" class="primary-button">スタッフを追加</button><button type="button" id="cancelTournamentStaffEdit" class="outline-button" hidden>編集をキャンセル</button>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>氏名</th><th>役職</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentStaffBody"></tbody></table></div>
+            </section>
+          </div><p id="tournamentTeamMessage" class="muted" role="status"></p>
+        </section>
       </section>
 
       <section id="leagueOperationsPanel" class="admin-create-panel league-management-panel" hidden>
@@ -1339,7 +1373,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-20"></script>
+<script src="./admin.js?v=20261206-21"></script>
 
 </body>
 </html>
