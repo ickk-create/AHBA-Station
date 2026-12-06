@@ -274,10 +274,11 @@
     }
 
     const backTarget = getNoticeBackTarget(notice);
-    const topBackLink = document.getElementById("newsBack");
-    if (topBackLink) {
-      topBackLink.href = backTarget.href;
-      topBackLink.textContent = `← ${backTarget.label}`;
+    const leagueBackLink = document.getElementById("leagueBack");
+    if (leagueBackLink) {
+      leagueBackLink.href = backTarget.href;
+      leagueBackLink.textContent = `← ${backTarget.label}`;
+      leagueBackLink.hidden = backTarget.href === "./news.html";
     }
 
     container.innerHTML = `
@@ -324,9 +325,6 @@
 
     const listTitle = document.getElementById("newsPageTitle");
     if (listTitle) listTitle.textContent = t().list;
-
-    const backLink = document.getElementById("newsBack");
-    if (backLink) backLink.textContent = `← ${t().back}`;
 
     renderList();
     renderDetail();
