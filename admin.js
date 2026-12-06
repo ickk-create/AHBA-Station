@@ -2915,11 +2915,18 @@ async function openCommunication() {
     const selected = Array.from($("seasonTeamOptions").querySelectorAll('input[type="checkbox"]:checked')).map(input => input.value);
     const button = $("saveSeasonTeamsButton"); button.disabled = true;
     try {
-      const removed = await client.from("season_teams").delete().eq("season_id", seasonId);
-      if (removed.error) throw removed.error;
       if (selected.length) {
-        const inserted = await client.from("season_teams").insert(selected.map(team_id => ({season_id:seasonId,team_id})));
+        const inserted = await client.from("season_teams").upsert(selected.map(team_id => ({season_id:seasonId,team_id})), {onConflict:"season_id,team_id"});
         if (inserted.error) throw inserted.error;
+      }
+      const {data: existing, error: existingError} = await client.from("season_teams").select("team_id").eq("season_id",seasonId);
+      if (existingError) throw existingError;
+      const selectedSet = new Set(selected);
+      for (const row of existing || []) {
+        if (!selectedSet.has(row.team_id)) {
+          const removed = await client.from("season_teams").delete().eq("season_id",seasonId).eq("team_id",row.team_id);
+          if (removed.error) throw removed.error;
+        }
       }
       $("seasonTeamsMessage").textContent = "参加チームを保存しました。";
     } catch (error) {
@@ -2966,8 +2973,9 @@ async function openCommunication() {
   }
 
   function resetLeagueStaffForm() {
+    const selectedSeason = $("leagueStaffSeason").value;
     editingLeagueStaffId=null; $("leagueStaffForm").reset(); $("leagueStaffActive").checked=true;
-    $("leagueStaffSeason").value="";
+    $("leagueStaffSeason").value=selectedSeason;
     $("leagueStaffFormHeading").textContent="リーグスタッフを追加";
     $("saveLeagueStaffButton").textContent="スタッフを登録";
     $("cancelLeagueStaffEdit").hidden=true;
