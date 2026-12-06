@@ -3466,7 +3466,8 @@ function createNoticeCard(notice) {
           homeScore: row.home_score,
           awayScore: row.away_score,
           status: String(row.status || "scheduled").toLowerCase(),
-          round: row.season?.name || "",
+          round: row.detail?.round || row.detail?.roundTitle || "",
+          seasonName: row.season?.name || "",
           countsForStandings: row.counts_for_standings,
           detail: row.detail || null,
           source: "supabase"
