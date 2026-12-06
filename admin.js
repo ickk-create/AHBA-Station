@@ -2774,7 +2774,8 @@ async function openCommunication() {
     }
     const { data, error } = await query;
     if (error) { operationMessage("リーグ一覧を取得できませんでした: " + error.message, true); return; }
-    operationLeagues = data || [];
+    // Tournament-only legacy entry: keep its historical records, but do not show it as a league.
+    operationLeagues = (data || []).filter(league => league.id !== "international-friendly-2026");
     const select = $("operationLeagueSelect"), previous = select.value;
     select.replaceChildren();
     for (const league of operationLeagues) { const option = document.createElement("option"); option.value = league.id; option.textContent = league.name + " (" + league.id + ")"; select.appendChild(option); }
