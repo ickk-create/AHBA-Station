@@ -1143,6 +1143,7 @@
     applyLeagueOperationsLanguage();
     applyCommunicationLanguage();
     applySupplementalAdminTranslations();
+    applyRankingCategoryLanguage();
     if ($("newsManagementPanel") && !$("newsManagementPanel").hidden) {
       renderNewsTable();
       if ($("newsFormHeading")) $("newsFormHeading").textContent = editingNewsId ? t("newsEdit") : t("newsNew");
@@ -3853,15 +3854,27 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
 
-  const rankingCategoryLabels = {
-    games_played:"試合数", plate_appearances:"打席", at_bats:"打数", runs:"得点",
-    hits:"安打", doubles:"二塁打", triples:"三塁打", home_runs:"本塁打",
-    runs_batted_in:"打点", stolen_bases:"盗塁", batting_average:"打率",
-    on_base_percentage:"出塁率", slugging_percentage:"長打率", ops:"OPS",
-    wins:"勝利", losses:"敗戦", saves:"セーブ", holds:"ホールド",
-    strikeouts:"奪三振", earned_run_average:"防御率", whip:"WHIP",
-    innings_pitched:"投球回", walks:"与四球", hits_allowed:"被安打"
+  const rankingCategoryTranslations = {
+    ja: { placeholder:"カテゴリーキーを選択", batting:"打撃", pitching:"投手", custom:"独自カテゴリー（キーを指定）", help:"標準項目は一覧から選択できます。独自項目は半角英小文字・数字・_・-で入力してください。", customPlaceholder:"例：batting_average_plus", labels:{games_played:"試合数",plate_appearances:"打席",at_bats:"打数",runs:"得点",hits:"安打",doubles:"二塁打",triples:"三塁打",home_runs:"本塁打",runs_batted_in:"打点",stolen_bases:"盗塁",batting_average:"打率",on_base_percentage:"出塁率",slugging_percentage:"長打率",ops:"OPS",wins:"勝利",losses:"敗戦",saves:"セーブ",holds:"ホールド",strikeouts:"奪三振",earned_run_average:"防御率",whip:"WHIP",innings_pitched:"投球回",walks:"与四球",hits_allowed:"被安打"} },
+    en: { placeholder:"Select a category key", batting:"Batting", pitching:"Pitching", custom:"Custom category (enter a key)", help:"Choose a standard item, or enter a custom key using lowercase letters, numbers, hyphens, and underscores.", customPlaceholder:"e.g. batting_average_plus", labels:{games_played:"Games Played",plate_appearances:"Plate Appearances",at_bats:"At Bats",runs:"Runs",hits:"Hits",doubles:"Doubles",triples:"Triples",home_runs:"Home Runs",runs_batted_in:"Runs Batted In",stolen_bases:"Stolen Bases",batting_average:"Batting Average",on_base_percentage:"On-Base Percentage",slugging_percentage:"Slugging Percentage",ops:"OPS",wins:"Wins",losses:"Losses",saves:"Saves",holds:"Holds",strikeouts:"Strikeouts",earned_run_average:"Earned Run Average",whip:"WHIP",innings_pitched:"Innings Pitched",walks:"Walks",hits_allowed:"Hits Allowed"} },
+    ko: { placeholder:"카테고리 키 선택", batting:"타격", pitching:"투수", custom:"사용자 지정 카테고리 (키 입력)", help:"표준 항목은 목록에서 선택하고, 사용자 지정 항목은 영문 소문자·숫자·하이픈·밑줄로 입력하세요.", customPlaceholder:"예: batting_average_plus", labels:{games_played:"경기 수",plate_appearances:"타석",at_bats:"타수",runs:"득점",hits:"안타",doubles:"2루타",triples:"3루타",home_runs:"홈런",runs_batted_in:"타점",stolen_bases:"도루",batting_average:"타율",on_base_percentage:"출루율",slugging_percentage:"장타율",ops:"OPS",wins:"승리",losses:"패배",saves:"세이브",holds:"홀드",strikeouts:"탈삼진",earned_run_average:"평균자책점",whip:"WHIP",innings_pitched:"투구 이닝",walks:"볼넷",hits_allowed:"피안타"} },
+    zh: { placeholder:"選擇成績類別代碼", batting:"打擊", pitching:"投手", custom:"自訂類別（輸入代碼）", help:"標準項目可直接選擇；自訂項目請使用英文字母小寫、數字、連字號及底線。", customPlaceholder:"例如：batting_average_plus", labels:{games_played:"出賽數",plate_appearances:"打席",at_bats:"打數",runs:"得分",hits:"安打",doubles:"二壘安打",triples:"三壘安打",home_runs:"全壘打",runs_batted_in:"打點",stolen_bases:"盜壘",batting_average:"打擊率",on_base_percentage:"上壘率",slugging_percentage:"長打率",ops:"OPS",wins:"勝場",losses:"敗場",saves:"救援成功",holds:"中繼成功",strikeouts:"三振",earned_run_average:"防禦率",whip:"WHIP",innings_pitched:"投球局數",walks:"四壞球",hits_allowed:"被安打"} }
   };
+
+  function applyRankingCategoryLanguage() {
+    const dictionary = rankingCategoryTranslations[lang] || rankingCategoryTranslations.en;
+    const select = $("rankingCategoryKey");
+    if (!select) return;
+    $("rankingCategoryKeyPlaceholder").textContent = dictionary.placeholder;
+    $("rankingBattingGroup").label = dictionary.batting;
+    $("rankingPitchingGroup").label = dictionary.pitching;
+    $("rankingCustomCategoryOption").textContent = dictionary.custom;
+    $("rankingCategoryKeyHelp").textContent = dictionary.help;
+    $("rankingCategoryCustomKey").placeholder = dictionary.customPlaceholder;
+    Array.from(select.options).forEach(option => {
+      if (dictionary.labels[option.value]) option.textContent = dictionary.labels[option.value];
+    });
+  }
 
   function syncRankingCategoryKey(key, editing = false) {
     const select = $("rankingCategoryKey");
@@ -4894,8 +4907,8 @@ $("messageForm").addEventListener(
       $("rankingCategoryCustomKey").required = custom;
       if (custom) {
         $("rankingCategoryCustomKey").focus();
-      } else if (rankingCategoryLabels[$("rankingCategoryKey").value]) {
-        $("rankingCategoryLabel").value = rankingCategoryLabels[$("rankingCategoryKey").value];
+      } else if (rankingCategoryTranslations[lang]?.labels[$("rankingCategoryKey").value]) {
+        $("rankingCategoryLabel").value = rankingCategoryTranslations[lang].labels[$("rankingCategoryKey").value];
       }
     });
     $("rankingCategoryForm").addEventListener("submit", saveRankingCategory);
