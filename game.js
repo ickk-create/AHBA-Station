@@ -587,7 +587,7 @@
         limit: "1"
       });
 
-      const response = await fetch(
+      let response = await fetch(
         `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
         {
           method: "GET",
@@ -598,9 +598,14 @@
         }
       );
 
-      if (!response.ok) {
-        throw new Error(`Supabase game request failed: ${response.status}`);
+      if (!response.ok && response.status === 400) {
+        params.set("select", params.get("select").replace(",detail,", ","));
+        response = await fetch(SUPABASE_URL + "/rest/v1/games?" + params.toString(), {
+          method: "GET",
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+        });
       }
+      if (!response.ok) throw new Error(`Supabase game request failed: ${response.status}`);
 
       const rows = await response.json();
       const row = rows[0];
