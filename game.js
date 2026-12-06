@@ -581,9 +581,9 @@
 
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
         id: `eq.${gameId}`,
-        "season.is_published": "eq.true",
+        or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
         limit: "1"
       });
 
@@ -611,10 +611,11 @@
       const row = rows[0];
       if (!row) return;
 
+      const isTournament = !!row.tournament_id;
       databaseGame = {
         id: row.id,
-        type: "league",
-        title: row.league?.name || row.league_id,
+        type: isTournament ? "tournament" : "league",
+        title: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
         time: row.scheduled_at,
         home: row.home?.name || "—",
         away: row.away?.name || "—",
