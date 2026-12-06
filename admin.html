@@ -1346,7 +1346,43 @@
           <form id="rankingCategoryForm" class="admin-create-form league-form">
             <h4 id="rankingCategoryFormHeading" data-i18n="rankingCategoryNew">カテゴリを新規登録</h4>
             <div class="league-ops-grid">
-              <div><label for="rankingCategoryKey" data-i18n="rankingKey">カテゴリキー（英数字）</label><input id="rankingCategoryKey" maxlength="40" pattern="[a-z0-9_-]+" required></div>
+              <div>
+                <label for="rankingCategoryKey" data-i18n="rankingKey">カテゴリキー</label>
+                <select id="rankingCategoryKey" required>
+                  <option value="">カテゴリキーを選択</option>
+                  <optgroup label="打撃">
+                    <option value="games_played">試合数</option>
+                    <option value="plate_appearances">打席</option>
+                    <option value="at_bats">打数</option>
+                    <option value="runs">得点</option>
+                    <option value="hits">安打</option>
+                    <option value="doubles">二塁打</option>
+                    <option value="triples">三塁打</option>
+                    <option value="home_runs">本塁打</option>
+                    <option value="runs_batted_in">打点</option>
+                    <option value="stolen_bases">盗塁</option>
+                    <option value="batting_average">打率</option>
+                    <option value="on_base_percentage">出塁率</option>
+                    <option value="slugging_percentage">長打率</option>
+                    <option value="ops">OPS</option>
+                  </optgroup>
+                  <optgroup label="投手">
+                    <option value="wins">勝利</option>
+                    <option value="losses">敗戦</option>
+                    <option value="saves">セーブ</option>
+                    <option value="holds">ホールド</option>
+                    <option value="strikeouts">奪三振</option>
+                    <option value="earned_run_average">防御率</option>
+                    <option value="whip">WHIP</option>
+                    <option value="innings_pitched">投球回</option>
+                    <option value="walks">与四球</option>
+                    <option value="hits_allowed">被安打</option>
+                  </optgroup>
+                  <option value="__custom__">独自カテゴリー（キーを指定）</option>
+                </select>
+                <input id="rankingCategoryCustomKey" maxlength="40" pattern="[a-z0-9_-]+" placeholder="例：batting_average_plus" hidden>
+                <p class="muted">標準項目は一覧から選択できます。独自項目は半角英小文字・数字・_・-で入力してください。</p>
+              </div>
               <div><label for="rankingCategoryLabel" data-i18n="rankingLabel">表示名</label><input id="rankingCategoryLabel" maxlength="60" required></div>
               <div><label for="rankingCategorySort" data-i18n="rankingSort">表示順</label><input id="rankingCategorySort" type="number" min="0" max="999" step="1" value="0" required></div>
               <div><label for="rankingCategoryLimit" data-i18n="rankingLimit">表示件数</label><input id="rankingCategoryLimit" type="number" min="1" max="100" step="1" value="10" required></div>
