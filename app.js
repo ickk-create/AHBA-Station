@@ -1376,11 +1376,17 @@ playerProfileClose: "關閉",
 
     /*
      * シーズンフィルター
+     * 選択中のリーグ・大会に紐づくシーズンだけを表示する。
+     * 大会などシーズンを持たないイベントでは選択不可にする。
      */
     if (seasonFilter) {
       const previous = seasonFilter.value;
+      const selectedEvent = leagueFilter?.value || "";
+      const relevantGames = (D.games || []).filter(game =>
+        !selectedEvent || String(getGameEventId(game)) === String(selectedEvent)
+      );
       const seasonMap = new Map();
-      (D.games || []).forEach(game => {
+      relevantGames.forEach(game => {
         if (game?.seasonId && game?.seasonName) {
           seasonMap.set(String(game.seasonId), String(game.seasonName));
         }
@@ -1392,8 +1398,12 @@ playerProfileClose: "關閉",
           options.push(`<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`);
         });
       seasonFilter.innerHTML = options.join("");
-      if (Array.from(seasonFilter.options).some(option => option.value === previous)) {
+      const hasSeasons = seasonMap.size > 0;
+      seasonFilter.disabled = !hasSeasons;
+      if (hasSeasons && Array.from(seasonFilter.options).some(option => option.value === previous)) {
         seasonFilter.value = previous;
+      } else {
+        seasonFilter.value = "";
       }
     }
 
@@ -3299,7 +3309,10 @@ function createNoticeCard(notice) {
 
       leagueFilter.addEventListener(
         "change",
-        renderGames
+        () => {
+          updateFilterTexts();
+          renderGames();
+        }
       );
 
     }
