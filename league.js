@@ -59,7 +59,7 @@
       },
       games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止" },
       staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
-      news: { title: "リーグニュース", empty: "このリーグのニュースはまだありません。" },
+      news: { title: "リーグニュース", empty: "このリーグのニュースはまだありません。", date: "掲載日", issuer: "発信元" },
       roblox: { title: "公式Robloxコミュニティ", description: "このリーグのRobloxコミュニティに参加できます。", button: "Robloxコミュニティへ" },
 
       discord: {
@@ -120,7 +120,7 @@
       },
       games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소" },
       staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
-      news: { title: "리그 뉴스", empty: "아직 이 리그의 뉴스가 없습니다." },
+      news: { title: "리그 뉴스", empty: "아직 이 리그의 뉴스가 없습니다.", date: "게시일", issuer: "발신처" },
       roblox: { title: "공식 Roblox 커뮤니티", description: "이 리그의 Roblox 커뮤니티에 참여할 수 있습니다.", button: "Roblox 커뮤니티로 이동" },
 
       discord: {
@@ -181,7 +181,7 @@
       },
       games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消" },
       staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
-      news: { title: "聯賽新聞", empty: "目前沒有此聯賽的新聞。" },
+      news: { title: "聯賽新聞", empty: "目前沒有此聯賽的新聞。", date: "發布日期", issuer: "發布方" },
       roblox: { title: "官方 Roblox 社群", description: "加入此聯賽的 Roblox 社群。", button: "前往 Roblox 社群" },
 
       discord: {
@@ -242,7 +242,7 @@
       },
       games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled" },
       staff: { title: "League Staff", empty: "No league staff information is available." },
-      news: { title: "League News", empty: "There is no news for this league yet." },
+      news: { title: "League News", empty: "There is no news for this league yet.", date: "DATE", issuer: "ISSUED BY" },
       roblox: { title: "Official Roblox Community", description: "Join the Roblox community for this league.", button: "Visit Roblox Community" },
 
       discord: {
@@ -924,39 +924,45 @@
     const section = $("#leagueNewsSection");
     const container = $("#leagueNewsList");
     if (!section || !container) return;
+
     const articles = Array.isArray(league.news) ? league.news : [];
     section.hidden = articles.length === 0;
     container.replaceChildren();
+
+    const labels = leagueTranslations[currentLanguage].news;
+    const issuer = localized(league.name) || "AHBA";
+
     for (const article of articles) {
+      const title = localized(article.title) || "";
+      const category = localized(article.category) || "INFO";
+      const date = String(article.date || "-").replace(/-/g, ".");
+      const categoryClass = String(category)
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "");
+
       const card = document.createElement("article");
-      card.className = "league-news-card";
-      const imageValue = Array.isArray(article.images) ? article.images.find(value => {
-        const src = String(value || "").trim();
-        return /^https:\/\//i.test(src) || /^\.\//.test(src) || /^\/images\//.test(src);
-      }) : "";
-      if (imageValue) {
-        const image = document.createElement("img");
-        image.className = "league-news-image";
-        image.src = imageValue;
-        image.alt = "";
-        image.loading = "lazy";
-        card.appendChild(image);
-      }
-      const content = document.createElement("div");
-      content.className = "league-news-content";
-      const meta = document.createElement("div");
-      meta.className = "league-news-meta";
-      const date = document.createElement("time");
-      date.textContent = article.date || "";
-      const category = document.createElement("span");
-      category.textContent = localized(article.category) || "NEWS";
-      meta.append(date, category);
-      const heading = document.createElement("h3");
-      heading.textContent = localized(article.title) || "";
-      const body = document.createElement("p");
-      body.textContent = localized(article.body) || "";
-      content.append(meta, heading, body);
-      card.appendChild(content);
+      card.className = "notice-item notice-title-only";
+      card.innerHTML = `
+        <div class="notice-list-content">
+          <div class="home-news-meta">
+            <span class="news-category category-${escapeHTML(categoryClass)}">
+              ${escapeHTML(category)}
+            </span>
+            <span class="home-news-date">
+              <span class="news-meta-label">${escapeHTML(labels.date)}</span>
+              <strong>${escapeHTML(date)}</strong>
+            </span>
+            <span class="home-news-issuer">
+              <span class="news-meta-label">${escapeHTML(labels.issuer)}</span>
+              <strong>${escapeHTML(issuer)}</strong>
+            </span>
+          </div>
+          <a class="notice-title-link" href="./notice.html?id=${encodeURIComponent(article.id || "")}">
+            ${escapeHTML(title)}
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      `;
       container.appendChild(card);
     }
   }
