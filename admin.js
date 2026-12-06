@@ -3911,12 +3911,19 @@ async function openCommunication() {
     rankingLeagues=data||[];
     fillRankingSelect($("#rankingLeagueSelect"),rankingLeagues,row=>row.name+" ("+row.id+")");
     rankingTournaments=[];
+    const roles=getAdminRoles(currentProfile);
     if(isGlobalRankingAdmin()){
       const result=await client.from("tournaments").select("id,name,status,is_published").order("name");
       if(result.error){rankingsMessage(t("rankingLoadError")+result.error.message,true);return;}
       rankingTournaments=result.data||[];
       fillRankingSelect($("#rankingTournamentSelect"),rankingTournaments,row=>row.name+(row.is_published?"":" · "+t("unpublished")));
       $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
+      if(roles.includes("ahba_admin")&&!roles.includes("super_admin")){
+        $("#rankingCompetitionType").value="tournament";
+        $("#rankingCompetitionType").querySelector('option[value="league"]').hidden=true;
+      }else{
+        $("#rankingCompetitionType").querySelector('option[value="league"]').hidden=false;
+      }
     }else{
       $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=true;
       $("#rankingCompetitionType").value="league";
