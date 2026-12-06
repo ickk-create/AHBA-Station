@@ -773,7 +773,8 @@
         option.textContent = localized(season.name) || season.name || "";
         seasonSelect.appendChild(option);
       });
-      seasonSelect.hidden = seasons.length === 0;
+      const seasonFilter = seasonSelect.closest(".league-season-filter");
+      if (seasonFilter) seasonFilter.hidden = seasons.length === 0;
       if (seasons.length) {
         if (!seasons.some(season => String(season.id) === String(selectedSeasonId))) {
           const currentSeason = seasons.find(season => season.is_current);
@@ -783,8 +784,8 @@
       }
     }
 
-    const hasSeasonMemberships = seasonTeams.length > 0;
-    const teams = selectedSeasonId && hasSeasonMemberships
+    const hasSeasonData = seasons.length > 0;
+    const teams = selectedSeasonId && hasSeasonData
       ? allTeams.filter(team =>
           seasonTeams.some(link =>
             String(link.team_id) === String(team.id) &&
