@@ -57,6 +57,7 @@
         empty:
           "参加チーム情報はありません。"
       },
+      games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止" },
       staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
 
       discord: {
@@ -115,6 +116,7 @@
         empty:
           "참가 팀 정보가 없습니다."
       },
+      games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소" },
       staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
 
       discord: {
@@ -173,6 +175,7 @@
         empty:
           "目前沒有參賽隊伍資訊。"
       },
+      games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消" },
       staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
 
       discord: {
@@ -231,6 +234,7 @@
         empty:
           "No participating team information is available."
       },
+      games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled" },
       staff: { title: "League Staff", empty: "No league staff information is available." },
 
       discord: {
@@ -727,6 +731,7 @@
        ----------------------------------------------- */
 
     renderMatchSchedule(league);
+    renderLeagueGames(league);
 
 
     /* -----------------------------------------------
@@ -891,6 +896,74 @@
   }
 
 
+  function renderLeagueGames(league) {
+    const section = $("#leagueGamesSection");
+    const container = $("#leagueGamesList");
+    if (!section || !container) return;
+
+    const seasons = Array.isArray(league.seasons) ? league.seasons : [];
+    section.hidden = seasons.length === 0;
+    if (section.hidden) return;
+
+    const games = (Array.isArray(league.games) ? league.games : [])
+      .filter(game => String(game.season_id) === String(selectedSeasonId))
+      .sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
+
+    if (!games.length) {
+      container.innerHTML = `<div class="league-games-empty">${escapeHTML(leagueTranslations[currentLanguage].games.noGames)}</div>`;
+      return;
+    }
+
+    const groups = new Map();
+    games.forEach(game => {
+      const rawRound = game.detail?.round || game.detail?.roundTitle || "";
+      const round = localized(rawRound);
+      const key = round || "__no_round__";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(game);
+    });
+
+    const languageSettings = languageTimeZones[currentLanguage] || languageTimeZones.ja;
+    const labels = leagueTranslations[currentLanguage].games;
+    container.innerHTML = [...groups.entries()].map(([round, items]) => `
+      <section class="league-game-group">
+        ${round !== "__no_round__" ? `<h3 class="league-game-round">${escapeHTML(round)}</h3>` : ""}
+        <div class="league-game-cards">
+          ${items.map(game => {
+            const status = String(game.status || "scheduled").toLowerCase();
+            const finished = ["final", "finished", "completed"].includes(status);
+            const live = status === "live";
+            const cancelled = status === "cancelled";
+            const statusLabel = cancelled ? labels.cancelled : live ? labels.live : finished ? labels.finished : labels.upcoming;
+            const time = game.scheduled_at
+              ? new Intl.DateTimeFormat(languageSettings.locale, {
+                  dateStyle: "medium", timeStyle: "short", timeZone: languageSettings.zone
+                }).format(new Date(game.scheduled_at))
+              : "—";
+            const score = game.home_score !== null && game.home_score !== undefined &&
+              game.away_score !== null && game.away_score !== undefined
+              ? `${game.home_score} – ${game.away_score}`
+              : "VS";
+            return `
+              <article class="league-game-card">
+                <div class="league-game-meta">
+                  <time>${escapeHTML(time)}</time>
+                  <span class="league-game-status ${finished ? "finished" : ""}">${escapeHTML(statusLabel)}</span>
+                </div>
+                <div class="league-game-teams">
+                  <span>${escapeHTML(game.home?.name || "—")}</span>
+                  <strong class="league-game-score">${escapeHTML(score)}</strong>
+                  <span>${escapeHTML(game.away?.name || "—")}</span>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `).join("");
+  }
+
+
   async function loadPublicLeague() {
     const id = getLeagueId();
     if (!id) { renderLeague(); return; }
@@ -934,6 +1007,27 @@
         if (!membershipResponse.ok) throw new Error(`Supabase season teams request failed: ${membershipResponse.status}`);
         seasonTeamRows = await membershipResponse.json();
       }
+      let gameRows = [];
+      if (seasonRows.length) {
+        const seasonIds = seasonRows.map(season => season.id).join(",");
+        const gameParams = new URLSearchParams({
+          select: "id,season_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)",
+          league_id: `eq.${id}`,
+          season_id: `in.(${seasonIds})`,
+          order: "scheduled_at.asc.nullslast"
+        });
+        let gameResponse = await fetch(`${SUPABASE_URL}/rest/v1/games?${gameParams.toString()}`, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+        });
+        if (!gameResponse.ok && gameResponse.status === 400) {
+          gameParams.set("select", gameParams.get("select").replace(",detail,", ","));
+          gameResponse = await fetch(`${SUPABASE_URL}/rest/v1/games?${gameParams.toString()}`, {
+            headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+          });
+        }
+        if (!gameResponse.ok) throw new Error(`Supabase league games request failed: ${gameResponse.status}`);
+        gameRows = await gameResponse.json();
+      }
       const staffParams = new URLSearchParams({ select: "id,name,role_title,assignment,profile,season_id", league_id: `eq.${id}`, is_active: "eq.true", order: "sort_order.asc,name.asc" });
       const staffResponse = await fetch(`${SUPABASE_URL}/rest/v1/league_staff?${staffParams.toString()}`, {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
@@ -956,6 +1050,7 @@
         teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "", shortName: team.short_name, overview: team.overview, discordUrl: team.discord_url })) : (fallback.teams || []),
         seasons: seasonRows || [],
         seasonTeams: seasonTeamRows || [],
+        games: gameRows || [],
         staff: staffRows || []
       };
       activeLeague = league;
