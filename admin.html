@@ -210,7 +210,7 @@
         <a class="module-card" href="#" data-module="leagues">
           <span class="module-icon">♜</span>
           <span class="module-text">
-            <strong data-i18n="leagues">リーグ管理</strong>
+            <strong data-i18n="leagues">リーグ・大会管理</strong>
             <small data-i18n="leaguesDesc">リーグ・チーム・シーズン</small>
           </span>
           <span class="module-arrow">↗</span>
@@ -379,7 +379,7 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">SUPER ADMIN ONLY</p>
-            <h2 data-i18n="leaguePanelTitle">リーグ管理</h2>
+            <h2 data-i18n="leaguePanelTitle">リーグ・大会管理</h2>
             <p class="muted" data-i18n="leaguePanelDesc">リーグ基本情報の登録・編集・公開状態を管理します。</p>
           </div>
           <div class="league-panel-actions">
@@ -496,12 +496,36 @@
             <button type="button" id="cancelLeagueEdit" class="outline-button" hidden data-i18n="cancelLeagueEdit">編集をキャンセル</button>
           </div>
         </form>
+        <section class="league-tournament-management">
+          <h3 data-i18n="tournamentManagementTitle">大会管理</h3>
+          <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録を行います。</p>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th data-i18n="tournamentNameLabel">大会名</th><th data-i18n="tournamentOwnerLeague">所属リーグ</th><th data-i18n="tournamentPeriod">開催期間</th><th data-i18n="tournamentVisibility">公開状態</th></tr></thead>
+              <tbody id="tournamentManagementBody"></tbody>
+            </table>
+          </div>
+          <form id="tournamentForm" class="admin-create-form league-form">
+            <h3 data-i18n="tournamentCreateHeading">大会を新規登録</h3>
+            <label for="tournamentOwnerLeague" data-i18n="tournamentOwnerLeague">所属リーグ</label>
+            <select id="tournamentOwnerLeague" required></select>
+            <label for="tournamentName" data-i18n="tournamentNameLabel">大会名</label>
+            <input id="tournamentName" type="text" maxlength="120" required placeholder="例：AHBA Championship">
+            <div class="league-ops-grid">
+              <div><label for="tournamentStartDate" data-i18n="tournamentStartDate">開始日</label><input id="tournamentStartDate" type="date"></div>
+              <div><label for="tournamentEndDate" data-i18n="tournamentEndDate">終了日</label><input id="tournamentEndDate" type="date"></div>
+            </div>
+            <label class="league-publish-toggle"><input id="tournamentPublished" type="checkbox" checked> <span data-i18n="tournamentPublished">公式サイトに公開する</span></label>
+            <div class="league-panel-actions"><button type="submit" id="saveTournamentButton" class="primary-button" data-i18n="tournamentCreateButton">大会を登録</button></div>
+            <p id="tournamentManagementMessage" class="muted" role="status"></p>
+          </form>
+        </section>
       </section>
 
 
 
       <section id="leagueOperationsPanel" class="admin-create-panel league-management-panel" hidden>
-        <div class="panel-heading"><div><p class="eyebrow">LEAGUE OPERATIONS</p><h2><span data-i18n="leagueOpsTitle">担当リーグ運営</span></h2><p class="muted"><span data-i18n="leagueOpsDesc">担当リーグのチーム・シーズン情報を管理します。</span></p></div>
+        <div class="panel-heading"><div><p class="eyebrow">LEAGUE OPERATIONS</p><h2><span data-i18n="leagueOpsTitle">担当大会・リーグ運営</span></h2><p class="muted"><span data-i18n="leagueOpsDesc">担当リーグのチーム・シーズン情報を管理します。</span></p></div>
           <div class="league-panel-actions"><button type="button" id="refreshLeagueOperations" class="outline-button">再読み込み</button><button type="button" id="closeLeagueOperations" class="outline-button">閉じる</button></div>
         </div>
         <label for="operationLeagueSelect" data-i18n="leagueSelect">管理対象リーグ</label><select id="operationLeagueSelect"></select>
