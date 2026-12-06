@@ -2614,7 +2614,7 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
   function resetTeamForm() {
-    editingTeamId = null; $("teamForm").reset(); $("teamActive").checked = true;
+    editingTeamId = null; $("teamForm").reset(); $("teamActive").checked = true; $("teamSeasonSelect").disabled = false;
     $("teamFormHeading").textContent = t("teamNew"); $("saveTeamButton").textContent = t("teamCreate"); $("cancelTeamEdit").hidden = true;
   }
   function resetSeasonForm() {
@@ -2652,6 +2652,16 @@ async function openCommunication() {
     ]);
     if (tr.error || sr.error || lr.error) { operationMessage(t("loadError") + (tr.error || sr.error || lr.error).message, true); return; }
     operationTeams = tr.data || []; operationSeasons = sr.data || [];
+    const teamIds = operationTeams.map(team => team.id);
+    const membershipResult = teamIds.length ? await client.from("season_teams").select("team_id,season_id").in("team_id", teamIds) : {data:[],error:null};
+    if (membershipResult.error) { operationMessage(t("loadError") + membershipResult.error.message, true); return; }
+    operationTeamSeasonMap = new Map();
+    for (const membership of membershipResult.data || []) if (!operationTeamSeasonMap.has(membership.team_id)) operationTeamSeasonMap.set(membership.team_id, membership.season_id);
+    const teamSeasonSelect = $("teamSeasonSelect"), previousTeamSeason = teamSeasonSelect.value;
+    teamSeasonSelect.replaceChildren();
+    for (const season of operationSeasons) { const option=document.createElement("option"); option.value=season.id; option.textContent=season.name; teamSeasonSelect.appendChild(option); }
+    if (operationSeasons.some(season => season.id === previousTeamSeason)) teamSeasonSelect.value=previousTeamSeason;
+    else if (operationSeasons.some(season => season.is_current)) teamSeasonSelect.value=operationSeasons.find(season => season.is_current).id;
     $("operationRankingMethod").value = lr.data.ranking_method || "win_pct";
     $("operationWinPoints").value = String(lr.data.win_points ?? 3);
     $("operationDrawPoints").value = String(lr.data.draw_points ?? 1);
@@ -2662,7 +2672,11 @@ async function openCommunication() {
       const row = document.createElement("tr");
       [team.name, team.short_name || "—", team.is_active ? t("active") : t("inactive")].forEach(v => { const td=document.createElement("td"); td.textContent=v; row.appendChild(td); });
       const td=document.createElement("td"), btn=document.createElement("button"); btn.type="button"; btn.className="outline-button"; btn.textContent=t("edit");
-      btn.addEventListener("click",()=>{ editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; $("teamOverview").value=team.overview||""; $("teamDiscordUrl").value=team.discord_url||""; $("teamActive").checked=!!team.is_active; $("teamFormHeading").textContent=t("teamEdit"); $("saveTeamButton").textContent=t("saveChanges"); $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"}); });
+      btn.addEventListener("click",()=>{
+        editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; $("teamOverview").value=team.overview||""; $("teamDiscordUrl").value=team.discord_url||""; $("teamActive").checked=!!team.is_active;
+        const assignedSeason=operationTeamSeasonMap.get(team.id); $("teamSeasonSelect").value=assignedSeason||$("teamSeasonSelect").value; $("teamSeasonSelect").disabled=!!assignedSeason;
+        $("teamFormHeading").textContent=t("teamEdit"); $("saveTeamButton").textContent=t("saveChanges"); $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"});
+      });
       td.appendChild(btn); row.appendChild(td); tb.appendChild(row);
     }
     const sb=$("seasonManagementBody"); sb.replaceChildren();
@@ -2673,8 +2687,9 @@ async function openCommunication() {
       btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonArchived").checked=!!season.is_archived;$("seasonCurrent").disabled=!!season.is_archived;$("seasonFormHeading").textContent=t("seasonEdit");$("saveSeasonButton").textContent=t("saveChanges");$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
       td.appendChild(btn);row.appendChild(td);sb.appendChild(row);
     }
-    fillRosterSelect($("rosterTeamSelect"), tr.data || [], x => x.name);
     fillRosterSelect($("rosterSeasonSelect"), sr.data || [], x => x.name + (x.is_archived ? "（" + t("archived") + "）" : ""));
+    const initialRosterSeason = $("rosterSeasonSelect").value;
+    fillRosterSelect($("rosterTeamSelect"), (tr.data || []).filter(team => operationTeamSeasonMap.get(team.id) === initialRosterSeason), x => x.name);
     fillRosterSelect($("participationSeasonSelect"), sr.data || [], x => x.name + (x.is_archived ? "（" + t("archived") + "）" : ""));
     const staffSeason = $("leagueStaffSeason"), previousStaffSeason = staffSeason.value;
     staffSeason.replaceChildren();
@@ -2751,13 +2766,21 @@ async function openCommunication() {
   async function saveTeamRecord(event) {
     event.preventDefault(); const leagueId=$("operationLeagueSelect").value;
     if(!leagueId||!canManageLeagueOperations()) return;
+    const seasonId=$("teamSeasonSelect").value;
     const payload={league_id:leagueId,name:$("teamName").value.trim(),short_name:$("teamShortName").value.trim()||null,overview:$("teamOverview").value.trim()||null,discord_url:$("teamDiscordUrl").value.trim()||null,is_active:$("teamActive").checked};
-    if(!payload.name)return; const button=$("saveTeamButton");button.disabled=true;
+    if(!payload.name||!seasonId){operationMessage("チーム名と所属シーズンを指定してください。",true);return;} const button=$("saveTeamButton");button.disabled=true;
     try {
-      const result=editingTeamId
-        ? await client.from("teams").update({name:payload.name,short_name:payload.short_name,overview:payload.overview,discord_url:payload.discord_url,is_active:payload.is_active}).eq("id",editingTeamId).eq("league_id",leagueId)
-        : await client.from("teams").insert(payload);
-      if(result.error)throw result.error;resetTeamForm();await loadLeagueOperationRecords();
+      if(editingTeamId) {
+        const result=await client.from("teams").update({name:payload.name,short_name:payload.short_name,overview:payload.overview,discord_url:payload.discord_url,is_active:payload.is_active}).eq("id",editingTeamId).eq("league_id",leagueId);
+        if(result.error)throw result.error;
+        if(!operationTeamSeasonMap.has(editingTeamId)) { const linked=await client.from("season_teams").insert({team_id:editingTeamId,season_id:seasonId}); if(linked.error)throw linked.error; }
+      } else {
+        const created=await client.from("teams").insert(payload).select("id").single();
+        if(created.error)throw created.error;
+        const linked=await client.from("season_teams").insert({team_id:created.data.id,season_id:seasonId});
+        if(linked.error)throw new Error("チームは登録されましたが、シーズンへの紐付けに失敗しました: "+linked.error.message);
+      }
+      resetTeamForm();await loadLeagueOperationRecords();
     } catch(error){operationMessage(t("saveTeamError")+error.message,true);} finally{button.disabled=false;}
   }
   async function saveSeasonRecord(event) {
@@ -2807,6 +2830,7 @@ async function openCommunication() {
   let editingStaffId = null;
   let editingLeagueStaffId = null;
   let operationTeams = [];
+  let operationTeamSeasonMap = new Map();
   let operationSeasons = [];
   let globalPlayers = [];
   let editingGlobalPlayerId = null;
@@ -2899,11 +2923,13 @@ async function openCommunication() {
     if (error) { $("seasonTeamsMessage").textContent = "参加チームを読み込めませんでした: " + error.message; return; }
     const selected = new Set((data || []).map(row => row.team_id));
     for (const team of operationTeams) {
+      const assignedSeason = operationTeamSeasonMap.get(team.id);
+      if (assignedSeason && assignedSeason !== seasonId) continue;
       const label = document.createElement("label");
       label.className = "league-publish-toggle";
       const input = document.createElement("input");
-      input.type = "checkbox"; input.value = team.id; input.checked = selected.has(team.id);
-      const span = document.createElement("span"); span.textContent = team.name;
+      input.type = "checkbox"; input.value = team.id; input.checked = selected.has(team.id); input.disabled = assignedSeason === seasonId;
+      const span = document.createElement("span"); span.textContent = team.name + (assignedSeason === seasonId ? "（登録済み）" : "");
       label.append(input, span); container.appendChild(label);
     }
     $("seasonTeamsMessage").textContent = "参加チーム " + selected.size + "件";
@@ -2915,18 +2941,10 @@ async function openCommunication() {
     const selected = Array.from($("seasonTeamOptions").querySelectorAll('input[type="checkbox"]:checked')).map(input => input.value);
     const button = $("saveSeasonTeamsButton"); button.disabled = true;
     try {
-      if (selected.length) {
-        const inserted = await client.from("season_teams").upsert(selected.map(team_id => ({season_id:seasonId,team_id})), {onConflict:"season_id,team_id"});
+      const newSelections = selected.filter(teamId => !operationTeamSeasonMap.has(teamId));
+      if (newSelections.length) {
+        const inserted = await client.from("season_teams").insert(newSelections.map(team_id => ({season_id:seasonId,team_id})));
         if (inserted.error) throw inserted.error;
-      }
-      const {data: existing, error: existingError} = await client.from("season_teams").select("team_id").eq("season_id",seasonId);
-      if (existingError) throw existingError;
-      const selectedSet = new Set(selected);
-      for (const row of existing || []) {
-        if (!selectedSet.has(row.team_id)) {
-          const removed = await client.from("season_teams").delete().eq("season_id",seasonId).eq("team_id",row.team_id);
-          if (removed.error) throw removed.error;
-        }
       }
       $("seasonTeamsMessage").textContent = "参加チームを保存しました。";
     } catch (error) {
@@ -4364,7 +4382,11 @@ $("messageForm").addEventListener(
     $("operationLeagueSelect").addEventListener("change", () => { resetTeamForm(); resetSeasonForm(); loadLeagueOperationRecords(); });
     $("teamForm").addEventListener("submit", saveTeamRecord);
     $("rosterTeamSelect").addEventListener("change", loadRosterRecords);
-    $("rosterSeasonSelect").addEventListener("change", loadRosterRecords);
+    $("rosterSeasonSelect").addEventListener("change", () => {
+      const eligible = operationTeams.filter(team => operationTeamSeasonMap.get(team.id) === $("rosterSeasonSelect").value);
+      fillRosterSelect($("rosterTeamSelect"), eligible, team => team.name);
+      loadRosterRecords();
+    });
     $("playerForm").addEventListener("submit", savePlayerRecord);
     $("playerGlobalSelect").addEventListener("change",()=>syncGlobalPlayerName("playerGlobalSelect","playerName"));
     $("rankingGlobalPlayerSelect").addEventListener("change",()=>syncGlobalPlayerName("rankingGlobalPlayerSelect","rankingPlayerName"));
