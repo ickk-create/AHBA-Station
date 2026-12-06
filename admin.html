@@ -1070,10 +1070,10 @@
         </div>
         <label for="gameCompetitionType" data-i18n="gameCompetitionType">登録する試合の種類</label>
         <select id="gameCompetitionType">
-          <option value="league" data-i18n="gameCompetitionLeague">リーグ戦</option>
-          <option value="tournament" data-i18n="gameCompetitionTournament">大会・親善試合</option>
+          <option value="league" data-i18n="gameCompetitionLeague">リーグ</option>
+          <option value="tournament" data-i18n="gameCompetitionTournament">大会</option>
         </select>
-        <label for="gameLeagueSelect" data-i18n="gameTeamSourceLeague">対象リーグ（チーム選択用）</label>
+        <label for="gameLeagueSelect" data-i18n="gameTeamSourceLeague">チーム所属リーグ</label>
         <select id="gameLeagueSelect"></select>
         <fieldset id="gameLeagueSeasonFields" class="game-competition-section">
           <legend data-i18n="gameLeagueSectionTitle">リーグ戦の登録</legend>
@@ -1147,7 +1147,7 @@
                 <div>
                   <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
                   <label class="league-publish-toggle"><input id="gameHomeDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
-                  <label data-i18n="gameStarters">スタメン</label><div id="gameHomeStartersRows" class="game-repeat-list"></div>
+                  <label data-i18n="gameStarters">スタメン</label><datalist id="gameHomeRosterOptions"></datalist><div id="gameHomeStartersRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
                   <label data-i18n="gameBench">控え選手</label><div id="gameHomeBenchRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
@@ -1155,7 +1155,7 @@
                 <div>
                   <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
                   <label class="league-publish-toggle"><input id="gameAwayDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
-                  <label data-i18n="gameStarters">スタメン</label><div id="gameAwayStartersRows" class="game-repeat-list"></div>
+                  <label data-i18n="gameStarters">スタメン</label><datalist id="gameAwayRosterOptions"></datalist><div id="gameAwayStartersRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
                   <label data-i18n="gameBench">控え選手</label><div id="gameAwayBenchRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
