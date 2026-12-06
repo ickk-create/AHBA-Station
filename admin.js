@@ -2830,14 +2830,14 @@ async function openCommunication() {
   function newsLocalizedInput(prefix) {
     const value = {};
     newsLanguages.forEach(language => {
-      value[language] = $(prefix + language.toUpperCase()).value.trim();
+      value[language] = $(prefix + language.charAt(0).toUpperCase() + language.slice(1)).value.trim();
     });
     return value;
   }
 
   function setNewsLocalizedInput(prefix, value) {
     newsLanguages.forEach(language => {
-      const node = $(prefix + language.toUpperCase());
+      const node = $(prefix + language.charAt(0).toUpperCase() + language.slice(1));
       if (!node) return;
       node.value = value && typeof value === "object"
         ? (value[language] ?? "")
