@@ -3674,6 +3674,7 @@ async function openCommunication() {
 
   function populateGameDetailInputs(detail) {
     const data = detail && typeof detail === "object" ? detail : {};
+    $("gameRoundTitle").value = data.round || data.roundTitle || "";
     const innings = data.innings || {};
     $("gameAwayInnings").value = Array.isArray(innings.away) ? innings.away.join(", ") : "";
     $("gameHomeInnings").value = Array.isArray(innings.home) ? innings.home.join(", ") : "";
@@ -3712,6 +3713,8 @@ async function openCommunication() {
 
   function collectGameDetailInputs() {
     const detail = {};
+    const roundTitle = $("gameRoundTitle").value.trim();
+    if (roundTitle) detail.round = roundTitle;
     const awayInnings = parseInningsInput("gameAwayInnings");
     const homeInnings = parseInningsInput("gameHomeInnings");
     if (awayInnings.length || homeInnings.length) {
