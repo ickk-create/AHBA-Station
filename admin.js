@@ -4333,6 +4333,17 @@ async function openCommunication() {
     if (!canManageLeagueOperations()) { gamesMessage(t("gamePermissionDenied"), true); return; }
     const tournamentMode = $("gameCompetitionType").value === "tournament";
     const ownerLeagueId = $("gameLeagueSelect").value;
+    if (tournamentMode && $("gameTournamentName").value.trim()) {
+      const roles = getAdminRoles(currentProfile);
+      if (!roles.includes("super_admin") && !roles.includes("ahba_admin")) { gamesMessage(t("operationDenied"), true); return; }
+      const created = await client.from("tournaments").insert({name:$("gameTournamentName").value.trim(),is_published:true}).select("id").single();
+      if (created.error) { gamesMessage(t("gameSaveError")+created.error.message,true); return; }
+      await loadGameOptions();
+      $("gameTournamentSelect").value = created.data.id;
+      refreshGameTeamOptions();
+      gamesMessage("大会を作成しました。大会管理で専用チームを登録してから試合を登録してください。");
+      return;
+    }
     const seasonId = $("gameSeasonSelect").value;
     const homeId = $("gameHomeTeam").value;
     const awayId = $("gameAwayTeam").value;
@@ -4375,18 +4386,7 @@ async function openCommunication() {
 
     let tournamentId = null;
     if (tournamentMode) {
-      const newName = $("gameTournamentName").value.trim();
       tournamentId = $("gameTournamentSelect").value || null;
-      if (newName) {
-        const roles = getAdminRoles(currentProfile);
-        if (!roles.includes("super_admin") && !roles.includes("ahba_admin")) { gamesMessage(t("operationDenied"), true); return; }
-        const createdTournament = await client.from("tournaments").insert({ name:newName, is_published:true }).select("id").single();
-        if (createdTournament.error) { gamesMessage(t("gameSaveError")+createdTournament.error.message,true); return; }
-        $("gameTournamentSelect").value = createdTournament.data.id;
-        await loadGameOptions();
-        gamesMessage("大会を作成しました。大会管理で専用チームを登録してから試合を登録してください。");
-        return;
-      }
       if (!tournamentId) { gamesMessage(t("gameTournamentChooseOrCreate"), true); return; }
     }
 
@@ -4794,7 +4794,7 @@ $("messageForm").addEventListener(
     $("refreshGames").addEventListener("click", loadGameLeagues);
     $("closeGames").addEventListener("click",()=>closeAdminPanel("gamesManagementPanel"));
     $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
-    $("gameCompetitionType").addEventListener("change", async () => { resetGameForm(); syncGameCompetitionFields(); await refreshGameLineupRosters(); await loadGames(); });
+    $("gameCompetitionType").addEventListener("change", async () => { resetGameForm(); syncGameCompetitionFields(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameSeasonSelect").addEventListener("change", async () => { resetGameForm(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameTournamentSelect").addEventListener("change", async () => { resetGameForm(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
