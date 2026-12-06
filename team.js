@@ -71,7 +71,7 @@
       const membershipParams=new URLSearchParams({select:"season_id",team_id:"eq."+team.id});
       const memberships=await api("season_teams",membershipParams);
       const memberIds=new Set(memberships.map(row=>row.season_id));
-      seasons=seasonRows.filter(season=>memberIds.size===0||memberIds.has(season.id));
+      seasons=seasonRows.filter(season=>memberIds.has(season.id));
       const select=$("teamSeasonSelect");select.replaceChildren();
       seasons.forEach(season=>{const option=document.createElement("option");option.value=season.id;option.textContent=season.name;select.appendChild(option);});
       const current=seasons.find(season=>season.is_current);
