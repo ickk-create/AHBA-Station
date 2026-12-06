@@ -565,6 +565,8 @@
             <form id="teamForm" class="admin-create-form league-form"><h4 id="teamFormHeading">チームを新規登録</h4>
               <label id="teamNameLabel" for="teamName">チーム名</label><input id="teamName" maxlength="100" required>
               <label id="teamShortNameLabel" for="teamShortName">略称</label><input id="teamShortName" maxlength="30">
+              <label for="teamOverview">チーム紹介・概要</label><textarea id="teamOverview" rows="3" maxlength="3000" placeholder="チームの特徴、方針、沿革など"></textarea>
+              <label for="teamDiscordUrl">チームDiscord招待URL</label><input id="teamDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
               <label class="league-publish-toggle"><input id="teamActive" type="checkbox" checked> <span id="teamActiveLabel">有効なチーム</span></label>
               <div class="league-panel-actions"><button type="submit" id="saveTeamButton" class="primary-button">チームを登録</button><button type="button" id="cancelTeamEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
@@ -605,6 +607,7 @@
                 <label id="playerBattingLabel" for="playerBatting">打席</label><select id="playerBatting"><option value="">未設定</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select>
                 <label id="playerThrowingLabel" for="playerThrowing">投球</label><select id="playerThrowing"><option value="">未設定</option><option value="R">右</option><option value="L">左</option></select>
                 <label id="playerProfileLabel" for="playerProfile">プロフィール</label><textarea id="playerProfile" rows="2" maxlength="1000"></textarea>
+                <label for="playerNotes">備考</label><textarea id="playerNotes" rows="2" maxlength="2000" placeholder="運営用メモ・特記事項など"></textarea>
                 <label class="league-publish-toggle"><input id="playerActive" type="checkbox" checked> <span id="playerActiveLabel">現役・登録中</span></label>
                 <div class="league-panel-actions"><button type="submit" id="savePlayerButton" class="primary-button">選手を登録</button><button type="button" id="cancelPlayerEdit" class="outline-button" hidden>キャンセル</button></div>
               </form>
@@ -615,7 +618,7 @@
               <form id="staffForm" class="admin-create-form league-form">
                 <h4 id="staffFormHeading">スタッフを追加</h4>
                 <label id="staffNameLabel" for="staffName">氏名</label><input id="staffName" maxlength="100" required>
-                <label id="staffRoleLabel" for="staffRole">役職</label><input id="staffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+                <label id="staffRoleLabel" for="staffRole">役職名（自由記述）</label><input id="staffRole" maxlength="100" placeholder="役職名を自由に入力">
                 <label id="staffAssignmentLabel" for="staffAssignment">担当</label><input id="staffAssignment" maxlength="100" placeholder="例：投手、打撃、守備・走塁">
                 <label id="staffProfileLabel" for="staffProfile">プロフィール</label><textarea id="staffProfile" rows="2" maxlength="1000"></textarea>
                 <label class="league-publish-toggle"><input id="staffActive" type="checkbox" checked> <span id="staffActiveLabel">在任中</span></label>
@@ -623,6 +626,33 @@
               </form>
             </section>
           </div>
+        </section>
+
+        <section class="league-ops-card">
+          <h3>シーズン参加チーム</h3>
+          <p class="muted">各シーズンに参加するチームを登録します。既存の選手・スタッフ名簿の紐付けは保持されます。</p>
+          <label for="participationSeasonSelect">対象シーズン</label>
+          <select id="participationSeasonSelect"></select>
+          <div id="seasonTeamOptions" class="league-ops-grid"></div>
+          <div class="league-panel-actions"><button type="button" id="saveSeasonTeamsButton" class="primary-button">参加チームを保存</button></div>
+          <p id="seasonTeamsMessage" class="muted" role="status"></p>
+        </section>
+
+        <section class="league-ops-card">
+          <h3>リーグスタッフ管理</h3>
+          <p class="muted">リーグ運営スタッフを登録します。役職名は自由記述で、リーグ共通またはシーズン別に設定できます。</p>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>氏名</th><th>役職名</th><th>担当</th><th>対象</th><th>状態</th><th>操作</th></tr></thead><tbody id="leagueStaffManagementBody"></tbody></table></div>
+          <form id="leagueStaffForm" class="admin-create-form league-form">
+            <h4 id="leagueStaffFormHeading">リーグスタッフを追加</h4>
+            <label for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
+            <label for="leagueStaffRole">役職名（自由記述）</label><input id="leagueStaffRole" maxlength="120" placeholder="例：リーグ代表、運営責任者、審判統括">
+            <label for="leagueStaffAssignment">担当</label><input id="leagueStaffAssignment" maxlength="120">
+            <label for="leagueStaffSeason">所属シーズン</label><select id="leagueStaffSeason"><option value="">リーグ共通</option></select>
+            <label for="leagueStaffProfile">プロフィール・紹介</label><textarea id="leagueStaffProfile" rows="2" maxlength="1500"></textarea>
+            <label class="league-publish-toggle"><input id="leagueStaffActive" type="checkbox" checked> <span>在任中</span></label>
+            <div class="league-panel-actions"><button type="submit" id="saveLeagueStaffButton" class="primary-button">スタッフを登録</button><button type="button" id="cancelLeagueStaffEdit" class="outline-button" hidden>キャンセル</button></div>
+          </form>
+          <p id="leagueStaffMessage" class="muted" role="status"></p>
         </section>
       </section>
 
