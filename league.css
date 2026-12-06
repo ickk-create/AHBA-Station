@@ -656,3 +656,17 @@
 .league-game-detail-link { display:flex; justify-content:flex-end; align-items:center; gap:7px; padding-top:10px; border-top:1px solid rgba(255,255,255,.07); color:#55d8ff; font-size:12px; font-weight:700; }
 .league-game-card { transition:border-color .2s,background .2s,transform .2s; }
 .league-game-card:hover { border-color:rgba(85,216,255,.48); background:rgba(85,216,255,.055); transform:translateY(-2px); }
+
+/* League section-specific selectors and rankings */
+.league-section-filters { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:10px; }
+.league-filter-header { align-items:flex-end; }
+.league-section-filters .league-season-filter select { min-width:145px; }
+.league-game-card-round { margin:0 0 10px; color:#55d8ff; font-size:12px; font-weight:800; letter-spacing:.06em; }
+.league-game-card-round::before { content:"ROUND · "; color:rgba(255,255,255,.42); }
+.league-player-rankings-table { min-width:560px; }
+@media(max-width:800px) {
+ .league-filter-header { align-items:flex-start; flex-direction:column; }
+ .league-section-filters { width:100%; justify-content:flex-start; }
+ .league-section-filters .league-season-filter { width:100%; }
+ .league-section-filters .league-season-filter select { flex:1; min-width:0; }
+}
