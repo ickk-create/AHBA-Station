@@ -3425,11 +3425,141 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
 
+  function readLineValues(id) {
+    return $(id).value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
+  }
+
+  function parseInningsInput(id) {
+    const raw = $(id).value.trim();
+    if (!raw) return [];
+    return raw.split(/[,，、]/).map(value => {
+      const number = Number(value.trim());
+      if (!Number.isInteger(number) || number < 0 || number > 99) {
+        throw new Error("各回得点は0〜99の整数をカンマ区切りで入力してください。");
+      }
+      return number;
+    });
+  }
+
+  function parseLineupInput(id) {
+    return readLineValues(id).map(line => {
+      const [player, position] = line.split(/[,，|]/).map(value => value.trim());
+      if (!player) return null;
+      return { player, ...(position ? { position } : {}) };
+    }).filter(Boolean);
+  }
+
+  function setLineupInput(id, players) {
+    $(id).value = (Array.isArray(players) ? players : [])
+      .map(player => [player?.player || "", player?.position || ""].filter(Boolean).join(", "))
+      .filter(Boolean).join("\n");
+  }
+
+  function populateGameDetailInputs(detail) {
+    const data = detail && typeof detail === "object" ? detail : {};
+    const innings = data.innings || {};
+    $("gameAwayInnings").value = Array.isArray(innings.away) ? innings.away.join(", ") : "";
+    $("gameHomeInnings").value = Array.isArray(innings.home) ? innings.home.join(", ") : "";
+
+    for (const side of ["home", "away"]) {
+      const lineup = data.lineups?.[side] || {};
+      $("game" + (side === "home" ? "Home" : "Away") + "Dh").checked = lineup.dh !== false;
+      setLineupInput("game" + (side === "home" ? "Home" : "Away") + "Starters", lineup.starters);
+      setLineupInput("game" + (side === "home" ? "Home" : "Away") + "Bench", lineup.bench);
+    }
+
+    const pitching = data.pitching || {};
+    $("gamePitchWin").value = pitching.win || "";
+    $("gamePitchLoss").value = pitching.loss || "";
+    $("gamePitchSave").value = pitching.save || "";
+    $("gamePitchHolds").value = Array.isArray(pitching.holds) ? pitching.holds.join("\n") : "";
+
+    $("gameHomeRuns").value = (Array.isArray(data.homeRuns) ? data.homeRuns : [])
+      .map(item => [item.team || "home", item.inning ?? "", item.player || "", item.runs ?? 1].join(", "))
+      .join("\n");
+
+    for (const side of ["home", "away"]) {
+      const pitcher = data.probableStarters?.[side] || {};
+      const prefix = side === "home" ? "gameHome" : "gameAway";
+      $(prefix + "Probable").value = pitcher.player || "";
+      $(prefix + "ProbableHand").value = pitcher.hand || "";
+    }
+
+    const notes = data.notes || {};
+    $("gameNoteJa").value = notes.ja || "";
+    $("gameNoteEn").value = notes.en || "";
+    $("gameNoteKo").value = notes.ko || "";
+    $("gameNoteZh").value = notes.zh || "";
+  }
+
+  function collectGameDetailInputs() {
+    const detail = {};
+    const awayInnings = parseInningsInput("gameAwayInnings");
+    const homeInnings = parseInningsInput("gameHomeInnings");
+    if (awayInnings.length || homeInnings.length) {
+      detail.innings = { away: awayInnings, home: homeInnings };
+    }
+
+    const homeLineup = {
+      dh: $("gameHomeDh").checked,
+      starters: parseLineupInput("gameHomeStarters"),
+      bench: parseLineupInput("gameHomeBench")
+    };
+    const awayLineup = {
+      dh: $("gameAwayDh").checked,
+      starters: parseLineupInput("gameAwayStarters"),
+      bench: parseLineupInput("gameAwayBench")
+    };
+    if ([homeLineup, awayLineup].some(item => item.starters.length || item.bench.length || !item.dh)) {
+      detail.lineups = { home: homeLineup, away: awayLineup };
+    }
+
+    const pitching = {
+      win: $("gamePitchWin").value.trim() || null,
+      loss: $("gamePitchLoss").value.trim() || null,
+      save: $("gamePitchSave").value.trim() || null,
+      holds: readLineValues("gamePitchHolds")
+    };
+    if (pitching.win || pitching.loss || pitching.save || pitching.holds.length) detail.pitching = pitching;
+
+    const homeRuns = readLineValues("gameHomeRuns").map((line, index) => {
+      const [teamRaw, inningRaw, playerRaw, runsRaw] = line.split(/[,，|]/).map(value => value.trim());
+      const team = teamRaw.toLowerCase();
+      const inning = Number(inningRaw);
+      const runs = runsRaw === undefined || runsRaw === "" ? 1 : Number(runsRaw);
+      if (!["home", "away"].includes(team) || !Number.isInteger(inning) || inning < 1 || !playerRaw ||
+          !Number.isInteger(runs) || runs < 1 || runs > 4) {
+        throw new Error("本塁打は「home/away, 回, 選手名, 打点」の形式で入力してください（行 " + (index + 1) + "）。");
+      }
+      return { team, inning, player: playerRaw, runs };
+    });
+    if (homeRuns.length) detail.homeRuns = homeRuns;
+
+    const probableStarters = {};
+    for (const side of ["home", "away"]) {
+      const prefix = side === "home" ? "gameHome" : "gameAway";
+      const player = $(prefix + "Probable").value.trim();
+      const hand = $(prefix + "ProbableHand").value.trim();
+      if (player) probableStarters[side] = { player, ...(hand ? { hand } : {}) };
+    }
+    if (Object.keys(probableStarters).length) detail.probableStarters = probableStarters;
+
+    const notes = {
+      ja: $("gameNoteJa").value.trim(),
+      en: $("gameNoteEn").value.trim(),
+      ko: $("gameNoteKo").value.trim(),
+      zh: $("gameNoteZh").value.trim()
+    };
+    if (Object.values(notes).some(Boolean)) detail.notes = notes;
+
+    return Object.keys(detail).length ? detail : null;
+  }
+
   function resetGameForm() {
     editingGameId = null;
     $("gameForm").reset();
     $("gameCountsForStandings").checked = true;
-    $("gameDetailJson").value = "";
+    populateGameDetailInputs(null);
     $("gameFormHeading").textContent = t("gameCreate");
     $("saveGameButton").textContent = t("gameCreate");
     $("cancelGameEdit").hidden = true;
@@ -3959,7 +4089,7 @@ async function openCommunication() {
         $("gameHomeScore").value = game.home_score ?? "";
         $("gameAwayScore").value = game.away_score ?? "";
         $("gameCountsForStandings").checked = !!game.counts_for_standings;
-        $("gameDetailJson").value = game.detail ? JSON.stringify(game.detail, null, 2) : "";
+        populateGameDetailInputs(game.detail);
         $("gameFormHeading").textContent = t("gameEdit");
         $("saveGameButton").textContent = t("gameSave");
         $("cancelGameEdit").hidden = false;
@@ -4001,17 +4131,14 @@ async function openCommunication() {
       gamesMessage(t("gameSaveError") + t("gameDate"), true); return;
     }
     let detail = null;
-    const detailRaw = $("gameDetailJson").value.trim();
-    if (detailRaw) {
-      try {
-        detail = JSON.parse(detailRaw);
-        if (!detail || typeof detail !== "object" || Array.isArray(detail)) throw new Error("詳細データはJSONオブジェクトで入力してください。");
-      } catch (error) {
-        gamesMessage(t("gameSaveError") + "試合詳細データのJSON形式を確認してください。 " + error.message, true);
-        return;
-      }
+    try {
+      detail = collectGameDetailInputs();
+    } catch (error) {
+      gamesMessage(t("gameSaveError") + error.message, true);
+      return;
     }
-    if (detailRaw && !gameDetailColumnAvailable) {
+    const detailHasContent = !!detail;
+    if (detailHasContent && !gameDetailColumnAvailable) {
       gamesMessage(t("gameSaveError") + "試合詳細データ機能のデータベース更新がまだ反映されていません。", true);
       return;
     }
