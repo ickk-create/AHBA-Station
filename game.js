@@ -640,6 +640,7 @@
         id: row.id,
         type: isTournament ? "friendly" : "league",
         title: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
+        leagueName: row.league?.name || "",
         time: row.scheduled_at,
         home: row.home?.name || "—",
         away: row.away?.name || "—",
@@ -680,6 +681,7 @@
     };
 
 
+    if (game.type === "league") return localized(game.leagueName || game.title || game.eventName || "") || t("game.ahba");
     return (
       types[game.type] ||
       t("game.ahba")
