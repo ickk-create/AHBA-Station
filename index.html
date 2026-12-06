@@ -367,7 +367,7 @@
           value="all"
           data-i18n="filter.all"
         >
-          全試合
+          すべての試合
         </option>
 
         <option
@@ -417,7 +417,16 @@
 
     </div>
 
-    <select id="standingsLeague"></select>
+    <div class="ranking-filters standings-filters">
+      <label class="ranking-filter">
+        <span data-i18n="standings.eventFilter">リーグ・大会</span>
+        <select id="standingsEvent"></select>
+      </label>
+      <label class="ranking-filter">
+        <span data-i18n="standings.seasonFilter">シーズン</span>
+        <select id="standingsSeason"></select>
+      </label>
+    </div>
 
   </div>
 
