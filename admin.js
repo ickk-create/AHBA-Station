@@ -387,6 +387,13 @@
     zh: {gameDetailHeading:"賽事詳細資料",gameDetailHelp:"只需填寫需要的項目。空白項目不會顯示於公開頁面。",gameDetailScoreboard:"記分板／各局得分",gameAwayInnings:"客隊各局得分",gameHomeInnings:"主隊各局得分",gameInningsHelp:"以半形逗號分隔各局得分，無得分請填 0。",gameDetailLineups:"先發陣容與替補",gameDhEnabled:"使用指定打擊制（DH）",gameStarters:"先發名單（每行一位）",gameBench:"替補球員（每行一位）",gameLineupHelp:"格式為「球員姓名, 守備位置」，守備位置可省略。",gameDetailPitching:"投手紀錄",gamePitchWin:"勝投",gamePitchLoss:"敗投",gamePitchSave:"救援成功",gamePitchHolds:"中繼成功（每行一位）",gameDetailHomeRuns:"全壘打",gameHomeRunsHelp:"每行一支：「home 或 away, 局數, 球員姓名, 打點」",gameDetailProbable:"預定先發投手",gamePitcherName:"投手姓名",gamePitcherHand:"投球慣用手（例：RHP / LHP）",gameDetailNotes:"賽事備註／多語言"}
   };
   Object.keys(gameDetailEditorTranslations).forEach(language => Object.assign(extendedTranslations[language], gameDetailEditorTranslations[language]));
+  const gameStructuredInputTranslations = {
+    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"選手名とポジションをそれぞれ入力してください。ポジションは省略できます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。"},
+    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Enter player name and position in separate fields. Position is optional.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately."},
+    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선수 이름과 포지션을 각각 입력하세요. 포지션은 선택 사항입니다.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요."},
+    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"請分別輸入球員姓名與守備位置。守備位置可留空。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。"}
+  };
+  Object.keys(gameStructuredInputTranslations).forEach(language => Object.assign(extendedTranslations[language], gameStructuredInputTranslations[language]));
   const gameTournamentTranslations = {
     ja:{gamesPanelDesc:"リーグ戦・大会の試合日程、結果、詳細情報を管理します。",gameCompetitionColumn:"シーズン／大会",gameCompetitionType:"試合区分",gameCompetitionLeague:"リーグ戦",gameCompetitionTournament:"大会・親善試合",gameTeamSourceLeague:"チーム所属リーグ（管理用）",gameTournament:"大会",gameTournamentNew:"新しい大会名（新規登録時）",gameTournamentHelp:"既存大会を選ぶか、新しい大会名を入力してください。大会はリーグ順位表・シーズンとは独立して管理されます。",gameTournamentChooseOrCreate:"大会を選択するか、新しい大会名を入力してください。"},
     en:{gamesPanelDesc:"Manage schedules, results, and details for league games and tournaments.",gameCompetitionColumn:"Season / Tournament",gameCompetitionType:"Competition Type",gameCompetitionLeague:"League Game",gameCompetitionTournament:"Tournament / Friendly",gameTeamSourceLeague:"Team Source (admin scope)",gameTournament:"Tournament",gameTournamentNew:"New Tournament Name",gameTournamentHelp:"Choose an existing tournament or enter a new name. Tournaments are managed independently from league standings and seasons.",gameTournamentChooseOrCreate:"Select a tournament or enter a new tournament name."},
@@ -3456,18 +3463,34 @@ async function openCommunication() {
     });
   }
 
-  function parseLineupInput(id) {
-    return readLineValues(id).map(line => {
-      const [player, position] = line.split(/[,，|]/).map(value => value.trim());
-      if (!player) return null;
-      return { player, ...(position ? { position } : {}) };
+  function addLineupRow(containerId, player = "", position = "") {
+    const row = document.createElement("div");
+    row.className = "game-repeat-row";
+    row.innerHTML = '<input type="text" data-player-name maxlength="100" placeholder="Player name / 選手名 / 선수명 / 球員姓名" aria-label="Player name"><input type="text" data-player-position maxlength="30" placeholder="Position / ポジション / 포지션 / 守備位置" aria-label="Position"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    row.querySelector("[data-player-name]").value = player;
+    row.querySelector("[data-player-position]").value = position;
+    $(containerId).appendChild(row);
+  }
+  function addHomeRunRow(item = {}) {
+    const row = document.createElement("div");
+    row.className = "game-repeat-row game-home-run-row";
+    row.innerHTML = '<select data-home-run-team aria-label="Team"><option value="home">Home / ホーム</option><option value="away">Away / ビジター</option></select><input type="number" data-home-run-inning min="1" max="99" placeholder="Inning / 回" aria-label="Inning"><input type="text" data-home-run-player maxlength="100" placeholder="Player name / 選手名" aria-label="Player name"><input type="number" data-home-run-rbi min="1" max="4" placeholder="RBI / 打点" aria-label="RBI"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    row.querySelector("[data-home-run-team]").value = item.team === "away" ? "away" : "home";
+    row.querySelector("[data-home-run-inning]").value = item.inning ?? "";
+    row.querySelector("[data-home-run-player]").value = item.player || "";
+    row.querySelector("[data-home-run-rbi]").value = item.runs ?? 1;
+    $("gameHomeRunsRows").appendChild(row);
+  }
+  function collectLineupRows(containerId) {
+    return [...$(containerId).querySelectorAll(".game-repeat-row")].map(row => {
+      const player = row.querySelector("[data-player-name]").value.trim();
+      const position = row.querySelector("[data-player-position]").value.trim();
+      return player ? { player, ...(position ? { position } : {}) } : null;
     }).filter(Boolean);
   }
-
-  function setLineupInput(id, players) {
-    $(id).value = (Array.isArray(players) ? players : [])
-      .map(player => [player?.player || "", player?.position || ""].filter(Boolean).join(", "))
-      .filter(Boolean).join("\n");
+  function setLineupRows(containerId, players) {
+    $(containerId).replaceChildren();
+    (Array.isArray(players) && players.length ? players : [{}]).forEach(player => addLineupRow(containerId, player?.player || "", player?.position || ""));
   }
 
   function populateGameDetailInputs(detail) {
@@ -3479,8 +3502,9 @@ async function openCommunication() {
     for (const side of ["home", "away"]) {
       const lineup = data.lineups?.[side] || {};
       $("game" + (side === "home" ? "Home" : "Away") + "Dh").checked = lineup.dh !== false;
-      setLineupInput("game" + (side === "home" ? "Home" : "Away") + "Starters", lineup.starters);
-      setLineupInput("game" + (side === "home" ? "Home" : "Away") + "Bench", lineup.bench);
+      const prefix = side === "home" ? "gameHome" : "gameAway";
+      setLineupRows(prefix + "StartersRows", lineup.starters);
+      setLineupRows(prefix + "BenchRows", lineup.bench);
     }
 
     const pitching = data.pitching || {};
@@ -3489,9 +3513,9 @@ async function openCommunication() {
     $("gamePitchSave").value = pitching.save || "";
     $("gamePitchHolds").value = Array.isArray(pitching.holds) ? pitching.holds.join("\n") : "";
 
-    $("gameHomeRuns").value = (Array.isArray(data.homeRuns) ? data.homeRuns : [])
-      .map(item => [item.team || "home", item.inning ?? "", item.player || "", item.runs ?? 1].join(", "))
-      .join("\n");
+    $("gameHomeRunsRows").replaceChildren();
+    (Array.isArray(data.homeRuns) ? data.homeRuns : []).forEach(addHomeRunRow);
+    if (!Array.isArray(data.homeRuns) || !data.homeRuns.length) addHomeRunRow();
 
     for (const side of ["home", "away"]) {
       const pitcher = data.probableStarters?.[side] || {};
@@ -3517,13 +3541,13 @@ async function openCommunication() {
 
     const homeLineup = {
       dh: $("gameHomeDh").checked,
-      starters: parseLineupInput("gameHomeStarters"),
-      bench: parseLineupInput("gameHomeBench")
+      starters: collectLineupRows("gameHomeStartersRows"),
+      bench: collectLineupRows("gameHomeBenchRows")
     };
     const awayLineup = {
       dh: $("gameAwayDh").checked,
-      starters: parseLineupInput("gameAwayStarters"),
-      bench: parseLineupInput("gameAwayBench")
+      starters: collectLineupRows("gameAwayStartersRows"),
+      bench: collectLineupRows("gameAwayBenchRows")
     };
     if ([homeLineup, awayLineup].some(item => item.starters.length || item.bench.length || !item.dh)) {
       detail.lineups = { home: homeLineup, away: awayLineup };
@@ -3537,17 +3561,19 @@ async function openCommunication() {
     };
     if (pitching.win || pitching.loss || pitching.save || pitching.holds.length) detail.pitching = pitching;
 
-    const homeRuns = readLineValues("gameHomeRuns").map((line, index) => {
-      const [teamRaw, inningRaw, playerRaw, runsRaw] = line.split(/[,，|]/).map(value => value.trim());
-      const team = teamRaw.toLowerCase();
+    const homeRuns = [...$("gameHomeRunsRows").querySelectorAll(".game-home-run-row")].map((row, index) => {
+      const team = row.querySelector("[data-home-run-team]").value;
+      const inningRaw = row.querySelector("[data-home-run-inning]").value.trim();
+      const player = row.querySelector("[data-home-run-player]").value.trim();
+      const runsRaw = row.querySelector("[data-home-run-rbi]").value.trim();
+      if (!inningRaw && !player && !runsRaw) return null;
       const inning = Number(inningRaw);
-      const runs = runsRaw === undefined || runsRaw === "" ? 1 : Number(runsRaw);
-      if (!["home", "away"].includes(team) || !Number.isInteger(inning) || inning < 1 || !playerRaw ||
-          !Number.isInteger(runs) || runs < 1 || runs > 4) {
-        throw new Error("本塁打は「home/away, 回, 選手名, 打点」の形式で入力してください（行 " + (index + 1) + "）。");
+      const runs = runsRaw === "" ? 1 : Number(runsRaw);
+      if (!Number.isInteger(inning) || inning < 1 || inning > 99 || !player || !Number.isInteger(runs) || runs < 1 || runs > 4) {
+        throw new Error("本塁打のチーム・イニング・選手名・打点を正しく入力してください（行 " + (index + 1) + "）。");
       }
-      return { team, inning, player: playerRaw, runs };
-    });
+      return { team, inning, player, runs };
+    }).filter(Boolean);
     if (homeRuns.length) detail.homeRuns = homeRuns;
 
     const probableStarters = {};
@@ -3587,6 +3613,9 @@ async function openCommunication() {
     $("gameCountsForStandings").checked = true;
     populateGameDetailInputs(null);
     $("gameTournamentName").value = "";
+    ["gameHomeStartersRows","gameHomeBenchRows","gameAwayStartersRows","gameAwayBenchRows"].forEach(id => setLineupRows(id, []));
+    $("gameHomeRunsRows").replaceChildren();
+    addHomeRunRow();
     $("gameFormHeading").textContent = t("gameCreate");
     $("saveGameButton").textContent = t("gameCreate");
     $("cancelGameEdit").hidden = true;
@@ -4598,6 +4627,22 @@ $("messageForm").addEventListener(
     $("gameSeasonSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
     $("gameTournamentSelect").addEventListener("change", () => { resetGameForm(); loadGames(); });
     $("gameForm").addEventListener("submit", saveGameRecord);
+    $("gameForm").addEventListener("click", event => {
+      const addLineup = event.target.closest("[data-add-lineup]");
+      const addHomeRun = event.target.closest("[data-add-home-run]");
+      const remove = event.target.closest("[data-remove-row]");
+      if (addLineup) addLineupRow(addLineup.dataset.addLineup);
+      if (addHomeRun) addHomeRunRow();
+      if (remove) {
+        const row = remove.closest(".game-repeat-row");
+        const list = remove.closest(".game-repeat-list, #gameHomeRunsRows");
+        if (row) row.remove();
+        if (list && !list.querySelector(".game-repeat-row")) {
+          if (list.id === "gameHomeRunsRows") addHomeRunRow();
+          else addLineupRow(list.id);
+        }
+      }
+    });
     $("cancelGameEdit").addEventListener("click", resetGameForm);
 
     $("refreshLeagueOperations").addEventListener("click", loadLeagueOperations);
