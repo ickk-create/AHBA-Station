@@ -4373,6 +4373,11 @@ async function openCommunication() {
       const newName = $("gameTournamentName").value.trim();
       tournamentId = $("gameTournamentSelect").value || null;
       if (newName) {
+        const roles = getAdminRoles(currentProfile);
+        if (!roles.includes("super_admin") && !roles.includes("ahba_admin")) {
+          gamesMessage(t("operationDenied"), true);
+          return;
+        }
         const createdTournament = await client.from("tournaments")
           .insert({ name: newName, is_published: true })
           .select("id").single();
