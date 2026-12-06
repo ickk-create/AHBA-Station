@@ -314,10 +314,26 @@
 
     const clock = document.getElementById("clock");
     const tz = document.getElementById("tz");
+    const languageZones = {
+      ja: "Asia/Tokyo",
+      ko: "Asia/Seoul",
+      en: "America/New_York",
+      zh: "Asia/Taipei"
+    };
+    const zoneLabels = {
+      ja: "JST",
+      ko: "KST",
+      en: "ET",
+      zh: "TST"
+    };
+    const zone = languageZones[lang] || "Asia/Tokyo";
 
     if (clock) {
       clock.textContent = new Intl.DateTimeFormat("ja-JP", {
-        timeZone: "Asia/Tokyo",
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -325,7 +341,7 @@
       }).format(new Date());
     }
 
-    if (tz) tz.textContent = "JST";
+    if (tz) tz.textContent = zoneLabels[lang] || "JST";
 
     document.querySelectorAll("[data-lang]").forEach(button => {
       button.classList.toggle("active", button.dataset.lang === lang);
