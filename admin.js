@@ -4240,13 +4240,17 @@ async function openCommunication() {
     $("leagueManagementPanel").hidden = true;
     $("leagueOperationsPanel").hidden = true;
     $("gamesManagementPanel").hidden = true;
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
     }
     resetRankingCategoryForm();
     resetPlayerRankingForm();
-    await loadRankingLeagues();
+    try {
+      await loadRankingLeagues();
+    } catch (error) {
+      rankingsMessage(t("rankingLoadError") + (error?.message || String(error)), true);
+    }
     $("rankingsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
