@@ -645,3 +645,14 @@
 .roblox-community-card h2 { margin: 6px 0; color: #fff; }
 .roblox-community-card p { margin: 0; color: rgba(255,255,255,.62); }
 @media (max-width: 650px) { .league-news-card { grid-template-columns: 1fr; } .league-news-image { height: 190px; } .roblox-community-card { align-items: flex-start; flex-direction: column; } }
+
+/* League season standings and clearer match-detail navigation */
+.league-standings-table-wrap { width:100%; overflow-x:auto; border:1px solid rgba(85,216,255,.14); border-radius:14px; background:rgba(255,255,255,.02); }
+.league-standings-table { width:100%; min-width:760px; border-collapse:collapse; color:rgba(255,255,255,.78); font-size:13px; white-space:nowrap; }
+.league-standings-table th,.league-standings-table td { padding:14px 13px; border-bottom:1px solid rgba(255,255,255,.07); text-align:center; }
+.league-standings-table thead th { color:rgba(85,216,255,.85); background:rgba(85,216,255,.045); font-size:11px; letter-spacing:.04em; }
+.league-standings-table tbody th[scope="row"] { color:#fff; text-align:left; }
+.league-standings-table tbody tr:last-child th,.league-standings-table tbody tr:last-child td { border-bottom:0; }
+.league-game-detail-link { display:flex; justify-content:flex-end; align-items:center; gap:7px; padding-top:10px; border-top:1px solid rgba(255,255,255,.07); color:#55d8ff; font-size:12px; font-weight:700; }
+.league-game-card { transition:border-color .2s,background .2s,transform .2s; }
+.league-game-card:hover { border-color:rgba(85,216,255,.48); background:rgba(85,216,255,.055); transform:translateY(-2px); }
