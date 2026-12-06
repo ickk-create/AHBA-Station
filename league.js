@@ -945,7 +945,7 @@
               ? `${game.home_score} – ${game.away_score}`
               : "VS";
             return `
-              <article class="league-game-card">
+              <a class="league-game-card" href="game.html?id=${encodeURIComponent(game.id)}">
                 <div class="league-game-meta">
                   <time>${escapeHTML(time)}</time>
                   <span class="league-game-status ${finished ? "finished" : ""}">${escapeHTML(statusLabel)}</span>
@@ -955,7 +955,7 @@
                   <strong class="league-game-score">${escapeHTML(score)}</strong>
                   <span>${escapeHTML(game.away?.name || "—")}</span>
                 </div>
-              </article>
+              </a>
             `;
           }).join("")}
         </div>
