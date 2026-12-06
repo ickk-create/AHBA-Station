@@ -3540,7 +3540,6 @@ function createNoticeCard(notice) {
           eventMap.set(String(eventId), {
             id: eventId,
             name: row.league?.name || eventId,
-            name: row.league?.name || eventId,
             description: "",
             type: "league"
           });
