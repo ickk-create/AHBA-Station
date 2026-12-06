@@ -55,6 +55,7 @@
         empty:
           "参加チーム情報はありません。"
       },
+      staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -111,6 +112,7 @@
         empty:
           "참가 팀 정보가 없습니다."
       },
+      staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
 
       discord: {
         eyebrow: "DISCORD",
@@ -167,6 +169,7 @@
         empty:
           "目前沒有參賽隊伍資訊。"
       },
+      staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
 
       discord: {
         eyebrow: "DISCORD",
@@ -223,6 +226,7 @@
         empty:
           "No participating team information is available."
       },
+      staff: { title: "League Staff", empty: "No league staff information is available." },
 
       discord: {
         eyebrow: "DISCORD",
@@ -809,7 +813,7 @@
           teamsList.insertAdjacentHTML(
             "beforeend",
             `
-              <div class="team-card">
+              <a class="team-card league-link" href="team.html?id=${encodeURIComponent(team.id || "")}">
 
                 <div class="team-number">
                   ${String(
@@ -832,8 +836,9 @@
                   </div>
 
                 </div>
+                <div class="league-view"><span>チーム詳細</span><span>→</span></div>
 
-              </div>
+              </a>
             `
           );
 
@@ -842,6 +847,21 @@
 
     }
 
+
+    const staffList = $("#leagueStaffList");
+    if (staffList) {
+      const staff = Array.isArray(league.staff) ? league.staff : [];
+      staffList.innerHTML = staff.length ? staff.map(person => `
+        <article class="team-card">
+          <div class="team-main">
+            <div class="team-name">${escapeHTML(person.name || "")}</div>
+            <div class="team-country">${escapeHTML(person.role_title || "")}</div>
+            ${person.assignment ? `<p>${escapeHTML(person.assignment)}</p>` : ""}
+            ${person.profile ? `<p>${escapeHTML(person.profile)}</p>` : ""}
+          </div>
+        </article>
+      `).join("") : `<div class="empty-result">${escapeHTML(leagueTranslations[currentLanguage].staff.empty)}</div>`;
+    }
 
     /* -----------------------------------------------
        DISCORD
@@ -902,12 +922,18 @@
       if (!rows.length) { activeLeague = null; renderLeague(null); return; }
       const row = rows[0], fallback = getLeague() || {};
       const info = row.public_info && typeof row.public_info === "object" ? row.public_info : {};
-      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,is_active", league_id: `eq.${id}`, is_active: "eq.true", order: "name.asc" });
+      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,overview,discord_url,is_active", league_id: `eq.${id}`, is_active: "eq.true", order: "name.asc" });
       const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
       });
       if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
       const teamRows = await teamResponse.json();
+      const staffParams = new URLSearchParams({ select: "id,name,role_title,assignment,profile,season_id", league_id: `eq.${id}`, is_active: "eq.true", order: "sort_order.asc,name.asc" });
+      const staffResponse = await fetch(`${SUPABASE_URL}/rest/v1/league_staff?${staffParams.toString()}`, {
+        headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+      });
+      if (!staffResponse.ok) throw new Error(`Supabase league staff request failed: ${staffResponse.status}`);
+      const staffRows = await staffResponse.json();
       const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
       const league = {
         ...fallback, id: row.id,
@@ -921,7 +947,8 @@
         matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
         owner: info.owner || fallback.owner || "",
         discord: { ...(fallback.discord || {}), ...discord },
-        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "" })) : (fallback.teams || [])
+        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "", shortName: team.short_name, overview: team.overview, discordUrl: team.discord_url })) : (fallback.teams || []),
+        staff: staffRows || []
       };
       activeLeague = league;
       renderLeague(league);
