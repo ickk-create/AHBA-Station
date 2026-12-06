@@ -1,3 +1,11 @@
+-- Store editable game-detail content in the same records used by the public site.
+alter table public.games
+  add column if not exists detail jsonb;
+
+grant select (detail) on public.games to anon, authenticated;
+grant insert (detail) on public.games to authenticated;
+grant update (detail) on public.games to authenticated;
+
 -- Move the two previously hard-coded public international fixtures into Admin-managed records.
 -- This keeps the existing homepage fixtures visible while making them editable.
 insert into public.leagues (id, name, short_name, region, description, is_published, public_info)
@@ -100,13 +108,6 @@ values
 )
 on conflict (id) do nothing;
 
--- Store editable game-detail content in the same records used by the public site.
-alter table public.games
-  add column if not exists detail jsonb;
-
-grant select (detail) on public.games to anon, authenticated;
-grant insert (detail) on public.games to authenticated;
-grant update (detail) on public.games to authenticated;
 
 -- League staff are league-wide roles, not season-specific assignments.
 update public.league_staff
