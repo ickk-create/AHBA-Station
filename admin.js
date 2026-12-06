@@ -1253,9 +1253,12 @@
 
 
   function showDashboard(profile, user) {
-    // ログイン直後は管理モジュールをすべて閉じ、ダッシュボードのみ表示する。
-    hideAdminPanels();
-    hideAllAdminModulePanels();
+    // 初回ログイン時だけ管理モジュールを閉じる。定期的な権限再確認では
+    // 開いている管理画面を維持する。
+    if ($("dashboardView").hidden) {
+      hideAdminPanels();
+      hideAllAdminModulePanels();
+    }
     currentProfile = profile;
     currentLoginId = user?.email || "";
 
