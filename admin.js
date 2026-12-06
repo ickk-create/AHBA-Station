@@ -3911,7 +3911,6 @@ async function openCommunication() {
     rankingLeagues=data||[];
     fillRankingSelect($("#rankingLeagueSelect"),rankingLeagues,row=>row.name+" ("+row.id+")");
     rankingTournaments=[];
-    const roles=getAdminRoles(currentProfile);
     if(isGlobalRankingAdmin()){
       const result=await client.from("tournaments").select("id,name,status,is_published").order("name");
       if(result.error){rankingsMessage(t("rankingLoadError")+result.error.message,true);return;}
