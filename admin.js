@@ -2469,8 +2469,6 @@ async function openCommunication() {
     const body = $("leagueManagementBody");
     body.replaceChildren();
     setLeagueMessage(t("leagueLoading"));
-    await loadTournamentManagement();
-
     const { data, error } = await client
       .from("leagues")
       .select("id, name, short_name, region, description, public_info, status, is_published, ranking_method, win_points, draw_points, loss_points, tie_breaker_order")
@@ -4421,7 +4419,6 @@ async function openCommunication() {
 
   function closeAdminPanel(panelId){
     const panel=$(panelId);if(panel)panel.hidden=true;
-    if(panelId==="leagueManagementPanel"||panelId==="leagueOperationsPanel"){$("leagueManagementPanel").hidden=true;$("leagueOperationsPanel").hidden=true;}
     if(panelId==="communicationPanel"){$("directChatDialog").hidden=true;$("groupChatDialog").hidden=true;$("addMemberDialog").hidden=true;}
   }
   async function init() {
@@ -4542,6 +4539,7 @@ async function openCommunication() {
         $("accountPanel").hidden = true;
         const notice = $("moduleNotice");
         if (card.dataset.module !== "leagues") { $("leagueManagementPanel").hidden = true; $("leagueOperationsPanel").hidden = true; }
+        if (card.dataset.module !== "tournaments") { $("tournamentManagementPanel").hidden = true; }
         if (card.dataset.module !== "games") { $("gamesManagementPanel").hidden = true; }
         if (card.dataset.module !== "news") { $("newsManagementPanel").hidden = true; }
         if (card.dataset.module !== "overview") { $("overviewPanel").hidden = true; }
@@ -4558,7 +4556,7 @@ async function openCommunication() {
         if (card.dataset.module === "account") {
           notice.hidden = true;
           [
-            "leagueManagementPanel", "leagueOperationsPanel", "gamesManagementPanel",
+            "leagueManagementPanel", "leagueOperationsPanel", "tournamentManagementPanel", "gamesManagementPanel",
             "rankingsManagementPanel", "globalPlayersPanel", "communicationPanel",
             "adminCreatePanel", "adminListPanel", "adminAuditPanel", "adminAuthAuditPanel",
             "adminEditPanel"
@@ -4610,6 +4608,27 @@ async function openCommunication() {
           return;
         }
 
+
+        if (card.dataset.module === "tournaments") {
+          if (!canManageLeagueDirectory()) {
+            notice.textContent = t("operationDenied");
+            notice.hidden = false;
+            return;
+          }
+          notice.hidden = true;
+          $("adminCreatePanel").hidden = true;
+          $("adminListPanel").hidden = true;
+          $("adminAuditPanel").hidden = true;
+          $("adminAuthAuditPanel").hidden = true;
+          $("adminEditPanel").hidden = true;
+          $("leagueManagementPanel").hidden = true;
+          $("leagueOperationsPanel").hidden = true;
+          $("tournamentManagementPanel").hidden = false;
+          resetTournamentForm();
+          loadTournamentManagement();
+          $("tournamentManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
 
         if (card.dataset.module === "rankings") { openRankingsManagement(); return; }
         if (card.dataset.module === "globalPlayers") { openGlobalPlayersManagement(); return; }
@@ -4836,6 +4855,8 @@ $("messageForm").addEventListener(
     $("cancelSeasonEdit").addEventListener("click", resetSeasonForm);
     $("refreshLeagues").addEventListener("click", loadLeagueManagement);
     $("closeLeagueManagement").addEventListener("click",()=>closeAdminPanel("leagueManagementPanel"));
+    $("refreshTournaments").addEventListener("click", loadTournamentManagement);
+    $("closeTournamentManagement").addEventListener("click",()=>closeAdminPanel("tournamentManagementPanel"));
     $("cancelLeagueEdit").addEventListener("click", resetLeagueForm);
     $("leagueForm").addEventListener("submit", saveLeagueRecord);
     $("tournamentForm").addEventListener("submit", saveTournamentRecord);
