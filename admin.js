@@ -4205,7 +4205,7 @@ async function openCommunication() {
     if (error) { gamesMessage(t("gameLoadError") + error.message, true); return; }
     gameLeagues = data || [];
     fillGameSelect($("gameLeagueSelect"), gameLeagues, row => row.name + " (" + row.id + ")");
-    if (!gameLeagues.length) { gamesMessage(t("noManageableLeagues"), true); return; }
+    if (!gameLeagues.length) gamesMessage("リーグが未登録です。大会試合は大会を選択して登録できます。");
     await loadGameOptions();
   }
 
@@ -4219,10 +4219,10 @@ async function openCommunication() {
   }
   async function loadGameOptions() {
     const leagueId = $("gameLeagueSelect").value;
-    if (!leagueId || !gameLeagues.some(row => row.id === leagueId)) return;
+    const validLeague = leagueId && gameLeagues.some(row => row.id === leagueId);
     gamesMessage(t("gameLoading"));
     const [seasonsResult, teamsResult, tournamentsResult] = await Promise.all([
-      client.from("seasons").select("id,league_id,name,start_date,end_date").eq("league_id", leagueId).order("start_date", { ascending: false }),
+      validLeague ? client.from("seasons").select("id,league_id,name,start_date,end_date").eq("league_id", leagueId).order("start_date", { ascending: false }) : Promise.resolve({data:[],error:null}),
       client.from("teams").select("id,league_id,tournament_id,name,short_name,is_active").order("name"),
       client.from("tournaments").select("id,owner_league_id,name,start_date,end_date,is_published").order("start_date", { ascending: false, nullsFirst: false })
     ]);
