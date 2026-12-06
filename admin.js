@@ -2453,6 +2453,7 @@ async function openCommunication() {
     $("leagueOwner").value = publicInfo.owner || "";
     $("leagueDiscordUrl").value = publicInfo.discord?.url || "";
     $("leagueDiscordCode").value = publicInfo.discord?.code || "";
+    $("leagueRobloxCommunityUrl").value = publicInfo.robloxCommunity?.url || "";
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
     $("leagueRankingMethod").value = league.ranking_method || "win_pct";
@@ -2668,6 +2669,14 @@ async function openCommunication() {
       try { parsed = new URL(discordUrl); } catch { throw new Error(art("discordUrlError")); }
       if (parsed.protocol !== "https:") throw new Error(art("discordHttpsError"));
     }
+    const robloxCommunityUrl = $("leagueRobloxCommunityUrl").value.trim();
+    if (robloxCommunityUrl) {
+      let parsed;
+      try { parsed = new URL(robloxCommunityUrl); } catch { throw new Error("RobloxコミュニティURLの形式を確認してください。"); }
+      if (parsed.protocol !== "https:" || !/(^|\\.)roblox\\.com$/i.test(parsed.hostname)) {
+        throw new Error("Roblox公式サイトのHTTPS URLを入力してください。");
+      }
+    }
     return {
       country: $("leagueCountry").value.trim(), timezone, matchSchedule,
       description: {
@@ -2677,7 +2686,8 @@ async function openCommunication() {
         zh: $("leagueDescriptionZh").value.trim()
       },
       owner: $("leagueOwner").value.trim(),
-      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() }
+      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() },
+      robloxCommunity: { url: robloxCommunityUrl }
     };
   }
 
