@@ -2539,10 +2539,22 @@ async function openCommunication() {
     $("saveTournamentButton").textContent = t("tournamentCreateButton");
     $("cancelTournamentEdit").hidden = true;
   }
+  function parseTournamentDescriptions(value) {
+    if (value && typeof value === "object") return { ja: value.ja || "", ko: value.ko || "", en: value.en || "", zh: value.zh || "" };
+    if (typeof value === "string" && value.trim()) {
+      try { const parsed = JSON.parse(value); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return { ja: parsed.ja || "", ko: parsed.ko || "", en: parsed.en || "", zh: parsed.zh || "" }; } catch (_) {}
+      return { ja: value, ko: "", en: "", zh: "" };
+    }
+    return { ja: "", ko: "", en: "", zh: "" };
+  }
   function editTournamentRecord(item) {
     editingTournamentId = item.id;
     $("tournamentName").value = item.name || "";
-    $("tournamentDescription").value = item.description || "";
+    const descriptions = parseTournamentDescriptions(item.description);
+    $("tournamentDescriptionJa").value = descriptions.ja;
+    $("tournamentDescriptionKo").value = descriptions.ko;
+    $("tournamentDescriptionEn").value = descriptions.en;
+    $("tournamentDescriptionZh").value = descriptions.zh;
     $("tournamentDiscordServerId").value = item.discord_server_id || "";
     $("tournamentDiscordUrl").value = item.discord_url || "";
     $("tournamentStartDate").value = item.start_date || "";
@@ -2593,7 +2605,10 @@ async function openCommunication() {
     const tieBreakers=readTieBreakerOrder("tournamentTieBreaker");
     if(!tieBreakers.length||new Set(tieBreakers).size!==tieBreakers.length){$("tournamentManagementMessage").textContent=art("tieInvalid");return;}
     const payload={
-      name,description:$("tournamentDescription").value.trim()||null,
+      name,description:(() => {
+        const descriptions = { ja: $("tournamentDescriptionJa").value.trim(), ko: $("tournamentDescriptionKo").value.trim(), en: $("tournamentDescriptionEn").value.trim(), zh: $("tournamentDescriptionZh").value.trim() };
+        return Object.values(descriptions).some(Boolean) ? descriptions : null;
+      })(),
       discord_server_id:$("tournamentDiscordServerId").value.trim()||null,
       discord_url:discordUrl||null,start_date:start,end_date:end,
       is_published:$("tournamentPublished").checked,
