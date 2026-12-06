@@ -550,6 +550,45 @@
 }
 
 
+/* Season-specific match results and schedule */
+.league-games-list { display: grid; gap: 24px; }
+.league-game-group { display: grid; gap: 12px; }
+.league-game-round {
+  margin: 0; padding: 0 0 10px;
+  border-bottom: 1px solid rgba(85,216,255,.22);
+  color: #fff; font-size: 19px; font-weight: 800; letter-spacing: .035em;
+}
+.league-game-cards {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.league-game-card {
+  display: grid; gap: 12px; padding: 18px;
+  border: 1px solid rgba(85,216,255,.14); border-radius: 14px;
+  background: rgba(255,255,255,.025);
+}
+.league-game-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  color: rgba(255,255,255,.55); font-size: 12px;
+}
+.league-game-status { color: #55d8ff; font-weight: 700; }
+.league-game-status.finished { color: rgba(255,255,255,.58); }
+.league-game-teams {
+  display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center; gap: 12px; color: #fff; font-weight: 700;
+}
+.league-game-teams span:last-child { text-align: right; }
+.league-game-score {
+  color: #55d8ff; font-family: "Orbitron", sans-serif; font-size: 19px; white-space: nowrap;
+}
+.league-games-empty {
+  padding: 24px; color: rgba(255,255,255,.42); text-align: center;
+  border: 1px solid rgba(255,255,255,.08); border-radius: 14px;
+}
+@media (max-width: 650px) {
+  .league-game-cards { grid-template-columns: 1fr; }
+  .league-game-card { padding: 15px; }
+}
+
 /* Season filter beside the participating teams heading */
 .league-teams-header {
   align-items: center;
