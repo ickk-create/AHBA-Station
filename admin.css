@@ -1085,3 +1085,14 @@ main {
 .game-detail-group textarea, .game-detail-group input { width: 100%; min-width: 0; box-sizing: border-box; }
 .game-detail-group textarea { resize: vertical; }
 @media (max-width: 700px) { .game-detail-group .league-ops-grid { grid-template-columns: 1fr; } }
+
+/* Structured game-entry rows */
+.game-competition-section{display:grid;gap:10px;margin:14px 0;padding:16px;border:1px solid rgba(193,164,105,.3);border-radius:10px;background:rgba(8,21,35,.35)}
+.game-competition-section legend{padding:0 8px;color:var(--gold2);font-weight:700}
+.game-repeat-list{display:grid;gap:8px;margin:8px 0 10px}
+.game-repeat-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(110px,1fr) auto;gap:8px;align-items:center}
+.game-home-run-row{grid-template-columns:minmax(120px,1fr) minmax(90px,.7fr) minmax(140px,1.3fr) minmax(90px,.7fr) auto}
+.game-repeat-row input,.game-repeat-row select{width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
+.game-remove-row{min-width:38px;min-height:38px;padding:6px 10px}
+.game-add-row{justify-self:start;margin:0 0 12px}
+@media(max-width:700px){.game-repeat-row,.game-home-run-row{grid-template-columns:repeat(2,minmax(0,1fr))}.game-repeat-row .game-remove-row{grid-column:2;justify-self:end}}
