@@ -2820,6 +2820,71 @@ async function openCommunication() {
   let newsRows = [];
   let editingNewsId = null;
 
+  async function loadNewsIssuerOptions() {
+    const select = $("newsIssuerSelect");
+    if (!select) return;
+    const { data, error } = await client.from("leagues")
+      .select("id,name,short_name")
+      .order("name", { ascending: true });
+    if (error) {
+      console.warn("News issuer league options could not be loaded:", error);
+      return;
+    }
+    const selectedValue = select.value || "ahba";
+    select.replaceChildren();
+    const ahba = document.createElement("option");
+    ahba.value = "ahba";
+    ahba.textContent = "AHBA";
+    ahba.dataset.name = "AHBA";
+    select.appendChild(ahba);
+    (data || []).forEach(league => {
+      const option = document.createElement("option");
+      option.value = String(league.id);
+      option.textContent = league.short_name
+        ? league.name + " (" + league.short_name + ")"
+        : league.name;
+      option.dataset.name = league.name || league.short_name || String(league.id);
+      select.appendChild(option);
+    });
+    select.value = Array.from(select.options).some(option => option.value === selectedValue)
+      ? selectedValue
+      : "ahba";
+  }
+
+  function setNewsCategory(value) {
+    const select = $("newsCategorySelect");
+    const category = value && typeof value === "object"
+      ? (value.ja || value.en || value.ko || value.zh || "NEWS")
+      : (value || "NEWS");
+    let option = Array.from(select.options).find(item => item.value === String(category));
+    if (!option) {
+      option = document.createElement("option");
+      option.value = String(category);
+      option.textContent = String(category) + "（既存データ）";
+      select.appendChild(option);
+    }
+    select.value = String(category);
+  }
+
+  function setNewsIssuer(value) {
+    const select = $("newsIssuerSelect");
+    const issuer = value && typeof value === "object" ? value : {};
+    const issuerId = String(issuer.id || "ahba");
+    const rawName = issuer.name;
+    const issuerName = rawName && typeof rawName === "object"
+      ? (rawName.ja || rawName.en || rawName.ko || rawName.zh || "AHBA")
+      : (rawName || "AHBA");
+    let option = Array.from(select.options).find(item => item.value === issuerId);
+    if (!option) {
+      option = document.createElement("option");
+      option.value = issuerId;
+      option.textContent = String(issuerName) + "（既存データ）";
+      option.dataset.name = String(issuerName);
+      select.appendChild(option);
+    }
+    select.value = issuerId;
+  }
+
   function newsMessage(message, error = false) {
     const node = $("newsManagementMessage");
     if (!node) return;
@@ -2850,7 +2915,8 @@ async function openCommunication() {
     $("newsForm").reset();
     const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     $("newsDate").value = localDate;
-    ["newsIssuerJa","newsIssuerKo","newsIssuerEn","newsIssuerZh"].forEach(id => { $(id).value = "AHBA"; });
+    $("newsCategorySelect").value = "NEWS";
+    $("newsIssuerSelect").value = "ahba";
     $("newsPublished").checked = true;
     $("newsFormHeading").textContent = t("newsNew");
     $("saveNewsButton").textContent = t("newsSave");
@@ -2905,9 +2971,8 @@ async function openCommunication() {
   function fillNewsForm(row) {
     editingNewsId = row.id;
     $("newsDate").value = row.date || "";
-    setNewsLocalizedInput("newsCategory", row.category);
-    const issuerName = row.issuer && typeof row.issuer === "object" ? row.issuer.name : row.issuer;
-    setNewsLocalizedInput("newsIssuer", issuerName || "AHBA");
+    setNewsCategory(row.category);
+    setNewsIssuer(row.issuer);
     setNewsLocalizedInput("newsTitle", row.title);
     setNewsLocalizedInput("newsBody", row.body);
     $("newsImages").value = Array.isArray(row.images) ? row.images.join("\n") : "";
@@ -2949,10 +3014,17 @@ async function openCommunication() {
       (!title.ja ? $("newsTitleJa") : $("newsBodyJa")).focus();
       return;
     }
+    const categoryValue = $("newsCategorySelect").value || "NEWS";
+    const issuerSelect = $("newsIssuerSelect");
+    const selectedIssuer = issuerSelect.selectedOptions[0];
+    const issuerName = selectedIssuer?.dataset.name || selectedIssuer?.textContent || "AHBA";
     const payload = {
       date: $("newsDate").value,
-      category: newsLocalizedInput("newsCategory"),
-      issuer: { id: "ahba", name: newsLocalizedInput("newsIssuer") },
+      category: Object.fromEntries(newsLanguages.map(language => [language, categoryValue])),
+      issuer: {
+        id: issuerSelect.value || "ahba",
+        name: Object.fromEntries(newsLanguages.map(language => [language, issuerName]))
+      },
       title,
       body,
       images: $("newsImages").value.split(/\r?\n/).map(value => value.trim()).filter(Boolean),
@@ -2994,13 +3066,14 @@ async function openCommunication() {
     });
   }
 
-  function openNewsManagement() {
+  async function openNewsManagement() {
     if (!canManageNews()) { $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return; }
     $("moduleNotice").hidden = true;
     hideAdminPanels();
     $("newsManagementPanel").hidden = false;
+    await loadNewsIssuerOptions();
     resetNewsForm();
-    loadNewsArticles();
+    await loadNewsArticles();
     $("newsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
