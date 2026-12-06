@@ -3417,7 +3417,9 @@ function createNoticeCard(notice) {
 
   async function loadPublicGames() {
     try {
-      const select = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),season:seasons!inner(name,is_published),tournament:tournaments!inner(name,description,is_published)";
+      const baseSelect = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)";
+      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published)";
+      const tournamentSelect = baseSelect + ",tournament:tournaments!inner(name,description,is_published)";
       const headers = {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
@@ -3426,14 +3428,14 @@ function createNoticeCard(notice) {
       // League games and tournament games are fetched separately.
       // PostgREST cannot reliably apply an OR filter across two embedded relations.
       const seasonParams = new URLSearchParams({
-        select,
+        select: seasonSelect,
         "season.is_published": "eq.true",
         league_id: "not.is.null",
         tournament_id: "is.null",
         order: "scheduled_at.asc.nullslast"
       });
       const tournamentParams = new URLSearchParams({
-        select,
+        select: tournamentSelect,
         "tournament.is_published": "eq.true",
         tournament_id: "not.is.null",
         order: "scheduled_at.asc.nullslast"
