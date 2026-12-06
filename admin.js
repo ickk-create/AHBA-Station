@@ -3478,7 +3478,7 @@ async function openCommunication() {
     row.querySelector("[data-home-run-team]").value = item.team === "away" ? "away" : "home";
     row.querySelector("[data-home-run-inning]").value = item.inning ?? "";
     row.querySelector("[data-home-run-player]").value = item.player || "";
-    row.querySelector("[data-home-run-rbi]").value = item.runs ?? 1;
+    row.querySelector("[data-home-run-rbi]").value = item.runs ?? ((item.player || item.inning) ? 1 : "");
     $("gameHomeRunsRows").appendChild(row);
   }
   function collectLineupRows(containerId) {
