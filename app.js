@@ -3489,7 +3489,7 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const params = new URLSearchParams({
-        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,counts_for_standings,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
+        select: "id,league_id,season_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons!inner(name,is_published)",
         "season.is_published": "eq.true",
         order: "scheduled_at.asc.nullslast"
       });
@@ -3531,18 +3531,13 @@ function createNoticeCard(notice) {
         status: String(row.status || "scheduled").toLowerCase(),
         round: row.season?.name || "",
         countsForStandings: row.counts_for_standings,
-        detail: null,
+        detail: row.detail || null,
         source: "supabase"
       }));
 
-      const mergedGames = new Map(
-        (Array.isArray(D.games) ? D.games : [])
-          .filter(game => game?.id)
-          .map(game => [String(game.id), game])
-      );
-
-      databaseGames.forEach(game => mergedGames.set(String(game.id), game));
-      D.games = Array.from(mergedGames.values());
+      // All public games now come from the same database records managed in Admin Page.
+      // Legacy hard-coded sample games are intentionally not mixed with editable records.
+      D.games = databaseGames;
 
       updateFilterTexts();
       renderNextGame();
