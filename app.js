@@ -108,6 +108,8 @@
       standings: {
 　　　　  eyebrow: "STANDINGS",
 　　　　  title: "順位表",
+        eventFilter: "リーグ・大会",
+        seasonFilter: "シーズン",
 　　　　  rank: "#",
 　　　　  team: "チーム",
 　　　　  games: "試合",
@@ -284,6 +286,8 @@ playerProfileClose: "閉じる",
       standings: {
 　　　　  eyebrow: "STANDINGS",
 　　　　  title: "순위표",
+        eventFilter: "리그·대회",
+        seasonFilter: "시즌",
 　　　　  rank: "순위",
 　　　　  team: "팀",
 　　　　  games: "경기",
@@ -460,6 +464,8 @@ playerProfileClose: "닫기",
       standings: {
 　　　　  eyebrow: "STANDINGS",
 　　　　  title: "Standings",
+        eventFilter: "League / Tournament",
+        seasonFilter: "Season",
 　　　　  rank: "#",
 　　　　  team: "Team",
 　　　　  games: "GP",
@@ -636,6 +642,8 @@ playerProfileClose: "Close",
       standings: {
         eyebrow: "STANDINGS",
         title: "積分榜",
+        eventFilter: "聯賽／大會",
+        seasonFilter: "賽季",
         rank: "排名",
         team: "球隊",
         games: "場",
@@ -2041,7 +2049,7 @@ playerProfileClose: "關閉",
         ordered.push(...group);start=end;
       }
       rows=ordered;
-    }else{rows=getStandingsForEvent(eventSelect?.value||"");}
+    }else{const [fallbackType,fallbackId]=(eventSelect?.value||"").split(":",2);rows=fallbackType==="league"?getStandingsForEvent(fallbackId):[];}
     if(!rows.length){body.innerHTML='<tr><td colspan="11" class="empty-state">'+escapeHTML(t("standings.noData"))+'</td></tr>';return;}
     body.innerHTML=rows.map((team,index)=>createStandingRow(team,index)).join("");
   }
