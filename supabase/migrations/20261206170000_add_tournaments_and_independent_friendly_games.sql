@@ -2,7 +2,7 @@
 create table if not exists public.tournaments (
   id uuid primary key default gen_random_uuid(),
   owner_league_id text not null references public.leagues(id) on delete restrict,
-  slug text not null unique,
+  slug text not null unique default ('tournament-' || gen_random_uuid()::text),
   name text not null,
   short_name text,
   description text,
@@ -106,8 +106,7 @@ set tournament_id = (select id from public.tournaments where slug = 'ahba-intern
     league_id = null,
     season_id = null,
     counts_for_standings = false
-where league_id = 'international-friendly-2026'
-  and season_id = (select id from public.seasons where league_id = 'international-friendly-2026' order by start_date nulls last limit 1);
+where league_id = 'international-friendly-2026';
 
 -- Keep the legacy league/season only as an internal owner scope for its team records.
 update public.leagues
