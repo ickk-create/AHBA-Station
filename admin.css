@@ -1102,3 +1102,13 @@ main {
 .game-detail-group .game-repeat-list { margin-bottom: 12px; }
 .game-detail-group .game-repeat-list + .game-add-row + label { margin-top: 14px; }
 .game-detail-group .league-ops-grid > div { min-width: 0; }
+
+/* Clear separation between starting lineup and bench */
+#gameHomeStartersRows + .game-add-row,
+#gameAwayStartersRows + .game-add-row { margin-bottom: 28px !important; }
+#gameHomeBenchRows, #gameAwayBenchRows { margin-top: 14px; }
+.game-detail-group .game-add-row + label { display:block; margin-top: 22px !important; padding-top: 14px; border-top: 1px solid rgba(193,164,105,.22); }
+.league-tournament-management { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+.league-tournament-management > h3 { margin: 0 0 8px; color: var(--gold2); }
+#tournamentForm .league-ops-grid { grid-column: 1 / -1; }
+#tournamentForm input[type="date"] { width:100%; min-height:40px; padding:9px 11px; border:1px solid #31445a; border-radius:7px; background:#081523; color:var(--text); }
