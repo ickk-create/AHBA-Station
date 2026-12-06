@@ -1394,11 +1394,9 @@ playerProfileClose: "關閉",
     if (seasonFilter) {
       const previous = seasonFilter.value;
       const selectedEvent = leagueFilter?.value || "";
-      const relevantGames = selectedEvent
-        ? (D.games || []).filter(game =>
-            String(getGameEventId(game)) === String(selectedEvent)
-          )
-        : [];
+      const relevantGames = (D.games || []).filter(game =>
+        !selectedEvent || String(getGameEventId(game)) === String(selectedEvent)
+      );
       const seasonMap = new Map();
       relevantGames.forEach(game => {
         if (game?.seasonId && game?.seasonName) {
@@ -1412,7 +1410,7 @@ playerProfileClose: "關閉",
           options.push(`<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`);
         });
       seasonFilter.innerHTML = options.join("");
-      const hasSeasons = !!selectedEvent && seasonMap.size > 0;
+      const hasSeasons = seasonMap.size > 0;
       seasonFilter.disabled = !hasSeasons;
       if (hasSeasons && Array.from(seasonFilter.options).some(option => option.value === previous)) {
         seasonFilter.value = previous;
@@ -2354,6 +2352,8 @@ playerProfileClose: "關閉",
       const status = season.is_archived ? " · " + t("standings.archivedSeasonTag") : season.is_current ? " · " + t("standings.currentSeasonTag") : "";
       option.textContent = season.name + status;
     });
+    const eventSelect = $("#playerRankingsEvent");
+    if (eventSelect?.options?.length) eventSelect.options[0].textContent = currentLang === "ja" ? "すべてのリーグ" : currentLang === "ko" ? "모든 리그" : currentLang === "zh" ? "所有聯賽" : "All Leagues";
     if (playerRankingMessageKey) setPlayerRankingMessage(playerRankingMessageKey);
   }
 
