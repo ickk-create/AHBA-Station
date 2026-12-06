@@ -551,7 +551,7 @@
 
 
 /* Season filter beside the participating teams heading */
-.section-header:has(.league-season-filter) {
+.league-teams-header {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
@@ -578,7 +578,7 @@
   outline-offset: 2px;
 }
 @media (max-width: 650px) {
-  .section-header:has(.league-season-filter) {
+  .league-teams-header {
     align-items: flex-start;
   }
   .league-season-filter {
