@@ -4622,9 +4622,12 @@ async function openCommunication() {
           $("adminEditPanel").hidden = true;
           $("leagueManagementPanel").hidden = true;
           $("leagueOperationsPanel").hidden = true;
+          // 大会管理を開く際は、試合管理パネルを必ず閉じた状態に固定する。
+          $("gamesManagementPanel").hidden = true;
           $("tournamentManagementPanel").hidden = false;
           resetTournamentForm();
           loadTournamentManagement();
+          $("gamesManagementPanel").hidden = true;
           $("tournamentManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
