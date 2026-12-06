@@ -4163,7 +4163,11 @@ async function openCommunication() {
       gamesMessage(t("gameTournamentChooseOrCreate"));
       return;
     }
-    if (!tournamentMode && !seasonId) return;
+    if (!tournamentMode && !seasonId) {
+      $("gamesManagementBody").replaceChildren();
+      gamesMessage(t("noRecords") + " / " + t("gameSeason"));
+      return;
+    }
     gamesMessage(t("gameLoading"));
     const selection = "id,league_id,season_id,tournament_id,home_team_id,away_team_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),tournament:tournaments(id,name,owner_league_id)";
     let query = client.from("games").select(selection);
@@ -4671,9 +4675,11 @@ $("messageForm").addEventListener(
     $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameForm").addEventListener("submit", saveGameRecord);
-    $("gameForm").addEventListener("click", event => {
+    $("gameForm").addEventListener("input", event => {
       const playerInput = event.target.closest("[data-player-name]");
       if (playerInput) syncLineupPlayerPosition(playerInput);
+    });
+    $("gameForm").addEventListener("click", event => {
       const addLineup = event.target.closest("[data-add-lineup]");
       const addHomeRun = event.target.closest("[data-add-home-run]");
       const remove = event.target.closest("[data-remove-row]");
