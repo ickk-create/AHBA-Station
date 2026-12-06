@@ -641,14 +641,13 @@
 
         <section class="league-ops-card" id="leagueStaffPanel">
           <h3 id="leagueStaffTitle">リーグスタッフ管理</h3>
-          <p id="leagueStaffDesc" class="muted">リーグ運営スタッフを登録します。役職名は自由記述で、リーグ共通またはシーズン別に設定できます。</p>
-          <div class="admin-table-wrap"><table class="admin-table" id="leagueStaffTable"><thead><tr><th>氏名</th><th>役職名</th><th>担当</th><th>対象</th><th>状態</th><th>操作</th></tr></thead><tbody id="leagueStaffManagementBody"></tbody></table></div>
+          <p id="leagueStaffDesc" class="muted">リーグ運営スタッフを登録します。シーズンをまたいで共通で管理されます。</p>
+          <div class="admin-table-wrap"><table class="admin-table" id="leagueStaffTable"><thead><tr><th>氏名</th><th>役職名</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="leagueStaffManagementBody"></tbody></table></div>
           <form id="leagueStaffForm" class="admin-create-form league-form">
             <h4 id="leagueStaffFormHeading">リーグスタッフを追加</h4>
             <label id="leagueStaffNameLabel" for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
             <label id="leagueStaffRoleLabel" for="leagueStaffRole">役職名（自由記述）</label><input id="leagueStaffRole" maxlength="120" placeholder="例：リーグ代表、運営責任者、審判統括">
             <label id="leagueStaffAssignmentLabel" for="leagueStaffAssignment">担当</label><input id="leagueStaffAssignment" maxlength="120">
-            <label id="leagueStaffSeasonLabel" for="leagueStaffSeason">所属シーズン</label><select id="leagueStaffSeason"><option value="">リーグ共通</option></select>
             <label id="leagueStaffProfileLabel" for="leagueStaffProfile">プロフィール・紹介</label><textarea id="leagueStaffProfile" rows="2" maxlength="1500"></textarea>
             <label class="league-publish-toggle"><input id="leagueStaffActive" type="checkbox" checked> <span id="leagueStaffActiveLabel">在任中</span></label>
             <div class="league-panel-actions"><button type="submit" id="saveLeagueStaffButton" class="primary-button">スタッフを登録</button><button type="button" id="cancelLeagueStaffEdit" class="outline-button" hidden>キャンセル</button></div>
@@ -1112,6 +1111,9 @@
             <input id="gameCountsForStandings" type="checkbox" checked>
             <span data-i18n="gameCountsForStandings">順位表に反映する</span>
           </label>
+          <label for="gameDetailJson" data-i18n="gameDetailJson">試合詳細データ（JSON）</label>
+          <textarea id="gameDetailJson" rows="18" spellcheck="false" placeholder='{"innings":{"home":[0,1],"away":[1,0]},"lineups":{"home":{"dh":true,"starters":[{"player":"選手名","position":"CF"}],"bench":[]},"away":{"dh":true,"starters":[],"bench":[]}},"pitching":{"win":null,"loss":null,"save":null,"holds":[]},"homeRuns":[],"probableStarters":{"home":{"player":"投手名","hand":"RHP"},"away":null},"notes":{"ja":"試合についての説明","en":"Game notes","ko":"경기 설명","zh":"賽事說明"}}'></textarea>
+          <p class="muted" data-i18n="gameDetailJsonHelp">スコアボードの各回得点、スタメン・控え、勝敗・セーブ・ホールド、本塁打、予告先発、試合メモを編集できます。空欄なら詳細情報は未設定になります。</p>
           <div class="league-panel-actions">
             <button type="submit" id="saveGameButton" class="primary-button" data-i18n="gameCreate">試合を登録</button>
             <button type="button" id="cancelGameEdit" class="outline-button" hidden data-i18n="gameCancelEdit">編集をキャンセル</button>
