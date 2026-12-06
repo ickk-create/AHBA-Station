@@ -307,19 +307,18 @@
           <h3 id="newsFormHeading" data-i18n="newsNew">ニュースを新規作成</h3>
           <label for="newsDate" data-i18n="newsDate">掲載日</label><input id="newsDate" type="date" required>
           <h4 data-i18n="newsCategory">カテゴリ</h4>
-          <div class="league-ops-grid">
-            <div><label for="newsCategoryJa">日本語</label><input id="newsCategoryJa" maxlength="30" placeholder="NEWS"></div>
-            <div><label for="newsCategoryKo">한국어</label><input id="newsCategoryKo" maxlength="30" placeholder="NEWS"></div>
-            <div><label for="newsCategoryEn">English</label><input id="newsCategoryEn" maxlength="30" placeholder="NEWS"></div>
-            <div><label for="newsCategoryZh">繁體中文</label><input id="newsCategoryZh" maxlength="30" placeholder="NEWS"></div>
-          </div>
+          <label for="newsCategorySelect">カテゴリーを選択</label>
+          <select id="newsCategorySelect">
+            <option value="NEWS">NEWS</option>
+            <option value="INFO">INFO</option>
+            <option value="UPDATE">UPDATE</option>
+          </select>
           <h4 data-i18n="newsIssuer">発信元</h4>
-          <div class="league-ops-grid">
-            <div><label for="newsIssuerJa">日本語</label><input id="newsIssuerJa" maxlength="80" value="AHBA"></div>
-            <div><label for="newsIssuerKo">한국어</label><input id="newsIssuerKo" maxlength="80" value="AHBA"></div>
-            <div><label for="newsIssuerEn">English</label><input id="newsIssuerEn" maxlength="80" value="AHBA"></div>
-            <div><label for="newsIssuerZh">繁體中文</label><input id="newsIssuerZh" maxlength="80" value="AHBA"></div>
-          </div>
+          <label for="newsIssuerSelect">発信元を選択</label>
+          <select id="newsIssuerSelect">
+            <option value="ahba" data-name="AHBA">AHBA</option>
+          </select>
+          <p class="muted">AHBAまたは登録済みリーグから選択できます。</p>
           <h4 data-i18n="newsTitle">タイトル</h4>
           <div class="league-ops-grid">
             <div><label for="newsTitleJa">日本語</label><input id="newsTitleJa" maxlength="180" required></div>
@@ -1140,7 +1139,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-13"></script>
+<script src="./admin.js?v=20261206-14"></script>
 
 </body>
 </html>
