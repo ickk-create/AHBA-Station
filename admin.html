@@ -533,8 +533,14 @@
             <h3 id="tournamentFormHeading" data-i18n="tournamentCreateHeading">大会を新規登録</h3>
             <label for="tournamentName" data-i18n="tournamentNameLabel">大会名</label>
             <input id="tournamentName" type="text" maxlength="120" required placeholder="例：AHBA Championship">
-            <label for="tournamentDescription" data-i18n="tournamentDescription">大会説明</label>
-            <textarea id="tournamentDescription" rows="4" maxlength="3000" placeholder="大会の概要・開催目的・参加条件など"></textarea>
+            <div class="tournament-description-languages">
+  <label for="tournamentDescriptionJa" data-i18n="tournamentDescription">大会説明</label>
+  <small class="muted">各言語の説明を入力してください。未入力の言語は日本語の説明を表示します。</small>
+  <label for="tournamentDescriptionJa">日本語</label><textarea id="tournamentDescriptionJa" rows="3" maxlength="3000" placeholder="大会の概要・開催目的・参加条件など"></textarea>
+  <label for="tournamentDescriptionKo">한국어</label><textarea id="tournamentDescriptionKo" rows="3" maxlength="3000" placeholder="대회 개요, 개최 목적, 참가 조건 등"></textarea>
+  <label for="tournamentDescriptionEn">English</label><textarea id="tournamentDescriptionEn" rows="3" maxlength="3000" placeholder="Tournament overview, purpose, entry requirements, etc."></textarea>
+  <label for="tournamentDescriptionZh">繁體中文</label><textarea id="tournamentDescriptionZh" rows="3" maxlength="3000" placeholder="賽事概要、舉辦目的、參賽條件等"></textarea>
+</div>
             <label for="tournamentDiscordServerId" data-i18n="tournamentDiscordServerId">DiscordサーバーID</label>
             <input id="tournamentDiscordServerId" type="text" maxlength="100">
             <label for="tournamentDiscordUrl" data-i18n="tournamentDiscordUrl">Discordサーバーリンク</label>
@@ -1373,7 +1379,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-28"></script>
+<script src="./admin.js?v=20261206-29"></script>
 
 </body>
 </html>
