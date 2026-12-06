@@ -3917,12 +3917,10 @@ async function openCommunication() {
       rankingTournaments=result.data||[];
       fillRankingSelect($("#rankingTournamentSelect"),rankingTournaments,row=>row.name+(row.is_published?"":" · "+t("unpublished")));
       $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
-      if(roles.includes("ahba_admin")&&!roles.includes("super_admin")){
-        $("#rankingCompetitionType").value="tournament";
-        $("#rankingCompetitionType").querySelector('option[value="league"]').hidden=true;
-      }else{
-        $("#rankingCompetitionType").querySelector('option[value="league"]').hidden=false;
-      }
+      // AHBA administrators and super administrators can manage both league-season and tournament rankings.
+      $("#rankingCompetitionType").querySelector('option[value="league"]').hidden=false;
+      $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
+      if(!$("#rankingCompetitionType").value)$("#rankingCompetitionType").value="league";
     }else{
       $("#rankingCompetitionType").querySelector('option[value="tournament"]').hidden=true;
       $("#rankingCompetitionType").value="league";
