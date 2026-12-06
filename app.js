@@ -95,7 +95,8 @@
 　　　　  eyebrow: "MATCH CENTER",
 　　　　  title: "試合結果・予定",
 　　　　  allLeagues: "すべてのリーグ",
-　　　　  allEvents: "すべての大会・イベント",
+　　　　  allEvents: "すべてのリーグ・大会",
+          allSeasons: "すべてのシーズン",
 　　　　  allStatus: "すべて",
 　　　　  upcoming: "予定",
         finished: "終了",
@@ -266,7 +267,8 @@ playerProfileClose: "閉じる",
         eyebrow: "MATCH CENTER",
         title: "경기 정보",
         allLeagues: "모든 리그",
-        allEvents: "모든 대회·이벤트",
+        allEvents: "모든 리그·대회",
+        allSeasons: "모든 시즌",
         allStatus: "전체",
         upcoming: "예정",
         finished: "종료",
@@ -437,7 +439,8 @@ playerProfileClose: "닫기",
         eyebrow: "MATCH CENTER",
         title: "Games",
         allLeagues: "All Leagues",
-        allEvents: "All Events",
+        allEvents: "All Leagues & Tournaments",
+        allSeasons: "All Seasons",
         allStatus: "All",
         upcoming: "Upcoming",
         finished: "Finished",
@@ -608,7 +611,8 @@ playerProfileClose: "Close",
         eyebrow: "MATCH CENTER",
         title: "比賽資訊",
         allLeagues: "所有聯賽",
-        allEvents: "所有賽事・活動",
+        allEvents: "所有聯賽・大會",
+        allSeasons: "所有賽季",
         allStatus: "全部",
         upcoming: "即將進行",
         finished: "已結束",
@@ -997,7 +1001,7 @@ playerProfileClose: "關閉",
       }
     });
 
-    if (eventMap.size) return Array.from(eventMap.values());
+    if (databaseEvents.length) return Array.from(eventMap.values()).filter(event => databaseEvents.some(item => String(item.id) === String(event.id)));
 
     const fallbackNames = {
       international: { ja: "国際試合", ko: "국제 경기", en: "International", zh: "國際比賽" },
@@ -1310,12 +1314,15 @@ playerProfileClose: "關閉",
     const leagueFilter =
       $("#leagueFilter");
 
+    const seasonFilter =
+      $("#seasonFilter");
+
     const statusFilter =
       $("#statusFilter");
 
 
     /*
-     * リーグフィルター
+     * リーグ・大会フィルター
      */
     if (leagueFilter) {
 
@@ -1366,6 +1373,29 @@ playerProfileClose: "關閉",
 
     }
 
+
+    /*
+     * シーズンフィルター
+     */
+    if (seasonFilter) {
+      const previous = seasonFilter.value;
+      const seasonMap = new Map();
+      (D.games || []).forEach(game => {
+        if (game?.seasonId && game?.seasonName) {
+          seasonMap.set(String(game.seasonId), String(game.seasonName));
+        }
+      });
+      const options = [`<option value="">${escapeHTML(t("matchCenter.allSeasons"))}</option>`];
+      Array.from(seasonMap.entries())
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .forEach(([id, name]) => {
+          options.push(`<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`);
+        });
+      seasonFilter.innerHTML = options.join("");
+      if (Array.from(seasonFilter.options).some(option => option.value === previous)) {
+        seasonFilter.value = previous;
+      }
+    }
 
     /*
      * ステータスフィルター
@@ -1668,12 +1698,18 @@ playerProfileClose: "關閉",
     const leagueFilter =
       $("#leagueFilter");
 
+    const seasonFilter =
+      $("#seasonFilter");
+
     const statusFilter =
       $("#statusFilter");
 
 
     const selectedEvent =
       leagueFilter?.value || "";
+
+    const selectedSeason =
+      seasonFilter?.value || "";
 
     const selectedStatus =
       statusFilter?.value || "";
@@ -1700,6 +1736,14 @@ playerProfileClose: "關閉",
             )
         );
 
+    }
+
+
+    /*
+     * シーズン
+     */
+    if (selectedSeason) {
+      games = games.filter(game => String(game.seasonId || "") === String(selectedSeason));
     }
 
 
@@ -3270,6 +3314,9 @@ function createNoticeCard(notice) {
 
     }
 
+    const seasonFilter = $("#seasonFilter");
+    if (seasonFilter) seasonFilter.addEventListener("change", renderGames);
+
   }
 
 
@@ -3465,10 +3512,10 @@ function createNoticeCard(notice) {
             description: row.tournament?.description || ""
           });
         } else if (row.season_id) {
-          const eventId = `season:${row.season_id}`;
-          eventMap.set(eventId, {
+          const eventId = row.league_id;
+          eventMap.set(String(eventId), {
             id: eventId,
-            name: `Season ${row.season?.name || ""}`.trim(),
+            name: row.league?.name || eventId,
             description: ""
           });
         }
@@ -3477,13 +3524,16 @@ function createNoticeCard(notice) {
 
       databaseGames = rows.map(row => {
         const isTournament = !!row.tournament_id;
-        const eventId = isTournament ? row.tournament_id : `season:${row.season_id}`;
+        const eventId = isTournament ? row.tournament_id : row.league_id;
         return {
           id: row.id,
           eventId,
           eventName: isTournament
             ? (row.tournament?.name || row.tournament_id)
-            : `Season ${row.season?.name || ""}`.trim(),
+            : (row.league?.name || row.league_id),
+          leagueId: row.league_id,
+          tournamentId: row.tournament_id,
+          seasonId: row.season_id,
           type: isTournament ? "friendly" : "league",
           time: row.scheduled_at,
           home: row.home?.name || "—",
