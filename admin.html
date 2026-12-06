@@ -324,11 +324,11 @@
             <option value="OTHER" data-i18n="newsCategoryOther">その他</option>
           </select>
           <h4 data-i18n="newsIssuer">発信元</h4>
-          <label for="newsIssuerSelect" data-i18n="newsIssuerSelectLabel">発信元を選択</label>
+          <label for="newsIssuerSelect" data-i18n="newsIssuerSelectLabel">掲載先・発信元を選択</label>
           <select id="newsIssuerSelect">
             <option value="ahba" data-name="AHBA">AHBA</option>
           </select>
-          <p class="muted" data-i18n="newsIssuerHelp">AHBAまたは登録済みリーグから選択できます。</p>
+          <p class="muted" data-i18n="newsIssuerHelp">AHBAを選ぶと全体ニュース、リーグを選ぶとそのリーグ専用ニュースとして掲載されます。</p>
           <h4 data-i18n="newsTitle">タイトル</h4>
           <div class="league-ops-grid">
             <div><label for="newsTitleJa">日本語</label><input id="newsTitleJa" maxlength="180" required></div>
@@ -442,6 +442,9 @@
           <input id="leagueDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
           <label for="leagueDiscordCode">Discordサーバーコード</label>
           <input id="leagueDiscordCode" type="text" maxlength="80">
+          <label for="leagueRobloxCommunityUrl">RobloxコミュニティURL</label>
+          <input id="leagueRobloxCommunityUrl" type="url" maxlength="500" placeholder="https://www.roblox.com/communities/...">
+          <p class="muted">登録すると、リーグページにRobloxコミュニティへのリンクボタンが表示されます。</p>
           <label for="leagueStatus" data-i18n="leagueStatus">運営状態</label>
           <select id="leagueStatus">
             <option value="preparing" data-i18n="preparing">準備中</option>
@@ -1381,7 +1384,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-30"></script>
+<script src="./admin.js?v=20261206-31"></script>
 
 </body>
 </html>
