@@ -10,7 +10,7 @@
   };
   let lang = localStorage.getItem("asiaHCBBLanguage") || "ja";
   if (!text[lang]) lang = "ja";
-  let team = null, seasons = [];
+  let team = null, teamSeasonId = "", teamSeasonName = "";
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   const api = async (table, params) => {
@@ -26,13 +26,14 @@
     });
     $("teamBackLink").textContent=text[lang].back;
     $("teamDiscordLink").textContent=text[lang].discord;
+    $("teamSeasonName").textContent=teamSeasonName ? text[lang].season + ": " + teamSeasonName : "";
     document.documentElement.lang=lang==="zh"?"zh-TW":lang;
   }
   function showCards(target, rows, emptyText, renderer){
     target.innerHTML = rows.length ? rows.map(renderer).join("") : '<div class="team-empty">'+esc(emptyText)+'</div>';
   }
   async function loadSeasonRoster(){
-    const seasonId=$("teamSeasonSelect").value;
+    const seasonId=teamSeasonId;
     $("teamPlayersList").innerHTML=""; $("teamStaffList").innerHTML="";
     if(!seasonId){$("teamSeasonMessage").textContent=text[lang].emptyPlayers;return;}
     $("teamSeasonMessage").textContent=text[lang].loading;
@@ -70,17 +71,17 @@
       const seasonRows=await api("seasons",seasonParams);
       const membershipParams=new URLSearchParams({select:"season_id",team_id:"eq."+team.id});
       const memberships=await api("season_teams",membershipParams);
-      const memberIds=new Set(memberships.map(row=>row.season_id));
-      seasons=seasonRows.filter(season=>memberIds.has(season.id));
-      const select=$("teamSeasonSelect");select.replaceChildren();
-      seasons.forEach(season=>{const option=document.createElement("option");option.value=season.id;option.textContent=season.name;select.appendChild(option);});
-      const current=seasons.find(season=>season.is_current);
-      if(current)select.value=current.id;
-      if(!seasons.length){$("teamSeasonMessage").textContent=text[lang].emptyPlayers;return;}
+      const memberIds=new Set(memberships.map(row=>String(row.season_id)));
+      const teamSeasons=seasonRows.filter(season=>memberIds.has(String(season.id)));
+      const current=teamSeasons.find(season=>season.is_current);
+      const chosenSeason=current || teamSeasons[0];
+      teamSeasonId=chosenSeason ? String(chosenSeason.id) : "";
+      teamSeasonName=chosenSeason ? chosenSeason.name : "";
+      applyText();
+      if(!teamSeasonId){$("teamSeasonMessage").textContent=text[lang].emptyPlayers;return;}
       await loadSeasonRoster();
     }catch(error){console.warn(error);$("teamSeasonMessage").textContent=text[lang].loadError;}
   }
-  $("teamSeasonSelect").addEventListener("change",loadSeasonRoster);
   document.addEventListener("ahba-language-change",()=>{lang=localStorage.getItem("asiaHCBBLanguage")||"ja";if(!text[lang])lang="ja";applyText();if(team)loadSeasonRoster();});
   document.addEventListener("DOMContentLoaded",()=>{applyText();loadTeam();});
 })();
