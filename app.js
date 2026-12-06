@@ -1382,9 +1382,11 @@ playerProfileClose: "關閉",
     if (seasonFilter) {
       const previous = seasonFilter.value;
       const selectedEvent = leagueFilter?.value || "";
-      const relevantGames = (D.games || []).filter(game =>
-        !selectedEvent || String(getGameEventId(game)) === String(selectedEvent)
-      );
+      const relevantGames = selectedEvent
+        ? (D.games || []).filter(game =>
+            String(getGameEventId(game)) === String(selectedEvent)
+          )
+        : [];
       const seasonMap = new Map();
       relevantGames.forEach(game => {
         if (game?.seasonId && game?.seasonName) {
@@ -1398,7 +1400,7 @@ playerProfileClose: "關閉",
           options.push(`<option value="${escapeHTML(id)}">${escapeHTML(name)}</option>`);
         });
       seasonFilter.innerHTML = options.join("");
-      const hasSeasons = seasonMap.size > 0;
+      const hasSeasons = !!selectedEvent && seasonMap.size > 0;
       seasonFilter.disabled = !hasSeasons;
       if (hasSeasons && Array.from(seasonFilter.options).some(option => option.value === previous)) {
         seasonFilter.value = previous;
