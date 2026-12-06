@@ -3494,7 +3494,7 @@ function createNoticeCard(notice) {
         order: "scheduled_at.asc.nullslast"
       });
 
-      const response = await fetch(
+      let response = await fetch(
         `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
         {
           method: "GET",
@@ -3505,9 +3505,14 @@ function createNoticeCard(notice) {
         }
       );
 
-      if (!response.ok) {
-        throw new Error(`Supabase games request failed: ${response.status}`);
+      if (!response.ok && response.status === 400) {
+        params.set("select", params.get("select").replace(",detail,", ","));
+        response = await fetch(SUPABASE_URL + "/rest/v1/games?" + params.toString(), {
+          method: "GET",
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+        });
       }
+      if (!response.ok) throw new Error(`Supabase games request failed: ${response.status}`);
 
       const rows = await response.json();
 
@@ -3535,9 +3540,8 @@ function createNoticeCard(notice) {
         source: "supabase"
       }));
 
-      // All public games now come from the same database records managed in Admin Page.
-      // Legacy hard-coded sample games are intentionally not mixed with editable records.
-      D.games = databaseGames;
+      // Prefer Admin-managed records; keep legacy fixtures until the migration imports them.
+      D.games = databaseGames.length ? databaseGames : (Array.isArray(D.games) ? D.games : []);
 
       updateFilterTexts();
       renderNextGame();
@@ -3564,8 +3568,7 @@ function createNoticeCard(notice) {
     }
 
 
-    // Public fixtures are sourced from Supabase so the homepage and Admin Page stay in sync.
-    D.games = [];
+    if (!Array.isArray(D.games)) D.games = [];
 
 
     if (
