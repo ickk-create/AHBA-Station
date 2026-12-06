@@ -462,6 +462,61 @@
   );
 
   // ======================================
+
+  const superAdminLoginIdTranslations = {
+  "ja": {
+    "superAdminLoginIdHeading": "SUPER ADMINログインIDの変更",
+    "superAdminLoginIdDesc": "現在のGmailログインIDをAHBA専用IDに変更します。変更後はメールを受信できません。パスワード再設定はDiscord経由で行います。",
+    "superAdminLoginIdPassword": "現在のパスワード",
+    "superAdminLoginIdButton": "ログインIDを変更",
+    "superAdminLoginIdWorking": "変更しています...",
+    "superAdminLoginIdConfirm": "SUPER ADMINのログインIDを superadmin@auth.ahba.invalid に変更します。よろしいですか？",
+    "superAdminLoginIdSuccess": "ログインIDを変更しました。新しいIDで再ログインしてください。",
+    "superAdminLoginIdIncorrect": "現在のパスワードが正しくありません。",
+    "superAdminLoginIdTaken": "変更先のログインIDは既に使用されています。",
+    "superAdminLoginIdFailure": "ログインIDを変更できませんでした。時間をおいて再度お試しください。"
+  },
+  "en": {
+    "superAdminLoginIdHeading": "Change SUPER ADMIN Login ID",
+    "superAdminLoginIdDesc": "Replace the current Gmail login with the AHBA-only ID. This ID cannot receive email; password recovery will remain available through Discord.",
+    "superAdminLoginIdPassword": "Current password",
+    "superAdminLoginIdButton": "Change login ID",
+    "superAdminLoginIdWorking": "Changing...",
+    "superAdminLoginIdConfirm": "Change the SUPER ADMIN login ID to superadmin@auth.ahba.invalid?",
+    "superAdminLoginIdSuccess": "Login ID changed. Please sign in again using the new ID.",
+    "superAdminLoginIdIncorrect": "The current password is incorrect.",
+    "superAdminLoginIdTaken": "The target login ID is already in use.",
+    "superAdminLoginIdFailure": "Could not change the login ID. Please try again later."
+  },
+  "ko": {
+    "superAdminLoginIdHeading": "SUPER ADMIN 로그인 ID 변경",
+    "superAdminLoginIdDesc": "현재 Gmail 로그인 ID를 AHBA 전용 ID로 변경합니다. 이 ID는 이메일을 받을 수 없으며 비밀번호 재설정은 Discord를 통해 진행합니다.",
+    "superAdminLoginIdPassword": "현재 비밀번호",
+    "superAdminLoginIdButton": "로그인 ID 변경",
+    "superAdminLoginIdWorking": "변경 중...",
+    "superAdminLoginIdConfirm": "SUPER ADMIN 로그인 ID를 superadmin@auth.ahba.invalid로 변경할까요?",
+    "superAdminLoginIdSuccess": "로그인 ID가 변경되었습니다. 새 ID로 다시 로그인하세요.",
+    "superAdminLoginIdIncorrect": "현재 비밀번호가 올바르지 않습니다.",
+    "superAdminLoginIdTaken": "변경할 로그인 ID가 이미 사용 중입니다.",
+    "superAdminLoginIdFailure": "로그인 ID를 변경하지 못했습니다. 나중에 다시 시도하세요."
+  },
+  "zh": {
+    "superAdminLoginIdHeading": "變更 SUPER ADMIN 登入 ID",
+    "superAdminLoginIdDesc": "將目前的 Gmail 登入 ID 改為 AHBA 專用 ID。此 ID 無法接收電子郵件，密碼重設仍透過 Discord 進行。",
+    "superAdminLoginIdPassword": "目前密碼",
+    "superAdminLoginIdButton": "變更登入 ID",
+    "superAdminLoginIdWorking": "正在變更...",
+    "superAdminLoginIdConfirm": "要將 SUPER ADMIN 登入 ID 變更為 superadmin@auth.ahba.invalid 嗎？",
+    "superAdminLoginIdSuccess": "登入 ID 已變更。請使用新 ID 重新登入。",
+    "superAdminLoginIdIncorrect": "目前密碼不正確。",
+    "superAdminLoginIdTaken": "目標登入 ID 已被使用。",
+    "superAdminLoginIdFailure": "無法變更登入 ID，請稍後再試。"
+  }
+};
+  Object.keys(superAdminLoginIdTranslations).forEach(language =>
+    Object.assign(dictionaries[language], superAdminLoginIdTranslations[language])
+  );
+
   // APPLICATION
   // ======================================
 
@@ -1197,6 +1252,7 @@
           : "AHBA";
 
     $("adminAccountsCard").hidden = !roles.includes("super_admin");
+    $("superAdminLoginIdPanel").hidden = !roles.includes("super_admin");
     $("globalPlayersCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     $("overviewCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     $("newsManagementCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
@@ -3982,6 +4038,8 @@ async function openCommunication() {
           ].forEach(id => { if ($(id)) $(id).hidden = true; });
           $("accountLoginId").textContent = currentLoginId || "—";
           $("changePasswordForm").reset();
+          $("changeSuperAdminLoginIdForm").reset();
+          $("superAdminLoginIdMessage").hidden = true;
           $("accountPasswordMessage").hidden = true;
           $("accountPanel").hidden = false;
           $("accountPanel").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -4559,6 +4617,61 @@ $("messageForm").addEventListener(
       } finally {
         button.disabled = false;
         button.textContent = t("changePasswordButton");
+      }
+    });
+
+    $("changeSuperAdminLoginIdForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!getAdminRoles(currentProfile).includes("super_admin")) return;
+      const button = $("changeSuperAdminLoginIdButton");
+      const message = $("superAdminLoginIdMessage");
+      const currentPassword = $("currentSuperAdminLoginPassword").value;
+      if (!currentPassword) {
+        message.textContent = t("superAdminLoginIdIncorrect");
+        message.hidden = false;
+        return;
+      }
+      if (!window.confirm(t("superAdminLoginIdConfirm"))) return;
+      button.disabled = true;
+      button.textContent = t("superAdminLoginIdWorking");
+      message.hidden = true;
+      try {
+        const { data, error } = await client.functions.invoke(
+          "admin-change-login-id",
+          { body: { current_password: currentPassword } }
+        );
+        let result = data;
+        if (error?.context && typeof error.context.json === "function") {
+          try { result = await error.context.json(); } catch (_parseError) {}
+        }
+        if (result?.error_code === "current_password_incorrect") {
+          message.textContent = t("superAdminLoginIdIncorrect");
+          message.hidden = false;
+          return;
+        }
+        if (result?.error_code === "target_login_id_taken") {
+          message.textContent = t("superAdminLoginIdTaken");
+          message.hidden = false;
+          return;
+        }
+        if (error || !result?.success) {
+          throw new Error(result?.error_code || "login_id_update_failed");
+        }
+        $("email").value = result.login_id;
+        $("currentSuperAdminLoginPassword").value = "";
+        await client.auth.signOut({ scope: "local" });
+        currentProfile = null;
+        currentLoginId = "";
+        $("accountPanel").hidden = true;
+        showLogin();
+        showMessage(t("superAdminLoginIdSuccess"));
+      } catch (error) {
+        console.error("SUPER ADMIN login ID change error:", error);
+        message.textContent = t("superAdminLoginIdFailure");
+        message.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = t("superAdminLoginIdButton");
       }
     });
 
