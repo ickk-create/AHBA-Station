@@ -3742,10 +3742,9 @@ async function openCommunication() {
     $("gameLeagueSeasonFields").hidden = tournamentMode;
     $("gameTournamentFields").hidden = !tournamentMode;
     $("gameSeasonSelect").disabled = tournamentMode;
-    $("gameCountsForStandings").disabled = tournamentMode;
-    $("gameStandingsToggle").hidden = tournamentMode;
-    if (tournamentMode) $("gameCountsForStandings").checked = false;
-    else $("gameCountsForStandings").checked = true;
+    $("gameCountsForStandings").disabled = false;
+    $("gameStandingsToggle").hidden = false;
+    if (!editingGameId) $("gameCountsForStandings").checked = true;
   }
 
   function resetGameForm() {
@@ -4400,7 +4399,7 @@ async function openCommunication() {
       home_team_id: homeId, away_team_id: awayId,
       scheduled_at: scheduledAt.toISOString(), status,
       home_score: homeScore, away_score: awayScore,
-      counts_for_standings: tournamentMode ? false : $("gameCountsForStandings").checked
+      counts_for_standings: $("gameCountsForStandings").checked
     };
     if (gameDetailColumnAvailable) payload.detail = detail;
     const button = $("saveGameButton");
