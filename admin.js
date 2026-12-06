@@ -3853,10 +3853,38 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
 
+  const rankingCategoryLabels = {
+    games_played:"試合数", plate_appearances:"打席", at_bats:"打数", runs:"得点",
+    hits:"安打", doubles:"二塁打", triples:"三塁打", home_runs:"本塁打",
+    runs_batted_in:"打点", stolen_bases:"盗塁", batting_average:"打率",
+    on_base_percentage:"出塁率", slugging_percentage:"長打率", ops:"OPS",
+    wins:"勝利", losses:"敗戦", saves:"セーブ", holds:"ホールド",
+    strikeouts:"奪三振", earned_run_average:"防御率", whip:"WHIP",
+    innings_pitched:"投球回", walks:"与四球", hits_allowed:"被安打"
+  };
+
+  function syncRankingCategoryKey(key, editing = false) {
+    const select = $("rankingCategoryKey");
+    const custom = $("rankingCategoryCustomKey");
+    const known = Array.from(select.options).some(option => option.value === key);
+    select.value = known ? key : "__custom__";
+    custom.hidden = known;
+    custom.required = !known;
+    custom.value = known ? "" : (key || "");
+    select.disabled = editing;
+    custom.disabled = editing;
+  }
+
+  function selectedRankingCategoryKey() {
+    return $("rankingCategoryKey").value === "__custom__"
+      ? $("rankingCategoryCustomKey").value.trim()
+      : $("rankingCategoryKey").value;
+  }
+
   function resetRankingCategoryForm() {
     editingRankingCategoryId = null;
     $("rankingCategoryForm").reset();
-    $("rankingCategoryKey").disabled = false;
+    syncRankingCategoryKey("", false);
     $("rankingCategorySort").value = "0";
     $("rankingCategoryLimit").value = "10";
     $("rankingCategoryDecimals").value = "0";
@@ -4022,8 +4050,7 @@ async function openCommunication() {
           $("rankingSeasonSelect").value=category.season_id;
         }
         updateRankingScopeFields();
-        $("rankingCategoryKey").value = category.category_key;
-        $("rankingCategoryKey").disabled = true;
+        syncRankingCategoryKey(category.category_key, true);
         $("rankingCategoryLabel").value = category.label;
         $("rankingCategorySort").value = category.sort_order;
         $("rankingCategoryLimit").value = category.display_limit;
@@ -4131,7 +4158,7 @@ async function openCommunication() {
     const tournamentId=competitionType==="tournament"?$("rankingTournamentSelect").value:null;
     if(competitionType==="league"&&!seasonId){rankingsMessage(t("rankingSelectSeason"),true);return;}
     if(competitionType==="tournament"&&(!tournamentId||!isGlobalRankingAdmin())){rankingsMessage(t("rankingPermissionDenied"),true);return;}
-    const key = $("rankingCategoryKey").value.trim();
+    const key = selectedRankingCategoryKey();
     if (!editingRankingCategoryId && !/^[a-z0-9_-]+$/.test(key)) {
       rankingsMessage(t("rankingKeyError"), true);
       return;
@@ -4860,6 +4887,16 @@ $("messageForm").addEventListener(
     $("rankingCategorySelect").addEventListener("change", () => {
       resetPlayerRankingForm();
       loadPlayerRankingRecords();
+    });
+    $("rankingCategoryKey").addEventListener("change", () => {
+      const custom = $("rankingCategoryKey").value === "__custom__";
+      $("rankingCategoryCustomKey").hidden = !custom;
+      $("rankingCategoryCustomKey").required = custom;
+      if (custom) {
+        $("rankingCategoryCustomKey").focus();
+      } else if (rankingCategoryLabels[$("rankingCategoryKey").value]) {
+        $("rankingCategoryLabel").value = rankingCategoryLabels[$("rankingCategoryKey").value];
+      }
     });
     $("rankingCategoryForm").addEventListener("submit", saveRankingCategory);
     $("cancelRankingCategoryEdit").addEventListener("click", resetRankingCategoryForm);
