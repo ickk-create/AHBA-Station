@@ -210,8 +210,17 @@
         <a class="module-card" href="#" data-module="leagues">
           <span class="module-icon">♜</span>
           <span class="module-text">
-            <strong data-i18n="leagues">リーグ・大会管理</strong>
-            <small data-i18n="leaguesDesc">リーグ・チーム・シーズン</small>
+            <strong data-i18n="leagues">リーグ管理</strong>
+            <small data-i18n="leaguesDesc">リーグ情報・チーム・シーズン</small>
+          </span>
+          <span class="module-arrow">↗</span>
+        </a>
+
+        <a class="module-card" href="#" data-module="tournaments" id="tournamentsCard">
+          <span class="module-icon">🏆</span>
+          <span class="module-text">
+            <strong data-i18n="tournamentManagementTitle">大会管理</strong>
+            <small data-i18n="tournamentManagementDesc">大会情報・順位表設定</small>
           </span>
           <span class="module-arrow">↗</span>
         </a>
@@ -379,7 +388,7 @@
         <div class="panel-heading">
           <div>
             <p class="eyebrow">SUPER ADMIN ONLY</p>
-            <h2 data-i18n="leaguePanelTitle">リーグ・大会管理</h2>
+            <h2 data-i18n="leaguePanelTitle">リーグ管理</h2>
             <p class="muted" data-i18n="leaguePanelDesc">リーグ基本情報の登録・編集・公開状態を管理します。</p>
           </div>
           <div class="league-panel-actions">
@@ -496,6 +505,23 @@
             <button type="button" id="cancelLeagueEdit" class="outline-button" hidden data-i18n="cancelLeagueEdit">編集をキャンセル</button>
           </div>
         </form>
+
+      </section>
+
+
+
+      <section id="tournamentManagementPanel" class="admin-create-panel league-management-panel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">TOURNAMENT MANAGEMENT</p>
+            <h2 data-i18n="tournamentManagementTitle">大会管理</h2>
+            <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録・編集を行います。</p>
+          </div>
+          <div class="league-panel-actions">
+            <button type="button" id="refreshTournaments" class="outline-button" data-i18n="reload">再読み込み</button>
+            <button type="button" id="closeTournamentManagement" class="outline-button" data-i18n="close">閉じる</button>
+          </div>
+        </div>
         <section class="league-tournament-management">
           <h3 data-i18n="tournamentManagementTitle">大会管理</h3>
           <p class="muted" data-i18n="tournamentManagementDesc">登録済み大会の確認と、新しい大会の登録・編集を行います。</p>
@@ -546,8 +572,6 @@
           </form>
         </section>
       </section>
-
-
 
       <section id="leagueOperationsPanel" class="admin-create-panel league-management-panel" hidden>
         <div class="panel-heading"><div><p class="eyebrow">LEAGUE OPERATIONS</p><h2><span data-i18n="leagueOpsTitle">担当大会・リーグ運営</span></h2><p class="muted"><span data-i18n="leagueOpsDesc">担当リーグのチーム・シーズン情報を管理します。</span></p></div>
