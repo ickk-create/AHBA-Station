@@ -2939,7 +2939,16 @@ async function openCommunication() {
     if (!canManageNews()) { newsMessage(t("noPermission"), true); return; }
     const title = newsLocalizedInput("newsTitle");
     const body = newsLocalizedInput("newsBody");
-    if (!title.ja || !body.ja) { newsMessage(t("newsValidation"), true); return; }
+    if (!$("newsDate").value) {
+      newsMessage(lang === "ja" ? "掲載日を入力してください。" : "Please select a publication date.", true);
+      $("newsDate").focus();
+      return;
+    }
+    if (!title.ja || !body.ja) {
+      newsMessage(t("newsValidation"), true);
+      (!title.ja ? $("newsTitleJa") : $("newsBodyJa")).focus();
+      return;
+    }
     const payload = {
       date: $("newsDate").value,
       category: newsLocalizedInput("newsCategory"),
@@ -2952,6 +2961,8 @@ async function openCommunication() {
     };
     const button = $("saveNewsButton");
     button.disabled = true;
+    button.textContent = lang === "ja" ? "保存中..." : "Saving...";
+    newsMessage(lang === "ja" ? "ニュースを保存しています..." : "Saving news...", false);
     try {
       const result = editingNewsId
         ? await client.from("news_articles").update(payload).eq("id", editingNewsId)
@@ -2964,6 +2975,7 @@ async function openCommunication() {
       newsMessage(t("newsSaveError") + error.message, true);
     } finally {
       button.disabled = false;
+      button.textContent = editingNewsId ? t("saveChanges") : t("newsSave");
     }
   }
 
