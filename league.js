@@ -914,7 +914,7 @@
     let validUrl = "";
     try {
       const parsed = new URL(rawUrl);
-      if (parsed.protocol === "https:" && /(^|\\.)roblox\\.com$/i.test(parsed.hostname)) validUrl = parsed.href;
+      if (parsed.protocol === "https:" && /(^|\.)roblox\.com$/i.test(parsed.hostname)) validUrl = parsed.href;
     } catch {}
     section.hidden = !validUrl;
     if (validUrl) link.href = validUrl;
