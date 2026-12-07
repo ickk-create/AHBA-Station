@@ -115,8 +115,9 @@
           >
 
           <p class="muted" data-i18n="forgotPasswordHelp">
-            パスワードを忘れた場合は、SUPER ADMINにDiscordのDMで連絡してください。
+            パスワードの初期設定・再設定は、専用ページから行えます。
           </p>
+          <p><a href="./admin-setup.html" data-i18n="passwordSetupLink">初期設定・再設定はこちら</a></p>
 
           <div
             class="cf-turnstile"
@@ -837,10 +838,10 @@
         <div id="adminCreateResult" class="module-notice" role="status" hidden>
           <strong id="adminCreateResultTitle"></strong>
           <p id="adminCreateResultText"></p>
-          <label for="setupLinkOutput">初期設定リンク（本人にのみ共有）</label>
-          <textarea id="setupLinkOutput" rows="3" readonly></textarea>
-          <button type="button" id="copySetupLink" class="outline-button">リンクをコピー</button>
-          <p class="muted">リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。</p>
+          <label for="setupCodeOutput" data-i18n="setupLink">初期設定コード（本人にのみ共有）</label>
+          <input id="setupCodeOutput" type="text" inputmode="numeric" maxlength="6" readonly>
+          <button type="button" id="copySetupCode" class="outline-button" data-i18n="copyLink">コードをコピー</button>
+          <p class="muted" data-i18n="setupWarning">コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。</p>
         </div>
       </section>
 
@@ -876,10 +877,10 @@
         <div id="adminRecoveryResult" class="module-notice" role="status" hidden>
           <strong id="adminRecoveryResultTitle"></strong>
           <p id="adminRecoveryResultText"></p>
-          <label for="adminRecoveryLinkOutput" data-i18n="recoveryLinkLabel">パスワード再設定リンク（本人にのみ共有）</label>
-          <textarea id="adminRecoveryLinkOutput" rows="3" readonly></textarea>
-          <button type="button" id="copyAdminRecoveryLink" class="outline-button" data-i18n="copyRecoveryLink">リンクをコピー</button>
-          <p class="muted" data-i18n="recoveryLinkWarning">リンクは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。</p>
+          <label for="adminRecoveryCodeOutput" data-i18n="recoveryLinkLabel">パスワード再設定コード（本人にのみ共有）</label>
+          <input id="adminRecoveryCodeOutput" type="text" inputmode="numeric" maxlength="6" readonly>
+          <button type="button" id="copyAdminRecoveryCode" class="outline-button" data-i18n="copyRecoveryLink">コードをコピー</button>
+          <p class="muted" data-i18n="recoveryLinkWarning">コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。</p>
         </div>
       </section>
 
@@ -1439,7 +1440,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261207-42"></script>
+<script src="./admin.js?v=20261207-43"></script>
 
 </body>
 </html>
