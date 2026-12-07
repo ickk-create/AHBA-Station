@@ -4382,7 +4382,9 @@ async function openCommunication() {
     gameSeasons=seasonsResult.data||[]; gameTeams=teamsResult.data||[]; gameTournaments=tournamentsResult.data||[];
     fillGameSelect($("gameSeasonSelect"),gameSeasons,row=>row.name);
     fillGameSelect($("gameTournamentSelect"),gameTournaments,row=>row.name);
-    syncGameCompetitionFields(); refreshGameTeamOptions(); await refreshGameLineupRosters();
+    syncGameCompetitionFields(); refreshGameTeamOptions();
+    // Load the game list immediately; roster options can finish in parallel.
+    refreshGameLineupRosters();
     if ($("gameCompetitionType").value === "tournament") { await loadGames(); return; }
     if (!gameSeasons.length) { gamesMessage(t("noRecords")+" / "+t("gameSeason"),true);$("gamesManagementBody").replaceChildren();return; }
     if (gameTeams.filter(row=>row.is_active&&row.league_id===leagueId).length<2) { gamesMessage(t("gameSelectTeams"),true);$("gamesManagementBody").replaceChildren();return; }
@@ -5022,7 +5024,7 @@ $("messageForm").addEventListener(
     $("closeGames").addEventListener("click",()=>closeAdminPanel("gamesManagementPanel"));
     $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
     $("gameCompetitionType").addEventListener("change", async () => { resetGameForm(); syncGameCompetitionFields(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
-    $("gameSeasonSelect").addEventListener("change", async () => { resetGameForm(); await refreshGameLineupRosters(); await loadGames(); });
+    $("gameSeasonSelect").addEventListener("change", () => { resetGameForm(); loadGames(); refreshGameLineupRosters(); });
     $("gameTournamentSelect").addEventListener("change", async () => { resetGameForm(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
