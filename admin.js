@@ -3854,6 +3854,27 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
 
+  function getRankingCategoryLabels(value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) return value;
+    if (typeof value === "string") {
+      try { const parsed = JSON.parse(value); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed; } catch (_) {}
+      return { ja: value };
+    }
+    return {};
+  }
+
+  function rankingCategoryDisplayName(category) {
+    const labels = getRankingCategoryLabels(category?.label);
+    return labels[lang] || rankingCategoryTranslations[lang]?.labels?.[category?.category_key] || labels.ja || labels.en || Object.values(labels).find(Boolean) || category?.label || "";
+  }
+
+  function fillRankingCategoryLabelFields(labels = {}) {
+    $("rankingCategoryLabelJa").value = labels.ja || "";
+    $("rankingCategoryLabelEn").value = labels.en || "";
+    $("rankingCategoryLabelKo").value = labels.ko || "";
+    $("rankingCategoryLabelZh").value = labels.zh || "";
+  }
+
   const rankingCategoryTranslations = {
     ja: { placeholder:"カテゴリーキーを選択", batting:"打撃", pitching:"投手", custom:"独自カテゴリー（キーを指定）", help:"標準項目は一覧から選択できます。独自項目は半角英小文字・数字・_・-で入力してください。", customPlaceholder:"例：batting_average_plus", labels:{games_played:"試合数",plate_appearances:"打席",at_bats:"打数",runs:"得点",hits:"安打",doubles:"二塁打",triples:"三塁打",home_runs:"本塁打",runs_batted_in:"打点",stolen_bases:"盗塁",batting_average:"打率",on_base_percentage:"出塁率",slugging_percentage:"長打率",ops:"OPS",wins:"勝利",losses:"敗戦",saves:"セーブ",holds:"ホールド",strikeouts:"奪三振",earned_run_average:"防御率",whip:"WHIP",innings_pitched:"投球回",walks:"与四球",hits_allowed:"被安打"} },
     en: { placeholder:"Select a category key", batting:"Batting", pitching:"Pitching", custom:"Custom category (enter a key)", help:"Choose a standard item, or enter a custom key using lowercase letters, numbers, hyphens, and underscores.", customPlaceholder:"e.g. batting_average_plus", labels:{games_played:"Games Played",plate_appearances:"Plate Appearances",at_bats:"At Bats",runs:"Runs",hits:"Hits",doubles:"Doubles",triples:"Triples",home_runs:"Home Runs",runs_batted_in:"Runs Batted In",stolen_bases:"Stolen Bases",batting_average:"Batting Average",on_base_percentage:"On-Base Percentage",slugging_percentage:"Slugging Percentage",ops:"OPS",wins:"Wins",losses:"Losses",saves:"Saves",holds:"Holds",strikeouts:"Strikeouts",earned_run_average:"Earned Run Average",whip:"WHIP",innings_pitched:"Innings Pitched",walks:"Walks",hits_allowed:"Hits Allowed"} },
@@ -3874,6 +3895,12 @@ async function openCommunication() {
     Array.from(select.options).forEach(option => {
       if (dictionary.labels[option.value]) option.textContent = dictionary.labels[option.value];
     });
+    if (Array.isArray(rankingCategories) && rankingCategories.length) {
+      const previous = $("rankingCategorySelect").value;
+      renderRankingCategories();
+      fillRankingSelect($("rankingCategorySelect"), rankingCategories, row => rankingCategoryDisplayName(row) + (row.enabled ? "" : " · " + t("unpublished")));
+      if (rankingCategories.some(row => row.id === previous)) $("rankingCategorySelect").value = previous;
+    }
   }
 
   function syncRankingCategoryKey(key, editing = false) {
@@ -4040,7 +4067,7 @@ async function openCommunication() {
     }
     for (const category of rankingCategories) {
       const row = document.createElement("tr");
-      [category.label, category.category_key, category.enabled ? t("published") : t("unpublished"), category.sort_order]
+      [rankingCategoryDisplayName(category), category.category_key, category.enabled ? t("published") : t("unpublished"), category.sort_order]
         .forEach(value => {
           const cell = document.createElement("td");
           cell.textContent = value ?? "";
@@ -4064,7 +4091,7 @@ async function openCommunication() {
         }
         updateRankingScopeFields();
         syncRankingCategoryKey(category.category_key, true);
-        $("rankingCategoryLabel").value = category.label;
+        fillRankingCategoryLabelFields(getRankingCategoryLabels(category.label));
         $("rankingCategorySort").value = category.sort_order;
         $("rankingCategoryLimit").value = category.display_limit;
         $("rankingCategoryDecimals").value = category.decimal_places;
@@ -4180,14 +4207,19 @@ async function openCommunication() {
       season_id: seasonId,
       tournament_id: tournamentId,
       category_key: key,
-      label: $("rankingCategoryLabel").value.trim(),
+      label: JSON.stringify({
+        ja: $("rankingCategoryLabelJa").value.trim(),
+        en: $("rankingCategoryLabelEn").value.trim(),
+        ko: $("rankingCategoryLabelKo").value.trim(),
+        zh: $("rankingCategoryLabelZh").value.trim()
+      }),
       sort_order: Number($("rankingCategorySort").value),
       display_limit: Number($("rankingCategoryLimit").value),
       decimal_places: Number($("rankingCategoryDecimals").value),
       value_suffix: $("rankingCategorySuffix").value.trim(),
       enabled: $("rankingCategoryEnabled").checked
     };
-    if (!payload.label || !Number.isInteger(payload.sort_order) || payload.sort_order < 0 ||
+    if (!getRankingCategoryLabels(payload.label).ja || !Number.isInteger(payload.sort_order) || payload.sort_order < 0 ||
         !Number.isInteger(payload.display_limit) || payload.display_limit < 1 || payload.display_limit > 100 ||
         !Number.isInteger(payload.decimal_places) || payload.decimal_places < 0 || payload.decimal_places > 6) {
       rankingsMessage(t("rankingSaveError") + art("inputCheck"), true);
@@ -4907,8 +4939,14 @@ $("messageForm").addEventListener(
       $("rankingCategoryCustomKey").required = custom;
       if (custom) {
         $("rankingCategoryCustomKey").focus();
-      } else if (rankingCategoryTranslations[lang]?.labels[$("rankingCategoryKey").value]) {
-        $("rankingCategoryLabel").value = rankingCategoryTranslations[lang].labels[$("rankingCategoryKey").value];
+      } else {
+        const key = $("rankingCategoryKey").value;
+        fillRankingCategoryLabelFields({
+          ja: rankingCategoryTranslations.ja.labels[key] || "",
+          en: rankingCategoryTranslations.en.labels[key] || "",
+          ko: rankingCategoryTranslations.ko.labels[key] || "",
+          zh: rankingCategoryTranslations.zh.labels[key] || ""
+        });
       }
     });
     $("rankingCategoryForm").addEventListener("submit", saveRankingCategory);
