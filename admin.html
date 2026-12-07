@@ -1383,7 +1383,12 @@
                 <input id="rankingCategoryCustomKey" maxlength="40" pattern="[a-z0-9_-]+" placeholder="e.g. batting_average_plus" hidden>
                 <p class="muted" id="rankingCategoryKeyHelp">Choose a standard item, or enter a custom key using lowercase letters, numbers, hyphens, and underscores.</p>
               </div>
-              <div><label for="rankingCategoryLabel" data-i18n="rankingLabel">表示名</label><input id="rankingCategoryLabel" maxlength="60" required></div>
+              <div class="league-ops-grid">
+                <div><label for="rankingCategoryLabelJa">日本語</label><input id="rankingCategoryLabelJa" maxlength="60" required></div>
+                <div><label for="rankingCategoryLabelEn">English</label><input id="rankingCategoryLabelEn" maxlength="60"></div>
+                <div><label for="rankingCategoryLabelKo">한국어</label><input id="rankingCategoryLabelKo" maxlength="60"></div>
+                <div><label for="rankingCategoryLabelZh">繁體中文</label><input id="rankingCategoryLabelZh" maxlength="60"></div>
+              </div>
               <div><label for="rankingCategorySort" data-i18n="rankingSort">表示順</label><input id="rankingCategorySort" type="number" min="0" max="999" step="1" value="0" required></div>
               <div><label for="rankingCategoryLimit" data-i18n="rankingLimit">表示件数</label><input id="rankingCategoryLimit" type="number" min="1" max="100" step="1" value="10" required></div>
               <div><label for="rankingCategoryDecimals" data-i18n="rankingDecimals">小数点以下</label><input id="rankingCategoryDecimals" type="number" min="0" max="6" step="1" value="0" required></div>
@@ -1422,7 +1427,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261207-39"></script>
+<script src="./admin.js?v=20261207-40"></script>
 
 </body>
 </html>
