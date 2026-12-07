@@ -4438,6 +4438,7 @@ async function openCommunication() {
     body.replaceChildren();
     const seasonsById = new Map(gameSeasons.map(row => [row.id, row]));
     for (const game of data || []) {
+      const isHidden = game.detail?._ahba_hidden === true;
       const row = document.createElement("tr");
       const dateText = game.scheduled_at ? new Date(game.scheduled_at).toLocaleString() : "—";
       const homeText = game.home?.name || gameTeams.find(team => team.id === game.home_team_id)?.name || "—";
