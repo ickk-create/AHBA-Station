@@ -1141,6 +1141,16 @@
     }
   }
 
+  function rankingCategoryDisplayName(category) {
+    let labels = {};
+    if (category?.label && typeof category.label === "object") labels = category.label;
+    else if (typeof category?.label === "string") {
+      try { const parsed = JSON.parse(category.label); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) labels = parsed; else labels = { ja: category.label }; }
+      catch (_) { labels = { ja: category.label }; }
+    }
+    return localized(labels) || labels.ja || labels.en || category?.label || "";
+  }
+
   async function renderLeaguePlayerRankings(league) {
     const section = $("#leaguePlayerRankingsSection");
     const container = $("#leaguePlayerRankingsContent");
@@ -1181,7 +1191,7 @@
       categories.forEach(category=>{
         const option=document.createElement("option");
         option.value=category.id;
-        option.textContent=category.label;
+        option.textContent=rankingCategoryDisplayName(category);
         categorySelect.appendChild(option);
       });
       selectedRankingCategoryId=categories.some(item=>String(item.id)===String(selectedRankingCategoryId))
