@@ -1297,7 +1297,7 @@
           });
         }
         if (!gameResponse.ok) throw new Error(`Supabase league games request failed: ${gameResponse.status}`);
-        gameRows = await gameResponse.json();
+        gameRows = (await gameResponse.json()).filter(game => game.detail?._ahba_hidden !== true);
       }
       const staffParams = new URLSearchParams({ select: "id,name,role_title,assignment,profile,season_id", league_id: `eq.${id}`, is_active: "eq.true", order: "sort_order.asc,name.asc" });
       const staffResponse = await fetch(`${SUPABASE_URL}/rest/v1/league_staff?${staffParams.toString()}`, {

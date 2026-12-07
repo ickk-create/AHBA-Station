@@ -67,6 +67,7 @@
       gameStatusLive: "試合中",
       gameStatusFinal: "終了",
       gameStatusCancelled: "中止",
+      gameVisibility: "公開状態", gameVisible: "公開中", gameHidden: "非表示", gameHide: "非表示にする", gameShow: "再表示", gameDelete: "試合を削除", gameHideConfirm: "この試合を公式サイトで非表示にしますか？管理画面から再表示できます。", gameShowConfirm: "この試合を公式サイトに再表示しますか？", gameDeleteConfirm: "この試合を完全に削除します。この操作は元に戻せません。削除しますか？", gameVisibilitySaved: "試合の公開状態を変更しました。", gameDeleted: "試合を削除しました。", gameDeleteError: "試合を削除できませんでした: ", gameVisibilityError: "公開状態を変更できませんでした: ",
       gameHomeScore: "ホーム得点",
       gameAwayScore: "ビジター得点",
       gameCountsForStandings: "順位表に反映する", gameDetailJson:"試合詳細データ（JSON）", gameDetailJsonHelp:"スコアボードの各回得点、スタメン・控え、勝敗・セーブ・ホールド、本塁打、予告先発、試合メモを編集できます。空欄なら詳細情報は未設定になります。",
@@ -151,6 +152,7 @@
       gameStatusLive: "Live",
       gameStatusFinal: "Final",
       gameStatusCancelled: "Cancelled",
+      gameVisibility: "Visibility", gameVisible: "Visible", gameHidden: "Hidden", gameHide: "Hide", gameShow: "Show again", gameDelete: "Delete Game", gameHideConfirm: "Hide this game from the public website? You can show it again from the admin panel.", gameShowConfirm: "Show this game on the public website again?", gameDeleteConfirm: "Permanently delete this game? This action cannot be undone. Continue?", gameVisibilitySaved: "Game visibility updated.", gameDeleted: "Game deleted.", gameDeleteError: "Could not delete game: ", gameVisibilityError: "Could not update game visibility: ",
       gameHomeScore: "Home Score",
       gameAwayScore: "Away Score",
       gameCountsForStandings: "Count toward standings", gameDetailJson:"Game Details (JSON)", gameDetailJsonHelp:"Edit inning-by-inning runs, lineups and bench, pitching decisions, home runs, probable starters, and game notes. Leave blank if no details are available.",
@@ -235,6 +237,7 @@
       gameStatusLive: "진행 중",
       gameStatusFinal: "종료",
       gameStatusCancelled: "취소",
+      gameVisibility: "공개 상태", gameVisible: "공개 중", gameHidden: "숨김", gameHide: "숨기기", gameShow: "다시 표시", gameDelete: "경기 삭제", gameHideConfirm: "이 경기를 공식 사이트에서 숨길까요? 관리자 화면에서 다시 표시할 수 있습니다.", gameShowConfirm: "이 경기를 공식 사이트에 다시 표시할까요?", gameDeleteConfirm: "이 경기를 완전히 삭제합니다. 이 작업은 되돌릴 수 없습니다. 삭제할까요?", gameVisibilitySaved: "경기 공개 상태를 변경했습니다.", gameDeleted: "경기를 삭제했습니다.", gameDeleteError: "경기를 삭제하지 못했습니다: ", gameVisibilityError: "공개 상태를 변경하지 못했습니다: ",
       gameHomeScore: "홈팀 점수",
       gameAwayScore: "원정팀 점수",
       gameCountsForStandings: "순위표에 반영", gameDetailJson:"경기 상세 데이터 (JSON)", gameDetailJsonHelp:"이닝별 득점, 선발·벤치 명단, 승패·세이브·홀드, 홈런, 예상 선발 투수 및 경기 메모를 편집할 수 있습니다. 비워 두면 상세 정보가 설정되지 않습니다.",
@@ -319,6 +322,7 @@
       gameStatusLive: "進行中",
       gameStatusFinal: "已結束",
       gameStatusCancelled: "取消",
+      gameVisibility: "公開狀態", gameVisible: "公開中", gameHidden: "隱藏", gameHide: "設為隱藏", gameShow: "重新公開", gameDelete: "刪除賽事", gameHideConfirm: "要在官方網站隱藏這場比賽嗎？可從管理畫面重新公開。", gameShowConfirm: "要在官方網站重新公開這場比賽嗎？", gameDeleteConfirm: "將永久刪除此場比賽，且無法復原。確定刪除嗎？", gameVisibilitySaved: "已更新賽事公開狀態。", gameDeleted: "已刪除賽事。", gameDeleteError: "無法刪除賽事：", gameVisibilityError: "無法更新公開狀態：",
       gameHomeScore: "主隊得分",
       gameAwayScore: "客隊得分",
       gameCountsForStandings: "計入排名", gameDetailJson:"賽事詳細資料（JSON）", gameDetailJsonHelp:"可編輯各局得分、先發與替補名單、勝敗／救援／中繼、本壘打、預定先發投手及賽事備註。留空則不設定詳細資料。",
@@ -2512,6 +2516,10 @@ async function openCommunication() {
         row.appendChild(cell);
       }
 
+      const visibilityCell = document.createElement("td");
+      const isHidden = game.detail?._ahba_hidden === true;
+      visibilityCell.textContent = isHidden ? t("gameHidden") : t("gameVisible");
+      row.appendChild(visibilityCell);
       const actionCell = document.createElement("td");
       const editButton = document.createElement("button");
       editButton.type = "button";
@@ -3589,6 +3597,7 @@ async function openCommunication() {
   let gameTeams = [];
   let gameTournaments = [];
   let editingGameId = null;
+  let editingGameHidden = false;
   let gameDetailColumnAvailable = true;
   let gameRosterBySide = { home: [], away: [] };
 
@@ -3801,6 +3810,7 @@ async function openCommunication() {
 
   function resetGameForm() {
     editingGameId = null;
+    editingGameHidden = false;
     $("gameForm").reset();
     $("gameCountsForStandings").checked = true;
     populateGameDetailInputs(null);
@@ -4372,7 +4382,9 @@ async function openCommunication() {
     gameSeasons=seasonsResult.data||[]; gameTeams=teamsResult.data||[]; gameTournaments=tournamentsResult.data||[];
     fillGameSelect($("gameSeasonSelect"),gameSeasons,row=>row.name);
     fillGameSelect($("gameTournamentSelect"),gameTournaments,row=>row.name);
-    syncGameCompetitionFields(); refreshGameTeamOptions(); await refreshGameLineupRosters();
+    syncGameCompetitionFields(); refreshGameTeamOptions();
+    // Load the game list immediately; roster options can finish in parallel.
+    refreshGameLineupRosters();
     if ($("gameCompetitionType").value === "tournament") { await loadGames(); return; }
     if (!gameSeasons.length) { gamesMessage(t("noRecords")+" / "+t("gameSeason"),true);$("gamesManagementBody").replaceChildren();return; }
     if (gameTeams.filter(row=>row.is_active&&row.league_id===leagueId).length<2) { gamesMessage(t("gameSelectTeams"),true);$("gamesManagementBody").replaceChildren();return; }
@@ -4426,6 +4438,7 @@ async function openCommunication() {
     body.replaceChildren();
     const seasonsById = new Map(gameSeasons.map(row => [row.id, row]));
     for (const game of data || []) {
+      const isHidden = game.detail?._ahba_hidden === true;
       const row = document.createElement("tr");
       const dateText = game.scheduled_at ? new Date(game.scheduled_at).toLocaleString() : "—";
       const homeText = game.home?.name || gameTeams.find(team => team.id === game.home_team_id)?.name || "—";
@@ -4450,6 +4463,7 @@ async function openCommunication() {
           syncGameCompetitionFields();
         }
         editingGameId = game.id;
+        editingGameHidden = game.detail?._ahba_hidden === true;
         $("gameScheduledAt").value = localDateTimeValue(game.scheduled_at);
         $("gameHomeTeam").value = game.home_team_id;
         $("gameAwayTeam").value = game.away_team_id;
@@ -4463,9 +4477,52 @@ async function openCommunication() {
         $("cancelGameEdit").hidden = false;
         $("gameForm").scrollIntoView({ behavior: "smooth", block: "start" });
       });
-      actionCell.appendChild(editButton); row.appendChild(actionCell); body.appendChild(row);
+      actionCell.appendChild(editButton);
+      const visibilityButton = document.createElement("button");
+      visibilityButton.type = "button";
+      visibilityButton.className = "outline-button";
+      visibilityButton.textContent = isHidden ? t("gameShow") : t("gameHide");
+      visibilityButton.addEventListener("click", () => setGameVisibility(game, !isHidden));
+      actionCell.appendChild(visibilityButton);
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "outline-button";
+      deleteButton.textContent = t("gameDelete");
+      deleteButton.addEventListener("click", () => deleteGameRecord(game));
+      actionCell.appendChild(deleteButton);
+      row.appendChild(actionCell); body.appendChild(row);
     }
     gamesMessage(data?.length ? t("gameCount").replace("{count}", data.length) : t("gameNoRecords"));
+  }
+
+  async function setGameVisibility(game, hidden) {
+    const message = hidden ? t("gameHideConfirm") : t("gameShowConfirm");
+    if (!window.confirm(message)) return;
+    const detail = game.detail && typeof game.detail === "object" && !Array.isArray(game.detail)
+      ? { ...game.detail } : {};
+    if (hidden) detail._ahba_hidden = true;
+    else delete detail._ahba_hidden;
+    try {
+      const result = await client.from("games").update({ detail }).eq("id", game.id);
+      if (result.error) throw result.error;
+      await loadGames();
+      gamesMessage(t("gameVisibilitySaved"));
+    } catch (error) {
+      gamesMessage(t("gameVisibilityError") + error.message, true);
+    }
+  }
+
+  async function deleteGameRecord(game) {
+    if (!window.confirm(t("gameDeleteConfirm"))) return;
+    try {
+      const result = await client.from("games").delete().eq("id", game.id);
+      if (result.error) throw result.error;
+      if (editingGameId === game.id) resetGameForm();
+      await loadGames();
+      gamesMessage(t("gameDeleted"));
+    } catch (error) {
+      gamesMessage(t("gameDeleteError") + error.message, true);
+    }
   }
 
   async function saveGameRecord(event) {
@@ -4539,7 +4596,10 @@ async function openCommunication() {
       home_score: homeScore, away_score: awayScore,
       counts_for_standings: $("gameCountsForStandings").checked
     };
-    if (gameDetailColumnAvailable) payload.detail = detail;
+    if (gameDetailColumnAvailable) {
+      payload.detail = detail && typeof detail === "object" ? { ...detail } : {};
+      if (editingGameHidden) payload.detail._ahba_hidden = true;
+    }
     const button = $("saveGameButton");
     button.disabled = true;
     try {
@@ -4965,7 +5025,7 @@ $("messageForm").addEventListener(
     $("closeGames").addEventListener("click",()=>closeAdminPanel("gamesManagementPanel"));
     $("gameLeagueSelect").addEventListener("change", () => { resetGameForm(); loadGameOptions(); });
     $("gameCompetitionType").addEventListener("change", async () => { resetGameForm(); syncGameCompetitionFields(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
-    $("gameSeasonSelect").addEventListener("change", async () => { resetGameForm(); await refreshGameLineupRosters(); await loadGames(); });
+    $("gameSeasonSelect").addEventListener("change", () => { resetGameForm(); loadGames(); refreshGameLineupRosters(); });
     $("gameTournamentSelect").addEventListener("change", async () => { resetGameForm(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
