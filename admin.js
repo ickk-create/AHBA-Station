@@ -2516,10 +2516,6 @@ async function openCommunication() {
         row.appendChild(cell);
       }
 
-      const visibilityCell = document.createElement("td");
-      const isHidden = game.detail?._ahba_hidden === true;
-      visibilityCell.textContent = isHidden ? t("gameHidden") : t("gameVisible");
-      row.appendChild(visibilityCell);
       const actionCell = document.createElement("td");
       const editButton = document.createElement("button");
       editButton.type = "button";
