@@ -2236,11 +2236,22 @@ playerProfileClose: "關閉",
     if(!eventSelect||!seasonSelect)return;
     const prevEvent=eventSelect.value,prevSeason=seasonSelect.value;
     try{
-      const res=await fetch(SUPABASE_URL+"/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}});
-      if(!res.ok)throw new Error("HTTP "+res.status);
-      const rows=await res.json();if(!Array.isArray(rows))throw new Error("Invalid standings response");databaseStandings=rows;
+      const [res,leagueResponse]=await Promise.all([
+        fetch(SUPABASE_URL+"/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
+        fetch(SUPABASE_URL+"/rest/v1/leagues?select=id&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
+      ]);
+      if(!res.ok)throw new Error("Standings request failed: "+res.status);
+      if(!leagueResponse.ok)throw new Error("Published leagues request failed: "+leagueResponse.status);
+      const [rows,leagueRows]=await Promise.all([res.json(),leagueResponse.json()]);
+      if(!Array.isArray(rows)||!Array.isArray(leagueRows))throw new Error("Invalid standings or league response");
+      const publishedLeagueIds=new Set(leagueRows.map(league=>String(league.id)));
+      const visibleRows=rows.filter(row=>
+        row.event_type==="tournament" ||
+        (row.event_type==="league" && publishedLeagueIds.has(String(row.league_id)))
+      );
+      databaseStandings=visibleRows;
       const events=new Map();
-      rows.forEach(row=>{const key=row.event_type==="tournament"?"tournament:"+row.tournament_id:"league:"+row.league_id;if(!events.has(key))events.set(key,{value:key,type:row.event_type==="tournament"?"tournament":"league",id:row.event_type==="tournament"?row.tournament_id:row.league_id,name:row.event_type==="tournament"?row.event_name:row.league_name});});
+      visibleRows.forEach(row=>{const key=row.event_type==="tournament"?"tournament:"+row.tournament_id:"league:"+row.league_id;if(!events.has(key))events.set(key,{value:key,type:row.event_type==="tournament"?"tournament":"league",id:row.event_type==="tournament"?row.tournament_id:row.league_id,name:row.event_type==="tournament"?row.event_name:row.league_name});});
       const list=Array.from(events.values()).sort((a,b)=>a.type===b.type?String(a.name).localeCompare(String(b.name)):a.type==="league"?-1:1);
       eventSelect.replaceChildren();list.forEach(e=>{const o=document.createElement("option");o.value=e.value;o.textContent=e.name||e.id;eventSelect.appendChild(o);});
       if(list.some(e=>e.value===prevEvent))eventSelect.value=prevEvent;else if(list.length)eventSelect.value=list[0].value;
