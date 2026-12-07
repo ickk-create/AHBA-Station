@@ -39,7 +39,7 @@
     $("teamSeasonMessage").textContent=text[lang].loading;
     try{
       const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
-      const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
+      const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"role_title.asc.nullslast,sort_order.asc,name.asc"});
       const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
       showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
         const meta=[p.position,p.nationality].filter(Boolean).map(esc).join(" · ");
@@ -58,7 +58,7 @@
     $("teamSeasonMessage").textContent=text[lang].loading;
     try{
       const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
-      const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
+      const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"role_title.asc.nullslast,sort_order.asc,name.asc"});
       const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
       showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
         const meta=[p.position,p.nationality].filter(Boolean).map(esc).join(" · ");
