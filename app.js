@@ -2053,7 +2053,7 @@ playerProfileClose: "關閉",
     }else{const [fallbackType,fallbackId]=(eventSelect?.value||"").split(":",2);rows=fallbackType==="league"?getStandingsForEvent(fallbackId):[];}
     const selectedMethod=rows[0]?.rankingMethod||"win_pct";
     const pointsHeader=$("#standingsPointsHeader");
-    if(pointsHeader) pointsHeader.hidden=selectedMethod!=="points";
+    if(pointsHeader) pointsHeader.style.display=selectedMethod==="points"?"":"none";
     if(!rows.length){body.innerHTML='<tr><td colspan="11" class="empty-state">'+escapeHTML(t("standings.noData"))+'</td></tr>';return;}
     body.innerHTML=rows.map((team,index)=>createStandingRow(team,index)).join("");
   }
@@ -2198,7 +2198,7 @@ playerProfileClose: "關閉",
           )}
         </td>
 
-        <td${(team?.rankingMethod||"win_pct")==="points"?"":" hidden"}>
+        <td style="${(team?.rankingMethod||"win_pct")==="points"?"":"display:none"}">
           ${escapeHTML(
             String(team?.points ?? "-")
           )}
