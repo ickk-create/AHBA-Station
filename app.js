@@ -2424,7 +2424,7 @@ playerProfileClose: "關閉",
         const decimals = Math.max(0, Math.min(6, Number(category.decimal_places || 0)));
         const numericValue = Number(row.value);
         const value = Number.isFinite(numericValue) ? numericValue.toFixed(decimals) + (category.value_suffix || "") : "-";
-        return '<tr><td>' + escapeHTML(category.label) + '</td><td>' + escapeHTML(row.rank_order) + '</td><td>' + escapeHTML(value) + '</td></tr>';
+        return '<tr><td>' + escapeHTML(rankingCategoryDisplayName(category)) + '</td><td>' + escapeHTML(row.rank_order) + '</td><td>' + escapeHTML(value) + '</td></tr>';
       }).join("");
       await loadPlayerProfileComparison();
     } catch (error) {
@@ -2513,6 +2513,22 @@ playerProfileClose: "關閉",
     }
   }
 
+  function rankingCategoryDisplayName(category) {
+    let labels = {};
+    if (category?.label && typeof category.label === "object") labels = category.label;
+    else if (typeof category?.label === "string") {
+      try { const parsed = JSON.parse(category.label); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) labels = parsed; else labels = { ja: category.label }; }
+      catch (_) { labels = { ja: category.label }; }
+    }
+    const standard = {
+      ja: {games_played:"試合数",plate_appearances:"打席",at_bats:"打数",runs:"得点",hits:"安打",doubles:"二塁打",triples:"三塁打",home_runs:"本塁打",runs_batted_in:"打点",stolen_bases:"盗塁",batting_average:"打率",on_base_percentage:"出塁率",slugging_percentage:"長打率",ops:"OPS",wins:"勝利",losses:"敗戦",saves:"セーブ",holds:"ホールド",strikeouts:"奪三振",earned_run_average:"防御率",whip:"WHIP",innings_pitched:"投球回",walks:"与四球",hits_allowed:"被安打"},
+      en: {games_played:"Games Played",plate_appearances:"Plate Appearances",at_bats:"At Bats",runs:"Runs",hits:"Hits",doubles:"Doubles",triples:"Triples",home_runs:"Home Runs",runs_batted_in:"Runs Batted In",stolen_bases:"Stolen Bases",batting_average:"Batting Average",on_base_percentage:"On-Base Percentage",slugging_percentage:"Slugging Percentage",ops:"OPS",wins:"Wins",losses:"Losses",saves:"Saves",holds:"Holds",strikeouts:"Strikeouts",earned_run_average:"Earned Run Average",whip:"WHIP",innings_pitched:"Innings Pitched",walks:"Walks",hits_allowed:"Hits Allowed"},
+      ko: {games_played:"경기 수",plate_appearances:"타석",at_bats:"타수",runs:"득점",hits:"안타",doubles:"2루타",triples:"3루타",home_runs:"홈런",runs_batted_in:"타점",stolen_bases:"도루",batting_average:"타율",on_base_percentage:"출루율",slugging_percentage:"장타율",ops:"OPS",wins:"승리",losses:"패배",saves:"세이브",holds:"홀드",strikeouts:"탈삼진",earned_run_average:"평균자책점",whip:"WHIP",innings_pitched:"투구 이닝",walks:"볼넷",hits_allowed:"피안타"},
+      zh: {games_played:"出賽數",plate_appearances:"打席",at_bats:"打數",runs:"得分",hits:"安打",doubles:"二壘安打",triples:"三壘安打",home_runs:"全壘打",runs_batted_in:"打點",stolen_bases:"盜壘",batting_average:"打擊率",on_base_percentage:"上壘率",slugging_percentage:"長打率",ops:"OPS",wins:"勝場",losses:"敗場",saves:"救援成功",holds:"中繼成功",strikeouts:"三振",earned_run_average:"防禦率",whip:"WHIP",innings_pitched:"投球局數",walks:"四壞球",hits_allowed:"被安打"}
+    };
+    return labels[currentLang] || standard[currentLang]?.[category?.category_key] || labels.ja || labels.en || category?.label || "";
+  }
+
   function populatePlayerRankingCategories(preferredId="") {
     const select=$("#playerRankingsCategory"),eventSelect=$("#playerRankingsEvent"),seasonSelect=$("#playerRankingsSeason");
     if(!select||!eventSelect||!seasonSelect)return 0;
@@ -2521,7 +2537,7 @@ playerProfileClose: "關閉",
       ?String(c.tournament_id)===String(event.id)
       :event?.type==="league"&&String(c.season_id)===String(seasonSelect.value)
     ).sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
-    select.replaceChildren();cats.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.label;select.appendChild(o);});
+    select.replaceChildren();cats.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=rankingCategoryDisplayName(c);select.appendChild(o);});
     if(cats.some(c=>c.id===preferredId))select.value=preferredId;else if(cats.length)select.value=cats[0].id;
     select.disabled=!cats.length;return cats.length;
   }
