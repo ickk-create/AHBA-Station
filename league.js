@@ -856,7 +856,7 @@
 
     const staffList = $("#leagueStaffList");
     if (staffList) {
-      const staff = Array.isArray(league.staff) ? league.staff : [];
+      const staff = Array.isArray(league.staff) ? [...league.staff].sort((a,b)=>String(a.role_title||"").localeCompare(String(b.role_title||""),currentLanguage,{sensitivity:"base"}) || String(a.name||"").localeCompare(String(b.name||""),currentLanguage)) : [];
       staffList.innerHTML = staff.length ? staff.map(person => `
         <article class="team-card">
           <div class="team-main">
