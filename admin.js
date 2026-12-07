@@ -2521,7 +2521,13 @@ async function openCommunication() {
       editButton.type = "button";
       editButton.className = "outline-button";
       editButton.textContent = t("edit");
-      editButton.addEventListener("click", () => editLeagueRecord(league));
+      editButton.addEventListener("click", async () => {
+        editLeagueRecord(league);
+        const operationsPanel = $("leagueOperationsPanel");
+        if (operationsPanel) operationsPanel.hidden = false;
+        await loadLeagueOperations(league.id);
+        operationsPanel?.scrollIntoView({behavior:"smooth",block:"start"});
+      });
       actionCell.appendChild(editButton);
       row.appendChild(actionCell);
       body.appendChild(row);
@@ -2793,9 +2799,10 @@ async function openCommunication() {
   }
   function resetSeasonForm() {
     editingSeasonId = null; $("seasonForm").reset(); $("seasonCurrent").disabled = false;
+    $("seasonStandingsMode").value = "auto"; $("seasonManualStandings").value = ""; $("seasonManualStandingsWrap").hidden = true;
     $("seasonFormHeading").textContent = t("seasonNew"); $("saveSeasonButton").textContent = t("seasonCreate"); $("cancelSeasonEdit").hidden = true;
   }
-  async function loadLeagueOperations() {
+  async function loadLeagueOperations(targetLeagueId = null) {
     if (!canManageLeagueOperations()) { operationMessage(t("noPermission"), true); return; }
     operationMessage(t("loadingLeague"));
     let query = client.from("leagues").select("id,name,short_name").order("name");
@@ -2813,7 +2820,8 @@ async function openCommunication() {
     const select = $("operationLeagueSelect"), previous = select.value;
     select.replaceChildren();
     for (const league of operationLeagues) { const option = document.createElement("option"); option.value = league.id; option.textContent = league.name + " (" + league.id + ")"; select.appendChild(option); }
-    if (operationLeagues.some(x => x.id === previous)) select.value = previous;
+    if (targetLeagueId && operationLeagues.some(x => x.id === targetLeagueId)) select.value = targetLeagueId;
+    else if (operationLeagues.some(x => x.id === previous)) select.value = previous;
     if (!operationLeagues.length) { operationMessage(t("noManageableLeagues"), true); return; }
     await loadLeagueOperationRecords();
   }
@@ -2822,7 +2830,7 @@ async function openCommunication() {
     operationMessage(t("loadingRecords"));
     const [tr, sr, lr] = await Promise.all([
       client.from("teams").select("id,league_id,name,short_name,overview,discord_url,is_active").eq("league_id", leagueId).order("name"),
-      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published,is_archived").eq("league_id", leagueId).order("start_date", {ascending:false}),
+      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published,is_archived,standings_mode,manual_standings").eq("league_id", leagueId).order("start_date", {ascending:false}),
       client.from("leagues").select("id,ranking_method,win_points,draw_points,loss_points,tie_breaker_order").eq("id", leagueId).single()
     ]);
     if (tr.error || sr.error || lr.error) { operationMessage(t("loadError") + (tr.error || sr.error || lr.error).message, true); return; }
@@ -2859,7 +2867,7 @@ async function openCommunication() {
       const row=document.createElement("tr"), period=(season.start_date||t("unset"))+" ～ "+(season.end_date||t("unset"));
       [season.name,period,season.is_current?t("current"):"—",season.is_published?t("published"):t("unpublished"),season.is_archived?t("archived"):"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});
       const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="outline-button";btn.textContent=t("edit");
-      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonArchived").checked=!!season.is_archived;$("seasonCurrent").disabled=!!season.is_archived;$("seasonFormHeading").textContent=t("seasonEdit");$("saveSeasonButton").textContent=t("saveChanges");$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonArchived").checked=!!season.is_archived;$("seasonCurrent").disabled=!!season.is_archived;$("seasonStandingsMode").value=season.standings_mode||"auto";$("seasonManualStandings").value=formatManualStandingsInput(season.manual_standings||[]);$("seasonManualStandingsWrap").hidden=$("seasonStandingsMode").value!=="manual";$("seasonFormHeading").textContent=t("seasonEdit");$("saveSeasonButton").textContent=t("saveChanges");$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
       td.appendChild(btn);row.appendChild(td);sb.appendChild(row);
     }
     fillRosterSelect($("rosterSeasonSelect"), sr.data || [], x => x.name + (x.is_archived ? "（" + t("archived") + "）" : ""));
@@ -2953,6 +2961,29 @@ async function openCommunication() {
       resetTeamForm();await loadLeagueOperationRecords();
     } catch(error){operationMessage(t("saveTeamError")+error.message,true);} finally{button.disabled=false;}
   }
+  function formatManualStandingsInput(rows) {
+    return (Array.isArray(rows) ? rows : []).map(row => [
+      row.team_name || row.name || "", row.played ?? 0, row.wins ?? 0, row.losses ?? 0,
+      row.draws ?? 0, row.runs_for ?? 0, row.runs_against ?? 0,
+      row.points === undefined || row.points === null ? "" : row.points
+    ].join(" | ")).join("\n");
+  }
+  function parseManualStandingsInput(value) {
+    const lines = String(value || "").split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+    const rows = lines.map((line,index) => {
+      const parts=line.split("|").map(part=>part.trim());
+      if(parts.length<7||parts.length>8||!parts[0]) throw new Error("手動順位表の"+(index+1)+"行目を確認してください。項目は7〜8個必要です。");
+      const nums=parts.slice(1).map(part=>part===""?null:Number(part));
+      if(nums.some((number)=>number!==null&&(!Number.isFinite(number)||number<0))) throw new Error("手動順位表の"+(index+1)+"行目に不正な数値があります。");
+      const [played,wins,losses,draws,runsFor,runsAgainst,points]=nums;
+      if([played,wins,losses,draws,runsFor,runsAgainst].some(number=>number===null)) throw new Error("手動順位表の"+(index+1)+"行目に空欄の数値があります。");
+      if(wins+losses+draws>played) throw new Error("手動順位表の"+(index+1)+"行目で勝敗・引分の合計が試合数を超えています。");
+      return {team_name:parts[0],played,wins,losses,draws,runs_for:runsFor,runs_against:runsAgainst,points:points??0};
+    });
+    if(!rows.length) throw new Error("手動順位表を選択した場合は、少なくとも1チーム分のデータを入力してください。");
+    return rows;
+  }
+
   async function saveSeasonRecord(event) {
     event.preventDefault();
     const leagueId = $("operationLeagueSelect").value;
@@ -2973,6 +3004,9 @@ async function openCommunication() {
     const button = $("saveSeasonButton");
     button.disabled = true;
     try {
+      const manualRows = $("seasonStandingsMode").value === "manual"
+        ? parseManualStandingsInput($("seasonManualStandings").value)
+        : [];
       const { data, error } = await client.rpc("save_league_season", {
         target_season_id: editingSeasonId,
         target_league_id: leagueId,
@@ -2985,6 +3019,11 @@ async function openCommunication() {
       });
       if (error) throw error;
       if (!data) throw new Error(art("saveResultMissing"));
+      const standingsUpdate = await client.from("seasons").update({
+        standings_mode: $("seasonStandingsMode").value,
+        manual_standings: manualRows
+      }).eq("id", data).eq("league_id", leagueId);
+      if (standingsUpdate.error) throw standingsUpdate.error;
       resetSeasonForm();
       await loadLeagueOperationRecords();
       operationMessage(art("seasonSaved"));
@@ -5075,6 +5114,7 @@ $("messageForm").addEventListener(
     $("playerForm").addEventListener("reset",()=>{if($("playerName"))$("playerName").readOnly=false;});
     $("cancelStaffEdit").addEventListener("click", resetStaffForm);
     $("seasonForm").addEventListener("submit", saveSeasonRecord);
+    $("seasonStandingsMode").addEventListener("change", () => { $("seasonManualStandingsWrap").hidden = $("seasonStandingsMode").value !== "manual"; });
     $("seasonArchived").addEventListener("change", () => { if ($("seasonArchived").checked) $("seasonCurrent").checked = false; $("seasonCurrent").disabled = $("seasonArchived").checked; });
     $("cancelTeamEdit").addEventListener("click", resetTeamForm);
     $("cancelSeasonEdit").addEventListener("click", resetSeasonForm);

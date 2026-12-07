@@ -2051,6 +2051,9 @@ playerProfileClose: "關閉",
       }
       rows=ordered;
     }else{const [fallbackType,fallbackId]=(eventSelect?.value||"").split(":",2);rows=fallbackType==="league"?getStandingsForEvent(fallbackId):[];}
+    const selectedMethod=rows[0]?.rankingMethod||"win_pct";
+    const pointsHeader=$("#standingsPointsHeader");
+    if(pointsHeader) pointsHeader.style.display=selectedMethod==="points"?"":"none";
     if(!rows.length){body.innerHTML='<tr><td colspan="11" class="empty-state">'+escapeHTML(t("standings.noData"))+'</td></tr>';return;}
     body.innerHTML=rows.map((team,index)=>createStandingRow(team,index)).join("");
   }
@@ -2195,7 +2198,7 @@ playerProfileClose: "關閉",
           )}
         </td>
 
-        <td>
+        <td style="${(team?.rankingMethod||"win_pct")==="points"?"":"display:none"}">
           ${escapeHTML(
             String(team?.points ?? "-")
           )}
@@ -2236,19 +2239,33 @@ playerProfileClose: "關閉",
     if(!eventSelect||!seasonSelect)return;
     const prevEvent=eventSelect.value,prevSeason=seasonSelect.value;
     try{
-      const [res,leagueResponse]=await Promise.all([
+      const [res,leagueResponse,seasonResponse]=await Promise.all([
         fetch(SUPABASE_URL+"/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
-        fetch(SUPABASE_URL+"/rest/v1/leagues?select=id&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
+        fetch(SUPABASE_URL+"/rest/v1/leagues?select=id,is_published,ranking_method&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
+        fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,league_id,name,standings_mode,manual_standings&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
       ]);
       if(!res.ok)throw new Error("Standings request failed: "+res.status);
       if(!leagueResponse.ok)throw new Error("Published leagues request failed: "+leagueResponse.status);
-      const [rows,leagueRows]=await Promise.all([res.json(),leagueResponse.json()]);
-      if(!Array.isArray(rows)||!Array.isArray(leagueRows))throw new Error("Invalid standings or league response");
+      if(!seasonResponse.ok)throw new Error("Published seasons request failed: "+seasonResponse.status);
+      const [rows,leagueRows,seasonRows]=await Promise.all([res.json(),leagueResponse.json(),seasonResponse.json()]);
+      if(!Array.isArray(rows)||!Array.isArray(leagueRows)||!Array.isArray(seasonRows))throw new Error("Invalid standings, league or season response");
       const publishedLeagueIds=new Set(leagueRows.map(league=>String(league.id)));
-      const visibleRows=rows.filter(row=>
+      const leagueMap=new Map(leagueRows.map(league=>[String(league.id),league]));
+      const manualSeasonIds=new Set(seasonRows.filter(season=>season.standings_mode==="manual").map(season=>String(season.id)));
+      const automaticRows=rows.filter(row=>
         row.event_type==="tournament" ||
-        (row.event_type==="league" && publishedLeagueIds.has(String(row.league_id)))
+        (row.event_type==="league" && publishedLeagueIds.has(String(row.league_id)) && !manualSeasonIds.has(String(row.season_id)))
       );
+      const manualRows=seasonRows.filter(season=>season.standings_mode==="manual"&&publishedLeagueIds.has(String(season.league_id))).flatMap(season=>{
+        const league=leagueMap.get(String(season.league_id));
+        return (Array.isArray(season.manual_standings)?season.manual_standings:[]).map(item=>{
+          const played=Number(item.played||0),wins=Number(item.wins||0),losses=Number(item.losses||0),draws=Number(item.draws||0);
+          const winPct=item.win_pct!==undefined?Number(item.win_pct||0):(wins+losses? wins/(wins+losses):0);
+          const runsFor=Number(item.runs_for||0),runsAgainst=Number(item.runs_against||0);
+          return {season_id:season.id,tournament_id:null,event_key:"league:"+season.league_id,event_name:league?.name||season.league_id,event_type:"league",league_id:season.league_id,league_name:league?.name||season.league_id,season_name:season.name,team_id:item.team_id||null,team_name:item.team_name||item.name||"—",played,wins,losses,draws,win_pct:winPct,runs_for:runsFor,runs_against:runsAgainst,run_diff:runsFor-runsAgainst,points:Number(item.points||0),ranking_method:league?.ranking_method||"win_pct",tie_breaker_order:[],head_to_head_records:{}};
+        });
+      });
+      const visibleRows=[...automaticRows,...manualRows];
       databaseStandings=visibleRows;
       const events=new Map();
       visibleRows.forEach(row=>{const key=row.event_type==="tournament"?"tournament:"+row.tournament_id:"league:"+row.league_id;if(!events.has(key))events.set(key,{value:key,type:row.event_type==="tournament"?"tournament":"league",id:row.event_type==="tournament"?row.tournament_id:row.league_id,name:row.event_type==="tournament"?row.event_name:row.league_name});});
@@ -2256,7 +2273,7 @@ playerProfileClose: "關閉",
       eventSelect.replaceChildren();list.forEach(e=>{const o=document.createElement("option");o.value=e.value;o.textContent=e.name||e.id;eventSelect.appendChild(o);});
       if(list.some(e=>e.value===prevEvent))eventSelect.value=prevEvent;else if(list.length)eventSelect.value=list[0].value;
       const fillSeasons=()=>{
-        const [type,id]=(eventSelect.value||"").split(":",2),seasonRows=type==="league"?rows.filter(r=>r.event_type==="league"&&String(r.league_id)===id):[];
+        const [type,id]=(eventSelect.value||"").split(":",2),seasonRows=type==="league"?visibleRows.filter(r=>r.event_type==="league"&&String(r.league_id)===id):[];
         const map=new Map(seasonRows.map(r=>[String(r.season_id),r.season_name]));
         seasonSelect.replaceChildren();
         if(type==="league"){
