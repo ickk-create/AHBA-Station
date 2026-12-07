@@ -1250,7 +1250,7 @@
     const id = getLeagueId();
     if (!id) { renderLeague(); return; }
     try {
-      const params = new URLSearchParams({ select: "id,name,short_name,region,description,public_info,is_published", id: `eq.${id}`, is_published: "eq.true", limit: "1" });
+      const params = new URLSearchParams({ select: "id,name,short_name,region,description,public_info,is_published,ranking_method", id: `eq.${id}`, is_published: "eq.true", limit: "1" });
       const response = await fetch(`${SUPABASE_URL}/rest/v1/leagues?${params.toString()}`, {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
       });
@@ -1336,6 +1336,7 @@
       }
       const league = {
         ...fallback, id: row.id,
+        ranking_method: row.ranking_method || fallback.ranking_method || "win_pct",
         name: Object.keys(info).length ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
         country: info.country || fallback.country || row.region || "",
         region: row.region || fallback.region || "",
