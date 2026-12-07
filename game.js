@@ -579,36 +579,60 @@
 
     if (staticMatch) return;
 
-    try {
-      const params = new URLSearchParams({
-        select: "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name),league:leagues(name),season:seasons(name,is_published),tournament:tournaments(name,is_published)",
-        id: `eq.${gameId}`,
-        or: "(season.is_published.eq.true,tournament.is_published.eq.true)",
-        limit: "1"
-      });
-
-      let response = await fetch(
-        `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
-        {
-          method: "GET",
-          headers: {
-            apikey: SUPABASE_PUBLISHABLE_KEY,
-            Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
-          }
+    const headers = {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+    };
+    const baseSelect = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home:teams!games_home_team_id_fkey(id,name),away:teams!games_away_team_id_fkey(id,name)";
+    const requests = [
+      {
+        select: baseSelect + ",season:seasons!inner(name,is_published),league:leagues(name)",
+        filters: {
+          id: `eq.${gameId}`,
+          "season.is_published": "eq.true",
+          league_id: "not.is.null",
+          tournament_id: "is.null",
+          limit: "1"
         }
-      );
-
-      if (!response.ok && response.status === 400) {
-        params.set("select", params.get("select").replace(",detail,", ","));
-        response = await fetch(SUPABASE_URL + "/rest/v1/games?" + params.toString(), {
-          method: "GET",
-          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
-        });
+      },
+      {
+        select: baseSelect + ",tournament:tournaments!inner(name,is_published)",
+        filters: {
+          id: `eq.${gameId}`,
+          "tournament.is_published": "eq.true",
+          tournament_id: "not.is.null",
+          limit: "1"
+        }
       }
-      if (!response.ok) throw new Error(`Supabase game request failed: ${response.status}`);
+    ];
 
-      const rows = await response.json();
-      const row = rows[0];
+    try {
+      // Keep season and tournament lookups separate. PostgREST does not
+      // reliably support OR filters across two embedded relations.
+      const results = await Promise.all(requests.map(async request => {
+        const params = new URLSearchParams({
+          select: request.select,
+          ...request.filters
+        });
+        let response = await fetch(
+          `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
+          { method: "GET", headers }
+        );
+
+        if (!response.ok && response.status === 400) {
+          params.set("select", params.get("select").replace(",detail,", ","));
+          response = await fetch(
+            `${SUPABASE_URL}/rest/v1/games?${params.toString()}`,
+            { method: "GET", headers }
+          );
+        }
+        if (!response.ok) {
+          throw new Error(`Published game request failed: ${response.status}`);
+        }
+        return response.json();
+      }));
+
+      const row = results.flat().find(Boolean);
       if (!row) return;
 
       const isTournament = !!row.tournament_id;
@@ -616,15 +640,19 @@
         id: row.id,
         type: isTournament ? "friendly" : "league",
         title: row.tournament?.name || row.league?.name || row.tournament_id || row.league_id,
+        leagueName: row.league?.name || "",
         time: row.scheduled_at,
         home: row.home?.name || "—",
         away: row.away?.name || "—",
+        homeTeamId: row.home?.id || "",
+        awayTeamId: row.away?.id || "",
         homeScore: row.home_score,
         awayScore: row.away_score,
         status: String(row.status || "scheduled").toLowerCase() === "final"
           ? "finished"
           : String(row.status || "scheduled").toLowerCase(),
-        round: row.season?.name || "",
+        round: row.detail?.round || row.detail?.roundTitle || "",
+        seasonName: row.season?.name || "",
         detail: row.detail || null
       };
     } catch (error) {
@@ -653,6 +681,7 @@
     };
 
 
+    if (game.type === "league") return localized(game.leagueName || game.title || game.eventName || "") || t("game.ahba");
     return (
       types[game.type] ||
       t("game.ahba")
@@ -1524,16 +1553,34 @@
 
     if (homeTeam) {
 
-      homeTeam.textContent =
-        game.home || "--";
+      homeTeam.replaceChildren();
+      if (game.homeTeamId) {
+        const link = document.createElement("a");
+        link.href = "./team.html?id=" + encodeURIComponent(game.homeTeamId);
+        link.className = "game-team-profile-link";
+        link.textContent = game.home || "--";
+        link.setAttribute("aria-label", (game.home || "Home team") + " team profile");
+        homeTeam.appendChild(link);
+      } else {
+        homeTeam.textContent = game.home || "--";
+      }
 
     }
 
 
     if (awayTeam) {
 
-      awayTeam.textContent =
-        game.away || "--";
+      awayTeam.replaceChildren();
+      if (game.awayTeamId) {
+        const link = document.createElement("a");
+        link.href = "./team.html?id=" + encodeURIComponent(game.awayTeamId);
+        link.className = "game-team-profile-link";
+        link.textContent = game.away || "--";
+        link.setAttribute("aria-label", (game.away || "Away team") + " team profile");
+        awayTeam.appendChild(link);
+      } else {
+        awayTeam.textContent = game.away || "--";
+      }
 
     }
 

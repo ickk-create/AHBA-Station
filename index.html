@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -14,7 +14,7 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="./style.css?v=20261206-1">
+  <link rel="stylesheet" href="./style.css?v=20261206-4">
 
   <style>
 
@@ -351,8 +351,15 @@
 
     <div class="filters">
 
-      <select id="leagueFilter">
-      </select>
+      <label class="match-filter">
+        <span data-i18n="matchCenter.eventFilter">リーグ・大会</span>
+        <select id="leagueFilter" aria-label="リーグ・大会"></select>
+      </label>
+
+      <label class="match-filter">
+        <span data-i18n="matchCenter.seasonFilter">シーズン</span>
+        <select id="seasonFilter" aria-label="シーズン"></select>
+      </label>
 
       <select id="statusFilter">
 
@@ -360,7 +367,7 @@
           value="all"
           data-i18n="filter.all"
         >
-          全試合
+          すべての試合
         </option>
 
         <option
@@ -410,7 +417,16 @@
 
     </div>
 
-    <select id="standingsLeague"></select>
+    <div class="ranking-filters standings-filters">
+      <label class="ranking-filter">
+        <span data-i18n="standings.eventFilter">リーグ・大会</span>
+        <select id="standingsEvent"></select>
+      </label>
+      <label class="ranking-filter">
+        <span data-i18n="standings.seasonFilter">シーズン</span>
+        <select id="standingsSeason"></select>
+      </label>
+    </div>
 
   </div>
 
@@ -452,6 +468,10 @@
       <h2 data-i18n="standings.playerTitle">個人成績ランキング</h2>
     </div>
     <div class="ranking-filters">
+      <label class="ranking-filter">
+        <span data-i18n="standings.playerEvent">リーグ・大会</span>
+        <select id="playerRankingsEvent"></select>
+      </label>
       <label class="ranking-filter">
         <span data-i18n="standings.playerSeason">シーズン</span>
         <select id="playerRankingsSeason"></select>
@@ -609,7 +629,7 @@
 
 
 <script src="./data.js"></script>
-<script src="./app.js?v=20261206-9"></script>
+<script src="./app.js?v=20261207-21"></script>
   
 </body>
 </html>

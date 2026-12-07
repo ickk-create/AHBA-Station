@@ -43,7 +43,7 @@
       news:"ニュース管理",
       newsDesc:"お知らせ・記事の管理",
       overviewPanelTitle:"運営概要",overviewPanelDesc:"公式サイトに公開されているリーグ・チーム・試合・ニュースの状況を確認します。",overviewReload:"再読み込み",overviewClose:"閉じる",overviewLoading:"集計しています...",overviewError:"運営情報を取得できませんでした: ",overviewMetricLeagues:"公開リーグ数",overviewMetricTeams:"公開リーグの有効チーム数",overviewMetricSeasons:"公開シーズン数",overviewMetricScheduled:"公開予定試合数",overviewMetricFinal:"公開終了試合数",overviewMetricPublishedNews:"公開ニュース数",
-      newsPanelTitle:"ニュース管理",newsPanelDesc:"公式サイトのお知らせを追加・編集・公開します。",newsReload:"再読み込み",newsClose:"閉じる",newsLoading:"ニュースを読み込んでいます...",newsLoadError:"ニュースを読み込めませんでした: ",newsDate:"掲載日",newsCategory:"カテゴリ",newsIssuer:"発信元",newsTitle:"タイトル",newsBody:"本文",newsImages:"画像（1行に1つ）",newsImageHelp:"画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。",newsPublished:"公開する",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"非公開",newsNew:"ニュースを新規作成",newsEdit:"ニュースを編集",newsSave:"ニュースを保存",newsCancel:"編集をキャンセル",newsDelete:"削除",newsDeleteConfirm:"このニュースを削除しますか？",newsNoRecords:"ニュースはまだありません。",newsSaved:"ニュースを保存しました。",newsDeleted:"ニュースを削除しました。",newsSaveError:"ニュースを保存できませんでした: ",newsDeleteError:"ニュースを削除できませんでした: ",newsValidation:"日本語のタイトルと本文を入力してください。",newsCategorySelectLabel:"カテゴリを選択",newsCategoryOther:"その他",newsIssuerSelectLabel:"発信元を選択",newsIssuerHelp:"AHBAまたは登録済みリーグから選択できます。",newsImagesPlaceholder:"画像URLまたはパスを1行ずつ入力",newsDateRequired:"掲載日を入力してください。",newsSaving:"ニュースを保存しています...",newsSavingButton:"保存中...",newsExistingSuffix:"（既存データ）",
+      newsPanelTitle:"ニュース管理",newsPanelDesc:"公式サイトのお知らせを追加・編集・公開します。",newsReload:"再読み込み",newsClose:"閉じる",newsLoading:"ニュースを読み込んでいます...",newsLoadError:"ニュースを読み込めませんでした: ",newsDate:"掲載日",newsCategory:"カテゴリ",newsIssuer:"発信元",newsTitle:"タイトル",newsBody:"本文",newsImages:"画像（1行に1つ）",newsImageHelp:"画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。",newsPublished:"公開する",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"非公開",newsNew:"ニュースを新規作成",newsEdit:"ニュースを編集",newsSave:"ニュースを保存",newsCancel:"編集をキャンセル",newsDelete:"削除",newsDeleteConfirm:"このニュースを削除しますか？",newsNoRecords:"ニュースはまだありません。",newsSaved:"ニュースを保存しました。",newsDeleted:"ニュースを削除しました。",newsSaveError:"ニュースを保存できませんでした: ",newsDeleteError:"ニュースを削除できませんでした: ",newsValidation:"日本語のタイトルと本文を入力してください。",newsCategorySelectLabel:"カテゴリを選択",newsCategoryOther:"その他",newsIssuerSelectLabel:"掲載先・発信元を選択",newsIssuerHelp:"AHBAを選ぶと全体ニュース、リーグを選ぶとそのリーグ専用ニュースとして掲載されます。",newsImagesPlaceholder:"画像URLまたはパスを1行ずつ入力",newsDateRequired:"掲載日を入力してください。",newsSaving:"ニュースを保存しています...",newsSavingButton:"保存中...",newsExistingSuffix:"（既存データ）",
       adminAccounts:"管理者アカウント",
       adminAccountsDesc:"アカウント・担当リーグ・権限",
       loginFailed:"ログインできませんでした。メールアドレスとパスワードを確認してください。",
@@ -84,8 +84,8 @@
       gameFinalScoreRequired: "試合終了の場合は両チームの得点を入力してください。",
       gamePermissionDenied: "試合管理の権限がありません。",
       gameCount: "{count}件の試合",
-       rankingsPanelTitle: "個人成績ランキング管理", rankingsPanelDesc: "シーズンごとの成績カテゴリと選手記録を登録・編集します。",
-       rankingLeague: "リーグ", rankingSeason: "シーズン", rankingCategory: "成績カテゴリ", rankingReload: "再読み込み", rankingClose: "閉じる",
+       rankingsPanelTitle: "個人成績ランキング管理", rankingsPanelDesc: "リーグのシーズンまたは大会ごとに成績カテゴリと選手記録を登録・編集します。",
+       rankingCompetitionType: "対象区分", rankingTournament: "大会", rankingLeague: "リーグ", rankingSeason: "シーズン", rankingCategory: "成績カテゴリ", rankingReload: "再読み込み", rankingClose: "閉じる",
        rankingCategoryTitle: "成績カテゴリ管理", rankingKey: "カテゴリキー（英数字）", rankingLabel: "表示名", rankingSort: "表示順", rankingLimit: "表示件数", rankingDecimals: "小数点以下", rankingSuffix: "単位・接尾辞", rankingEnabled: "公開対象にする", rankingCategorySave: "カテゴリを保存", rankingCategoryNew: "カテゴリを新規登録", rankingCategoryEdit: "カテゴリを編集", rankingNoCategories: "カテゴリがありません。",
        rankingRecordsTitle: "選手記録管理", rankingPlayer: "選手名", rankingTeam: "チーム", rankingValue: "記録", rankingOrder: "順位", rankingRecordSave: "選手記録を保存", rankingRecordNew: "選手記録を新規登録", rankingRecordEdit: "選手記録を編集", rankingNoRecords: "このカテゴリに選手記録はありません。", rankingSaved: "ランキングを保存しました。", rankingDeleted: "選手記録を削除しました。", rankingDeleteConfirm: "この選手記録を削除しますか？", rankingLoadError: "ランキングを読み込めませんでした: ", rankingSaveError: "ランキングを保存できませんでした: ", rankingDeleteError: "選手記録を削除できませんでした: ", rankingKeyError: "カテゴリキーは英小文字・数字・ハイフン・アンダースコアで入力してください。", rankingPermissionDenied: "個人成績ランキングを管理する権限がありません。", rankingSelectSeason: "先にシーズンを選択してください。", rankingSelectCategory: "成績カテゴリを選択してください。", rankingInvalidValue: "記録は数値で入力してください。", rankingInvalidOrder: "順位は1以上の整数で入力してください。",
       gameEdit: "試合情報を編集",
@@ -127,7 +127,7 @@
       news:"News Management",
       newsDesc:"Notices and articles",
       overviewPanelTitle:"Operations Overview",overviewPanelDesc:"Review leagues, teams, games, and news currently visible on the public website.",overviewReload:"Refresh",overviewClose:"Close",overviewLoading:"Calculating overview...",overviewError:"Could not load overview: ",overviewMetricLeagues:"Published Leagues",overviewMetricTeams:"Active Teams in Published Leagues",overviewMetricSeasons:"Published Seasons",overviewMetricScheduled:"Scheduled Games in Published Seasons",overviewMetricFinal:"Completed Games in Published Seasons",overviewMetricPublishedNews:"Published News",
-      newsPanelTitle:"News Management",newsPanelDesc:"Create, edit, and publish notices on the official website.",newsReload:"Refresh",newsClose:"Close",newsLoading:"Loading news...",newsLoadError:"Could not load news: ",newsDate:"Date",newsCategory:"Category",newsIssuer:"Issued by",newsTitle:"Title",newsBody:"Body",newsImages:"Images (one per line)",newsImageHelp:"Enter image URLs or filenames/paths under images/news, one per line.",newsPublished:"Publish",newsActions:"Actions",newsStatusPublished:"Published",newsStatusDraft:"Draft",newsNew:"Create News Article",newsEdit:"Edit News Article",newsSave:"Save News",newsCancel:"Cancel Edit",newsDelete:"Delete",newsDeleteConfirm:"Delete this news article?",newsNoRecords:"No news articles yet.",newsSaved:"News article saved.",newsDeleted:"News article deleted.",newsSaveError:"Could not save news: ",newsDeleteError:"Could not delete news: ",newsValidation:"Enter a Japanese title and body in the Japanese fields.",newsCategorySelectLabel:"Select a category",newsCategoryOther:"Other",newsIssuerSelectLabel:"Select an issuer",newsIssuerHelp:"Choose AHBA or a registered league.",newsImagesPlaceholder:"Enter one image URL or path per line",newsDateRequired:"Please select a publication date.",newsSaving:"Saving news...",newsSavingButton:"Saving...",newsExistingSuffix:" (existing data)",
+      newsPanelTitle:"News Management",newsPanelDesc:"Create, edit, and publish notices on the official website.",newsReload:"Refresh",newsClose:"Close",newsLoading:"Loading news...",newsLoadError:"Could not load news: ",newsDate:"Date",newsCategory:"Category",newsIssuer:"Issued by",newsTitle:"Title",newsBody:"Body",newsImages:"Images (one per line)",newsImageHelp:"Enter image URLs or filenames/paths under images/news, one per line.",newsPublished:"Publish",newsActions:"Actions",newsStatusPublished:"Published",newsStatusDraft:"Draft",newsNew:"Create News Article",newsEdit:"Edit News Article",newsSave:"Save News",newsCancel:"Cancel Edit",newsDelete:"Delete",newsDeleteConfirm:"Delete this news article?",newsNoRecords:"No news articles yet.",newsSaved:"News article saved.",newsDeleted:"News article deleted.",newsSaveError:"Could not save news: ",newsDeleteError:"Could not delete news: ",newsValidation:"Enter a Japanese title and body in the Japanese fields.",newsCategorySelectLabel:"Select a category",newsCategoryOther:"Other",newsIssuerSelectLabel:"Select destination / issuer",newsIssuerHelp:"Choose AHBA for site-wide news, or a league for news shown only on that league page.",newsImagesPlaceholder:"Enter one image URL or path per line",newsDateRequired:"Please select a publication date.",newsSaving:"Saving news...",newsSavingButton:"Saving...",newsExistingSuffix:" (existing data)",
       adminAccounts:"Admin Accounts",
       adminAccountsDesc:"Accounts, league assignments and roles",
       loginFailed:"Sign-in failed. Check your email and password.",
@@ -168,8 +168,8 @@
       gameFinalScoreRequired: "Enter both scores when a game is final.",
       gamePermissionDenied: "You do not have permission to manage games.",
       gameCount: "{count} games",
-       rankingsPanelTitle: "Player Rankings Management", rankingsPanelDesc: "Create and edit statistical categories and player records by season.",
-       rankingLeague: "League", rankingSeason: "Season", rankingCategory: "Category", rankingReload: "Refresh", rankingClose: "Close",
+       rankingsPanelTitle: "Player Rankings Management", rankingsPanelDesc: "Create and edit statistical categories and player records for league seasons or tournaments.",
+       rankingCompetitionType: "Competition", rankingTournament: "Tournament", rankingLeague: "League", rankingSeason: "Season", rankingCategory: "Category", rankingReload: "Refresh", rankingClose: "Close",
        rankingCategoryTitle: "Category Management", rankingKey: "Category key (ASCII)", rankingLabel: "Display name", rankingSort: "Display order", rankingLimit: "Display limit", rankingDecimals: "Decimal places", rankingSuffix: "Unit / suffix", rankingEnabled: "Include in public rankings", rankingCategorySave: "Save Category", rankingCategoryNew: "Create Category", rankingCategoryEdit: "Edit Category", rankingNoCategories: "No categories yet.",
        rankingRecordsTitle: "Player Records", rankingPlayer: "Player name", rankingTeam: "Team", rankingValue: "Value", rankingOrder: "Rank", rankingRecordSave: "Save Player Record", rankingRecordNew: "Add Player Record", rankingRecordEdit: "Edit Player Record", rankingNoRecords: "No player records in this category.", rankingSaved: "Ranking saved.", rankingDeleted: "Player record deleted.", rankingDeleteConfirm: "Delete this player record?", rankingLoadError: "Could not load rankings: ", rankingSaveError: "Could not save ranking: ", rankingDeleteError: "Could not delete player record: ", rankingKeyError: "Use lowercase ASCII letters, numbers, hyphens, or underscores for the category key.", rankingPermissionDenied: "You do not have permission to manage player rankings.", rankingSelectSeason: "Select a season first.", rankingSelectCategory: "Select a category.", rankingInvalidValue: "Enter a numeric value.", rankingInvalidOrder: "Rank must be a positive integer.",
       gameEdit: "Edit Game",
@@ -211,7 +211,7 @@
       news:"뉴스 관리",
       newsDesc:"공지 및 기사 관리",
       overviewPanelTitle:"운영 개요",overviewPanelDesc:"공식 사이트에 공개된 리그·팀·경기·뉴스 현황을 확인합니다.",overviewReload:"새로고침",overviewClose:"닫기",overviewLoading:"현황을 집계하고 있습니다...",overviewError:"운영 정보를 불러오지 못했습니다: ",overviewMetricLeagues:"공개 리그 수",overviewMetricTeams:"공개 리그의 활성 팀 수",overviewMetricSeasons:"공개 시즌 수",overviewMetricScheduled:"공개 시즌의 예정 경기 수",overviewMetricFinal:"공개 시즌의 종료 경기 수",overviewMetricPublishedNews:"공개 뉴스 수",
-      newsPanelTitle:"뉴스 관리",newsPanelDesc:"공식 사이트의 공지사항을 추가·수정·공개합니다.",newsReload:"새로고침",newsClose:"닫기",newsLoading:"뉴스를 불러오는 중...",newsLoadError:"뉴스를 불러오지 못했습니다: ",newsDate:"게시일",newsCategory:"카테고리",newsIssuer:"발신처",newsTitle:"제목",newsBody:"본문",newsImages:"이미지 (한 줄에 하나씩)",newsImageHelp:"이미지 URL 또는 images/news 폴더 내 파일명·경로를 한 줄씩 입력하세요.",newsPublished:"공개",newsActions:"작업",newsStatusPublished:"공개 중",newsStatusDraft:"비공개",newsNew:"새 뉴스 작성",newsEdit:"뉴스 수정",newsSave:"뉴스 저장",newsCancel:"수정 취소",newsDelete:"삭제",newsDeleteConfirm:"이 뉴스를 삭제하시겠습니까?",newsNoRecords:"등록된 뉴스가 없습니다.",newsSaved:"뉴스를 저장했습니다.",newsDeleted:"뉴스를 삭제했습니다.",newsSaveError:"뉴스 저장 실패: ",newsDeleteError:"뉴스 삭제 실패: ",newsValidation:"일본어 입력란에 제목과 본문을 입력하세요.",newsCategorySelectLabel:"카테고리 선택",newsCategoryOther:"기타",newsIssuerSelectLabel:"발신처 선택",newsIssuerHelp:"AHBA 또는 등록된 리그를 선택할 수 있습니다.",newsImagesPlaceholder:"이미지 URL 또는 경로를 한 줄에 하나씩 입력하세요",newsDateRequired:"게시일을 선택하세요.",newsSaving:"뉴스를 저장하고 있습니다...",newsSavingButton:"저장 중...",newsExistingSuffix:" (기존 데이터)",
+      newsPanelTitle:"뉴스 관리",newsPanelDesc:"공식 사이트의 공지사항을 추가·수정·공개합니다.",newsReload:"새로고침",newsClose:"닫기",newsLoading:"뉴스를 불러오는 중...",newsLoadError:"뉴스를 불러오지 못했습니다: ",newsDate:"게시일",newsCategory:"카테고리",newsIssuer:"발신처",newsTitle:"제목",newsBody:"본문",newsImages:"이미지 (한 줄에 하나씩)",newsImageHelp:"이미지 URL 또는 images/news 폴더 내 파일명·경로를 한 줄씩 입력하세요.",newsPublished:"공개",newsActions:"작업",newsStatusPublished:"공개 중",newsStatusDraft:"비공개",newsNew:"새 뉴스 작성",newsEdit:"뉴스 수정",newsSave:"뉴스 저장",newsCancel:"수정 취소",newsDelete:"삭제",newsDeleteConfirm:"이 뉴스를 삭제하시겠습니까?",newsNoRecords:"등록된 뉴스가 없습니다.",newsSaved:"뉴스를 저장했습니다.",newsDeleted:"뉴스를 삭제했습니다.",newsSaveError:"뉴스 저장 실패: ",newsDeleteError:"뉴스 삭제 실패: ",newsValidation:"일본어 입력란에 제목과 본문을 입력하세요.",newsCategorySelectLabel:"카테고리 선택",newsCategoryOther:"기타",newsIssuerSelectLabel:"게시 위치·발신처 선택",newsIssuerHelp:"AHBA를 선택하면 전체 뉴스, 리그를 선택하면 해당 리그 전용 뉴스로 게시됩니다.",newsImagesPlaceholder:"이미지 URL 또는 경로를 한 줄에 하나씩 입력하세요",newsDateRequired:"게시일을 선택하세요.",newsSaving:"뉴스를 저장하고 있습니다...",newsSavingButton:"저장 중...",newsExistingSuffix:" (기존 데이터)",
       adminAccounts:"관리자 계정",
       adminAccountsDesc:"계정·담당 리그·권한",
       loginFailed:"로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.",
@@ -252,8 +252,8 @@
       gameFinalScoreRequired: "경기 종료 시 양 팀의 점수를 입력하세요.",
       gamePermissionDenied: "경기 관리 권한이 없습니다.",
       gameCount: "경기 {count}개",
-       rankingsPanelTitle: "개인 기록 순위 관리", rankingsPanelDesc: "시즌별 기록 항목과 선수 기록을 등록·수정합니다.",
-       rankingLeague: "리그", rankingSeason: "시즌", rankingCategory: "기록 항목", rankingReload: "새로고침", rankingClose: "닫기",
+       rankingsPanelTitle: "개인 기록 순위 관리", rankingsPanelDesc: "리그 시즌 또는 대회별 기록 항목과 선수 기록을 등록·수정합니다.",
+       rankingCompetitionType: "대상 구분", rankingTournament: "대회", rankingLeague: "리그", rankingSeason: "시즌", rankingCategory: "기록 항목", rankingReload: "새로고침", rankingClose: "닫기",
        rankingCategoryTitle: "기록 항목 관리", rankingKey: "항목 키(영문·숫자)", rankingLabel: "표시 이름", rankingSort: "표시 순서", rankingLimit: "표시 개수", rankingDecimals: "소수 자릿수", rankingSuffix: "단위", rankingEnabled: "공개 순위에 표시", rankingCategorySave: "항목 저장", rankingCategoryNew: "새 항목 등록", rankingCategoryEdit: "항목 수정", rankingNoCategories: "등록된 항목이 없습니다.",
        rankingRecordsTitle: "선수 기록 관리", rankingPlayer: "선수명", rankingTeam: "팀", rankingValue: "기록", rankingOrder: "순위", rankingRecordSave: "선수 기록 저장", rankingRecordNew: "선수 기록 추가", rankingRecordEdit: "선수 기록 수정", rankingNoRecords: "이 항목에 선수 기록이 없습니다.", rankingSaved: "순위를 저장했습니다.", rankingDeleted: "선수 기록을 삭제했습니다.", rankingDeleteConfirm: "이 선수 기록을 삭제할까요?", rankingLoadError: "순위를 불러오지 못했습니다: ", rankingSaveError: "순위를 저장하지 못했습니다: ", rankingDeleteError: "선수 기록을 삭제하지 못했습니다: ", rankingKeyError: "항목 키는 영문 소문자·숫자·하이픈·밑줄로 입력하세요.", rankingPermissionDenied: "개인 기록 순위를 관리할 권한이 없습니다.", rankingSelectSeason: "먼저 시즌을 선택하세요.", rankingSelectCategory: "기록 항목을 선택하세요.", rankingInvalidValue: "숫자를 입력하세요.", rankingInvalidOrder: "순위는 1 이상의 정수여야 합니다.",
       gameEdit: "경기 수정",
@@ -295,7 +295,7 @@
       news:"新聞管理",
       newsDesc:"公告與文章管理",
       overviewPanelTitle:"營運概況",overviewPanelDesc:"查看官方網站已公開的聯盟、球隊、賽事與公告狀況。",overviewReload:"重新載入",overviewClose:"關閉",overviewLoading:"正在統計資料...",overviewError:"無法取得營運資訊：",overviewMetricLeagues:"公開聯盟數",overviewMetricTeams:"公開聯盟的啟用球隊數",overviewMetricSeasons:"公開賽季數",overviewMetricScheduled:"公開賽季的預定比賽數",overviewMetricFinal:"公開賽季的已結束比賽數",overviewMetricPublishedNews:"公開公告數",
-      newsPanelTitle:"新聞管理",newsPanelDesc:"新增、編輯並發布官方網站公告。",newsReload:"重新載入",newsClose:"關閉",newsLoading:"正在載入公告...",newsLoadError:"無法載入公告：",newsDate:"發布日期",newsCategory:"類別",newsIssuer:"發布方",newsTitle:"標題",newsBody:"內文",newsImages:"圖片（每行一個）",newsImageHelp:"每行輸入圖片網址，或 images/news 資料夾中的檔名／路徑。",newsPublished:"公開",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"未公開",newsNew:"新增公告",newsEdit:"編輯公告",newsSave:"儲存公告",newsCancel:"取消編輯",newsDelete:"刪除",newsDeleteConfirm:"確定要刪除此公告嗎？",newsNoRecords:"目前沒有公告。",newsSaved:"公告已儲存。",newsDeleted:"公告已刪除。",newsSaveError:"無法儲存公告：",newsDeleteError:"無法刪除公告：",newsValidation:"請在日文欄位輸入標題與內文。",newsCategorySelectLabel:"選擇類別",newsCategoryOther:"其他",newsIssuerSelectLabel:"選擇發布方",newsIssuerHelp:"可選擇 AHBA 或已註冊的聯盟。",newsImagesPlaceholder:"每行輸入一個圖片網址或路徑",newsDateRequired:"請選擇發布日期。",newsSaving:"正在儲存公告...",newsSavingButton:"儲存中...",newsExistingSuffix:"（既有資料）",
+      newsPanelTitle:"新聞管理",newsPanelDesc:"新增、編輯並發布官方網站公告。",newsReload:"重新載入",newsClose:"關閉",newsLoading:"正在載入公告...",newsLoadError:"無法載入公告：",newsDate:"發布日期",newsCategory:"類別",newsIssuer:"發布方",newsTitle:"標題",newsBody:"內文",newsImages:"圖片（每行一個）",newsImageHelp:"每行輸入圖片網址，或 images/news 資料夾中的檔名／路徑。",newsPublished:"公開",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"未公開",newsNew:"新增公告",newsEdit:"編輯公告",newsSave:"儲存公告",newsCancel:"取消編輯",newsDelete:"刪除",newsDeleteConfirm:"確定要刪除此公告嗎？",newsNoRecords:"目前沒有公告。",newsSaved:"公告已儲存。",newsDeleted:"公告已刪除。",newsSaveError:"無法儲存公告：",newsDeleteError:"無法刪除公告：",newsValidation:"請在日文欄位輸入標題與內文。",newsCategorySelectLabel:"選擇類別",newsCategoryOther:"其他",newsIssuerSelectLabel:"選擇刊登位置・發布方",newsIssuerHelp:"選擇 AHBA 會刊登為全站新聞；選擇聯盟則只顯示於該聯盟頁面。",newsImagesPlaceholder:"每行輸入一個圖片網址或路徑",newsDateRequired:"請選擇發布日期。",newsSaving:"正在儲存公告...",newsSavingButton:"儲存中...",newsExistingSuffix:"（既有資料）",
       adminAccounts:"管理員帳戶",
       adminAccountsDesc:"帳戶、負責聯盟與權限",
       loginFailed:"登入失敗。請確認電子郵件與密碼。",
@@ -336,8 +336,8 @@
       gameFinalScoreRequired: "比賽結束時請輸入雙方得分。",
       gamePermissionDenied: "您沒有比賽管理權限。",
       gameCount: "共 {count} 場比賽",
-       rankingsPanelTitle: "個人成績排名管理", rankingsPanelDesc: "依賽季新增及編輯成績項目與選手紀錄。",
-       rankingLeague: "聯盟", rankingSeason: "賽季", rankingCategory: "成績項目", rankingReload: "重新載入", rankingClose: "關閉",
+       rankingsPanelTitle: "個人成績排名管理", rankingsPanelDesc: "依聯盟賽季或大會新增及編輯成績項目與選手紀錄。",
+       rankingCompetitionType: "對象類型", rankingTournament: "大會", rankingLeague: "聯盟", rankingSeason: "賽季", rankingCategory: "成績項目", rankingReload: "重新載入", rankingClose: "關閉",
        rankingCategoryTitle: "成績項目管理", rankingKey: "項目代碼（英數）", rankingLabel: "顯示名稱", rankingSort: "顯示順序", rankingLimit: "顯示筆數", rankingDecimals: "小數位數", rankingSuffix: "單位／後綴", rankingEnabled: "納入公開排名", rankingCategorySave: "儲存項目", rankingCategoryNew: "新增項目", rankingCategoryEdit: "編輯項目", rankingNoCategories: "尚無成績項目。",
        rankingRecordsTitle: "選手紀錄管理", rankingPlayer: "選手姓名", rankingTeam: "球隊", rankingValue: "數值", rankingOrder: "排名", rankingRecordSave: "儲存選手紀錄", rankingRecordNew: "新增選手紀錄", rankingRecordEdit: "編輯選手紀錄", rankingNoRecords: "此項目尚無選手紀錄。", rankingSaved: "排名已儲存。", rankingDeleted: "選手紀錄已刪除。", rankingDeleteConfirm: "要刪除此選手紀錄嗎？", rankingLoadError: "無法載入排名：", rankingSaveError: "無法儲存排名：", rankingDeleteError: "無法刪除選手紀錄：", rankingKeyError: "項目代碼請使用英文小寫、數字、連字號或底線。", rankingPermissionDenied: "您沒有管理個人成績排名的權限。", rankingSelectSeason: "請先選擇賽季。", rankingSelectCategory: "請選擇成績項目。", rankingInvalidValue: "請輸入數值。", rankingInvalidOrder: "排名必須是大於 0 的整數。",
       gameEdit: "編輯比賽",
@@ -1143,6 +1143,7 @@
     applyLeagueOperationsLanguage();
     applyCommunicationLanguage();
     applySupplementalAdminTranslations();
+    applyRankingCategoryLanguage();
     if ($("newsManagementPanel") && !$("newsManagementPanel").hidden) {
       renderNewsTable();
       if ($("newsFormHeading")) $("newsFormHeading").textContent = editingNewsId ? t("newsEdit") : t("newsNew");
@@ -2453,6 +2454,7 @@ async function openCommunication() {
     $("leagueOwner").value = publicInfo.owner || "";
     $("leagueDiscordUrl").value = publicInfo.discord?.url || "";
     $("leagueDiscordCode").value = publicInfo.discord?.code || "";
+    $("leagueRobloxCommunityUrl").value = publicInfo.robloxCommunity?.url || "";
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
     $("leagueRankingMethod").value = league.ranking_method || "win_pct";
@@ -2539,10 +2541,22 @@ async function openCommunication() {
     $("saveTournamentButton").textContent = t("tournamentCreateButton");
     $("cancelTournamentEdit").hidden = true;
   }
+  function parseTournamentDescriptions(value) {
+    if (value && typeof value === "object") return { ja: value.ja || "", ko: value.ko || "", en: value.en || "", zh: value.zh || "" };
+    if (typeof value === "string" && value.trim()) {
+      try { const parsed = JSON.parse(value); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return { ja: parsed.ja || "", ko: parsed.ko || "", en: parsed.en || "", zh: parsed.zh || "" }; } catch (_) {}
+      return { ja: value, ko: "", en: "", zh: "" };
+    }
+    return { ja: "", ko: "", en: "", zh: "" };
+  }
   function editTournamentRecord(item) {
     editingTournamentId = item.id;
     $("tournamentName").value = item.name || "";
-    $("tournamentDescription").value = item.description || "";
+    const descriptions = parseTournamentDescriptions(item.description);
+    $("tournamentDescriptionJa").value = descriptions.ja;
+    $("tournamentDescriptionKo").value = descriptions.ko;
+    $("tournamentDescriptionEn").value = descriptions.en;
+    $("tournamentDescriptionZh").value = descriptions.zh;
     $("tournamentDiscordServerId").value = item.discord_server_id || "";
     $("tournamentDiscordUrl").value = item.discord_url || "";
     $("tournamentStartDate").value = item.start_date || "";
@@ -2593,7 +2607,11 @@ async function openCommunication() {
     const tieBreakers=readTieBreakerOrder("tournamentTieBreaker");
     if(!tieBreakers.length||new Set(tieBreakers).size!==tieBreakers.length){$("tournamentManagementMessage").textContent=art("tieInvalid");return;}
     const payload={
-      name,description:$("tournamentDescription").value.trim()||null,
+      name,description:(() => {
+        const descriptions = { ja: $("tournamentDescriptionJa").value.trim(), ko: $("tournamentDescriptionKo").value.trim(), en: $("tournamentDescriptionEn").value.trim(), zh: $("tournamentDescriptionZh").value.trim() };
+        const filled = Object.fromEntries(Object.entries(descriptions).filter(([, value]) => value));
+        return Object.keys(filled).length ? JSON.stringify(filled) : null;
+      })(),
       discord_server_id:$("tournamentDiscordServerId").value.trim()||null,
       discord_url:discordUrl||null,start_date:start,end_date:end,
       is_published:$("tournamentPublished").checked,
@@ -2652,6 +2670,14 @@ async function openCommunication() {
       try { parsed = new URL(discordUrl); } catch { throw new Error(art("discordUrlError")); }
       if (parsed.protocol !== "https:") throw new Error(art("discordHttpsError"));
     }
+    const robloxCommunityUrl = $("leagueRobloxCommunityUrl").value.trim();
+    if (robloxCommunityUrl) {
+      let parsed;
+      try { parsed = new URL(robloxCommunityUrl); } catch { throw new Error("RobloxコミュニティURLの形式を確認してください。"); }
+      if (parsed.protocol !== "https:" || !/(^|\.)roblox\.com$/i.test(parsed.hostname)) {
+        throw new Error("Roblox公式サイトのHTTPS URLを入力してください。");
+      }
+    }
     return {
       country: $("leagueCountry").value.trim(), timezone, matchSchedule,
       description: {
@@ -2661,7 +2687,8 @@ async function openCommunication() {
         zh: $("leagueDescriptionZh").value.trim()
       },
       owner: $("leagueOwner").value.trim(),
-      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() }
+      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() },
+      robloxCommunity: { url: robloxCommunityUrl }
     };
   }
 
@@ -3658,6 +3685,7 @@ async function openCommunication() {
 
   function populateGameDetailInputs(detail) {
     const data = detail && typeof detail === "object" ? detail : {};
+    $("gameRoundTitle").value = data.round || data.roundTitle || "";
     const innings = data.innings || {};
     $("gameAwayInnings").value = Array.isArray(innings.away) ? innings.away.join(", ") : "";
     $("gameHomeInnings").value = Array.isArray(innings.home) ? innings.home.join(", ") : "";
@@ -3696,6 +3724,8 @@ async function openCommunication() {
 
   function collectGameDetailInputs() {
     const detail = {};
+    const roundTitle = $("gameRoundTitle").value.trim();
+    if (roundTitle) detail.round = roundTitle;
     const awayInnings = parseInningsInput("gameAwayInnings");
     const homeInnings = parseInningsInput("gameHomeInnings");
     if (awayInnings.length || homeInnings.length) {
@@ -3800,8 +3830,23 @@ async function openCommunication() {
   // ======================================
   // PLAYER RANKINGS MANAGEMENT
   // ======================================
-  let rankingLeagues = [], rankingSeasons = [], rankingTeams = [], rankingCategories = [], playerRankingRecords = [];
+  let rankingLeagues = [], rankingSeasons = [], rankingTournaments = [], rankingTeams = [], rankingCategories = [], playerRankingRecords = [];
   let editingRankingCategoryId = null, editingPlayerRankingId = null;
+
+  function canManageRankingOperations() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("league_admin") || roles.includes("ahba_admin");
+  }
+  function isGlobalRankingAdmin() {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("ahba_admin");
+  }
+  function updateRankingScopeFields() {
+    const type = $("rankingCompetitionType").value || "league";
+    $("rankingLeagueField").hidden = type !== "league";
+    $("rankingSeasonField").hidden = type !== "league";
+    $("rankingTournamentField").hidden = type !== "tournament";
+  }
 
   function rankingsMessage(message, error = false) {
     const node = $("rankingsManagementMessage");
@@ -3809,10 +3854,77 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
 
+  function getRankingCategoryLabels(value) {
+    if (value && typeof value === "object" && !Array.isArray(value)) return value;
+    if (typeof value === "string") {
+      try { const parsed = JSON.parse(value); if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed; } catch (_) {}
+      return { ja: value };
+    }
+    return {};
+  }
+
+  function rankingCategoryDisplayName(category) {
+    const labels = getRankingCategoryLabels(category?.label);
+    return labels[lang] || rankingCategoryTranslations[lang]?.labels?.[category?.category_key] || labels.ja || labels.en || Object.values(labels).find(Boolean) || category?.label || "";
+  }
+
+  function fillRankingCategoryLabelFields(labels = {}) {
+    $("rankingCategoryLabelJa").value = labels.ja || "";
+    $("rankingCategoryLabelEn").value = labels.en || "";
+    $("rankingCategoryLabelKo").value = labels.ko || "";
+    $("rankingCategoryLabelZh").value = labels.zh || "";
+  }
+
+  const rankingCategoryTranslations = {
+    ja: { placeholder:"カテゴリーキーを選択", batting:"打撃", pitching:"投手", custom:"独自カテゴリー（キーを指定）", help:"標準項目は一覧から選択できます。独自項目は半角英小文字・数字・_・-で入力してください。", customPlaceholder:"例：batting_average_plus", labels:{games_played:"試合数",plate_appearances:"打席",at_bats:"打数",runs:"得点",hits:"安打",doubles:"二塁打",triples:"三塁打",home_runs:"本塁打",runs_batted_in:"打点",stolen_bases:"盗塁",batting_average:"打率",on_base_percentage:"出塁率",slugging_percentage:"長打率",ops:"OPS",wins:"勝利",losses:"敗戦",saves:"セーブ",holds:"ホールド",strikeouts:"奪三振",earned_run_average:"防御率",whip:"WHIP",innings_pitched:"投球回",walks:"与四球",hits_allowed:"被安打"} },
+    en: { placeholder:"Select a category key", batting:"Batting", pitching:"Pitching", custom:"Custom category (enter a key)", help:"Choose a standard item, or enter a custom key using lowercase letters, numbers, hyphens, and underscores.", customPlaceholder:"e.g. batting_average_plus", labels:{games_played:"Games Played",plate_appearances:"Plate Appearances",at_bats:"At Bats",runs:"Runs",hits:"Hits",doubles:"Doubles",triples:"Triples",home_runs:"Home Runs",runs_batted_in:"Runs Batted In",stolen_bases:"Stolen Bases",batting_average:"Batting Average",on_base_percentage:"On-Base Percentage",slugging_percentage:"Slugging Percentage",ops:"OPS",wins:"Wins",losses:"Losses",saves:"Saves",holds:"Holds",strikeouts:"Strikeouts",earned_run_average:"Earned Run Average",whip:"WHIP",innings_pitched:"Innings Pitched",walks:"Walks",hits_allowed:"Hits Allowed"} },
+    ko: { placeholder:"카테고리 키 선택", batting:"타격", pitching:"투수", custom:"사용자 지정 카테고리 (키 입력)", help:"표준 항목은 목록에서 선택하고, 사용자 지정 항목은 영문 소문자·숫자·하이픈·밑줄로 입력하세요.", customPlaceholder:"예: batting_average_plus", labels:{games_played:"경기 수",plate_appearances:"타석",at_bats:"타수",runs:"득점",hits:"안타",doubles:"2루타",triples:"3루타",home_runs:"홈런",runs_batted_in:"타점",stolen_bases:"도루",batting_average:"타율",on_base_percentage:"출루율",slugging_percentage:"장타율",ops:"OPS",wins:"승리",losses:"패배",saves:"세이브",holds:"홀드",strikeouts:"탈삼진",earned_run_average:"평균자책점",whip:"WHIP",innings_pitched:"투구 이닝",walks:"볼넷",hits_allowed:"피안타"} },
+    zh: { placeholder:"選擇成績類別代碼", batting:"打擊", pitching:"投手", custom:"自訂類別（輸入代碼）", help:"標準項目可直接選擇；自訂項目請使用英文字母小寫、數字、連字號及底線。", customPlaceholder:"例如：batting_average_plus", labels:{games_played:"出賽數",plate_appearances:"打席",at_bats:"打數",runs:"得分",hits:"安打",doubles:"二壘安打",triples:"三壘安打",home_runs:"全壘打",runs_batted_in:"打點",stolen_bases:"盜壘",batting_average:"打擊率",on_base_percentage:"上壘率",slugging_percentage:"長打率",ops:"OPS",wins:"勝場",losses:"敗場",saves:"救援成功",holds:"中繼成功",strikeouts:"三振",earned_run_average:"防禦率",whip:"WHIP",innings_pitched:"投球局數",walks:"四壞球",hits_allowed:"被安打"} }
+  };
+
+  function applyRankingCategoryLanguage() {
+    const dictionary = rankingCategoryTranslations[lang] || rankingCategoryTranslations.en;
+    const select = $("rankingCategoryKey");
+    if (!select) return;
+    $("rankingCategoryKeyPlaceholder").textContent = dictionary.placeholder;
+    $("rankingBattingGroup").label = dictionary.batting;
+    $("rankingPitchingGroup").label = dictionary.pitching;
+    $("rankingCustomCategoryOption").textContent = dictionary.custom;
+    $("rankingCategoryKeyHelp").textContent = dictionary.help;
+    $("rankingCategoryCustomKey").placeholder = dictionary.customPlaceholder;
+    Array.from(select.options).forEach(option => {
+      if (dictionary.labels[option.value]) option.textContent = dictionary.labels[option.value];
+    });
+    if (Array.isArray(rankingCategories) && rankingCategories.length) {
+      const previous = $("rankingCategorySelect").value;
+      renderRankingCategories();
+      fillRankingSelect($("rankingCategorySelect"), rankingCategories, row => rankingCategoryDisplayName(row) + (row.enabled ? "" : " · " + t("unpublished")));
+      if (rankingCategories.some(row => row.id === previous)) $("rankingCategorySelect").value = previous;
+    }
+  }
+
+  function syncRankingCategoryKey(key, editing = false) {
+    const select = $("rankingCategoryKey");
+    const custom = $("rankingCategoryCustomKey");
+    const known = Array.from(select.options).some(option => option.value === key);
+    select.value = known ? key : "__custom__";
+    custom.hidden = known;
+    custom.required = !known;
+    custom.value = known ? "" : (key || "");
+    select.disabled = editing;
+    custom.disabled = editing;
+  }
+
+  function selectedRankingCategoryKey() {
+    return $("rankingCategoryKey").value === "__custom__"
+      ? $("rankingCategoryCustomKey").value.trim()
+      : $("rankingCategoryKey").value;
+  }
+
   function resetRankingCategoryForm() {
     editingRankingCategoryId = null;
     $("rankingCategoryForm").reset();
-    $("rankingCategoryKey").disabled = false;
+    syncRankingCategoryKey("", false);
     $("rankingCategorySort").value = "0";
     $("rankingCategoryLimit").value = "10";
     $("rankingCategoryDecimals").value = "0";
@@ -3843,102 +3955,101 @@ async function openCommunication() {
   }
 
   async function loadRankingLeagues() {
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
     }
     rankingsMessage(t("gameLoading"));
-    let query = client.from("leagues").select("id,name").order("name");
-    if (!getAdminRoles(currentProfile).includes("super_admin")) {
-      const { data: assignments, error } = await client
-        .from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
-      if (error) {
-        rankingsMessage(t("rankingLoadError") + error.message, true);
+    let query=client.from("leagues").select("id,name").order("name");
+    const roles=getAdminRoles(currentProfile);
+    if(!roles.includes("super_admin")&&!roles.includes("ahba_admin")){
+      const {data:assignments,error}=await client.from("league_admin_assignments").select("league_id").eq("user_id",currentProfile.id);
+      if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+      const ids=(assignments||[]).map(row=>row.league_id);
+      if(!ids.length){
+        rankingLeagues=[];
+        fillRankingSelect($("rankingLeagueSelect"),[],row=>row.name);
+        rankingsMessage(t("noAssignedLeagues"),true);
         return;
       }
-      const ids = (assignments || []).map(row => row.league_id);
-      if (!ids.length) {
-        rankingLeagues = [];
-        fillRankingSelect($("rankingLeagueSelect"), [], row => row.name);
-        rankingsMessage(t("noAssignedLeagues"), true);
-        return;
-      }
-      query = query.in("id", ids);
+      query=query.in("id",ids);
     }
-    const { data, error } = await query;
-    if (error) {
-      rankingsMessage(t("rankingLoadError") + error.message, true);
-      return;
+    const {data,error}=await query;
+    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+    rankingLeagues=data||[];
+    fillRankingSelect($("rankingLeagueSelect"),rankingLeagues,row=>row.name+" ("+row.id+")");
+    rankingTournaments=[];
+    if(isGlobalRankingAdmin()){
+      const result=await client.from("tournaments").select("id,name,status,is_published").order("name");
+      if(result.error){rankingsMessage(t("rankingLoadError")+result.error.message,true);return;}
+      rankingTournaments=result.data||[];
+      fillRankingSelect($("rankingTournamentSelect"),rankingTournaments,row=>row.name+(row.is_published?"":" · "+t("unpublished")));
+      $("rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
+      // AHBA administrators and super administrators can manage both league-season and tournament rankings.
+      $("rankingCompetitionType").querySelector('option[value="league"]').hidden=false;
+      $("rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
+      if(!$("rankingCompetitionType").value)$("rankingCompetitionType").value="league";
+    }else{
+      $("rankingCompetitionType").querySelector('option[value="tournament"]').hidden=true;
+      $("rankingCompetitionType").value="league";
     }
-    rankingLeagues = data || [];
-    fillRankingSelect($("rankingLeagueSelect"), rankingLeagues, row => row.name + " (" + row.id + ")");
-    if (!rankingLeagues.length) {
-      rankingSeasons = [];
-      fillRankingSelect($("rankingSeasonSelect"), [], row => row.name);
-      rankingsMessage(t("noManageableLeagues"), true);
-      return;
-    }
-    await loadRankingOptions();
+    updateRankingScopeFields();
+    if($("rankingCompetitionType").value==="tournament")await loadTournamentRankingOptions();
+    else if(rankingLeagues.length)await loadRankingOptions();
+    else rankingsMessage(t("noAssignedLeagues"),true);
   }
 
   async function loadRankingOptions() {
-    const leagueId = $("rankingLeagueSelect").value;
-    if (!leagueId || !rankingLeagues.some(row => row.id === leagueId)) return;
+    if($("rankingCompetitionType").value==="tournament"){await loadTournamentRankingOptions();return;}
+    const leagueId=$("rankingLeagueSelect").value;
+    if(!leagueId||!rankingLeagues.some(row=>row.id===leagueId))return;
     rankingsMessage(t("gameLoading"));
-    const [seasonsResult, teamsResult] = await Promise.all([
-      client.from("seasons").select("id,league_id,name,start_date,is_archived,is_published")
-        .eq("league_id", leagueId).order("start_date", { ascending: false }),
-      client.from("teams").select("id,league_id,name,short_name,is_active")
-        .eq("league_id", leagueId).order("name")
+    const [seasonsResult,teamsResult]=await Promise.all([
+      client.from("seasons").select("id,league_id,name,start_date,is_archived,is_published").eq("league_id",leagueId).order("start_date",{ascending:false}),
+      client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id",leagueId).order("name")
     ]);
-    if (seasonsResult.error || teamsResult.error) {
-      rankingsMessage(t("rankingLoadError") + (seasonsResult.error || teamsResult.error).message, true);
-      return;
-    }
-    rankingSeasons = seasonsResult.data || [];
-    rankingTeams = teamsResult.data || [];
-    fillRankingSelect($("rankingSeasonSelect"), rankingSeasons, row => row.name + (row.is_archived ? " · " + t("archived") : ""));
-    fillRankingSelect($("rankingPlayerTeam"), rankingTeams, row => row.name + (row.short_name ? " (" + row.short_name + ")" : ""));
-    const noTeam = document.createElement("option");
-    noTeam.value = "";
-    noTeam.textContent = "—";
-    $("rankingPlayerTeam").prepend(noTeam);
-    if (!rankingSeasons.length) {
-      rankingCategories = [];
-      renderRankingCategories();
-      fillRankingSelect($("rankingCategorySelect"), [], row => row.label);
-      playerRankingRecords = [];
-      renderPlayerRankingRecords();
-      rankingsMessage(t("rankingSelectSeason"), true);
-      return;
-    }
+    if(seasonsResult.error||teamsResult.error){rankingsMessage(t("rankingLoadError")+(seasonsResult.error||teamsResult.error).message,true);return;}
+    rankingSeasons=seasonsResult.data||[];rankingTeams=teamsResult.data||[];
+    fillRankingSelect($("rankingSeasonSelect"),rankingSeasons,row=>row.name+(row.is_archived?" · "+t("archived"):""));
+    fillRankingSelect($("rankingPlayerTeam"),rankingTeams,row=>row.name+(row.short_name?" ("+row.short_name+")":""));
+    const noTeam=document.createElement("option");noTeam.value="";noTeam.textContent="—";$("rankingPlayerTeam").prepend(noTeam);
+    if(!rankingSeasons.length){rankingCategories=[];renderRankingCategories();fillRankingSelect($("rankingSeasonSelect"),[],row=>row.label);playerRankingRecords=[];renderPlayerRankingRecords();rankingsMessage(t("rankingSelectSeason"),true);return;}
+    await loadRankingCategories();
+  }
+
+  async function loadTournamentRankingOptions() {
+    const tournamentId=$("rankingTournamentSelect").value;
+    if(!tournamentId||!rankingTournaments.some(row=>row.id===tournamentId))return;
+    if(!isGlobalRankingAdmin()){rankingsMessage(t("rankingPermissionDenied"),true);return;}
+    rankingsMessage(t("gameLoading"));
+    const {data,error}=await client.from("teams").select("id,tournament_id,name,short_name,is_active").eq("tournament_id",tournamentId).eq("is_active",true).order("name");
+    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+    rankingSeasons=[];rankingTeams=data||[];
+    fillRankingSelect($("rankingPlayerTeam"),rankingTeams,row=>row.name+(row.short_name?" ("+row.short_name+")":""));
+    const noTeam=document.createElement("option");noTeam.value="";noTeam.textContent="—";$("rankingPlayerTeam").prepend(noTeam);
     await loadRankingCategories();
   }
 
   async function loadRankingCategories() {
-    const seasonId = $("rankingSeasonSelect").value;
-    if (!seasonId || !rankingSeasons.some(row => row.id === seasonId)) return;
-    const { data, error } = await client.from("ranking_categories")
-      .select("id,season_id,category_key,label,enabled,sort_order,display_limit,decimal_places,value_suffix")
-      .eq("season_id", seasonId).order("sort_order").order("label");
-    if (error) {
-      rankingsMessage(t("rankingLoadError") + error.message, true);
-      return;
+    const type=$("rankingCompetitionType").value||"league";
+    let query=client.from("ranking_categories").select("id,season_id,tournament_id,category_key,label,enabled,sort_order,display_limit,decimal_places,value_suffix");
+    if(type==="tournament"){
+      const tournamentId=$("rankingTournamentSelect").value;
+      if(!tournamentId||!rankingTournaments.some(row=>row.id===tournamentId))return;
+      query=query.eq("tournament_id",tournamentId).is("season_id",null);
+    }else{
+      const seasonId=$("rankingSeasonSelect").value;
+      if(!seasonId||!rankingSeasons.some(row=>row.id===seasonId))return;
+      query=query.eq("season_id",seasonId).is("tournament_id",null);
     }
-    rankingCategories = data || [];
-    renderRankingCategories();
-    const previous = $("rankingCategorySelect").value;
-    fillRankingSelect($("rankingCategorySelect"), rankingCategories,
-      row => row.label + (row.enabled ? "" : " · " + t("unpublished")));
-    if (rankingCategories.some(row => row.id === previous)) {
-      $("rankingCategorySelect").value = previous;
-    } else if (rankingCategories.length) {
-      $("rankingCategorySelect").value = rankingCategories[0].id;
-    } else {
-      playerRankingRecords = [];
-      renderPlayerRankingRecords();
-      resetPlayerRankingForm();
-    }
+    const {data,error}=await query.order("sort_order").order("label");
+    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
+    rankingCategories=data||[];renderRankingCategories();
+    const previous=$("rankingCategorySelect").value;
+    fillRankingSelect($("rankingCategorySelect"),rankingCategories,row=>rankingCategoryDisplayName(row)+(row.enabled?"":" · "+t("unpublished")));
+    if(rankingCategories.some(row=>row.id===previous))$("rankingCategorySelect").value=previous;
+    else if(rankingCategories.length)$("rankingCategorySelect").value=rankingCategories[0].id;
+    else{playerRankingRecords=[];renderPlayerRankingRecords();resetPlayerRankingForm();}
     await loadPlayerRankingRecords();
   }
 
@@ -3956,7 +4067,7 @@ async function openCommunication() {
     }
     for (const category of rankingCategories) {
       const row = document.createElement("tr");
-      [category.label, category.category_key, category.enabled ? t("published") : t("unpublished"), category.sort_order]
+      [rankingCategoryDisplayName(category), category.category_key, category.enabled ? t("published") : t("unpublished"), category.sort_order]
         .forEach(value => {
           const cell = document.createElement("td");
           cell.textContent = value ?? "";
@@ -3969,9 +4080,18 @@ async function openCommunication() {
       button.textContent = t("edit");
       button.addEventListener("click", () => {
         editingRankingCategoryId = category.id;
-        $("rankingCategoryKey").value = category.category_key;
-        $("rankingCategoryKey").disabled = true;
-        $("rankingCategoryLabel").value = category.label;
+        if(category.tournament_id){
+          $("rankingCompetitionType").value="tournament";
+          $("rankingTournamentSelect").value=category.tournament_id;
+        }else{
+          $("rankingCompetitionType").value="league";
+          const season=rankingSeasons.find(item=>item.id===category.season_id);
+          if(season)$("rankingLeagueSelect").value=season.league_id;
+          $("rankingSeasonSelect").value=category.season_id;
+        }
+        updateRankingScopeFields();
+        syncRankingCategoryKey(category.category_key, true);
+        fillRankingCategoryLabelFields(getRankingCategoryLabels(category.label));
         $("rankingCategorySort").value = category.sort_order;
         $("rankingCategoryLimit").value = category.display_limit;
         $("rankingCategoryDecimals").value = category.decimal_places;
@@ -4069,31 +4189,37 @@ async function openCommunication() {
 
   async function saveRankingCategory(event) {
     event.preventDefault();
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
     }
-    const seasonId = $("rankingSeasonSelect").value;
-    if (!seasonId) {
-      rankingsMessage(t("rankingSelectSeason"), true);
-      return;
-    }
-    const key = $("rankingCategoryKey").value.trim();
+    const competitionType=$("rankingCompetitionType").value||"league";
+    const seasonId=competitionType==="league"?$("rankingSeasonSelect").value:null;
+    const tournamentId=competitionType==="tournament"?$("rankingTournamentSelect").value:null;
+    if(competitionType==="league"&&!seasonId){rankingsMessage(t("rankingSelectSeason"),true);return;}
+    if(competitionType==="tournament"&&(!tournamentId||!isGlobalRankingAdmin())){rankingsMessage(t("rankingPermissionDenied"),true);return;}
+    const key = selectedRankingCategoryKey();
     if (!editingRankingCategoryId && !/^[a-z0-9_-]+$/.test(key)) {
       rankingsMessage(t("rankingKeyError"), true);
       return;
     }
     const payload = {
       season_id: seasonId,
+      tournament_id: tournamentId,
       category_key: key,
-      label: $("rankingCategoryLabel").value.trim(),
+      label: JSON.stringify({
+        ja: $("rankingCategoryLabelJa").value.trim(),
+        en: $("rankingCategoryLabelEn").value.trim(),
+        ko: $("rankingCategoryLabelKo").value.trim(),
+        zh: $("rankingCategoryLabelZh").value.trim()
+      }),
       sort_order: Number($("rankingCategorySort").value),
       display_limit: Number($("rankingCategoryLimit").value),
       decimal_places: Number($("rankingCategoryDecimals").value),
       value_suffix: $("rankingCategorySuffix").value.trim(),
       enabled: $("rankingCategoryEnabled").checked
     };
-    if (!payload.label || !Number.isInteger(payload.sort_order) || payload.sort_order < 0 ||
+    if (!getRankingCategoryLabels(payload.label).ja || !Number.isInteger(payload.sort_order) || payload.sort_order < 0 ||
         !Number.isInteger(payload.display_limit) || payload.display_limit < 1 || payload.display_limit > 100 ||
         !Number.isInteger(payload.decimal_places) || payload.decimal_places < 0 || payload.decimal_places > 6) {
       rankingsMessage(t("rankingSaveError") + art("inputCheck"), true);
@@ -4118,9 +4244,12 @@ async function openCommunication() {
 
   async function savePlayerRankingRecord(event) {
     event.preventDefault();
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
+    }
+    if($("rankingCompetitionType").value==="tournament"&&!isGlobalRankingAdmin()){
+      rankingsMessage(t("rankingPermissionDenied"),true);return;
     }
     const categoryId = $("rankingCategorySelect").value;
     if (!categoryId) {
@@ -4183,13 +4312,17 @@ async function openCommunication() {
     $("leagueManagementPanel").hidden = true;
     $("leagueOperationsPanel").hidden = true;
     $("gamesManagementPanel").hidden = true;
-    if (!canManageLeagueOperations()) {
+    if (!canManageRankingOperations()) {
       rankingsMessage(t("rankingPermissionDenied"), true);
       return;
     }
     resetRankingCategoryForm();
     resetPlayerRankingForm();
-    await loadRankingLeagues();
+    try {
+      await loadRankingLeagues();
+    } catch (error) {
+      rankingsMessage(t("rankingLoadError") + (error?.message || String(error)), true);
+    }
     $("rankingsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
@@ -4777,6 +4910,15 @@ $("messageForm").addEventListener(
 
     $("refreshRankings").addEventListener("click", loadRankingLeagues);
     $("closeRankings").addEventListener("click",()=>closeAdminPanel("rankingsManagementPanel"));
+    $("rankingCompetitionType").addEventListener("change",()=>{
+      updateRankingScopeFields();
+      resetRankingCategoryForm();resetPlayerRankingForm();
+      if($("rankingCompetitionType").value==="tournament")loadTournamentRankingOptions();
+      else loadRankingOptions();
+    });
+    $("rankingTournamentSelect").addEventListener("change",()=>{
+      resetRankingCategoryForm();resetPlayerRankingForm();loadTournamentRankingOptions();
+    });
     $("rankingLeagueSelect").addEventListener("change", () => {
       resetRankingCategoryForm();
       resetPlayerRankingForm();
@@ -4790,6 +4932,22 @@ $("messageForm").addEventListener(
     $("rankingCategorySelect").addEventListener("change", () => {
       resetPlayerRankingForm();
       loadPlayerRankingRecords();
+    });
+    $("rankingCategoryKey").addEventListener("change", () => {
+      const custom = $("rankingCategoryKey").value === "__custom__";
+      $("rankingCategoryCustomKey").hidden = !custom;
+      $("rankingCategoryCustomKey").required = custom;
+      if (custom) {
+        $("rankingCategoryCustomKey").focus();
+      } else {
+        const key = $("rankingCategoryKey").value;
+        fillRankingCategoryLabelFields({
+          ja: rankingCategoryTranslations.ja.labels[key] || "",
+          en: rankingCategoryTranslations.en.labels[key] || "",
+          ko: rankingCategoryTranslations.ko.labels[key] || "",
+          zh: rankingCategoryTranslations.zh.labels[key] || ""
+        });
+      }
     });
     $("rankingCategoryForm").addEventListener("submit", saveRankingCategory);
     $("cancelRankingCategoryEdit").addEventListener("click", resetRankingCategoryForm);

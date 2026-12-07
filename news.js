@@ -17,6 +17,7 @@
 
   const labels = {
     ja: {
+      nav: { games: "試合情報", standings: "順位表", playerRankings: "個人成績", leagues: "リーグ紹介", about: "AHBAについて" },
       list: "AHBAからのお知らせ",
       detail: "NEWS DETAILS",
       back: "お知らせ一覧へ戻る",
@@ -28,6 +29,7 @@
       imageError: "画像を表示できませんでした"
     },
     ko: {
+      nav: { games: "경기 정보", standings: "순위표", playerRankings: "개인 성적", leagues: "리그 소개", about: "AHBA 소개" },
       list: "AHBA 공지사항",
       detail: "NEWS DETAILS",
       back: "공지사항 목록으로 돌아가기",
@@ -39,6 +41,7 @@
       imageError: "이미지를 표시할 수 없습니다"
     },
     en: {
+      nav: { games: "Games", standings: "Standings", playerRankings: "Player Stats", leagues: "Leagues", about: "About AHBA" },
       list: "AHBA News",
       detail: "NEWS DETAILS",
       back: "Back to News",
@@ -50,6 +53,7 @@
       imageError: "Image could not be displayed"
     },
     zh: {
+      nav: { games: "賽事資訊", standings: "排名表", playerRankings: "個人成績", leagues: "聯盟介紹", about: "關於 AHBA" },
       list: "AHBA 公告",
       detail: "NEWS DETAILS",
       back: "返回公告列表",
@@ -241,6 +245,20 @@
       : `<p class="empty-state">${escapeHTML(t().empty)}</p>`;
   }
 
+  function getNoticeBackTarget(notice) {
+    const leagueId = notice?.issuer?.id;
+    if (leagueId && String(leagueId).toLowerCase() !== "ahba") {
+      return {
+        href: `./league.html?id=${encodeURIComponent(leagueId)}`,
+        label: lang === "ja" ? "リーグページへ戻る"
+          : lang === "ko" ? "리그 페이지로 돌아가기"
+          : lang === "zh" ? "返回聯賽頁面"
+          : "Back to League"
+      };
+    }
+    return { href: "./news.html", label: t().back };
+  }
+
   function renderDetail() {
     const container = document.getElementById("noticeDetail");
     if (!container) return;
@@ -259,6 +277,16 @@
       return;
     }
 
+    const backTarget = getNoticeBackTarget(notice);
+    const leagueBackLink = document.getElementById("leagueBack");
+    const newsBackLink = document.getElementById("newsBack");
+    if (newsBackLink) newsBackLink.textContent = `← ${t().back}`;
+    if (leagueBackLink) {
+      leagueBackLink.href = backTarget.href;
+      leagueBackLink.textContent = `← ${backTarget.label}`;
+      leagueBackLink.hidden = backTarget.href === "./news.html";
+    }
+
     container.innerHTML = `
       <article class="news-detail-card">
         <div class="eyebrow">${escapeHTML(t().detail)}</div>
@@ -271,9 +299,6 @@
 
         <div class="news-detail-body">${escapeHTML(localized(notice.body))}</div>
 
-        <a class="btn news-back" href="./news.html">
-          ← ${escapeHTML(t().back)}
-        </a>
       </article>
     `;
 
@@ -281,12 +306,34 @@
   }
 
   function updateHeader() {
+    document.querySelectorAll(".main-nav [data-i18n]").forEach(link => {
+      const key = link.dataset.i18n.replace("nav.", "");
+      const value = t().nav?.[key];
+      if (value) link.textContent = value;
+    });
+
     const clock = document.getElementById("clock");
     const tz = document.getElementById("tz");
+    const languageZones = {
+      ja: "Asia/Tokyo",
+      ko: "Asia/Seoul",
+      en: "America/New_York",
+      zh: "Asia/Taipei"
+    };
+    const zoneLabels = {
+      ja: "JST",
+      ko: "KST",
+      en: "ET",
+      zh: "TST"
+    };
+    const zone = languageZones[lang] || "Asia/Tokyo";
 
     if (clock) {
       clock.textContent = new Intl.DateTimeFormat("ja-JP", {
-        timeZone: "Asia/Tokyo",
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit",
@@ -294,7 +341,7 @@
       }).format(new Date());
     }
 
-    if (tz) tz.textContent = "JST";
+    if (tz) tz.textContent = zoneLabels[lang] || "JST";
 
     document.querySelectorAll("[data-lang]").forEach(button => {
       button.classList.toggle("active", button.dataset.lang === lang);
@@ -306,9 +353,6 @@
 
     const listTitle = document.getElementById("newsPageTitle");
     if (listTitle) listTitle.textContent = t().list;
-
-    const backLink = document.getElementById("newsBack");
-    if (backLink) backLink.textContent = `← ${t().back}`;
 
     renderList();
     renderDetail();

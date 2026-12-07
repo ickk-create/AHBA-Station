@@ -324,11 +324,11 @@
             <option value="OTHER" data-i18n="newsCategoryOther">その他</option>
           </select>
           <h4 data-i18n="newsIssuer">発信元</h4>
-          <label for="newsIssuerSelect" data-i18n="newsIssuerSelectLabel">発信元を選択</label>
+          <label for="newsIssuerSelect" data-i18n="newsIssuerSelectLabel">掲載先・発信元を選択</label>
           <select id="newsIssuerSelect">
             <option value="ahba" data-name="AHBA">AHBA</option>
           </select>
-          <p class="muted" data-i18n="newsIssuerHelp">AHBAまたは登録済みリーグから選択できます。</p>
+          <p class="muted" data-i18n="newsIssuerHelp">AHBAを選ぶと全体ニュース、リーグを選ぶとそのリーグ専用ニュースとして掲載されます。</p>
           <h4 data-i18n="newsTitle">タイトル</h4>
           <div class="league-ops-grid">
             <div><label for="newsTitleJa">日本語</label><input id="newsTitleJa" maxlength="180" required></div>
@@ -442,6 +442,9 @@
           <input id="leagueDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
           <label for="leagueDiscordCode">Discordサーバーコード</label>
           <input id="leagueDiscordCode" type="text" maxlength="80">
+          <label for="leagueRobloxCommunityUrl">RobloxコミュニティURL</label>
+          <input id="leagueRobloxCommunityUrl" type="url" maxlength="500" placeholder="https://www.roblox.com/communities/...">
+          <p class="muted">登録すると、リーグページにRobloxコミュニティへのリンクボタンが表示されます。</p>
           <label for="leagueStatus" data-i18n="leagueStatus">運営状態</label>
           <select id="leagueStatus">
             <option value="preparing" data-i18n="preparing">準備中</option>
@@ -533,8 +536,14 @@
             <h3 id="tournamentFormHeading" data-i18n="tournamentCreateHeading">大会を新規登録</h3>
             <label for="tournamentName" data-i18n="tournamentNameLabel">大会名</label>
             <input id="tournamentName" type="text" maxlength="120" required placeholder="例：AHBA Championship">
-            <label for="tournamentDescription" data-i18n="tournamentDescription">大会説明</label>
-            <textarea id="tournamentDescription" rows="4" maxlength="3000" placeholder="大会の概要・開催目的・参加条件など"></textarea>
+            <div class="tournament-description-languages">
+  <label for="tournamentDescriptionJa" data-i18n="tournamentDescription">大会説明</label>
+  <small class="muted">各言語の説明を入力してください。未入力の言語は日本語の説明を表示します。</small>
+  <label for="tournamentDescriptionJa">日本語</label><textarea id="tournamentDescriptionJa" rows="3" maxlength="3000" placeholder="大会の概要・開催目的・参加条件など"></textarea>
+  <label for="tournamentDescriptionKo">한국어</label><textarea id="tournamentDescriptionKo" rows="3" maxlength="3000" placeholder="대회 개요, 개최 목적, 참가 조건 등"></textarea>
+  <label for="tournamentDescriptionEn">English</label><textarea id="tournamentDescriptionEn" rows="3" maxlength="3000" placeholder="Tournament overview, purpose, entry requirements, etc."></textarea>
+  <label for="tournamentDescriptionZh">繁體中文</label><textarea id="tournamentDescriptionZh" rows="3" maxlength="3000" placeholder="賽事概要、舉辦目的、參賽條件等"></textarea>
+</div>
             <label for="tournamentDiscordServerId" data-i18n="tournamentDiscordServerId">DiscordサーバーID</label>
             <input id="tournamentDiscordServerId" type="text" maxlength="100">
             <label for="tournamentDiscordUrl" data-i18n="tournamentDiscordUrl">Discordサーバーリンク</label>
@@ -1210,6 +1219,8 @@
           <h3 id="gameFormHeading" data-i18n="gameCreate">試合を登録</h3>
           <label for="gameScheduledAt" data-i18n="gameDate">試合日時</label>
           <input id="gameScheduledAt" type="datetime-local" required>
+          <label for="gameRoundTitle">Round title / ラウンド名</label>
+          <input id="gameRoundTitle" type="text" maxlength="100" placeholder="Round 01 / CS Final Round 01">
           <label for="gameHomeTeam" data-i18n="gameHomeTeam">ホームチーム</label>
           <select id="gameHomeTeam" required></select>
           <label for="gameAwayTeam" data-i18n="gameAwayTeam">ビジターチーム</label>
@@ -1323,8 +1334,10 @@
           <div class="league-panel-actions"><button type="button" id="refreshRankings" class="outline-button" data-i18n="rankingReload">再読み込み</button><button type="button" id="closeRankings" class="outline-button" data-i18n="rankingClose">閉じる</button></div>
         </div>
         <div class="league-ops-grid">
-          <div><label for="rankingLeagueSelect" data-i18n="rankingLeague">リーグ</label><select id="rankingLeagueSelect"></select></div>
-          <div><label for="rankingSeasonSelect" data-i18n="rankingSeason">シーズン</label><select id="rankingSeasonSelect"></select></div>
+          <div><label for="rankingCompetitionType" data-i18n="rankingCompetitionType">対象</label><select id="rankingCompetitionType"><option value="league" data-i18n="rankingLeague">リーグ</option><option value="tournament" data-i18n="rankingTournament">大会</option></select></div>
+          <div id="rankingLeagueField"><label for="rankingLeagueSelect" data-i18n="rankingLeague">リーグ</label><select id="rankingLeagueSelect"></select></div>
+          <div id="rankingSeasonField"><label for="rankingSeasonSelect" data-i18n="rankingSeason">シーズン</label><select id="rankingSeasonSelect"></select></div>
+          <div id="rankingTournamentField" hidden><label for="rankingTournamentSelect" data-i18n="rankingTournament">大会</label><select id="rankingTournamentSelect"></select></div>
         </div>
         <p id="rankingsManagementMessage" class="muted" role="status"></p>
         <section class="league-ops-card" style="margin:16px 0">
@@ -1333,8 +1346,49 @@
           <form id="rankingCategoryForm" class="admin-create-form league-form">
             <h4 id="rankingCategoryFormHeading" data-i18n="rankingCategoryNew">カテゴリを新規登録</h4>
             <div class="league-ops-grid">
-              <div><label for="rankingCategoryKey" data-i18n="rankingKey">カテゴリキー（英数字）</label><input id="rankingCategoryKey" maxlength="40" pattern="[a-z0-9_-]+" required></div>
-              <div><label for="rankingCategoryLabel" data-i18n="rankingLabel">表示名</label><input id="rankingCategoryLabel" maxlength="60" required></div>
+              <div>
+                <label for="rankingCategoryKey" data-i18n="rankingKey">カテゴリキー</label>
+                <select id="rankingCategoryKey" required>
+                  <option value="" id="rankingCategoryKeyPlaceholder">Select a category key</option>
+                  <optgroup id="rankingBattingGroup" label="Batting">
+                    <option value="games_played">試合数</option>
+                    <option value="plate_appearances">打席</option>
+                    <option value="at_bats">打数</option>
+                    <option value="runs">得点</option>
+                    <option value="hits">安打</option>
+                    <option value="doubles">二塁打</option>
+                    <option value="triples">三塁打</option>
+                    <option value="home_runs">本塁打</option>
+                    <option value="runs_batted_in">打点</option>
+                    <option value="stolen_bases">盗塁</option>
+                    <option value="batting_average">打率</option>
+                    <option value="on_base_percentage">出塁率</option>
+                    <option value="slugging_percentage">長打率</option>
+                    <option value="ops">OPS</option>
+                  </optgroup>
+                  <optgroup id="rankingPitchingGroup" label="Pitching">
+                    <option value="wins">勝利</option>
+                    <option value="losses">敗戦</option>
+                    <option value="saves">セーブ</option>
+                    <option value="holds">ホールド</option>
+                    <option value="strikeouts">奪三振</option>
+                    <option value="earned_run_average">防御率</option>
+                    <option value="whip">WHIP</option>
+                    <option value="innings_pitched">投球回</option>
+                    <option value="walks">与四球</option>
+                    <option value="hits_allowed">被安打</option>
+                  </optgroup>
+                  <option value="__custom__" id="rankingCustomCategoryOption">Custom category (enter a key)</option>
+                </select>
+                <input id="rankingCategoryCustomKey" maxlength="40" pattern="[a-z0-9_-]+" placeholder="e.g. batting_average_plus" hidden>
+                <p class="muted" id="rankingCategoryKeyHelp">Choose a standard item, or enter a custom key using lowercase letters, numbers, hyphens, and underscores.</p>
+              </div>
+              <div class="league-ops-grid">
+                <div><label for="rankingCategoryLabelJa">日本語</label><input id="rankingCategoryLabelJa" maxlength="60" required></div>
+                <div><label for="rankingCategoryLabelEn">English</label><input id="rankingCategoryLabelEn" maxlength="60"></div>
+                <div><label for="rankingCategoryLabelKo">한국어</label><input id="rankingCategoryLabelKo" maxlength="60"></div>
+                <div><label for="rankingCategoryLabelZh">繁體中文</label><input id="rankingCategoryLabelZh" maxlength="60"></div>
+              </div>
               <div><label for="rankingCategorySort" data-i18n="rankingSort">表示順</label><input id="rankingCategorySort" type="number" min="0" max="999" step="1" value="0" required></div>
               <div><label for="rankingCategoryLimit" data-i18n="rankingLimit">表示件数</label><input id="rankingCategoryLimit" type="number" min="1" max="100" step="1" value="10" required></div>
               <div><label for="rankingCategoryDecimals" data-i18n="rankingDecimals">小数点以下</label><input id="rankingCategoryDecimals" type="number" min="0" max="6" step="1" value="0" required></div>
@@ -1373,7 +1427,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261206-28"></script>
+<script src="./admin.js?v=20261207-41"></script>
 
 </body>
 </html>
