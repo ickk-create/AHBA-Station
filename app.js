@@ -1327,6 +1327,7 @@ playerProfileClose: "關閉",
 
      
     refreshPlayerRankingSeasonLabels();
+    populatePlayerRankingCategories($("#playerRankingsCategory")?.value || "");
     renderPlayerRankings();
 
     updateClock();
