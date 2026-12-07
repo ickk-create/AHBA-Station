@@ -3455,6 +3455,7 @@ function createNoticeCard(notice) {
         tournamentResponse.json()
       ]);
       const rows = [...(seasonRows || []), ...(tournamentRows || [])]
+        .filter(row => row.detail?._ahba_hidden !== true)
         .sort((a, b) => new Date(a.scheduled_at || 0) - new Date(b.scheduled_at || 0));
 
       const eventMap = new Map();
