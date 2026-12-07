@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#081321"><title>AHBA Station | Admin Guide</title><link rel="stylesheet" href="./admin.css?v=20261206-4"><style>
+.help-shell{max-width:1100px;margin:34px auto;padding:0 22px 60px}.help-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.help-brand{color:#eaf5ff;text-decoration:none;font-weight:800;letter-spacing:.08em}.help-lang{display:flex;gap:7px;flex-wrap:wrap}.help-lang button{border:1px solid rgba(100,210,255,.25);background:#102037;color:#eaf5ff;border-radius:8px;padding:9px 12px;cursor:pointer}.help-lang button[aria-pressed=true]{background:#16486a;border-color:#64d6ff}.help-hero,.help-section{border:1px solid rgba(100,210,255,.17);border-radius:15px;background:rgba(9,22,40,.86);padding:24px;margin:15px 0}.help-hero h1{margin:8px 0}.help-section h2{margin:0 0 12px}.help-section p,.help-section li{line-height:1.8;color:rgba(235,245,255,.82)}.help-section ul,.help-section ol{padding-left:22px}.help-note{border-left:3px solid #64d6ff;padding:10px 14px;background:rgba(100,210,255,.06);border-radius:5px}.help-actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.help-actions a{display:inline-block;text-decoration:none}.help-section h3{margin:18px 0 5px}.help-section h3:first-of-type{margin-top:8px}
+</style></head><body><div class="admin-shell"><header class="topbar"><a class="brand" href="./admin.html"><span class="brand-mark">A</span><span class="brand-copy"><strong>AHBA STATION</strong><small>ADMIN GUIDE</small></span></a><div class="help-lang"><button data-lang="ja" aria-pressed="true">日本語</button><button data-lang="en" aria-pressed="false">English</button><button data-lang="ko" aria-pressed="false">한국어</button><button data-lang="zh" aria-pressed="false">繁體中文</button></div></header><main class="help-shell"><div class="help-hero"><p class="eyebrow">ADMINISTRATION / USER GUIDE</p><h1 id="guideTitle">Admin Page 操作ガイド</h1><p id="guideIntro"></p><div class="help-actions"><a class="outline-button" href="./admin.html" id="backAdmin">← Admin Pageへ戻る</a><a class="outline-button" href="./guide.html" id="publicGuide">サイト利用ガイド</a></div></div><div id="guideSections"></div></main></div>
+<script>
+const docs={
+ja:{title:"Admin Page 操作ガイド",intro:"Admin Pageは、権限を付与された運営担当者がAHBA Stationの情報を登録・更新するための管理ページです。担当範囲に応じて利用できる機能が異なります。",back:"← Admin Pageへ戻る",public:"サイト利用ガイド",sections:[
+["1. ログインと基本操作","Admin Pageを開き、発行された管理者アカウントでログインします。ログイン後はダッシュボードに利用可能な管理メニューが表示されます。ログインできない場合は入力内容を確認し、解決しない場合はSUPER ADMINへ連絡してください。"],
+["2. ダッシュボード・運営概要","ダッシュボードは各管理機能への入口です。運営概要では公開中のリーグ、チーム、シーズン、試合、ニュースなどの状況を確認できます。必要に応じて再読み込みしてください。"],
+["3. リーグ管理","リーグの基本情報、シーズン、チーム、シーズン別選手名簿、チームスタッフ、リーグスタッフを管理します。作業前に対象リーグとシーズンを確認してください。リーグのチームはシーズン単位で管理され、次シーズンのチームは別の登録として扱われます。"],
+["4. 大会管理","大会の基本情報、参加チーム、大会専用チーム、順位表設定などを管理します。大会はリーグとは独立した管理体系です。登録・編集時には対象大会を必ず確認してください。"],
+["5. 試合管理","試合の登録・編集では、対象リーグまたは大会、シーズン、日時、ホーム・ビジターチーム、試合状態を確認します。終了試合は両チームの得点を入力し、必要に応じてイニング別得点、ラインアップ、投手記録、本塁打、予告先発、試合メモなどの詳細を登録します。詳細データ欄はJSON形式を使用するため、書式を確認してから保存してください。"],
+["試合の非表示と削除","非表示は試合データを保持したまま公開ページでの表示を停止します。再表示で公開状態に戻せます。削除は試合データそのものを削除する操作で、通常は元に戻せません。公開を止めたいだけの場合は非表示を使用し、削除前には対象試合を再確認してください。"],
+["6. 順位表・個人成績ランキング","順位表では対象リーグ・シーズンの順位計算方式や同率時の基準を確認します。個人成績ランキングでは対象のリーグ・大会・シーズン、カテゴリ、選手、記録を正確に設定してください。カテゴリの表示名や表示順、公開設定なども確認します。"],
+["7. 選手マスター管理","選手マスターはAHBA全体で共通利用する選手情報を管理します。既存選手の重複登録や別選手への誤紐付けを避けるため、登録前に選手情報・IDを確認してください。"],
+["8. ニュース管理","掲載日、カテゴリ、発信元・掲載先、タイトル、本文、画像、公開状態を設定してニュースを登録します。ニュースはAHBA全体または対象リーグ向けに掲載できます。日本語・英語・韓国語・繁体字中国語の各入力欄がある場合は、内容を確認して入力してください。公開前に掲載先と公開状態を確認します。"],
+["9. AHBA COMMUNICATION","管理者間の個別連絡やグループ連絡に使用します。運営に必要な情報を簡潔に共有し、非公開情報や認証情報を不用意に投稿しないでください。"],
+["10. マイアカウント","自分のログイン情報やアカウント設定を確認します。パスワード変更時は画面の案内に従い、他者と共有しないでください。"],
+["11. 管理者アカウント・履歴","SUPER ADMIN向け機能です。管理者アカウントの登録・編集、担当範囲の確認、管理者一覧、操作履歴、ログイン履歴・認証記録を扱います。担当者には業務上必要な範囲の権限だけを付与してください。"],
+["12. 作業時のチェックリスト","保存前に対象リーグ・大会・シーズン・チーム・選手を確認します。保存後は完了メッセージを確認し、必要に応じて公開ページで表示を確認します。削除など取り消しにくい操作は特に慎重に行ってください。"],
+["13. 問題が発生した場合","画面のエラーメッセージ、対象の管理機能、実行した操作を控えてSUPER ADMINまたはAHBA運営事務局へ連絡してください。パスワードや秘密鍵などの認証情報は送らないでください。"]
+]},
+en:{title:"Admin Page User Guide",intro:"The Admin Page is the management portal used by authorized AHBA Station staff to create and update platform information. Available features depend on each administrator's assigned permissions.",back:"← Return to Admin Page",public:"Public Site Guide",sections:[
+["1. Sign-in and basic use","Open the Admin Page and sign in with the administrator account issued to you. The dashboard displays the modules available to your account. If sign-in fails, check your credentials and contact the SUPER ADMIN if the issue continues."],
+["2. Dashboard and overview","The dashboard is the entry point to management modules. The overview provides a snapshot of published leagues, teams, seasons, games, and news. Refresh the overview when you need updated information."],
+["3. League Management","Manage league details, seasons, teams, season-specific rosters, team staff, and league staff. Confirm the target league and season before making changes. League teams are managed by season; a team record for a new season is separate from the previous season's record."],
+["4. Tournament Management","Manage tournament details, participating teams, tournament-specific team records, and standings settings. Tournaments are managed separately from leagues. Always verify the target tournament before editing."],
+["5. Game Management","When creating or editing a game, verify the league or tournament, season, date and time, home and away teams, and game status. For completed games, enter both teams' scores. Add details such as inning scores, lineups, pitching decisions, home runs, probable pitchers, and notes when needed. The detailed data field uses JSON; validate its format before saving."],
+["Hide, restore, and delete games","Hiding a game keeps its record but removes it from public pages. Restoring makes it visible again. Deleting removes the game record itself and is generally irreversible. Use Hide when you only need to stop public display, and double-check the selected game before deletion."],
+["6. Standings and player rankings","For standings, check the target league and season, the ranking method, and tie-break criteria. For player rankings, verify the event, season, category, player, and statistic. Review category labels, display order, and publication settings."],
+["7. Global Player Master","The player master stores player information shared across AHBA. Check existing player details and IDs before creating a record to avoid duplicates or linking information to the wrong player."],
+["8. News Management","Create news by setting the publication date, category, issuer or destination, title, body, images, and publication status. News can be published for AHBA as a whole or for a selected league. Where multilingual fields are available, review Japanese, English, Korean, and Traditional Chinese content. Confirm the destination and publication status before saving."],
+["9. AHBA COMMUNICATION","Use this module for direct messages and group communication between administrators. Share operational information clearly and do not post passwords, credentials, or other sensitive access information."],
+["10. My Account","Review your own sign-in information and account settings. Follow the on-screen instructions when changing your password, and never share it with others."],
+["11. Admin accounts and audit history","These features are intended for SUPER ADMIN. They cover administrator creation and editing, assigned scopes, the administrator list, admin action history, and sign-in/authentication records. Grant each administrator only the permissions needed for their duties."],
+["12. Before you finish a task","Before saving, verify the league, tournament, season, team, and player you are working with. Confirm the success message after saving and, when appropriate, check the public page. Take extra care with irreversible actions such as deletion."],
+["13. Getting help","When an error occurs, note the message, the management module, and the action you performed, then contact the SUPER ADMIN or AHBA administration. Never send passwords, secret keys, or other credentials."]
+]},
+ko:{title:"Admin Page 운영자 안내서",intro:"Admin Page는 권한이 부여된 운영자가 AHBA Station의 정보를 등록하고 수정하는 관리 페이지입니다. 계정에 부여된 권한에 따라 사용할 수 있는 기능이 다릅니다.",back:"← Admin Page로 돌아가기",public:"일반 사이트 이용 안내",sections:[
+["1. 로그인 및 기본 사용","Admin Page를 열고 발급받은 관리자 계정으로 로그인합니다. 대시보드에는 계정에서 사용할 수 있는 관리 메뉴가 표시됩니다. 로그인 문제가 계속되면 SUPER ADMIN에게 문의하세요."],
+["2. 대시보드 및 운영 개요","대시보드는 관리 기능으로 이동하는 시작 화면입니다. 운영 개요에서 공개된 리그, 팀, 시즌, 경기, 뉴스 등의 현황을 확인할 수 있습니다. 최신 정보를 확인하려면 새로고침을 이용하세요."],
+["3. 리그 관리","리그 기본 정보, 시즌, 팀, 시즌별 선수 명단, 팀 스태프 및 리그 스태프를 관리합니다. 변경 전에 대상 리그와 시즌을 확인하세요. 리그 팀은 시즌별로 관리되며 새 시즌의 팀 기록은 이전 시즌과 별도의 기록입니다."],
+["4. 대회 관리","대회 정보, 참가 팀, 대회 전용 팀 및 순위 설정을 관리합니다. 대회는 리그와 별도의 관리 체계이므로 수정 전에 대상 대회를 확인하세요."],
+["5. 경기 관리","경기를 등록하거나 수정할 때 리그 또는 대회, 시즌, 날짜와 시간, 홈·원정 팀, 경기 상태를 확인합니다. 종료된 경기는 양 팀의 점수를 입력합니다. 필요하면 이닝별 점수, 라인업, 투수 기록, 홈런, 선발 예정 투수 및 경기 메모를 등록할 수 있습니다. 상세 데이터 입력란은 JSON 형식이므로 저장 전에 형식을 확인하세요."],
+["경기 숨김·복원·삭제","숨김은 경기 데이터를 유지하면서 공개 페이지에서만 표시를 중지합니다. 복원하면 다시 공개됩니다. 삭제는 경기 데이터 자체를 제거하며 일반적으로 되돌릴 수 없습니다. 공개만 중지하려면 숨김을 사용하고 삭제 전에는 대상을 다시 확인하세요."],
+["6. 순위표 및 선수 랭킹","순위표에서는 대상 리그와 시즌, 순위 산정 방식 및 동률 기준을 확인합니다. 선수 랭킹에서는 대회, 시즌, 항목, 선수 및 기록을 정확히 설정합니다. 항목명, 표시 순서, 공개 설정도 확인하세요."],
+["7. 선수 마스터","선수 마스터는 AHBA 전체에서 공통으로 사용하는 선수 정보를 관리합니다. 중복 등록이나 다른 선수와의 잘못된 연결을 방지하기 위해 등록 전에 선수 정보와 ID를 확인하세요."],
+["8. 뉴스 관리","게시일, 카테고리, 발신처 또는 게시 대상, 제목, 본문, 이미지 및 공개 상태를 설정합니다. AHBA 전체 또는 특정 리그에 뉴스를 게시할 수 있습니다. 다국어 입력란이 제공되는 경우 일본어, 영어, 한국어, 번체 중국어 내용을 확인하세요."],
+["9. AHBA COMMUNICATION","관리자 간 개인 메시지와 그룹 연락에 사용합니다. 운영에 필요한 내용을 명확하게 공유하고 비밀번호나 인증 정보를 게시하지 마세요."],
+["10. 내 계정","본인의 로그인 정보와 계정 설정을 확인합니다. 비밀번호 변경은 화면 안내에 따르고 다른 사람과 공유하지 마세요."],
+["11. 관리자 계정 및 기록","SUPER ADMIN 전용 기능입니다. 관리자 계정 등록·수정, 담당 범위, 관리자 목록, 관리자 작업 기록, 로그인 및 인증 기록을 관리합니다. 각 담당자에게 업무에 필요한 권한만 부여하세요."],
+["12. 작업 완료 전 확인","저장 전에 대상 리그, 대회, 시즌, 팀 및 선수를 확인합니다. 저장 완료 메시지를 확인하고 필요한 경우 공개 페이지에서도 확인하세요. 삭제처럼 되돌리기 어려운 작업은 특히 주의하세요."],
+["13. 문제 발생 시","오류 메시지, 관리 메뉴, 수행한 작업을 기록한 뒤 SUPER ADMIN 또는 AHBA 운영팀에 문의하세요. 비밀번호나 비밀 키 등 인증 정보는 보내지 마세요."]
+]},
+zh:{title:"Admin Page 管理操作指南",intro:"Admin Page 是授權管理人員用來建立及更新 AHBA Station 資訊的管理介面。各管理員可使用的功能依其權限範圍而有所不同。",back:"← 返回 Admin Page",public:"一般網站使用指南",sections:[
+["1. 登入與基本操作","開啟 Admin Page，使用已核發的管理員帳號登入。登入後，儀表板會顯示該帳號可使用的管理功能。若持續無法登入，請聯絡 SUPER ADMIN。"],
+["2. 儀表板與營運概況","儀表板是各項管理功能的入口。營運概況可查看已公開的聯盟、球隊、賽季、比賽及新聞等資訊。需要最新資料時可重新載入。"],
+["3. 聯盟管理","管理聯盟基本資料、賽季、球隊、各賽季球員名單、球隊工作人員及聯盟工作人員。修改前請確認目標聯盟與賽季。聯盟球隊依賽季管理；新賽季的球隊紀錄與前一賽季分開建立。"],
+["4. 賽事管理","管理賽事基本資料、參賽球隊、賽事專用球隊及排名設定。賽事與聯盟採獨立管理架構，編輯前請確認目標賽事。"],
+["5. 比賽管理","新增或編輯比賽時，請確認所屬聯盟或賽事、賽季、日期時間、主客隊及比賽狀態。已結束的比賽須輸入雙方得分。必要時可新增各局得分、先發名單、投手紀錄、全壘打、預定先發投手及比賽備註。詳細資料欄位使用 JSON 格式，儲存前請確認格式正確。"],
+["隱藏、恢復與刪除比賽","隱藏會保留比賽資料，但停止在公開頁面顯示；恢復後會重新公開。刪除則會移除比賽資料本身，通常無法復原。若只是要暫停公開，請使用隱藏功能；刪除前務必再次確認目標比賽。"],
+["6. 排名表與球員排行榜","排名表需確認目標聯盟、賽季、排名計算方式及同分判定基準。球員排行榜需正確設定賽事、賽季、成績類別、球員與數據。也請確認類別名稱、顯示順序及公開設定。"],
+["7. 球員主檔管理","球員主檔管理 AHBA 全體共用的球員基本資料。新增前請先確認既有球員資料與 ID，以避免重複建立或連結到錯誤球員。"],
+["8. 新聞管理","新增新聞時設定刊登日期、類別、發布來源或刊登對象、標題、內文、圖片及公開狀態。新聞可發布給 AHBA 全體或指定聯盟。若提供多語欄位，請檢查日文、英文、韓文及繁體中文內容。"],
+["9. AHBA COMMUNICATION","供管理員進行私人訊息及群組聯繫。請清楚分享營運資訊，勿張貼密碼、登入憑證或其他敏感存取資料。"],
+["10. 我的帳戶","查看個人登入資訊與帳戶設定。變更密碼時請依畫面指示操作，且不得與他人共用。"],
+["11. 管理員帳戶與操作紀錄","此功能供 SUPER ADMIN 使用，包含管理員帳戶新增與編輯、負責範圍、管理員清單、管理操作紀錄及登入／驗證紀錄。請僅授予各管理員執行職務所需的權限。"],
+["12. 作業完成前檢查","儲存前確認目標聯盟、賽事、賽季、球隊及球員。儲存後確認成功訊息，必要時到公開頁面檢查結果。刪除等難以復原的操作務必特別謹慎。"],
+["13. 遇到問題時","請記下錯誤訊息、所在管理功能及執行的操作，再聯絡 SUPER ADMIN 或 AHBA 管理團隊。請勿傳送密碼、金鑰或其他驗證資訊。"]
+]}
+};
+function render(lang){const d=docs[lang]||docs.en;document.documentElement.lang=lang==="zh"?"zh-Hant":lang;document.getElementById("guideTitle").textContent=d.title;document.getElementById("guideIntro").textContent=d.intro;document.getElementById("backAdmin").textContent=d.back;document.getElementById("publicGuide").textContent=d.public;document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));const root=document.getElementById("guideSections");root.replaceChildren();d.sections.forEach(([title,body])=>{const section=document.createElement("section");section.className="help-section";const h=document.createElement("h2");h.textContent=title;const p=document.createElement("p");p.textContent=body;section.append(h,p);root.append(section)})}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>render(b.dataset.lang)));render("ja");
+</script></body></html>
