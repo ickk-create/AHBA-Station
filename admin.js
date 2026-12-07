@@ -3004,6 +3004,9 @@ async function openCommunication() {
     const button = $("saveSeasonButton");
     button.disabled = true;
     try {
+      const manualRows = $("seasonStandingsMode").value === "manual"
+        ? parseManualStandingsInput($("seasonManualStandings").value)
+        : [];
       const { data, error } = await client.rpc("save_league_season", {
         target_season_id: editingSeasonId,
         target_league_id: leagueId,
@@ -3016,9 +3019,6 @@ async function openCommunication() {
       });
       if (error) throw error;
       if (!data) throw new Error(art("saveResultMissing"));
-      const manualRows = $("seasonStandingsMode").value === "manual"
-        ? parseManualStandingsInput($("seasonManualStandings").value)
-        : [];
       const standingsUpdate = await client.from("seasons").update({
         standings_mode: $("seasonStandingsMode").value,
         manual_standings: manualRows
