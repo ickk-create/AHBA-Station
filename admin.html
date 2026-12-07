@@ -707,6 +707,13 @@
               <label id="seasonNameLabel" for="seasonName">シーズン名</label><input id="seasonName" maxlength="100" required>
               <label id="seasonStartDateLabel" for="seasonStartDate">開始日</label><input id="seasonStartDate" type="date">
               <label id="seasonEndDateLabel" for="seasonEndDate">終了日</label><input id="seasonEndDate" type="date">
+              <label for="seasonStandingsMode">順位表の管理方法</label>
+              <select id="seasonStandingsMode"><option value="auto">試合結果から自動集計</option><option value="manual">手動入力</option></select>
+              <div id="seasonManualStandingsWrap" hidden>
+                <label for="seasonManualStandings">手動順位表（1チーム1行、項目は | 区切り）</label>
+                <textarea id="seasonManualStandings" rows="7" placeholder="チーム名 | 試合 | 勝 | 敗 | 分 | 得点 | 失点 | 勝ち点（任意）"></textarea>
+                <p class="muted">例：Aチーム | 10 | 7 | 2 | 1 | 35 | 18 | 22。勝率は勝ち数÷（勝ち数＋敗け数）で自動計算します。勝ち点方式のときだけ勝ち点を入力してください。</p>
+              </div>
               <label class="league-publish-toggle"><input id="seasonCurrent" type="checkbox"> <span id="seasonCurrentLabel">現行シーズン</span></label>
               <label class="league-publish-toggle"><input id="seasonPublished" type="checkbox"> <span id="seasonPublishedLabel">公式サイトに公開する</span></label>
               <label class="league-publish-toggle"><input id="seasonArchived" type="checkbox"> <span id="seasonArchivedLabel">アーカイブ済みにする</span></label>
