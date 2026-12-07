@@ -3378,36 +3378,14 @@ function createNoticeCard(notice) {
       if (!response.ok) throw new Error(`Supabase leagues request failed: ${response.status}`);
       const rows = await response.json();
       const legacy = new Map((Array.isArray(D.leagues) ? D.leagues : []).map(item => [String(item.id), item]));
-      const ids = rows.map(row => row.id).filter(Boolean);
-      let teamRows = [];
-      if (ids.length) {
-        const teamParams = new URLSearchParams({
-          select: "id,league_id,name,short_name,is_active",
-          is_active: "eq.true",
-          league_id: `in.(${ids.map(id => JSON.stringify(String(id))).join(",")})`,
-          order: "name.asc"
-        });
-        const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
-          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
-        });
-        if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
-        teamRows = await teamResponse.json();
-      }
-      const byLeague = new Map();
-      teamRows.forEach(team => {
-        const key = String(team.league_id);
-        if (!byLeague.has(key)) byLeague.set(key, []);
-        byLeague.get(key).push({ id: team.id, name: team.name, country: "" });
-      });
+      // Render league records immediately; team data is supplementary and must not block league cards.
       D.leagues = rows.map(row => {
         const fallback = legacy.get(String(row.id)) || {};
         const info = row.public_info && typeof row.public_info === "object" ? row.public_info : {};
-        const hasInfo = Object.keys(info).length > 0;
         const discord = info.discord && typeof info.discord === "object" ? info.discord : {};
-        const dbTeams = byLeague.get(String(row.id)) || [];
         return {
           ...fallback, id: row.id,
-          name: hasInfo ? (row.name || fallback.name || row.id) : (fallback.name || row.name || row.id),
+          name: row.name || fallback.name || row.id,
           region: row.region || fallback.region || "",
           description: info.description && typeof info.description === "object"
             ? info.description
@@ -3417,10 +3395,40 @@ function createNoticeCard(notice) {
           matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
           owner: info.owner || fallback.owner || "",
           discord: { ...(fallback.discord || {}), ...discord },
-          teams: dbTeams.length ? dbTeams : (fallback.teams || [])
+          teams: fallback.teams || []
         };
       });
       renderLeagues();
+
+      const ids = rows.map(row => row.id).filter(Boolean);
+      if (ids.length) {
+        try {
+          const teamParams = new URLSearchParams({
+            select: "id,league_id,name,short_name,is_active",
+            is_active: "eq.true",
+            league_id: `in.(${ids.map(id => JSON.stringify(String(id))).join(",")})`,
+            order: "name.asc"
+          });
+          const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
+            headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+          });
+          if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
+          const teamRows = await teamResponse.json();
+          const byLeague = new Map();
+          teamRows.forEach(team => {
+            const key = String(team.league_id);
+            if (!byLeague.has(key)) byLeague.set(key, []);
+            byLeague.get(key).push({ id: team.id, name: team.name, country: "" });
+          });
+          D.leagues = D.leagues.map(league => ({
+            ...league,
+            teams: byLeague.get(String(league.id)) || league.teams || []
+          }));
+          renderLeagues();
+        } catch (teamError) {
+          console.warn("Public league cards loaded, but team counts could not be refreshed:", teamError);
+        }
+      }
     } catch (error) {
       console.warn("Public league data could not be loaded; using legacy data:", error);
     }
