@@ -417,7 +417,7 @@
   const passwordManagementTranslations = {
     ja: {
       email: "AHBAログインID",
-      forgotPasswordHelp: "パスワードを忘れた場合は、SUPER ADMINにDiscordのDMで連絡してください。",
+      forgotPasswordHelp: "パスワードの初期設定・再設定は、専用ページから行えます。", passwordSetupLink: "初期設定・再設定はこちら",
       accountCardTitle: "マイアカウント", accountCardDesc: "ログイン情報・パスワード変更",
       accountTitle: "マイアカウント", accountDesc: "自分の管理者ログイン情報とパスワードを管理します。",
       accountLoginIdLabel: "AHBAログインID：", changePasswordHeading: "パスワード変更",
@@ -427,15 +427,15 @@
       passwordMismatch: "新しいパスワードが一致しません。", passwordCurrentRequired: "現在のパスワードを入力してください。", passwordCurrentIncorrect: "現在のパスワードが正しくありません。", passwordSame: "新しいパスワードには、現在と異なるものを設定してください。", passwordChangeRateLimited: "試行回数が多いため、一時的に制限しています。あと{seconds}秒お待ちください。",
       passwordChangeSuccess: "パスワードを変更しました。新しいパスワードで再度ログインしてください。",
       passwordChangeFailed: "パスワードを変更できませんでした。現在のパスワードを確認してください。",
-      issueRecoveryLink: "再設定リンク発行", issuingRecoveryLink: "発行しています...", recoveryLinkConfirm: "にパスワード再設定リンクを発行しますか？",
-      recoveryLinkFailed: "再設定リンクを発行できませんでした。",
-      recoveryLinkIssued: "再設定リンクを発行しました。本人にのみDiscordのDMで送信してください。",
-      recoveryLinkLabel: "パスワード再設定リンク（本人にのみ共有）", copyRecoveryLink: "リンクをコピー",
+      issueRecoveryLink: "再設定コード発行", issuingRecoveryLink: "発行しています...", recoveryLinkConfirm: "にパスワード再設定コードを発行しますか？",
+      recoveryLinkFailed: "再設定コードを発行できませんでした。",
+      recoveryLinkIssued: "再設定コードを発行しました。本人にのみDiscordのDMで送信してください。",
+      recoveryLinkLabel: "パスワード再設定コード（本人にのみ共有）", copyRecoveryLink: "コードをコピー",
       recoveryLinkCopied: "コピーしました", recoveryLinkCopyManual: "リンクを選択しました。手動でコピーしてください。",
       recoveryLinkWarning: "リンクは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。"
     },
     en: {
-      email: "AHBA Login ID", forgotPasswordHelp: "Forgot your password? Contact a SUPER ADMIN through Discord DM.",
+      email: "AHBA Login ID", forgotPasswordHelp: "Set or reset your password on the dedicated page.", passwordSetupLink: "Initial setup / Reset password",
       accountCardTitle: "My Account", accountCardDesc: "Login information and password",
       accountTitle: "My Account", accountDesc: "Manage your administrator login information and password.",
       accountLoginIdLabel: "AHBA Login ID:", changePasswordHeading: "Change Password",
@@ -445,15 +445,15 @@
       passwordMismatch: "The new passwords do not match.", passwordCurrentRequired: "Enter your current password.", passwordCurrentIncorrect: "Your current password is incorrect.", passwordSame: "Choose a new password different from your current one.", passwordChangeRateLimited: "Too many attempts. Please wait {seconds} seconds.",
       passwordChangeSuccess: "Password changed. Please sign in again with your new password.",
       passwordChangeFailed: "Could not change the password. Check your current password.",
-      issueRecoveryLink: "Issue reset link", issuingRecoveryLink: "Issuing...", recoveryLinkConfirm: " — issue a password reset link?",
-      recoveryLinkFailed: "Could not issue the reset link.",
-      recoveryLinkIssued: "Reset link issued. Send it only to the administrator through Discord DM.",
-      recoveryLinkLabel: "Password reset link (share only with the account owner)", copyRecoveryLink: "Copy link",
-      recoveryLinkCopied: "Copied", recoveryLinkCopyManual: "The link is selected. Please copy it manually.",
-      recoveryLinkWarning: "Send this link only to the account owner through Discord DM. Do not share it with anyone else."
+      issueRecoveryLink: "Issue reset code", issuingRecoveryLink: "Issuing...", recoveryLinkConfirm: " — issue a password reset code?",
+      recoveryLinkFailed: "Could not issue the reset code.",
+      recoveryLinkIssued: "Reset code issued. Send it only to the administrator through Discord DM.",
+      recoveryLinkLabel: "Password reset code (share only with the account owner)", copyRecoveryLink: "Copy link",
+      recoveryLinkCopied: "Copied", recoveryLinkCopyManual: "The code is selected. Please copy it manually.",
+      recoveryLinkWarning: "Send this code only to the account owner through Discord DM. Do not share it with anyone else."
     },
     ko: {
-      email: "AHBA 로그인 ID", forgotPasswordHelp: "비밀번호를 잊으셨나요? Discord DM으로 SUPER ADMIN에게 문의하세요.",
+      email: "AHBA 로그인 ID", forgotPasswordHelp: "전용 페이지에서 비밀번호를 설정하거나 재설정할 수 있습니다.", passwordSetupLink: "초기 설정 / 비밀번호 재설정",
       accountCardTitle: "내 계정", accountCardDesc: "로그인 정보 및 비밀번호 변경",
       accountTitle: "내 계정", accountDesc: "관리자 로그인 정보와 비밀번호를 관리합니다.",
       accountLoginIdLabel: "AHBA 로그인 ID:", changePasswordHeading: "비밀번호 변경",
@@ -463,15 +463,15 @@
       passwordMismatch: "새 비밀번호가 일치하지 않습니다.", passwordCurrentRequired: "현재 비밀번호를 입력하세요.", passwordCurrentIncorrect: "현재 비밀번호가 올바르지 않습니다.", passwordSame: "현재 비밀번호와 다른 새 비밀번호를 설정하세요.", passwordChangeRateLimited: "시도가 너무 많습니다. {seconds}초 후 다시 시도하세요.",
       passwordChangeSuccess: "비밀번호가 변경되었습니다. 새 비밀번호로 다시 로그인하세요.",
       passwordChangeFailed: "비밀번호를 변경할 수 없습니다. 현재 비밀번호를 확인하세요.",
-      issueRecoveryLink: "재설정 링크 발급", issuingRecoveryLink: "발급 중...", recoveryLinkConfirm: " 계정의 비밀번호 재설정 링크를 발급할까요?",
-      recoveryLinkFailed: "재설정 링크를 발급하지 못했습니다.",
-      recoveryLinkIssued: "재설정 링크가 발급되었습니다. Discord DM으로 본인에게만 보내세요.",
-      recoveryLinkLabel: "비밀번호 재설정 링크 (본인에게만 공유)", copyRecoveryLink: "링크 복사",
-      recoveryLinkCopied: "복사됨", recoveryLinkCopyManual: "링크를 선택했습니다. 직접 복사해 주세요.",
+      issueRecoveryLink: "재설정 코드 발급", issuingRecoveryLink: "발급 중...", recoveryLinkConfirm: " 계정의 비밀번호 재설정 코드를 발급할까요?",
+      recoveryLinkFailed: "재설정 코드를 발급하지 못했습니다.",
+      recoveryLinkIssued: "재설정 코드가 발급되었습니다. Discord DM으로 본인에게만 보내세요.",
+      recoveryLinkLabel: "비밀번호 재설정 코드 (본인에게만 공유)", copyRecoveryLink: "코드 복사",
+      recoveryLinkCopied: "복사됨", recoveryLinkCopyManual: "코드를 선택했습니다. 직접 복사해 주세요.",
       recoveryLinkWarning: "링크는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요."
     },
     zh: {
-      email: "AHBA 登录 ID", forgotPasswordHelp: "如果忘记密码，请通过 Discord 私信联系 SUPER ADMIN。",
+      email: "AHBA 登录 ID", forgotPasswordHelp: "请前往专用页面设置或重设密码。", passwordSetupLink: "初次设置／重设密码",
       accountCardTitle: "我的账户", accountCardDesc: "登录信息与密码管理",
       accountTitle: "我的账户", accountDesc: "管理自己的管理员登录信息和密码。",
       accountLoginIdLabel: "AHBA 登录 ID：", changePasswordHeading: "修改密码",
@@ -481,11 +481,11 @@
       passwordMismatch: "两次输入的新密码不一致。", passwordCurrentRequired: "请输入当前密码。", passwordCurrentIncorrect: "当前密码不正确。", passwordSame: "请设置一个与当前密码不同的新密码。", passwordChangeRateLimited: "尝试次数过多，请等待 {seconds} 秒后再试。",
       passwordChangeSuccess: "密码已修改。请使用新密码重新登录。",
       passwordChangeFailed: "无法修改密码，请检查当前密码。",
-      issueRecoveryLink: "生成重置链接", issuingRecoveryLink: "正在生成...", recoveryLinkConfirm: "：确定生成密码重置链接吗？",
-      recoveryLinkFailed: "无法生成重置链接。",
-      recoveryLinkIssued: "重置链接已生成。请仅通过 Discord 私信发送给本人。",
-      recoveryLinkLabel: "密码重置链接（仅分享给本人）", copyRecoveryLink: "复制链接",
-      recoveryLinkCopied: "已复制", recoveryLinkCopyManual: "已选中链接，请手动复制。",
+      issueRecoveryLink: "生成重設代碼", issuingRecoveryLink: "正在生成...", recoveryLinkConfirm: "：确定生成密碼重設代碼吗？",
+      recoveryLinkFailed: "无法生成重設代碼。",
+      recoveryLinkIssued: "重設代碼已產生。请仅通过 Discord 私信发送给本人。",
+      recoveryLinkLabel: "密碼重設代碼（仅分享给本人）", copyRecoveryLink: "複製代碼",
+      recoveryLinkCopied: "已复制", recoveryLinkCopyManual: "已選取代碼，请手动复制。",
       recoveryLinkWarning: "请仅通过 Discord 私信将链接发送给本人。不要与他人分享。"
     }
   };
@@ -612,7 +612,7 @@
       regionHelp:"国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。",leagueDescriptions:"リーグ紹介文（多言語）",country:"国・国名",timezone:"タイムゾーン（IANA形式）",schedule:"試合日程（1行に1日・時刻）",scheduleHelp:"曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。",owner:"運営者・オーナー",discordUrl:"Discord招待URL",discordCode:"Discordサーバーコード",
       rankingSettingsTitle:"順位決定方式・勝ち点設定（新規作成／編集）",rankingSettingsHelp:"既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。",tieBreakerTitle:"同率時の順位決定順",operationRankingHelp:"選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。",
       teamName:"チーム名",shortName:"略称",seasonName:"シーズン名",period:"期間",current:"現行",published:"公開",status:"状態",actions:"操作",jersey:"背番号",playerName:"選手名",position:"ポジション",
-      adminCreateTitle:"管理者アカウントの新規登録",adminCreateDesc:"登録後、初期設定リンクを本人へDiscordのDMで送信してください。",close:"閉じる",loginId:"AHBAログインID",displayName:"表示名（Robloxユーザー名）",adminRoles:"管理者権限（複数選択可）",assignedLeagues:"担当大会・リーグ（LEAGUE ADMINのみ）",loadingLeagues:"リーグ一覧を読み込んでいます...",createAdmin:"管理者アカウントを作成",setupLink:"初期設定リンク（本人にのみ共有）",copyLink:"リンクをコピー",setupWarning:"リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
+      adminCreateTitle:"管理者アカウントの新規登録",adminCreateDesc:"登録後、初期設定コードを本人へDiscordのDMで送信してください。",close:"閉じる",loginId:"AHBAログインID",displayName:"表示名（Robloxユーザー名）",adminRoles:"管理者権限（複数選択可）",assignedLeagues:"担当大会・リーグ（LEAGUE ADMINのみ）",loadingLeagues:"リーグ一覧を読み込んでいます...",createAdmin:"管理者アカウントを作成",setupLink:"初期設定コード（本人にのみ共有）",copyLink:"コードをコピー",setupWarning:"コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
       adminListTitle:"管理者一覧",adminListDesc:"登録されている管理者アカウントと担当リーグを確認できます。",refresh:"再読み込み",loginIdColumn:"ログインID",displayNameColumn:"表示名",roleColumn:"権限",leagueColumn:"担当リーグ",statusColumn:"状態",actionsColumn:"操作",
       auditTitle:"管理者操作履歴",auditDesc:"管理者アカウントに関する操作の記録を確認できます。",auditLoading:"操作履歴を読み込んでいません。",keyword:"キーワード検索",actorTarget:"操作者・対象者の名前",actionType:"操作種別",allActions:"すべての操作",adminCreated:"管理者作成",adminUpdated:"管理者情報編集",accountDisabled:"アカウント停止",accountEnabled:"アカウント再有効化",dateFrom:"期間（開始日）",dateTo:"期間（終了日）",reset:"条件をリセット",dateTime:"日時",actor:"操作者",action:"操作",target:"対象",changes:"変更内容",
       authAuditTitle:"ログイン履歴・認証記録",authAuditDesc:"管理者のログイン・ログアウト・認証イベントを確認できます。",authAuditLoading:"認証履歴を読み込んでいません。",loginNamePlaceholder:"ログインID・表示名",eventType:"イベント種別",allEvents:"すべてのイベント",login:"ログイン",loginFailed:"ログイン失敗",logout:"ログアウト",tokenRefreshed:"トークン更新",tokenRevoked:"トークン失効",event:"イベント",authMethod:"認証方式",
@@ -624,7 +624,7 @@
       regionHelp:"Country indicates the league's home country; region describes its operating area or geographic scope. Use a broad region for leagues spanning multiple countries.",leagueDescriptions:"League Descriptions (Multilingual)",country:"Country",timezone:"Time Zone (IANA)",schedule:"Match Schedule (one day/time per line)",scheduleHelp:"Use weekday names Monday–Sunday and 24-hour time (HH:MM).",owner:"Owner / Operator",discordUrl:"Discord Invite URL",discordCode:"Discord Server Code",
       rankingSettingsTitle:"Standings & Points Settings (Create / Edit)",rankingSettingsHelp:"You can also change the standings method and points when editing an existing league.",tieBreakerTitle:"Tiebreaker Priority",operationRankingHelp:"Set the standings calculation method and points for the selected league.",
       teamName:"Team Name",shortName:"Short Name",seasonName:"Season Name",period:"Period",current:"Current",published:"Published",status:"Status",actions:"Actions",jersey:"No.",playerName:"Player Name",position:"Position",
-      adminCreateTitle:"Create Administrator Account",adminCreateDesc:"After creating the account, send the initial setup link to the user via Discord DM.",close:"Close",loginId:"AHBA Login ID",displayName:"Display Name (Roblox Username)",adminRoles:"Administrator Roles (Select Multiple)",assignedLeagues:"Assigned Leagues & Tournaments (LEAGUE ADMIN only)",loadingLeagues:"Loading leagues...",createAdmin:"Create Administrator Account",setupLink:"Initial Setup Link (share with the user only)",copyLink:"Copy Link",setupWarning:"Do not share this link with anyone else. Its expiration follows Supabase Auth settings.",
+      adminCreateTitle:"Create Administrator Account",adminCreateDesc:"After creating the account, send the initial setup link to the user via Discord DM.",close:"Close",loginId:"AHBA Login ID",displayName:"Display Name (Roblox Username)",adminRoles:"Administrator Roles (Select Multiple)",assignedLeagues:"Assigned Leagues & Tournaments (LEAGUE ADMIN only)",loadingLeagues:"Loading leagues...",createAdmin:"Create Administrator Account",setupLink:"Initial Setup Code (share with the user only)",copyLink:"Copy Code",setupWarning:"Send this code only to the account owner through Discord DM. Do not share it with anyone else. Its expiration follows Supabase Auth settings.",
       adminListTitle:"Administrator List",adminListDesc:"View registered administrator accounts and their assigned leagues.",refresh:"Refresh",loginIdColumn:"Login ID",displayNameColumn:"Display Name",roleColumn:"Role",leagueColumn:"Assigned Leagues",statusColumn:"Status",actionsColumn:"Actions",
       auditTitle:"Administrator Activity Log",auditDesc:"Review actions performed on administrator accounts.",auditLoading:"Activity logs have not been loaded.",keyword:"Keyword Search",actorTarget:"Actor or target name",actionType:"Action Type",allActions:"All Actions",adminCreated:"Administrator Created",adminUpdated:"Administrator Updated",accountDisabled:"Account Disabled",accountEnabled:"Account Re-enabled",dateFrom:"From",dateTo:"To",reset:"Reset Filters",dateTime:"Date & Time",actor:"Actor",action:"Action",target:"Target",changes:"Changes",
       authAuditTitle:"Login & Authentication History",authAuditDesc:"Review administrator login, logout, and authentication events.",authAuditLoading:"Authentication history has not been loaded.",loginNamePlaceholder:"Login ID or display name",eventType:"Event Type",allEvents:"All Events",login:"Login",loginFailed:"Login Failed",logout:"Logout",tokenRefreshed:"Token Refreshed",tokenRevoked:"Token Revoked",event:"Event",authMethod:"Authentication Method",
@@ -636,7 +636,7 @@
       regionHelp:"국가는 소속 국가를, 지역은 활동 범위와 지리적 구분을 의미합니다. 여러 국가에 걸친 리그는 넓은 지역으로 설정할 수 있습니다.",leagueDescriptions:"리그 소개 (다국어)",country:"국가",timezone:"시간대 (IANA 형식)",schedule:"경기 일정 (한 줄에 요일·시간)",scheduleHelp:"요일은 Monday~Sunday, 시간은 24시간제(HH:MM)로 입력하세요.",owner:"운영자 / 오너",discordUrl:"Discord 초대 URL",discordCode:"Discord 서버 코드",
       rankingSettingsTitle:"순위 결정 방식 및 승점 설정 (등록 / 수정)",rankingSettingsHelp:"기존 리그를 수정할 때도 순위 결정 방식과 승점을 변경할 수 있습니다.",tieBreakerTitle:"동률 시 순위 결정 순서",operationRankingHelp:"선택한 담당 리그의 순위표 계산 방식과 승점을 설정합니다.",
       teamName:"팀명",shortName:"약칭",seasonName:"시즌명",period:"기간",current:"현재",published:"공개",status:"상태",actions:"작업",jersey:"등번호",playerName:"선수명",position:"포지션",
-      adminCreateTitle:"관리자 계정 등록",adminCreateDesc:"계정 생성 후 초기 설정 링크를 Discord DM으로 본인에게 보내세요.",close:"닫기",loginId:"AHBA 로그인 ID",displayName:"표시 이름 (Roblox 사용자명)",adminRoles:"관리자 권한 (복수 선택 가능)",assignedLeagues:"담당 리그·대회 (LEAGUE ADMIN만)",loadingLeagues:"리그 목록을 불러오는 중...",createAdmin:"관리자 계정 만들기",setupLink:"초기 설정 링크 (본인에게만 공유)",copyLink:"링크 복사",setupWarning:"이 링크를 다른 사람과 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
+      adminCreateTitle:"관리자 계정 등록",adminCreateDesc:"계정 생성 후 초기 설정 코드를 Discord DM으로 본인에게 보내세요.",close:"닫기",loginId:"AHBA 로그인 ID",displayName:"표시 이름 (Roblox 사용자명)",adminRoles:"관리자 권한 (복수 선택 가능)",assignedLeagues:"담당 리그·대회 (LEAGUE ADMIN만)",loadingLeagues:"리그 목록을 불러오는 중...",createAdmin:"관리자 계정 만들기",setupLink:"초기 설정 코드 (본인에게만 공유)",copyLink:"코드 복사",setupWarning:"이 코드는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
       adminListTitle:"관리자 목록",adminListDesc:"등록된 관리자 계정과 담당 리그를 확인할 수 있습니다.",refresh:"새로고침",loginIdColumn:"로그인 ID",displayNameColumn:"표시 이름",roleColumn:"권한",leagueColumn:"담당 리그",statusColumn:"상태",actionsColumn:"작업",
       auditTitle:"관리자 작업 기록",auditDesc:"관리자 계정과 관련된 작업 기록을 확인할 수 있습니다.",auditLoading:"작업 기록을 불러오지 않았습니다.",keyword:"키워드 검색",actorTarget:"작업자 또는 대상자 이름",actionType:"작업 유형",allActions:"모든 작업",adminCreated:"관리자 생성",adminUpdated:"관리자 정보 수정",accountDisabled:"계정 비활성화",accountEnabled:"계정 재활성화",dateFrom:"시작일",dateTo:"종료일",reset:"조건 초기화",dateTime:"일시",actor:"작업자",action:"작업",target:"대상",changes:"변경 내용",
       authAuditTitle:"로그인 및 인증 기록",authAuditDesc:"관리자의 로그인, 로그아웃 및 인증 이벤트를 확인할 수 있습니다.",authAuditLoading:"인증 기록을 불러오지 않았습니다.",loginNamePlaceholder:"로그인 ID 또는 표시 이름",eventType:"이벤트 유형",allEvents:"모든 이벤트",login:"로그인",loginFailed:"로그인 실패",logout:"로그아웃",tokenRefreshed:"토큰 갱신",tokenRevoked:"토큰 폐기",event:"이벤트",authMethod:"인증 방식",
@@ -648,7 +648,7 @@
       regionHelp:"國家代表聯盟所屬國，地區則代表活動範圍或地理區域。若聯盟跨越多國，可設定較廣泛的地區。",leagueDescriptions:"聯盟介紹（多語言）",country:"國家",timezone:"時區（IANA 格式）",schedule:"賽程（每行輸入一個星期與時間）",scheduleHelp:"星期請使用 Monday–Sunday，時間請使用 24 小時制（HH:MM）。",owner:"營運者／負責人",discordUrl:"Discord 邀請網址",discordCode:"Discord 伺服器代碼",
       rankingSettingsTitle:"排名方式與積分設定（新增／編輯）",rankingSettingsHelp:"編輯既有聯盟時，也可以在此修改排名方式與積分。",tieBreakerTitle:"同分時的排名優先順序",operationRankingHelp:"設定目前所選聯盟的排名計算方式與積分。",
       teamName:"球隊名稱",shortName:"簡稱",seasonName:"賽季名稱",period:"期間",current:"目前",published:"公開",status:"狀態",actions:"操作",jersey:"背號",playerName:"球員姓名",position:"守備位置",
-      adminCreateTitle:"新增管理員帳戶",adminCreateDesc:"建立帳戶後，請透過 Discord 私訊將初始設定連結傳送給本人。",close:"關閉",loginId:"AHBA 登入 ID",displayName:"顯示名稱（Roblox 使用者名稱）",adminRoles:"管理員權限（可複選）",assignedLeagues:"負責聯盟與盃賽（僅限 LEAGUE ADMIN）",loadingLeagues:"正在載入聯盟列表...",createAdmin:"建立管理員帳戶",setupLink:"初始設定連結（僅供本人使用）",copyLink:"複製連結",setupWarning:"請勿將連結分享給他人。有效期限依 Supabase Auth 設定為準。",
+      adminCreateTitle:"新增管理員帳戶",adminCreateDesc:"建立帳戶後，請透過 Discord 私訊將初始設定代碼傳送給本人。",close:"關閉",loginId:"AHBA 登入 ID",displayName:"顯示名稱（Roblox 使用者名稱）",adminRoles:"管理員權限（可複選）",assignedLeagues:"負責聯盟與盃賽（僅限 LEAGUE ADMIN）",loadingLeagues:"正在載入聯盟列表...",createAdmin:"建立管理員帳戶",setupLink:"初始設定代碼（僅供本人使用）",copyLink:"複製代碼",setupWarning:"請僅透過 Discord 私訊將代碼傳送給本人。請勿與他人分享。有效期限依 Supabase Auth 設定為準。",
       adminListTitle:"管理員列表",adminListDesc:"查看已登錄的管理員帳戶及其負責聯盟。",refresh:"重新載入",loginIdColumn:"登入 ID",displayNameColumn:"顯示名稱",roleColumn:"權限",leagueColumn:"負責聯盟",statusColumn:"狀態",actionsColumn:"操作",
       auditTitle:"管理員操作紀錄",auditDesc:"查看管理員帳戶相關操作的紀錄。",auditLoading:"尚未載入操作紀錄。",keyword:"關鍵字搜尋",actorTarget:"操作者或對象名稱",actionType:"操作類型",allActions:"所有操作",adminCreated:"建立管理員",adminUpdated:"編輯管理員資料",accountDisabled:"停用帳戶",accountEnabled:"重新啟用帳戶",dateFrom:"開始日期",dateTo:"結束日期",reset:"重設條件",dateTime:"日期與時間",actor:"操作者",action:"操作",target:"對象",changes:"變更內容",
       authAuditTitle:"登入與驗證紀錄",authAuditDesc:"查看管理員的登入、登出及驗證事件。",authAuditLoading:"尚未載入驗證紀錄。",loginNamePlaceholder:"登入 ID／顯示名稱",eventType:"事件類型",allEvents:"所有事件",login:"登入",loginFailed:"登入失敗",logout:"登出",tokenRefreshed:"權杖更新",tokenRevoked:"權杖撤銷",event:"事件",authMethod:"驗證方式",
@@ -675,7 +675,7 @@
     ja: {
       stop:"停止", enable:"有効化", processing:"処理中...", accountCount:"{count} 件の管理者アカウント",
       adminListError:"一覧を取得できませんでした。時間をおいて再度お試しください。",
-      actionCreated:"管理者作成", actionUpdated:"管理者情報編集", actionDisabled:"アカウント停止", actionEnabled:"アカウント再有効化", recoveryGenerated:"パスワード再設定リンク発行", passwordChanged:"管理者パスワード変更",
+      actionCreated:"管理者作成", actionUpdated:"管理者情報編集", actionDisabled:"アカウント停止", actionEnabled:"アカウント再有効化", recoveryGenerated:"パスワード再設定コード発行", passwordChanged:"管理者パスワード変更",
       unknown:"不明", noValue:"なし", detailDisplay:"表示名", detailRole:"権限", detailLeague:"リーグ", detailStatus:"状態",
       noAuditMatches:"条件に一致する操作履歴はありません。", auditLoading:"操作履歴を読み込んでいます...", auditLoadError:"操作履歴を取得できませんでした。",
       authLogin:"ログイン", authLoginFailed:"ログイン失敗", authLogout:"ログアウト", authTokenRefreshed:"トークン更新", authTokenRevoked:"トークン失効",
@@ -684,7 +684,7 @@
       chooseRoleTitle:"権限を選択してください", chooseRoleText:"管理者権限を1つ以上選択してください。",
       chooseLeagueTitle:"担当リーグを選択してください", chooseLeagueText:"LEAGUE ADMINには担当リーグを1つ以上選択してください。",
       saving:"保存しています...", saveFailed:"保存に失敗しました。", saved:"変更を保存しました。", saveCouldNot:"保存できませんでした。",
-      creating:"作成しています...", createFailed:"アカウントを作成できませんでした", setupLinkMissing:"有効な初期設定リンクが返されませんでした。",
+      creating:"作成しています...", createFailed:"アカウントを作成できませんでした", setupLinkMissing:"有効な初期設定コードが返されませんでした。",
       created:"管理者アカウントを作成しました", communicationError:"通信エラー", processFailed:"処理に失敗しました。時間をおいて再度お試しください。",
       createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"リンクを選択しました。手動でコピーしてください。",
       statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
@@ -706,7 +706,7 @@
     en: {
       stop:"Disable", enable:"Enable", processing:"Processing...", accountCount:"{count} administrator account(s)",
       adminListError:"Could not load the list. Please try again later.",
-      actionCreated:"Administrator created", actionUpdated:"Administrator updated", actionDisabled:"Account disabled", actionEnabled:"Account re-enabled", recoveryGenerated:"Password reset link generated", passwordChanged:"Administrator password changed",
+      actionCreated:"Administrator created", actionUpdated:"Administrator updated", actionDisabled:"Account disabled", actionEnabled:"Account re-enabled", recoveryGenerated:"Password reset code generated", passwordChanged:"Administrator password changed",
       unknown:"Unknown", noValue:"None", detailDisplay:"Display name", detailRole:"Role", detailLeague:"Leagues", detailStatus:"Status",
       noAuditMatches:"No activity logs match the selected filters.", auditLoading:"Loading activity logs...", auditLoadError:"Could not load activity logs.",
       authLogin:"Login", authLoginFailed:"Login failed", authLogout:"Logout", authTokenRefreshed:"Token refreshed", authTokenRevoked:"Token revoked",
@@ -737,7 +737,7 @@
     ko: {
       stop:"정지", enable:"활성화", processing:"처리 중...", accountCount:"관리자 계정 {count}개",
       adminListError:"목록을 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
-      actionCreated:"관리자 생성", actionUpdated:"관리자 정보 수정", actionDisabled:"계정 정지", actionEnabled:"계정 재활성화", recoveryGenerated:"비밀번호 재설정 링크 발급", passwordChanged:"관리자 비밀번호 변경",
+      actionCreated:"관리자 생성", actionUpdated:"관리자 정보 수정", actionDisabled:"계정 정지", actionEnabled:"계정 재활성화", recoveryGenerated:"비밀번호 재설정 코드 발급", passwordChanged:"관리자 비밀번호 변경",
       unknown:"알 수 없음", noValue:"없음", detailDisplay:"표시 이름", detailRole:"권한", detailLeague:"리그", detailStatus:"상태",
       noAuditMatches:"조건에 맞는 작업 기록이 없습니다.", auditLoading:"작업 기록을 불러오는 중...", auditLoadError:"작업 기록을 불러오지 못했습니다.",
       authLogin:"로그인", authLoginFailed:"로그인 실패", authLogout:"로그아웃", authTokenRefreshed:"토큰 갱신", authTokenRevoked:"토큰 폐기",
@@ -746,9 +746,9 @@
       chooseRoleTitle:"권한을 선택하세요", chooseRoleText:"관리자 권한을 하나 이상 선택하세요.",
       chooseLeagueTitle:"담당 리그를 선택하세요", chooseLeagueText:"LEAGUE ADMIN은 담당 리그를 하나 이상 선택해야 합니다.",
       saving:"저장 중...", saveFailed:"변경 사항을 저장하지 못했습니다.", saved:"변경 사항을 저장했습니다.", saveCouldNot:"저장할 수 없습니다.",
-      creating:"생성 중...", createFailed:"계정을 생성하지 못했습니다", setupLinkMissing:"유효한 초기 설정 링크가 반환되지 않았습니다.",
+      creating:"생성 중...", createFailed:"계정을 생성하지 못했습니다", setupLinkMissing:"유효한 초기 설정 코드가 반환되지 않았습니다.",
       created:"관리자 계정을 생성했습니다", communicationError:"통신 오류", processFailed:"작업에 실패했습니다. 잠시 후 다시 시도하세요.",
-      createButton:"관리자 계정 만들기", copied:"복사 완료", selectedCopy:"링크를 선택했습니다. 직접 복사해 주세요.",
+      createButton:"관리자 계정 만들기", copied:"복사 완료", selectedCopy:"코드를 선택했습니다. 직접 복사해 주세요.",
       statusConfirmEnable:" 계정을 활성화하시겠습니까?", statusConfirmStop:" 계정을 정지하시겠습니까?", statusChangeFailed:"계정 상태를 변경하지 못했습니다.", statusCouldNot:"상태를 변경할 수 없습니다.",
       roleDenied:"리그 운영 관리 권한이 없습니다.", leagueLoadError:"리그 목록을 불러오지 못했습니다."
     },
@@ -777,7 +777,7 @@
       chooseRoleTitle:"請選擇權限", chooseRoleText:"請至少選擇一項管理員權限。",
       chooseLeagueTitle:"請選擇負責聯盟", chooseLeagueText:"LEAGUE ADMIN 必須至少選擇一個負責聯盟。",
       saving:"正在儲存...", saveFailed:"無法儲存變更。", saved:"已儲存變更。", saveCouldNot:"無法儲存。",
-      creating:"正在建立...", createFailed:"無法建立帳戶", setupLinkMissing:"未收到有效的初始設定連結。",
+      creating:"正在建立...", createFailed:"無法建立帳戶", setupLinkMissing:"未收到有效的初始設定代碼。",
       created:"已建立管理員帳戶", communicationError:"通訊錯誤", processFailed:"操作失敗，請稍後再試。",
       createButton:"建立管理員帳戶", copied:"已複製", selectedCopy:"已選取連結，請手動複製。",
       statusConfirmEnable:"：確定要啟用此帳戶嗎？", statusConfirmStop:"：確定要停用此帳戶嗎？", statusChangeFailed:"無法變更帳戶狀態。", statusCouldNot:"無法變更狀態。",
@@ -883,7 +883,7 @@
   });
 
   Object.assign(adminSectionTranslations.ja, {
-    adminCreateTitle:"管理者アカウントの新規登録", adminCreateDesc:"登録後、初期設定リンクを本人へDiscordのDMで送信してください。",
+    adminCreateTitle:"管理者アカウントの新規登録", adminCreateDesc:"登録後、初期設定コードを本人へDiscordのDMで送信してください。",
     adminListTitle:"管理者一覧", adminListDesc:"登録されている管理者アカウントと担当リーグを確認できます。",
     auditTitle:"管理者操作履歴", auditDesc:"管理者アカウントに関する操作の記録を確認できます。",
     authTitle:"ログイン履歴・認証記録", authDesc:"管理者のログイン・ログアウト・認証イベントを確認できます。",
@@ -898,8 +898,8 @@
     loginPlaceholder:"ログインID・表示名", editTitle:"管理者情報の編集", immutableLogin:"ログインIDは変更できません。",
     loginIdLabel:"AHBAログインID（変更不可）", displayNameLabel:"表示名（Robloxユーザー名）", roleLegend:"管理者権限（複数選択可）",
     assignedLeagueLegend:"担当リーグ（LEAGUE ADMINのみ）", saveChanges:"変更を保存",
-    setupLinkLabel:"初期設定リンク（本人にのみ共有）", setupWarning:"リンクは第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
-    copyLink:"リンクをコピー", refresh:"再読み込み", close:"閉じる", cancel:"キャンセル"
+    setupLinkLabel:"初期設定コード（本人にのみ共有）", setupWarning:"コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
+    copyLink:"コードをコピー", refresh:"再読み込み", close:"閉じる", cancel:"キャンセル"
   });
   Object.assign(adminSectionTranslations.en, {
     adminCreateTitle:"Create Administrator Account", adminCreateDesc:"After registration, send the initial setup link to the user via Discord DM.",
@@ -917,11 +917,11 @@
     loginPlaceholder:"Login ID or display name", editTitle:"Edit Administrator", immutableLogin:"Login IDs cannot be changed.",
     loginIdLabel:"AHBA Login ID (Read-only)", displayNameLabel:"Display Name (Roblox Username)", roleLegend:"Administrator Roles (Select Multiple)",
     assignedLeagueLegend:"Assigned Leagues (LEAGUE ADMIN only)", saveChanges:"Save Changes",
-    setupLinkLabel:"Initial Setup Link (Share Only with User)", setupWarning:"Do not share this link with anyone else. Expiration follows Supabase Auth settings.",
-    copyLink:"Copy Link", refresh:"Refresh", close:"Close", cancel:"Cancel"
+    setupLinkLabel:"Initial Setup Code (Share Only with User)", setupWarning:"Send this code only to the account owner through Discord DM. Do not share it with anyone else. Expiration follows Supabase Auth settings.",
+    copyLink:"Copy Code", refresh:"Refresh", close:"Close", cancel:"Cancel"
   });
   Object.assign(adminSectionTranslations.ko, {
-    adminCreateTitle:"관리자 계정 신규 등록", adminCreateDesc:"등록 후 초기 설정 링크를 해당 사용자에게 Discord DM으로 보내세요.",
+    adminCreateTitle:"관리자 계정 신규 등록", adminCreateDesc:"등록 후 초기 설정 코드를 해당 사용자에게 Discord DM으로 보내세요.",
     adminListTitle:"관리자 목록", adminListDesc:"등록된 관리자 계정과 담당 리그를 확인할 수 있습니다.",
     auditTitle:"관리자 작업 기록", auditDesc:"관리자 계정과 관련된 작업 기록을 확인할 수 있습니다.",
     authTitle:"로그인 기록 및 인증 내역", authDesc:"관리자의 로그인, 로그아웃 및 인증 이벤트를 확인할 수 있습니다.",
@@ -936,11 +936,11 @@
     loginPlaceholder:"로그인 ID 또는 표시 이름", editTitle:"관리자 정보 수정", immutableLogin:"로그인 ID는 변경할 수 없습니다.",
     loginIdLabel:"AHBA 로그인 ID(변경 불가)", displayNameLabel:"표시 이름(Roblox 사용자 이름)", roleLegend:"관리자 권한(복수 선택 가능)",
     assignedLeagueLegend:"담당 리그(LEAGUE ADMIN만)", saveChanges:"변경 사항 저장",
-    setupLinkLabel:"초기 설정 링크(본인에게만 공유)", setupWarning:"이 링크를 제3자와 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
-    copyLink:"링크 복사", refresh:"새로고침", close:"닫기", cancel:"취소"
+    setupLinkLabel:"초기 설정 코드(본인에게만 공유)", setupWarning:"이 링크를 제3자와 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
+    copyLink:"코드 복사", refresh:"새로고침", close:"닫기", cancel:"취소"
   });
   Object.assign(adminSectionTranslations.zh, {
-    adminCreateTitle:"新增管理員帳戶", adminCreateDesc:"註冊後，請透過 Discord 私訊將初始設定連結傳送給使用者。",
+    adminCreateTitle:"新增管理員帳戶", adminCreateDesc:"註冊後，請透過 Discord 私訊將初始設定代碼傳送給使用者。",
     adminListTitle:"管理員列表", adminListDesc:"查看已註冊的管理員帳戶及其負責的聯盟。",
     auditTitle:"管理員操作紀錄", auditDesc:"查看管理員帳戶相關操作紀錄。",
     authTitle:"登入紀錄與驗證事件", authDesc:"查看管理員登入、登出及驗證事件。",
@@ -955,8 +955,8 @@
     loginPlaceholder:"登入 ID 或顯示名稱", editTitle:"編輯管理員資料", immutableLogin:"登入 ID 無法變更。",
     loginIdLabel:"AHBA 登入 ID（不可變更）", displayNameLabel:"顯示名稱（Roblox 使用者名稱）", roleLegend:"管理員權限（可複選）",
     assignedLeagueLegend:"負責聯盟（僅限 LEAGUE ADMIN）", saveChanges:"儲存變更",
-    setupLinkLabel:"初始設定連結（僅提供給本人）", setupWarning:"請勿將此連結分享給第三方。有效期限依 Supabase Auth 設定為準。",
-    copyLink:"複製連結", refresh:"重新整理", close:"關閉", cancel:"取消"
+    setupLinkLabel:"初始設定代碼（僅提供給本人）", setupWarning:"請勿將此連結分享給第三方。有效期限依 Supabase Auth 設定為準。",
+    copyLink:"複製代碼", refresh:"重新整理", close:"關閉", cancel:"取消"
   });
 
   function applySupplementalAdminTranslations() {
@@ -1064,8 +1064,8 @@
       "#closeAdminCreate":"close", "#adminCreateForm label[for='newLoginId']":"loginId",
       "#adminCreateForm label[for='newDisplayName']":"displayName", "#newAdminRolesField legend":"adminRoles",
       "#leagueAssignmentField legend":"assignedLeagues", "#leagueOptions":"loadingLeagues",
-      "#createAdminButton":"createAdmin", "#adminCreateResult label[for='setupLinkOutput']":"setupLink",
-      "#copySetupLink":"copyLink", "#adminCreateResult .muted":"setupWarning",
+      "#createAdminButton":"createAdmin", "#adminCreateResult label[for='setupCodeOutput']":"setupLink",
+      "#copySetupCode":"copyLink", "#adminCreateResult .muted":"setupWarning",
       "#adminListPanel h2":"adminListTitle", "#adminListPanel .panel-heading .muted":"adminListDesc",
       "#refreshAdminList":"refresh", "#adminAuditPanel h2":"auditTitle",
       "#adminAuditPanel .panel-heading .muted":"auditDesc", "#auditLogMessage":"auditLoading",
@@ -1359,7 +1359,7 @@
 
         actionCell.appendChild(editButton);
 
-        // SUPER ADMINによるパスワード再設定リンク発行
+        // SUPER ADMINによるパスワード再設定コード発行
         const recoveryButton = document.createElement("button");
         recoveryButton.type = "button";
         recoveryButton.className = "outline-button";
@@ -1376,13 +1376,13 @@
               "admin-generate-recovery",
               { body: { user_id: admin.id } }
             );
-            if (error || !data?.success || !data?.recovery_link) {
+            if (error || !data?.success || !data?.recovery_code) {
               throw new Error(data?.error || error?.message || t("recoveryLinkFailed"));
             }
             $("adminRecoveryResultTitle").textContent = t("issueRecoveryLink");
             $("adminRecoveryResultText").textContent =
               (data.display_name || targetLabel) + " / " + data.login_id + " — " + t("recoveryLinkIssued");
-            $("adminRecoveryLinkOutput").value = data.recovery_link;
+            $("adminRecoveryCodeOutput").value = data.recovery_code;
             $("adminRecoveryResult").hidden = false;
             $("adminRecoveryResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
           } catch (error) {
@@ -1477,7 +1477,7 @@
       user_updated: art("actionUpdated"),
       user_disabled: art("actionDisabled"),
       user_enabled: art("actionEnabled"),
-      password_recovery_link_generated: art("recoveryGenerated"),
+      password_recovery_code_generated: art("recoveryGenerated"),
       password_changed: art("passwordChanged")
     };
 
@@ -5253,7 +5253,7 @@ $("messageForm").addEventListener(
       const result = $("adminCreateResult");
       const title = $("adminCreateResultTitle");
       const resultText = $("adminCreateResultText");
-      const linkOutput = $("setupLinkOutput");
+      const linkOutput = $("setupCodeOutput");
       const roles = selectedRoles("newAdminRoles");
       const leagueIds = roles.includes("league_admin")
         ? Array.from(
@@ -5291,7 +5291,7 @@ $("messageForm").addEventListener(
             }
           });
 
-        if (error || !data?.success || !data?.setup_link) {
+        if (error || !data?.success || !data?.setup_code) {
           title.textContent = art("createFailed");
           resultText.textContent =
             data?.error || error?.message ||
@@ -5306,7 +5306,7 @@ $("messageForm").addEventListener(
           data.login_id + " / " + data.display_name +
           " (" + (Array.isArray(data.roles) ? data.roles.join(" + ") : data.role) + ")";
 
-        linkOutput.value = data.setup_link;
+        linkOutput.value = data.setup_code;
         result.hidden = false;
 
         $("adminCreateForm").reset();
@@ -5332,17 +5332,17 @@ $("messageForm").addEventListener(
       }
     });
 
-    $("copySetupLink").addEventListener("click", async () => {
-      const link = $("setupLinkOutput").value;
-      if (!link) return;
+    $("copySetupCode").addEventListener("click", async () => {
+      const code = $("setupCodeOutput").value;
+      if (!code) return;
 
       try {
-        await navigator.clipboard.writeText(link);
-        $("copySetupLink").textContent = art("copied");
+        await navigator.clipboard.writeText(code);
+        $("copySetupCode").textContent = art("copied");
       } catch (_error) {
-        $("setupLinkOutput").focus();
-        $("setupLinkOutput").select();
-        $("copySetupLink").textContent =
+        $("setupCodeOutput").focus();
+        $("setupCodeOutput").select();
+        $("copySetupCode").textContent =
           art("selectedCopy");
       }
     });
@@ -5482,17 +5482,17 @@ $("messageForm").addEventListener(
       }
     });
 
-    $("copyAdminRecoveryLink").addEventListener("click", async () => {
-      const link = $("adminRecoveryLinkOutput").value;
-      if (!link) return;
+    $("copyAdminRecoveryCode").addEventListener("click", async () => {
+      const code = $("adminRecoveryCodeOutput").value;
+      if (!code) return;
       try {
-        await navigator.clipboard.writeText(link);
-        $("copyAdminRecoveryLink").textContent = t("recoveryLinkCopied");
+        await navigator.clipboard.writeText(code);
+        $("copyAdminRecoveryCode").textContent = t("recoveryLinkCopied");
       } catch (_error) {
-        $("adminRecoveryLinkOutput").focus();
-        $("adminRecoveryLinkOutput").select();
+        $("adminRecoveryCodeOutput").focus();
+        $("adminRecoveryCodeOutput").select();
         alert(t("recoveryLinkCopyManual"));
-        $("copyAdminRecoveryLink").textContent = t("copyRecoveryLink");
+        $("copyAdminRecoveryCode").textContent = t("copyRecoveryLink");
       }
     });
 
