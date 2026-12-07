@@ -118,7 +118,7 @@ Deno.serve(async (req: Request) => {
     });
 
     const recoveryCode = linkData?.properties?.email_otp;
-    if (linkError || typeof recoveryCode !== "string" || !/^\\d{6}$/.test(recoveryCode)) {
+    if (linkError || typeof recoveryCode !== "string" || !/^\d{6}$/.test(recoveryCode)) {
       console.error("Recovery code generation failed:", linkError);
       return json({ success: false, error: "Could not generate a valid six-digit recovery code" }, 500, cors);
     }
