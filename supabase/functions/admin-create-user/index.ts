@@ -125,7 +125,7 @@ Deno.serve(async (req: Request) => {
       email: loginId,
     });
     const setupCode = linkData?.properties?.email_otp;
-    if (linkError || typeof setupCode !== "string" || !/^\\d{6}$/.test(setupCode)) {
+    if (linkError || typeof setupCode !== "string" || !/^\d{6}$/.test(setupCode)) {
       throw new Error("Setup code generation failed: " + (linkError?.message ?? "No valid six-digit OTP"));
     }
 
