@@ -3454,7 +3454,9 @@ function createNoticeCard(notice) {
         seasonResponse.json(),
         tournamentResponse.json()
       ]);
-      const rows = [...(seasonRows || []), ...(tournamentRows || [])]
+      const allDatabaseRows = [...(seasonRows || []), ...(tournamentRows || [])];
+      const hasDatabaseGameRecords = allDatabaseRows.length > 0;
+      const rows = allDatabaseRows
         .filter(row => row.detail?._ahba_hidden !== true)
         .sort((a, b) => new Date(a.scheduled_at || 0) - new Date(b.scheduled_at || 0));
 
@@ -3506,8 +3508,9 @@ function createNoticeCard(notice) {
         };
       });
 
-      // Prefer Admin-managed records; keep legacy fixtures until the migration imports them.
-      D.games = databaseGames.length ? databaseGames : (Array.isArray(D.games) ? D.games : []);
+      // Once Admin-managed records exist, they remain authoritative even when all are hidden.
+      // Use legacy fixtures only before any published database game records exist.
+      D.games = hasDatabaseGameRecords ? databaseGames : (Array.isArray(D.games) ? D.games : []);
 
       updateFilterTexts();
       renderNextGame();
