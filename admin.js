@@ -468,7 +468,7 @@
       recoveryLinkIssued: "재설정 코드가 발급되었습니다. Discord DM으로 본인에게만 보내세요.",
       recoveryLinkLabel: "비밀번호 재설정 코드 (본인에게만 공유)", copyRecoveryLink: "코드 복사",
       recoveryLinkCopied: "복사됨", recoveryLinkCopyManual: "코드를 선택했습니다. 직접 복사해 주세요.",
-      recoveryLinkWarning: "링크는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요."
+      recoveryLinkWarning: "코드는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요."
     },
     zh: {
       email: "AHBA 登录 ID", forgotPasswordHelp: "请前往专用页面设置或重设密码。", passwordSetupLink: "初次设置／重设密码",
@@ -686,7 +686,7 @@
       saving:"保存しています...", saveFailed:"保存に失敗しました。", saved:"変更を保存しました。", saveCouldNot:"保存できませんでした。",
       creating:"作成しています...", createFailed:"アカウントを作成できませんでした", setupLinkMissing:"有効な初期設定コードが返されませんでした。",
       created:"管理者アカウントを作成しました", communicationError:"通信エラー", processFailed:"処理に失敗しました。時間をおいて再度お試しください。",
-      createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"リンクを選択しました。手動でコピーしてください。",
+      createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"コードを選択しました。手動でコピーしてください。",
       statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
       roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。"
     },
@@ -779,7 +779,7 @@
       saving:"正在儲存...", saveFailed:"無法儲存變更。", saved:"已儲存變更。", saveCouldNot:"無法儲存。",
       creating:"正在建立...", createFailed:"無法建立帳戶", setupLinkMissing:"未收到有效的初始設定代碼。",
       created:"已建立管理員帳戶", communicationError:"通訊錯誤", processFailed:"操作失敗，請稍後再試。",
-      createButton:"建立管理員帳戶", copied:"已複製", selectedCopy:"已選取連結，請手動複製。",
+      createButton:"建立管理員帳戶", copied:"已複製", selectedCopy:"已選取代碼，請手動複製。",
       statusConfirmEnable:"：確定要啟用此帳戶嗎？", statusConfirmStop:"：確定要停用此帳戶嗎？", statusChangeFailed:"無法變更帳戶狀態。", statusCouldNot:"無法變更狀態。",
       roleDenied:"您沒有管理聯盟營運的權限。", leagueLoadError:"無法載入聯盟列表。"
     }
