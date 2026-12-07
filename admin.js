@@ -431,8 +431,8 @@
       recoveryLinkFailed: "再設定コードを発行できませんでした。",
       recoveryLinkIssued: "再設定コードを発行しました。本人にのみDiscordのDMで送信してください。",
       recoveryLinkLabel: "パスワード再設定コード（本人にのみ共有）", copyRecoveryLink: "コードをコピー",
-      recoveryLinkCopied: "コピーしました", recoveryLinkCopyManual: "リンクを選択しました。手動でコピーしてください。",
-      recoveryLinkWarning: "リンクは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。"
+      recoveryLinkCopied: "コピーしました", recoveryLinkCopyManual: "コードを選択しました。手動でコピーしてください。",
+      recoveryLinkWarning: "コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。"
     },
     en: {
       email: "AHBA Login ID", forgotPasswordHelp: "Set or reset your password on the dedicated page.", passwordSetupLink: "Initial setup / Reset password",
@@ -448,7 +448,7 @@
       issueRecoveryLink: "Issue reset code", issuingRecoveryLink: "Issuing...", recoveryLinkConfirm: " — issue a password reset code?",
       recoveryLinkFailed: "Could not issue the reset code.",
       recoveryLinkIssued: "Reset code issued. Send it only to the administrator through Discord DM.",
-      recoveryLinkLabel: "Password reset code (share only with the account owner)", copyRecoveryLink: "Copy link",
+      recoveryLinkLabel: "Password reset code (share only with the account owner)", copyRecoveryLink: "Copy code",
       recoveryLinkCopied: "Copied", recoveryLinkCopyManual: "The code is selected. Please copy it manually.",
       recoveryLinkWarning: "Send this code only to the account owner through Discord DM. Do not share it with anyone else."
     },
@@ -481,12 +481,12 @@
       passwordMismatch: "两次输入的新密码不一致。", passwordCurrentRequired: "请输入当前密码。", passwordCurrentIncorrect: "当前密码不正确。", passwordSame: "请设置一个与当前密码不同的新密码。", passwordChangeRateLimited: "尝试次数过多，请等待 {seconds} 秒后再试。",
       passwordChangeSuccess: "密码已修改。请使用新密码重新登录。",
       passwordChangeFailed: "无法修改密码，请检查当前密码。",
-      issueRecoveryLink: "生成重設代碼", issuingRecoveryLink: "正在生成...", recoveryLinkConfirm: "：确定生成密碼重設代碼吗？",
-      recoveryLinkFailed: "无法生成重設代碼。",
-      recoveryLinkIssued: "重設代碼已產生。请仅通过 Discord 私信发送给本人。",
-      recoveryLinkLabel: "密碼重設代碼（仅分享给本人）", copyRecoveryLink: "複製代碼",
-      recoveryLinkCopied: "已复制", recoveryLinkCopyManual: "已選取代碼，请手动复制。",
-      recoveryLinkWarning: "请仅通过 Discord 私信将链接发送给本人。不要与他人分享。"
+      issueRecoveryLink: "生成重設代碼", issuingRecoveryLink: "正在生成...", recoveryLinkConfirm: "：確定產生密碼重設代碼嗎？",
+      recoveryLinkFailed: "無法產生重設代碼。",
+      recoveryLinkIssued: "重設代碼已產生。請僅透過 Discord 私訊傳送給本人。",
+      recoveryLinkLabel: "密碼重設代碼（僅分享給本人）", copyRecoveryLink: "複製代碼",
+      recoveryLinkCopied: "已複製", recoveryLinkCopyManual: "已選取代碼，請手動複製。",
+      recoveryLinkWarning: "请仅通过 Discord 私信将代码发送给本人。不要与他人分享。"
     }
   };
   Object.keys(passwordManagementTranslations).forEach(language =>
@@ -715,9 +715,9 @@
       chooseRoleTitle:"Select a role", chooseRoleText:"Select at least one administrator role.",
       chooseLeagueTitle:"Select assigned leagues", chooseLeagueText:"LEAGUE ADMIN must be assigned at least one league.",
       saving:"Saving...", saveFailed:"Could not save changes.", saved:"Changes saved.", saveCouldNot:"Unable to save.",
-      creating:"Creating...", createFailed:"Could not create the account", setupLinkMissing:"A valid initial setup link was not returned.",
+      creating:"Creating...", createFailed:"Could not create the account", setupLinkMissing:"A valid initial setup code was not returned.",
       created:"Administrator account created", communicationError:"Communication error", processFailed:"The operation failed. Please try again later.",
-      createButton:"Create Administrator Account", copied:"Copied", selectedCopy:"Link selected. Please copy it manually.",
+      createButton:"Create Administrator Account", copied:"Copied", selectedCopy:"Code selected. Please copy it manually.",
       statusConfirmEnable:" — enable this account?", statusConfirmStop:" — disable this account?", statusChangeFailed:"Could not change the account status.", statusCouldNot:"Unable to change the status.",
       roleDenied:"You do not have permission to manage league operations.", leagueLoadError:"Could not load the league list."
     },
@@ -768,7 +768,7 @@
     zh: {
       stop:"停用", enable:"啟用", processing:"處理中...", accountCount:"{count} 個管理員帳戶",
       adminListError:"無法載入列表，請稍後再試。",
-      actionCreated:"建立管理員", actionUpdated:"編輯管理員資料", actionDisabled:"停用帳戶", actionEnabled:"重新啟用帳戶", recoveryGenerated:"產生密碼重設連結", passwordChanged:"變更管理員密碼",
+      actionCreated:"建立管理員", actionUpdated:"編輯管理員資料", actionDisabled:"停用帳戶", actionEnabled:"重新啟用帳戶", recoveryGenerated:"產生密碼重設代碼", passwordChanged:"變更管理員密碼",
       unknown:"未知", noValue:"無", detailDisplay:"顯示名稱", detailRole:"權限", detailLeague:"聯盟", detailStatus:"狀態",
       noAuditMatches:"沒有符合條件的操作紀錄。", auditLoading:"正在載入操作紀錄...", auditLoadError:"無法載入操作紀錄。",
       authLogin:"登入", authLoginFailed:"登入失敗", authLogout:"登出", authTokenRefreshed:"權杖更新", authTokenRevoked:"權杖撤銷",
