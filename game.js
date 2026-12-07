@@ -632,7 +632,7 @@
         return response.json();
       }));
 
-      const row = results.flat().find(Boolean);
+      const row = results.flat().find(item => item && item.detail?._ahba_hidden !== true);
       if (!row) return;
 
       const isTournament = !!row.tournament_id;
