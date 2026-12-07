@@ -30,7 +30,7 @@
      --------------------------------------------------------- */
 
   let currentLang =
-    localStorage.getItem("asiaHCBBLanguage") || "ja";
+    localStorage.getItem("asiaHCBBLanguage") || "en";
 
   let currentZone = "Asia/Tokyo";
 
