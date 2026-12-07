@@ -136,6 +136,7 @@
         confirmPlaceholder: "Enter your password again",
         submit: "Set password",
         processing: "Setting password...",
+        checking: "Checking your setup link...",
         invalid:
           "This setup link is invalid or has expired. Please ask the SUPER ADMIN to issue a new link.",
         mismatch:
@@ -162,6 +163,7 @@
         confirmPlaceholder: "もう一度入力してください",
         submit: "パスワードを設定",
         processing: "設定しています...",
+        checking: "設定リンクを確認しています...",
         invalid:
           "設定リンクが無効、または有効期限が切れています。SUPER ADMINに再発行を依頼してください。",
         mismatch:
@@ -188,6 +190,7 @@
         confirmPlaceholder: "비밀번호를 다시 입력하세요",
         submit: "비밀번호 설정",
         processing: "설정 중...",
+        checking: "설정 링크를 확인하고 있습니다...",
         invalid:
           "설정 링크가 유효하지 않거나 만료되었습니다. SUPER ADMIN에게 새 링크를 요청하세요.",
         mismatch:
@@ -214,6 +217,7 @@
         confirmPlaceholder: "請再次輸入密碼",
         submit: "設定密碼",
         processing: "正在設定...",
+        checking: "正在確認設定連結...",
         invalid:
           "設定連結無效或已過期。請聯絡 SUPER ADMIN 重新發送連結。",
         mismatch:
@@ -300,13 +304,47 @@
     // AUTHENTICATION RECOVERY CHECK
     // =====================================
 
+    let initialSessionCheckTimer = null;
+
     function handleRecoveryEvent(event, session) {
       if (event === "PASSWORD_RECOVERY" && session) {
         recoverySessionVerified = true;
+
+        if (initialSessionCheckTimer !== null) {
+          window.clearTimeout(initialSessionCheckTimer);
+          initialSessionCheckTimer = null;
+        }
+
         form.hidden = false;
         notice.hidden = true;
+        return;
+      }
+
+      // INITIAL_SESSION is emitted after Supabase has finished restoring
+      // the stored session and processing authentication data in the URL.
+      // Give PASSWORD_RECOVERY a short grace period in case its event is
+      // delivered immediately after INITIAL_SESSION.
+      if (event === "INITIAL_SESSION" && !recoverySessionVerified) {
+        if (initialSessionCheckTimer !== null) {
+          window.clearTimeout(initialSessionCheckTimer);
+        }
+
+        initialSessionCheckTimer = window.setTimeout(() => {
+          if (recoverySessionVerified || setupCompleted) return;
+
+          form.hidden = true;
+          showNotice(
+            session ? translate("invalid") : translate("noSession")
+          );
+          initialSessionCheckTimer = null;
+        }, 1000);
       }
     }
+
+    // Subscribe immediately after creating the client. Supabase handles
+    // URL/session initialization automatically; avoid racing it with
+    // a separate getSession() call.
+    showNotice(translate("checking"));
 
     const {
       data: { subscription }
@@ -318,40 +356,16 @@
         !setupCompleted
       ) {
         recoverySessionVerified = false;
+
+        if (initialSessionCheckTimer !== null) {
+          window.clearTimeout(initialSessionCheckTimer);
+          initialSessionCheckTimer = null;
+        }
+
         form.hidden = true;
         showNotice(translate("invalid"));
       }
     });
-
-
-    // =====================================
-    // INITIAL SESSION CHECK
-    // =====================================
-
-    async function initializeSetup() {
-      try {
-        const { data, error } =
-          await client.auth.getSession();
-
-        if (error || !data.session) {
-          form.hidden = true;
-          showNotice(translate("noSession"));
-          return;
-        }
-
-        // A normal existing login session is not enough.
-        // Only PASSWORD_RECOVERY can unlock the setup form.
-        if (!recoverySessionVerified) {
-          form.hidden = true;
-          showNotice(translate("invalid"));
-        }
-
-      } catch (error) {
-        console.error(error);
-        form.hidden = true;
-        showNotice(translate("invalid"));
-      }
-    }
 
 
     // =====================================
@@ -426,8 +440,6 @@
     // =====================================
     // START
     // =====================================
-
-    initializeSetup();
 
     window.addEventListener("beforeunload", () => {
       subscription.unsubscribe();
