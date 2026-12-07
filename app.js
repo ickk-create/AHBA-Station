@@ -2273,7 +2273,7 @@ playerProfileClose: "關閉",
       eventSelect.replaceChildren();list.forEach(e=>{const o=document.createElement("option");o.value=e.value;o.textContent=e.name||e.id;eventSelect.appendChild(o);});
       if(list.some(e=>e.value===prevEvent))eventSelect.value=prevEvent;else if(list.length)eventSelect.value=list[0].value;
       const fillSeasons=()=>{
-        const [type,id]=(eventSelect.value||"").split(":",2),seasonRows=type==="league"?rows.filter(r=>r.event_type==="league"&&String(r.league_id)===id):[];
+        const [type,id]=(eventSelect.value||"").split(":",2),seasonRows=type==="league"?visibleRows.filter(r=>r.event_type==="league"&&String(r.league_id)===id):[];
         const map=new Map(seasonRows.map(r=>[String(r.season_id),r.season_name]));
         seasonSelect.replaceChildren();
         if(type==="league"){
