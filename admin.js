@@ -4046,7 +4046,7 @@ async function openCommunication() {
     if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
     rankingCategories=data||[];renderRankingCategories();
     const previous=$("rankingCategorySelect").value;
-    fillRankingSelect($("rankingCategorySelect"),rankingCategories,row=>row.label+(row.enabled?"":" · "+t("unpublished")));
+    fillRankingSelect($("rankingCategorySelect"),rankingCategories,row=>rankingCategoryDisplayName(row)+(row.enabled?"":" · "+t("unpublished")));
     if(rankingCategories.some(row=>row.id===previous))$("rankingCategorySelect").value=previous;
     else if(rankingCategories.length)$("rankingCategorySelect").value=rankingCategories[0].id;
     else{playerRankingRecords=[];renderPlayerRankingRecords();resetPlayerRankingForm();}
