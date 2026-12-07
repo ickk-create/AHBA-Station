@@ -1103,23 +1103,34 @@
     const seasonId = selectedStandingsSeasonId;
     container.innerHTML = '<div class="league-games-empty">...</div>';
     try {
-      const params = new URLSearchParams({
-        select:"season_id,league_id,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method",
-        league_id:"eq." + league.id,
-        season_id:"eq." + seasonId
-      });
-      const response = await fetch(SUPABASE_URL + "/rest/v1/ahba_event_standings?" + params.toString(), {
-        headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer " + SUPABASE_PUBLISHABLE_KEY}
-      });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const rows = await response.json();
+      const selectedSeason = seasons.find(item => String(item.id) === String(seasonId));
+      let rows = [];
+      let method = league.ranking_method || "win_pct";
+      if (selectedSeason?.standings_mode === "manual") {
+        rows = (Array.isArray(selectedSeason.manual_standings) ? selectedSeason.manual_standings : []).map(item => {
+          const played=Number(item.played||0),wins=Number(item.wins||0),losses=Number(item.losses||0),draws=Number(item.draws||0);
+          const runsFor=Number(item.runs_for||0),runsAgainst=Number(item.runs_against||0);
+          return {team_name:item.team_name||item.name||"—",played,wins,losses,draws,win_pct:item.win_pct!==undefined?Number(item.win_pct||0):(wins+losses?wins/(wins+losses):0),runs_for:runsFor,runs_against:runsAgainst,run_diff:runsFor-runsAgainst,points:Number(item.points||0)};
+        });
+      } else {
+        const params = new URLSearchParams({
+          select:"season_id,league_id,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method",
+          league_id:"eq." + league.id,
+          season_id:"eq." + seasonId
+        });
+        const response = await fetch(SUPABASE_URL + "/rest/v1/ahba_event_standings?" + params.toString(), {
+          headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer " + SUPABASE_PUBLISHABLE_KEY}
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        rows = await response.json();
+        method = rows[0]?.ranking_method || method;
+      }
       if (String(selectedStandingsSeasonId) !== String(seasonId)) return;
       const labels = leagueTranslations[currentLanguage].games;
       if (!Array.isArray(rows) || !rows.length) {
         container.innerHTML = '<div class="league-games-empty">' + escapeHTML(labels.noStandings) + '</div>';
         return;
       }
-      const method = rows[0].ranking_method || "win_pct";
       rows.sort((a,b) => {
         const av = method === "points" ? Number(a.points||0) : Number(a.win_pct||0);
         const bv = method === "points" ? Number(b.points||0) : Number(b.win_pct||0);
@@ -1255,7 +1266,7 @@
       if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
       const teamRows = await teamResponse.json();
       const seasonParams = new URLSearchParams({
-        select: "id,name,is_current,start_date",
+        select: "id,name,is_current,start_date,standings_mode,manual_standings",
         league_id: `eq.${id}`,
         is_published: "eq.true",
         order: "start_date.desc"
