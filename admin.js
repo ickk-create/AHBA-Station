@@ -67,7 +67,7 @@
       gameStatusLive: "試合中",
       gameStatusFinal: "終了",
       gameStatusCancelled: "中止",
-      gameVisibility: "公開状態", gameVisible: "公開中", gameHidden: "非表示", gameHide: "非表示にする", gameShow: "再表示", gameDelete: "試合を削除", gameHideConfirm: "この試合を公式サイトで非表示にしますか？管理画面から再表示できます。", gameShowConfirm: "この試合を公式サイトに再表示しますか？", gameDeleteConfirm: "この試合を完全に削除します。この操作は元に戻せません。削除しますか？", gameVisibilitySaved: "試合の公開状態を変更しました。", gameDeleted: "試合を削除しました。", gameDeleteError: "試合を削除できませんでした: ", gameVisibilityError: "公開状態を変更できませんでした: "
+      gameVisibility: "公開状態", gameVisible: "公開中", gameHidden: "非表示", gameHide: "非表示にする", gameShow: "再表示", gameDelete: "試合を削除", gameHideConfirm: "この試合を公式サイトで非表示にしますか？管理画面から再表示できます。", gameShowConfirm: "この試合を公式サイトに再表示しますか？", gameDeleteConfirm: "この試合を完全に削除します。この操作は元に戻せません。削除しますか？", gameVisibilitySaved: "試合の公開状態を変更しました。", gameDeleted: "試合を削除しました。", gameDeleteError: "試合を削除できませんでした: ", gameVisibilityError: "公開状態を変更できませんでした: ",
       gameHomeScore: "ホーム得点",
       gameAwayScore: "ビジター得点",
       gameCountsForStandings: "順位表に反映する", gameDetailJson:"試合詳細データ（JSON）", gameDetailJsonHelp:"スコアボードの各回得点、スタメン・控え、勝敗・セーブ・ホールド、本塁打、予告先発、試合メモを編集できます。空欄なら詳細情報は未設定になります。",
@@ -152,7 +152,7 @@
       gameStatusLive: "Live",
       gameStatusFinal: "Final",
       gameStatusCancelled: "Cancelled",
-      gameVisibility: "Visibility", gameVisible: "Visible", gameHidden: "Hidden", gameHide: "Hide", gameShow: "Show again", gameDelete: "Delete Game", gameHideConfirm: "Hide this game from the public website? You can show it again from the admin panel.", gameShowConfirm: "Show this game on the public website again?", gameDeleteConfirm: "Permanently delete this game? This action cannot be undone. Continue?", gameVisibilitySaved: "Game visibility updated.", gameDeleted: "Game deleted.", gameDeleteError: "Could not delete game: ", gameVisibilityError: "Could not update game visibility: "
+      gameVisibility: "Visibility", gameVisible: "Visible", gameHidden: "Hidden", gameHide: "Hide", gameShow: "Show again", gameDelete: "Delete Game", gameHideConfirm: "Hide this game from the public website? You can show it again from the admin panel.", gameShowConfirm: "Show this game on the public website again?", gameDeleteConfirm: "Permanently delete this game? This action cannot be undone. Continue?", gameVisibilitySaved: "Game visibility updated.", gameDeleted: "Game deleted.", gameDeleteError: "Could not delete game: ", gameVisibilityError: "Could not update game visibility: ",
       gameHomeScore: "Home Score",
       gameAwayScore: "Away Score",
       gameCountsForStandings: "Count toward standings", gameDetailJson:"Game Details (JSON)", gameDetailJsonHelp:"Edit inning-by-inning runs, lineups and bench, pitching decisions, home runs, probable starters, and game notes. Leave blank if no details are available.",
@@ -237,7 +237,7 @@
       gameStatusLive: "진행 중",
       gameStatusFinal: "종료",
       gameStatusCancelled: "취소",
-      gameVisibility: "공개 상태", gameVisible: "공개 중", gameHidden: "숨김", gameHide: "숨기기", gameShow: "다시 표시", gameDelete: "경기 삭제", gameHideConfirm: "이 경기를 공식 사이트에서 숨길까요? 관리자 화면에서 다시 표시할 수 있습니다.", gameShowConfirm: "이 경기를 공식 사이트에 다시 표시할까요?", gameDeleteConfirm: "이 경기를 완전히 삭제합니다. 이 작업은 되돌릴 수 없습니다. 삭제할까요?", gameVisibilitySaved: "경기 공개 상태를 변경했습니다.", gameDeleted: "경기를 삭제했습니다.", gameDeleteError: "경기를 삭제하지 못했습니다: ", gameVisibilityError: "공개 상태를 변경하지 못했습니다: "
+      gameVisibility: "공개 상태", gameVisible: "공개 중", gameHidden: "숨김", gameHide: "숨기기", gameShow: "다시 표시", gameDelete: "경기 삭제", gameHideConfirm: "이 경기를 공식 사이트에서 숨길까요? 관리자 화면에서 다시 표시할 수 있습니다.", gameShowConfirm: "이 경기를 공식 사이트에 다시 표시할까요?", gameDeleteConfirm: "이 경기를 완전히 삭제합니다. 이 작업은 되돌릴 수 없습니다. 삭제할까요?", gameVisibilitySaved: "경기 공개 상태를 변경했습니다.", gameDeleted: "경기를 삭제했습니다.", gameDeleteError: "경기를 삭제하지 못했습니다: ", gameVisibilityError: "공개 상태를 변경하지 못했습니다: ",
       gameHomeScore: "홈팀 점수",
       gameAwayScore: "원정팀 점수",
       gameCountsForStandings: "순위표에 반영", gameDetailJson:"경기 상세 데이터 (JSON)", gameDetailJsonHelp:"이닝별 득점, 선발·벤치 명단, 승패·세이브·홀드, 홈런, 예상 선발 투수 및 경기 메모를 편집할 수 있습니다. 비워 두면 상세 정보가 설정되지 않습니다.",
@@ -322,7 +322,7 @@
       gameStatusLive: "進行中",
       gameStatusFinal: "已結束",
       gameStatusCancelled: "取消",
-      gameVisibility: "公開狀態", gameVisible: "公開中", gameHidden: "隱藏", gameHide: "設為隱藏", gameShow: "重新公開", gameDelete: "刪除賽事", gameHideConfirm: "要在官方網站隱藏這場比賽嗎？可從管理畫面重新公開。", gameShowConfirm: "要在官方網站重新公開這場比賽嗎？", gameDeleteConfirm: "將永久刪除此場比賽，且無法復原。確定刪除嗎？", gameVisibilitySaved: "已更新賽事公開狀態。", gameDeleted: "已刪除賽事。", gameDeleteError: "無法刪除賽事：", gameVisibilityError: "無法更新公開狀態："
+      gameVisibility: "公開狀態", gameVisible: "公開中", gameHidden: "隱藏", gameHide: "設為隱藏", gameShow: "重新公開", gameDelete: "刪除賽事", gameHideConfirm: "要在官方網站隱藏這場比賽嗎？可從管理畫面重新公開。", gameShowConfirm: "要在官方網站重新公開這場比賽嗎？", gameDeleteConfirm: "將永久刪除此場比賽，且無法復原。確定刪除嗎？", gameVisibilitySaved: "已更新賽事公開狀態。", gameDeleted: "已刪除賽事。", gameDeleteError: "無法刪除賽事：", gameVisibilityError: "無法更新公開狀態：",
       gameHomeScore: "主隊得分",
       gameAwayScore: "客隊得分",
       gameCountsForStandings: "計入排名", gameDetailJson:"賽事詳細資料（JSON）", gameDetailJsonHelp:"可編輯各局得分、先發與替補名單、勝敗／救援／中繼、本壘打、預定先發投手及賽事備註。留空則不設定詳細資料。",
