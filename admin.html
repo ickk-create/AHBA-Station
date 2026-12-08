@@ -620,6 +620,7 @@
             </section>
             <section><h4>チームスタッフ</h4>
               <label for="tournamentStaffName">氏名</label><input id="tournamentStaffName" maxlength="120"><label for="tournamentStaffRole">役職</label><input id="tournamentStaffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+              <label for="tournamentStaffSortOrder">表示順（数字が小さいほど上）</label><input id="tournamentStaffSortOrder" type="number" min="0" step="1" value="1" required>
               <label for="tournamentStaffAssignment">担当</label><input id="tournamentStaffAssignment" maxlength="160"><label for="tournamentStaffProfile">プロフィール</label><textarea id="tournamentStaffProfile" rows="3"></textarea>
               <label class="league-publish-toggle"><input id="tournamentStaffActive" type="checkbox" checked><span>登録中</span></label>
               <button type="button" id="saveTournamentStaff" class="primary-button">スタッフを追加</button><button type="button" id="cancelTournamentStaffEdit" class="outline-button" hidden>編集をキャンセル</button>
@@ -757,6 +758,7 @@
                 <h4 id="staffFormHeading">スタッフを追加</h4>
                 <label id="staffNameLabel" for="staffName">氏名</label><input id="staffName" maxlength="100" required>
                 <label id="staffRoleLabel" for="staffRole">役職名（自由記述）</label><input id="staffRole" maxlength="100" placeholder="役職名を自由に入力">
+                <label for="staffSortOrder">表示順（数字が小さいほど上）</label><input id="staffSortOrder" type="number" min="0" step="1" value="1" required>
                 <label id="staffAssignmentLabel" for="staffAssignment">担当</label><input id="staffAssignment" maxlength="100" placeholder="例：投手、打撃、守備・走塁">
                 <label id="staffProfileLabel" for="staffProfile">プロフィール</label><textarea id="staffProfile" rows="2" maxlength="1000"></textarea>
                 <label class="league-publish-toggle"><input id="staffActive" type="checkbox" checked> <span id="staffActiveLabel">在任中</span></label>
@@ -784,6 +786,7 @@
             <h4 id="leagueStaffFormHeading">リーグスタッフを追加</h4>
             <label id="leagueStaffNameLabel" for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
             <label id="leagueStaffRoleLabel" for="leagueStaffRole">役職名（自由記述）</label><input id="leagueStaffRole" maxlength="120" placeholder="例：リーグ代表、運営責任者、審判統括">
+            <label for="leagueStaffSortOrder">表示順（数字が小さいほど上）</label><input id="leagueStaffSortOrder" type="number" min="0" step="1" value="1" required>
             <label id="leagueStaffAssignmentLabel" for="leagueStaffAssignment">担当</label><input id="leagueStaffAssignment" maxlength="120">
             <label id="leagueStaffProfileLabel" for="leagueStaffProfile">プロフィール・紹介</label><textarea id="leagueStaffProfile" rows="2" maxlength="1500"></textarea>
             <label class="league-publish-toggle"><input id="leagueStaffActive" type="checkbox" checked> <span id="leagueStaffActiveLabel">在任中</span></label>
@@ -1447,7 +1450,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261208-44"></script>
+<script src="./admin.js?v=20261208-45"></script>
 
 </body>
 </html>
