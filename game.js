@@ -481,20 +481,20 @@
 
     try {
 
-      return new Intl.DateTimeFormat(
+      const formatted = new Intl.DateTimeFormat(
         locale,
         {
           timeZone: currentZone,
-
           year: "numeric",
           month: "2-digit",
           day: "2-digit",
           weekday: "short",
-
           hour: "2-digit",
           minute: "2-digit"
         }
       ).format(date);
+      const zoneLabel = window.AHBA_TIMEZONE?.getTimeZoneLabel(currentZone) || currentZone;
+      return formatted + " (" + zoneLabel + ")";
 
     } catch {
 
