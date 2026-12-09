@@ -670,3 +670,13 @@
  .league-section-filters .league-season-filter { width:100%; }
  .league-section-filters .league-season-filter select { flex:1; min-width:0; }
 }
+
+
+/* Consistent spacing for league cards and controls */
+.league-game-cards { gap: clamp(12px, 1.5vw, 18px); }
+.league-game-card { min-width: 0; padding: clamp(16px, 2vw, 22px); }
+.league-section-filters { gap: 12px; }
+@media (max-width: 650px) {
+  .league-game-card { padding: 16px; }
+  .league-section-filters { gap: 8px; }
+}

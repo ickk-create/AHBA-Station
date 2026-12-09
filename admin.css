@@ -1126,3 +1126,36 @@ main {
 
 /* 試合登録フォームは試合管理を開いたときだけ表示する */
 #gameForm[hidden] { display: none !important; }
+
+
+/* More balanced game-management form rhythm */
+#gameForm.admin-create-form {
+  max-width: 980px;
+  gap: 12px 20px;
+}
+#gameForm > label {
+  margin-top: 8px;
+}
+#gameForm > input,
+#gameForm > select {
+  min-height: 44px;
+}
+#gameForm .game-detail-editor {
+  gap: 14px;
+  margin-top: 14px;
+}
+#gameForm .game-detail-group {
+  padding: clamp(14px, 2vw, 20px);
+}
+#gameForm .game-detail-group > summary {
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  #gameForm.admin-create-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  #gameForm .game-detail-group {
+    padding: 13px;
+  }
+}

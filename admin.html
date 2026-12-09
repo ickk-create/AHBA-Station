@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./admin.css?v=20261206-4">
+  <link rel="stylesheet" href="./admin.css?v=20261210-1">
   <style>
     .league-ranking-settings {
       margin: 18px 0;
@@ -1244,6 +1244,8 @@
           <input id="gameScheduledAt" type="datetime-local" required>
           <label for="gameRoundTitle">Round title / ラウンド名</label>
           <input id="gameRoundTitle" type="text" maxlength="100" placeholder="Round 01 / CS Final Round 01">
+          <label for="gameLocation">Game Location / 試合場所</label>
+          <input id="gameLocation" type="text" maxlength="120" placeholder="Server 1 / Tokyo, Japan">
           <label for="gameHomeTeam" data-i18n="gameHomeTeam">ホームチーム</label>
           <select id="gameHomeTeam" required></select>
           <label for="gameAwayTeam" data-i18n="gameAwayTeam">ビジターチーム</label>
@@ -1450,7 +1452,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261208-45"></script>
+<script src="./admin.js?v=20261210-1"></script>
 
 </body>
 </html>

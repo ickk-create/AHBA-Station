@@ -32,7 +32,9 @@
   let currentLang =
     localStorage.getItem("asiaHCBBLanguage") || "en";
 
-  let currentZone = "Asia/Tokyo";
+  let currentZone = window.AHBA_TIMEZONE?.getTimeZone()
+    || Intl.DateTimeFormat().resolvedOptions().timeZone
+    || "Asia/Tokyo";
 
 
   /* ---------------------------------------------------------
@@ -1201,6 +1203,14 @@ playerProfileClose: "關閉",
      LANGUAGE
      --------------------------------------------------------- */
 
+  window.addEventListener("ahba-timezone-change", () => {
+    currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
+    renderNextGame();
+    renderGames();
+    if (typeof renderSchedule === "function") renderSchedule();
+    updateClock();
+  });
+
   function applyLanguage() {
 
     document.documentElement.lang =
@@ -1223,14 +1233,10 @@ playerProfileClose: "關閉",
     };
 
 
-    if (
-      languageZones[currentLang]
-    ) {
-
-      currentZone =
-        languageZones[currentLang];
-
-    }
+    currentZone = window.AHBA_TIMEZONE?.getTimeZone()
+      || currentZone
+      || languageZones[currentLang]
+      || "Asia/Tokyo";
 
 
     /*

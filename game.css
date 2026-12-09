@@ -593,3 +593,23 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+
+
+/* Game location and consistent detail-page spacing */
+.game-location {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 7px;
+  min-width: min(260px, 100%); margin: 22px auto 0; padding: 12px 22px;
+  border: 1px solid rgba(85,216,255,.22); border-radius: 12px;
+  background: rgba(85,216,255,.055);
+}
+.game-location-label { color: rgba(255,255,255,.48); font: 700 10px Orbitron,sans-serif; letter-spacing: .16em; }
+.game-location-value { color: #eaf7ff; font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .game-hero { padding: 54px 16px 42px; }
+  .game-hero-inner { width: min(100%, 680px); }
+  .back-link { margin-bottom: 28px; }
+  .final-score { gap: 12px; margin: 30px auto 18px; }
+  .final-score-number { gap: 10px; }
+  .final-score-number strong { min-width: 34px; }
+  .section { padding-top: 34px; padding-bottom: 34px; }
+}
