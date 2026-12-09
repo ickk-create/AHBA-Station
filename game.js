@@ -309,37 +309,17 @@
      TIME ZONES
      ======================================================= */
 
-  const languageZones = {
-
-    ja: {
-      zone: "Asia/Tokyo",
-      locale: "ja-JP",
-      label: "Asia/Tokyo"
-    },
-
-    ko: {
-      zone: "Asia/Seoul",
-      locale: "ko-KR",
-      label: "Asia/Seoul"
-    },
-
-    en: {
-      zone: "America/New_York",
-      locale: "en-US",
-      label: "America/New_York"
-    },
-
-    zh: {
-      zone: "Asia/Taipei",
-      locale: "zh-TW",
-      label: "Asia/Taipei"
-    }
-
+  const languageLocales = {
+    ja: "ja-JP",
+    ko: "ko-KR",
+    en: "en-US",
+    zh: "zh-TW"
   };
 
+  let currentZone = window.AHBA_TIMEZONE?.getTimeZone()
+    || Intl.DateTimeFormat().resolvedOptions().timeZone
+    || "Asia/Tokyo";
 
-  let currentZone =
-    languageZones[currentLanguage].zone;
 
 
   /* =======================================================
@@ -434,19 +414,16 @@
     }
 
 
-    const settings =
-      languageZones[currentLanguage] ||
-      languageZones.ja;
-
-
-    currentZone = settings.zone;
+    const locale = languageLocales[currentLanguage] || "ja-JP";
+    currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
+    const zoneLabel = window.AHBA_TIMEZONE?.getTimeZoneLabel(currentZone) || currentZone;
 
 
     try {
 
       clock.textContent =
         new Intl.DateTimeFormat(
-          settings.locale,
+          locale,
           {
             timeZone: currentZone,
 
@@ -472,8 +449,7 @@
 
     if (tz) {
 
-      tz.textContent =
-        settings.label;
+      tz.textContent = zoneLabel;
 
     }
 
@@ -500,15 +476,13 @@
     }
 
 
-    const settings =
-      languageZones[currentLanguage] ||
-      languageZones.ja;
-
+    const locale = languageLocales[currentLanguage] || "ja-JP";
+    currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
 
     try {
 
       return new Intl.DateTimeFormat(
-        settings.locale,
+        locale,
         {
           timeZone: currentZone,
 
@@ -705,8 +679,7 @@
       languageZones.ja;
 
 
-    currentZone =
-      settings.zone;
+    currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
 
 
     document
@@ -1532,6 +1505,14 @@
     const gameStatus =
       $("#gameStatus");
 
+    const gameLocation = $("#gameLocation");
+    const locationValue = game.detail?.gameLocation || game.detail?.location || game.gameLocation || "";
+    if (gameLocation) {
+      const valueNode = gameLocation.querySelector(".game-location-value");
+      if (valueNode) valueNode.textContent = locationValue;
+      gameLocation.hidden = !locationValue;
+    }
+
 
     if (gameType) {
 
@@ -1678,6 +1659,12 @@
     }
   );
 
+
+  window.addEventListener("ahba-timezone-change", () => {
+    currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
+    updateClock();
+    renderGame();
+  });
 
   /* =======================================================
      START
