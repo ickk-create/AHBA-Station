@@ -1207,6 +1207,7 @@ playerProfileClose: "關閉",
     currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
     renderNextGame();
     renderGames();
+    if (typeof renderSchedule === "function") renderSchedule();
     updateClock();
   });
 
