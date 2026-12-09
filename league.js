@@ -1059,7 +1059,7 @@
       const statusLabel = cancelled ? labels.cancelled : live ? labels.live : finished ? labels.finished : labels.upcoming;
       const time = game.scheduled_at ? new Intl.DateTimeFormat(languageSettings.locale, {
         dateStyle:"medium",timeStyle:"short",timeZone:targetTimeZone
-      }).format(new Date(game.scheduled_at)) : "—";
+      }).format(new Date(game.scheduled_at)) + " (" + (window.AHBA_TIMEZONE?.getTimeZoneLabel(targetTimeZone) || targetTimeZone) + ")" : "—";
       const score = game.home_score !== null && game.home_score !== undefined && game.away_score !== null && game.away_score !== undefined
         ? game.home_score + " – " + game.away_score : "VS";
       const round = localized(game.detail?.round || game.detail?.roundTitle || "");
