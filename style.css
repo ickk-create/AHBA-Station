@@ -2989,3 +2989,29 @@ footer {
 .filters .match-filter { display:flex; flex-direction:column; gap:5px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.06em; }
 .filters .match-filter select { min-width:180px; }
 @media (max-width:650px) { .filters .match-filter { width:100%; } .filters .match-filter select { width:100%; min-width:0; } }
+
+
+/* ==================================================
+   CONSISTENT SITE RHYTHM & VIEWER TIMEZONE PICKER
+================================================== */
+.header-timezone {
+  width: 154px; max-width: 18vw; min-width: 0;
+  padding: 7px 9px; border: 1px solid rgba(111,220,255,.2);
+  border-radius: 8px; color: #c9d7e8; background: rgba(9,20,34,.92);
+  font-size: 10px; line-height: 1.35;
+}
+.header-timezone:focus-visible { outline: 2px solid rgba(111,220,255,.65); outline-offset: 2px; }
+.section { padding: clamp(36px, 4.5vw, 60px) clamp(16px, 5vw, 64px); }
+.section-head { gap: 18px; margin-bottom: 24px; }
+.games-grid, .league-cards { gap: clamp(12px, 1.5vw, 18px); }
+.game { min-width: 0; }
+@media (max-width: 900px) {
+  .header-right { gap: 8px; }
+  .header-timezone { width: 138px; max-width: 22vw; }
+}
+@media (max-width: 520px) {
+  .header-timezone { width: 112px; max-width: 35vw; padding: 6px 7px; font-size: 9px; }
+  .header-right { gap: 6px; }
+  .header-language button { padding: 6px 5px; }
+  .section-head { align-items: flex-start; flex-direction: column; }
+}
