@@ -36,7 +36,9 @@
 
   function getCurrentLanguage() {
     const saved = localStorage.getItem("asiaHCBBLanguage");
-    return languageLocales[saved] ? saved : "ja";
+    if (languageLocales[saved]) return saved;
+    const pageLanguage = document.documentElement.lang;
+    return languageLocales[pageLanguage] ? pageLanguage : "ja";
   }
 
   function getTimeZone() {
@@ -145,7 +147,7 @@
 
   function init() {
     refreshHeader();
-    setInterval(updateClock, 1000);
+    setInterval(refreshHeader, 1000);
     window.addEventListener("ahba-language-change", refreshHeader);
   }
 
