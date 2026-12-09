@@ -383,23 +383,16 @@
   };
 
   const languageTimeZones = {
-    ja: {
-      zone: "Asia/Tokyo",
-      locale: "ja-JP"
-    },
-    ko: {
-      zone: "Asia/Seoul",
-      locale: "ko-KR"
-    },
-    en: {
-      zone: "America/New_York",
-      locale: "en-US"
-    },
-    zh: {
-      zone: "Asia/Taipei",
-      locale: "zh-TW"
-    }
+    ja: { zone: "Asia/Tokyo", locale: "ja-JP" },
+    ko: { zone: "Asia/Seoul", locale: "ko-KR" },
+    en: { zone: "America/New_York", locale: "en-US" },
+    zh: { zone: "Asia/Taipei", locale: "zh-TW" }
   };
+  function getViewerTimeZone() {
+    return window.AHBA_TIMEZONE?.getTimeZone()
+      || Intl.DateTimeFormat().resolvedOptions().timeZone
+      || "Asia/Tokyo";
+  }
 
   // 指定タイムゾーンでの日時の各要素を取得
   function getZonedParts(date, timeZone) {
@@ -484,7 +477,7 @@
       league.timezone || "Asia/Tokyo";
 
     const targetTimeZone =
-      languageSettings.zone;
+      getViewerTimeZone();
 
     // 月曜日を基準にした1週間を作成
     const weekdays = [
@@ -1057,6 +1050,7 @@
     }
 
     const languageSettings = languageTimeZones[currentLanguage] || languageTimeZones.ja;
+    const targetTimeZone = getViewerTimeZone();
     container.innerHTML = '<div class="league-game-cards">' + games.map(game => {
       const status = String(game.status || "scheduled").toLowerCase();
       const finished = ["final","finished","completed"].includes(status);
@@ -1064,7 +1058,7 @@
       const cancelled = status === "cancelled";
       const statusLabel = cancelled ? labels.cancelled : live ? labels.live : finished ? labels.finished : labels.upcoming;
       const time = game.scheduled_at ? new Intl.DateTimeFormat(languageSettings.locale, {
-        dateStyle:"medium",timeStyle:"short",timeZone:languageSettings.zone
+        dateStyle:"medium",timeStyle:"short",timeZone:targetTimeZone
       }).format(new Date(game.scheduled_at)) : "—";
       const score = game.home_score !== null && game.home_score !== undefined && game.away_score !== null && game.away_score !== undefined
         ? game.home_score + " – " + game.away_score : "VS";
@@ -1072,6 +1066,7 @@
       return '<a class="league-game-card" href="game.html?id=' + encodeURIComponent(game.id) + '">' +
         '<div class="league-game-meta"><time>' + escapeHTML(time) + '</time><span class="league-game-status ' + (finished ? "finished" : "") + '">' + escapeHTML(statusLabel) + '</span></div>' +
         (round ? '<div class="league-game-card-round">' + escapeHTML(round) + '</div>' : "") +
+        (game.detail?.gameLocation || game.detail?.location ? '<div class="league-game-card-round">📍 ' + escapeHTML(game.detail.gameLocation || game.detail.location) + '</div>' : "") +
         '<div class="league-game-teams"><span>' + escapeHTML(game.home?.name || "—") + '</span><strong class="league-game-score">' + escapeHTML(score) + '</strong><span>' + escapeHTML(game.away?.name || "—") + '</span></div>' +
         '<div class="league-game-detail-link">' + escapeHTML(labels.viewDetail) + ' <span aria-hidden="true">→</span></div></a>';
     }).join("") + '</div>';
@@ -1387,6 +1382,10 @@
       renderLeague();
     });
   }
+
+  window.addEventListener("ahba-timezone-change", () => {
+    if (activeLeague) renderLeague(activeLeague);
+  });
 
   /* =======================================================
      LANGUAGE SWITCH
