@@ -674,11 +674,6 @@
       currentLanguage;
 
 
-    const settings =
-      languageZones[currentLanguage] ||
-      languageZones.ja;
-
-
     currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
 
 
