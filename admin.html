@@ -1257,6 +1257,14 @@
             <option value="final" data-i18n="gameStatusFinal">終了</option>
             <option value="cancelled" data-i18n="gameStatusCancelled">中止</option>
           </select>
+          <label for="gameForfeitType" data-i18n="gameForfeitType">没収試合（人数不足）</label>
+          <select id="gameForfeitType">
+            <option value="none" data-i18n="gameForfeitNone">通常試合</option>
+            <option value="home_short" data-i18n="gameForfeitHomeShort">ホームチームの人数不足</option>
+            <option value="away_short" data-i18n="gameForfeitAwayShort">ビジターチームの人数不足</option>
+            <option value="both_short" data-i18n="gameForfeitBothShort">両チームの人数不足</option>
+          </select>
+          <p class="muted" data-i18n="gameForfeitHelp">人数不足を選ぶと、得点を自動設定して試合を終了します。</p>
           <div class="league-ops-grid">
             <div>
               <label for="gameHomeScore" data-i18n="gameHomeScore">ホーム得点</label>
@@ -1459,7 +1467,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261211-1"></script>
+<script src="./admin.js?v=20261211-2"></script>
 
 </body>
 </html>
