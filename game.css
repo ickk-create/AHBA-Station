@@ -613,3 +613,25 @@
   .final-score-number strong { min-width: 34px; }
   .section { padding-top: 34px; padding-bottom: 34px; }
 }
+
+
+.scoreboard .stat-total {
+  color: #eaf7ff;
+  font-weight: 700;
+}
+
+
+/* Forfeit label above the official scoreboard. */
+.scoreboard caption {
+  caption-side: top;
+  padding: 0 0 10px;
+  color: var(--accent, #c9a96e);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-align: left;
+  text-transform: uppercase;
+}
+.scoreboard caption[hidden] {
+  display: none;
+}

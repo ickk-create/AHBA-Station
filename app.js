@@ -1208,7 +1208,6 @@ playerProfileClose: "關閉",
     renderNextGame();
     renderGames();
     if (typeof renderSchedule === "function") renderSchedule();
-    updateClock();
   });
 
   function applyLanguage() {
@@ -1335,8 +1334,6 @@ playerProfileClose: "關閉",
     refreshPlayerRankingSeasonLabels();
     populatePlayerRankingCategories($("#playerRankingsCategory")?.value || "");
     renderPlayerRankings();
-
-    updateClock();
   }
 
 
@@ -2988,9 +2985,6 @@ playerProfileClose: "關閉",
               }
             );
 
-
-            updateClock();
-
             renderSchedule();
 
           }
@@ -3632,12 +3626,7 @@ function createNoticeCard(notice) {
     /*
      * 時計
      */
-    updateClock();
-
-    setInterval(
-      updateClock,
-      1000
-    );
+    // The shared header script owns the clock and its one-second refresh.
 
   }
 

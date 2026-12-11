@@ -35,6 +35,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "スコアボード",
+        forfeit: "没収試合",
 
         pitchingEyebrow: "PITCHING",
         pitching: "投手成績",
@@ -103,6 +104,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "스코어보드",
+        forfeit: "몰수 경기",
 
         pitchingEyebrow: "PITCHING",
         pitching: "투수 기록",
@@ -171,6 +173,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "Scoreboard",
+        forfeit: "Forfeit",
 
         pitchingEyebrow: "PITCHING",
         pitching: "Pitching",
@@ -239,6 +242,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "記分板",
+        forfeit: "棄權賽",
 
         pitchingEyebrow: "PITCHING",
         pitching: "投手記錄",
@@ -722,203 +726,66 @@
      ======================================================= */
 
   function renderScoreboard(game) {
+    const table = $("#scoreboard");
+    if (!table) return;
 
-    const table =
-      $("#scoreboard");
-
-    if (!table) {
-      return;
-    }
-
-
-    const thead =
-      table.querySelector("thead");
-
-    const tbody =
-      table.querySelector("tbody");
-
-
-    if (!thead || !tbody) {
-      return;
-    }
-
+    const thead = table.querySelector("thead");
+    const tbody = table.querySelector("tbody");
+    if (!thead || !tbody) return;
 
     thead.innerHTML = "";
     tbody.innerHTML = "";
 
+    const detail = game?.detail || {};
+    let caption = table.querySelector("caption");
+    if (!caption) caption = table.createCaption();
+    caption.textContent = detail.forfeitType ? t("game.forfeit") : "";
+    caption.hidden = !detail.forfeitType;
+    const innings = detail.innings || {};
+    const homeInnings = Array.isArray(innings.home) ? innings.home : [];
+    const awayInnings = Array.isArray(innings.away) ? innings.away : [];
+    const hits = detail.hits || {};
+    const errors = detail.errors || {};
+    const hasInnings = Array.isArray(innings.home) || Array.isArray(innings.away);
+    const hasStats = [hits.home, hits.away, errors.home, errors.away]
+      .some(value => value !== null && value !== undefined && value !== "");
+    const hasFinalScore = game?.homeScore !== null && game?.homeScore !== undefined
+      && game?.awayScore !== null && game?.awayScore !== undefined;
 
-    const innings =
-      game?.detail?.innings;
-
-
-    if (!innings) {
-
+    if (!hasInnings && !hasStats && !hasFinalScore) {
       tbody.innerHTML = `
-        <tr>
-          <td
-            colspan="12"
-            class="empty-result"
-          >
-            ${escapeHTML(
-              t("game.noData")
-            )}
-          </td>
-        </tr>
+        <tr><td colspan="12" class="empty-result">${escapeHTML(t("game.noData"))}</td></tr>
       `;
-
       return;
-
     }
 
+    const inningCount = Math.max(homeInnings.length, awayInnings.length);
+    const awayTotal = game?.awayScore ?? awayInnings.reduce((sum, value) => sum + Number(value || 0), 0);
+    const homeTotal = game?.homeScore ?? homeInnings.reduce((sum, value) => sum + Number(value || 0), 0);
+    const displayStat = value => value === null || value === undefined || value === ""
+      ? "—"
+      : escapeHTML(value);
 
-    const homeInnings =
-      Array.isArray(innings.home)
-        ? innings.home
-        : [];
+    let headerHTML = "<tr><th></th>";
+    for (let i = 0; i < inningCount; i++) headerHTML += `<th>${i + 1}</th>`;
+    headerHTML += '<th class="total">R</th><th class="stat-total">H</th><th class="stat-total">E</th></tr>';
+    thead.innerHTML = headerHTML;
 
-
-    const awayInnings =
-      Array.isArray(innings.away)
-        ? innings.away
-        : [];
-
-
-    const inningCount =
-      Math.max(
-        homeInnings.length,
-        awayInnings.length
-      );
-
-
-    let headerHTML = `
-      <tr>
-        <th></th>
-    `;
-
-
-    for (
-      let i = 0;
-      i < inningCount;
-      i++
-    ) {
-
-      headerHTML += `
-        <th>
-          ${i + 1}
-        </th>
-      `;
-
-    }
-
-
-    headerHTML += `
-        <th class="total">
-          R
-        </th>
-      </tr>
-    `;
-
-
-    thead.innerHTML =
-      headerHTML;
-
-
-    const awayTotal =
-      awayInnings.reduce(
-        (sum, value) =>
-          sum + Number(value || 0),
-        0
-      );
-
-
-    const homeTotal =
-      homeInnings.reduce(
-        (sum, value) =>
-          sum + Number(value || 0),
-        0
-      );
-
-
-    let awayHTML = `
-      <tr>
-
-        <th>
-          ${escapeHTML(
-            game.away || "--"
-          )}
-        </th>
-    `;
-
-
-    for (
-      let i = 0;
-      i < inningCount;
-      i++
-    ) {
-
-      awayHTML += `
-        <td>
-          ${escapeHTML(
-            awayInnings[i] ?? 0
-          )}
-        </td>
-      `;
-
-    }
-
-
-    awayHTML += `
-        <td class="total">
-          ${awayTotal}
-        </td>
-
-      </tr>
-    `;
-
-
-    let homeHTML = `
-      <tr>
-
-        <th>
-          ${escapeHTML(
-            game.home || "--"
-          )}
-        </th>
-    `;
-
-
-    for (
-      let i = 0;
-      i < inningCount;
-      i++
-    ) {
-
-      homeHTML += `
-        <td>
-          ${escapeHTML(
-            homeInnings[i] ?? 0
-          )}
-        </td>
-      `;
-
-    }
-
-
-    homeHTML += `
-        <td class="total">
-          ${homeTotal}
-        </td>
-
-      </tr>
-    `;
-
+    const renderTeamRow = (name, inningRuns, total, hitCount, errorCount) => {
+      let html = `<tr><th>${escapeHTML(name || "--")}</th>`;
+      for (let i = 0; i < inningCount; i++) {
+        html += `<td>${escapeHTML(inningRuns[i] ?? 0)}</td>`;
+      }
+      html += `<td class="total">${escapeHTML(total)}</td>
+        <td class="stat-total">${displayStat(hitCount)}</td>
+        <td class="stat-total">${displayStat(errorCount)}</td></tr>`;
+      return html;
+    };
 
     tbody.innerHTML =
-      awayHTML +
-      homeHTML;
-
+      renderTeamRow(game.away, awayInnings, awayTotal, hits.away, errors.away) +
+      renderTeamRow(game.home, homeInnings, homeTotal, hits.home, errors.home);
   }
-
 
     /* =======================================================
      BATTING LINEUP

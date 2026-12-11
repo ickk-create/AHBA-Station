@@ -67,6 +67,7 @@
       gameStatusLive: "試合中",
       gameStatusFinal: "終了",
       gameStatusCancelled: "中止",
+      gameForfeitType: "没収試合（人数不足）", gameForfeitNone: "通常試合", gameForfeitHomeShort: "ホームチームの人数不足", gameForfeitAwayShort: "ビジターチームの人数不足", gameForfeitBothShort: "両チームの人数不足", gameForfeitHelp: "人数不足を選ぶと、得点を自動設定して試合を終了します。",
       gameVisibility: "公開状態", gameVisible: "公開中", gameHidden: "非表示", gameHide: "非表示にする", gameShow: "再表示", gameDelete: "試合を削除", gameHideConfirm: "この試合を公式サイトで非表示にしますか？管理画面から再表示できます。", gameShowConfirm: "この試合を公式サイトに再表示しますか？", gameDeleteConfirm: "この試合を完全に削除します。この操作は元に戻せません。削除しますか？", gameVisibilitySaved: "試合の公開状態を変更しました。", gameDeleted: "試合を削除しました。", gameDeleteError: "試合を削除できませんでした: ", gameVisibilityError: "公開状態を変更できませんでした: ",
       gameHomeScore: "ホーム得点",
       gameAwayScore: "ビジター得点",
@@ -152,6 +153,7 @@
       gameStatusLive: "Live",
       gameStatusFinal: "Final",
       gameStatusCancelled: "Cancelled",
+      gameForfeitType: "Forfeit (insufficient players)", gameForfeitNone: "Regular game", gameForfeitHomeShort: "Home team short", gameForfeitAwayShort: "Away team short", gameForfeitBothShort: "Both teams short", gameForfeitHelp: "Selecting a shortage automatically sets the score and marks the game as final.",
       gameVisibility: "Visibility", gameVisible: "Visible", gameHidden: "Hidden", gameHide: "Hide", gameShow: "Show again", gameDelete: "Delete Game", gameHideConfirm: "Hide this game from the public website? You can show it again from the admin panel.", gameShowConfirm: "Show this game on the public website again?", gameDeleteConfirm: "Permanently delete this game? This action cannot be undone. Continue?", gameVisibilitySaved: "Game visibility updated.", gameDeleted: "Game deleted.", gameDeleteError: "Could not delete game: ", gameVisibilityError: "Could not update game visibility: ",
       gameHomeScore: "Home Score",
       gameAwayScore: "Away Score",
@@ -237,6 +239,7 @@
       gameStatusLive: "진행 중",
       gameStatusFinal: "종료",
       gameStatusCancelled: "취소",
+      gameForfeitType: "몰수 경기 (선수 부족)", gameForfeitNone: "일반 경기", gameForfeitHomeShort: "홈팀 선수 부족", gameForfeitAwayShort: "원정팀 선수 부족", gameForfeitBothShort: "양 팀 선수 부족", gameForfeitHelp: "선수 부족을 선택하면 점수가 자동 설정되고 경기가 종료됩니다.",
       gameVisibility: "공개 상태", gameVisible: "공개 중", gameHidden: "숨김", gameHide: "숨기기", gameShow: "다시 표시", gameDelete: "경기 삭제", gameHideConfirm: "이 경기를 공식 사이트에서 숨길까요? 관리자 화면에서 다시 표시할 수 있습니다.", gameShowConfirm: "이 경기를 공식 사이트에 다시 표시할까요?", gameDeleteConfirm: "이 경기를 완전히 삭제합니다. 이 작업은 되돌릴 수 없습니다. 삭제할까요?", gameVisibilitySaved: "경기 공개 상태를 변경했습니다.", gameDeleted: "경기를 삭제했습니다.", gameDeleteError: "경기를 삭제하지 못했습니다: ", gameVisibilityError: "공개 상태를 변경하지 못했습니다: ",
       gameHomeScore: "홈팀 점수",
       gameAwayScore: "원정팀 점수",
@@ -322,6 +325,7 @@
       gameStatusLive: "進行中",
       gameStatusFinal: "已結束",
       gameStatusCancelled: "取消",
+      gameForfeitType: "棄權賽（人數不足）", gameForfeitNone: "一般比賽", gameForfeitHomeShort: "主隊人數不足", gameForfeitAwayShort: "客隊人數不足", gameForfeitBothShort: "雙方人數不足", gameForfeitHelp: "選擇人數不足後會自動設定比分並結束比賽。",
       gameVisibility: "公開狀態", gameVisible: "公開中", gameHidden: "隱藏", gameHide: "設為隱藏", gameShow: "重新公開", gameDelete: "刪除賽事", gameHideConfirm: "要在官方網站隱藏這場比賽嗎？可從管理畫面重新公開。", gameShowConfirm: "要在官方網站重新公開這場比賽嗎？", gameDeleteConfirm: "將永久刪除此場比賽，且無法復原。確定刪除嗎？", gameVisibilitySaved: "已更新賽事公開狀態。", gameDeleted: "已刪除賽事。", gameDeleteError: "無法刪除賽事：", gameVisibilityError: "無法更新公開狀態：",
       gameHomeScore: "主隊得分",
       gameAwayScore: "客隊得分",
@@ -392,10 +396,10 @@
   Object.assign(extendedTranslations.ko,{globalPlayers:"선수 마스터",globalPlayersDesc:"AHBA 공통 선수 정보 및 선수 ID 관리",globalPlayersTitle:"글로벌 선수 마스터 관리",globalPlayersHelp:"선수 ID는 모든 리그·팀·시즌에서 공통으로 사용합니다. 삭제하지 말고 은퇴 선수는 비활성화하세요.",globalPlayerName:"선수명",globalPlayerId:"선수 ID",globalPlayerNationality:"국적",globalPlayerStatus:"상태",globalPlayerFormerNames:"이전 이름·별칭 (쉼표 또는 줄바꿈)",globalPlayerProfile:"프로필",globalPlayerActive:"활성 선수",globalPlayerNew:"선수 등록",globalPlayerSave:"선수 저장",globalPlayerEdit:"선수 정보 수정",globalPlayerSaved:"선수 마스터를 저장했습니다.",globalPlayerLoadError:"선수 목록을 불러오지 못했습니다: ",globalPlayerSaveError:"선수 정보를 저장하지 못했습니다: ",globalPlayerNone:"등록된 선수가 없습니다.",globalPlayerInactive:"비활성",globalPlayerActiveStatus:"활성",linkGlobalPlayer:"AHBA 공통 선수 연결",noGlobalPlayerLink:"— 연결 안 함 (기존 방식) —",globalPlayerPermission:"SUPER ADMIN / AHBA ADMIN만 선수 마스터를 관리할 수 있습니다."});
   Object.assign(extendedTranslations.zh,{globalPlayers:"球員主檔",globalPlayersDesc:"AHBA 共用球員資料與球員 ID 管理",globalPlayersTitle:"全球球員主檔管理",globalPlayersHelp:"球員 ID 在所有聯盟、球隊及賽季共用。請停用退役球員，不要刪除。",globalPlayerName:"球員姓名",globalPlayerId:"球員 ID",globalPlayerNationality:"國籍",globalPlayerStatus:"狀態",globalPlayerFormerNames:"舊名／別名（以逗號或換行分隔）",globalPlayerProfile:"個人簡介",globalPlayerActive:"有效球員",globalPlayerNew:"新增球員",globalPlayerSave:"儲存球員",globalPlayerEdit:"編輯球員資料",globalPlayerSaved:"已儲存球員主檔。",globalPlayerLoadError:"無法載入球員：",globalPlayerSaveError:"無法儲存球員資料：",globalPlayerNone:"目前沒有已登錄的球員。",globalPlayerInactive:"停用",globalPlayerActiveStatus:"啟用",linkGlobalPlayer:"連結 AHBA 共用球員",noGlobalPlayerLink:"— 不連結（舊資料模式） —",globalPlayerPermission:"僅 SUPER ADMIN / AHBA ADMIN 可管理球員主檔。"});
   const gameDetailEditorTranslations = {
-    ja: {gameDetailHeading:"試合詳細",gameDetailHelp:"必要な項目だけ入力できます。空欄の項目は公開ページに表示されません。",gameDetailScoreboard:"スコアボード・各回得点",gameAwayInnings:"ビジター（先攻）の各回得点",gameHomeInnings:"ホーム（後攻）の各回得点",gameInningsHelp:"各回の得点を半角カンマ区切りで入力します。0は無得点です。",gameDetailLineups:"スタメン・控え",gameDhEnabled:"DH制を使用",gameStarters:"スタメン（1行に1人）",gameBench:"控え選手（1行に1人）",gameLineupHelp:"「選手名, 守備位置」の形式で入力します。守備位置は省略できます。",gameDetailPitching:"投手記録",gamePitchWin:"勝利投手",gamePitchLoss:"敗戦投手",gamePitchSave:"セーブ",gamePitchHolds:"ホールド（1行に1人）",gameDetailHomeRuns:"本塁打",gameHomeRunsHelp:"1行に1本：「home または away, 回, 選手名, 打点」",gameDetailProbable:"予告先発",gamePitcherName:"投手名",gamePitcherHand:"投球腕（例：RHP / LHP）",gameDetailNotes:"試合メモ・多言語"},
-    en: {gameDetailHeading:"Game Details",gameDetailHelp:"Fill in only the sections you need. Empty sections will not appear on the public page.",gameDetailScoreboard:"Scoreboard / Inning Runs",gameAwayInnings:"Away team inning runs",gameHomeInnings:"Home team inning runs",gameInningsHelp:"Enter one run total per inning, separated by commas. Use 0 for a scoreless inning.",gameDetailLineups:"Starting Lineups & Bench",gameDhEnabled:"Designated hitter (DH)",gameStarters:"Starting lineup (one player per line)",gameBench:"Bench (one player per line)",gameLineupHelp:"Enter each player as “Player name, Position”. Position is optional.",gameDetailPitching:"Pitching Decisions",gamePitchWin:"Winning pitcher",gamePitchLoss:"Losing pitcher",gamePitchSave:"Save",gamePitchHolds:"Holds (one player per line)",gameDetailHomeRuns:"Home Runs",gameHomeRunsHelp:"One per line: “home or away, inning, player, RBI”",gameDetailProbable:"Probable Starters",gamePitcherName:"Pitcher",gamePitcherHand:"Throwing hand (e.g. RHP / LHP)",gameDetailNotes:"Game Notes / Languages"},
-    ko: {gameDetailHeading:"경기 상세 정보",gameDetailHelp:"필요한 항목만 입력하세요. 비어 있는 항목은 공개 페이지에 표시되지 않습니다.",gameDetailScoreboard:"스코어보드 / 이닝별 득점",gameAwayInnings:"원정팀 이닝별 득점",gameHomeInnings:"홈팀 이닝별 득점",gameInningsHelp:"이닝별 득점을 쉼표로 구분해 입력하세요. 무득점은 0입니다.",gameDetailLineups:"선발 라인업 및 벤치",gameDhEnabled:"지명타자(DH) 제도 사용",gameStarters:"선발 명단 (한 줄에 한 명)",gameBench:"벤치 선수 (한 줄에 한 명)",gameLineupHelp:"“선수명, 포지션” 형식으로 입력하세요. 포지션은 생략할 수 있습니다.",gameDetailPitching:"투수 기록",gamePitchWin:"승리 투수",gamePitchLoss:"패전 투수",gamePitchSave:"세이브",gamePitchHolds:"홀드 (한 줄에 한 명)",gameDetailHomeRuns:"홈런",gameHomeRunsHelp:"한 줄에 하나: “home 또는 away, 이닝, 선수명, 타점”",gameDetailProbable:"예고 선발",gamePitcherName:"투수명",gamePitcherHand:"투구 손 (예: RHP / LHP)",gameDetailNotes:"경기 메모 / 다국어"},
-    zh: {gameDetailHeading:"賽事詳細資料",gameDetailHelp:"只需填寫需要的項目。空白項目不會顯示於公開頁面。",gameDetailScoreboard:"記分板／各局得分",gameAwayInnings:"客隊各局得分",gameHomeInnings:"主隊各局得分",gameInningsHelp:"以半形逗號分隔各局得分，無得分請填 0。",gameDetailLineups:"先發陣容與替補",gameDhEnabled:"使用指定打擊制（DH）",gameStarters:"先發名單（每行一位）",gameBench:"替補球員（每行一位）",gameLineupHelp:"格式為「球員姓名, 守備位置」，守備位置可省略。",gameDetailPitching:"投手紀錄",gamePitchWin:"勝投",gamePitchLoss:"敗投",gamePitchSave:"救援成功",gamePitchHolds:"中繼成功（每行一位）",gameDetailHomeRuns:"全壘打",gameHomeRunsHelp:"每行一支：「home 或 away, 局數, 球員姓名, 打點」",gameDetailProbable:"預定先發投手",gamePitcherName:"投手姓名",gamePitcherHand:"投球慣用手（例：RHP / LHP）",gameDetailNotes:"賽事備註／多語言"}
+    ja: {gameDetailHeading:"試合詳細",gameDetailHelp:"必要な項目だけ入力できます。空欄の項目は公開ページに表示されません。",gameDetailScoreboard:"スコアボード・各回得点",gameAwayInnings:"ビジター（先攻）の各回得点",gameHomeInnings:"ホーム（後攻）の各回得点",gameInningsHelp:"各回の得点を半角カンマ区切りで入力します。0は無得点です。",gameAwayHits:"ビジターの安打数",gameHomeHits:"ホームの安打数",gameAwayErrors:"ビジターの失策数",gameHomeErrors:"ホームの失策数",gameHitErrorHelp:"安打数・失策数を入力します。未記録の場合は空欄にします。",gameDetailLineups:"スタメン・控え",gameDhEnabled:"DH制を使用",gameStarters:"スタメン（1行に1人）",gameBench:"控え選手（1行に1人）",gameLineupHelp:"「選手名, 守備位置」の形式で入力します。守備位置は省略できます。",gameDetailPitching:"投手記録",gamePitchWin:"勝利投手",gamePitchLoss:"敗戦投手",gamePitchSave:"セーブ",gamePitchHolds:"ホールド（1行に1人）",gameDetailHomeRuns:"本塁打",gameHomeRunsHelp:"1行に1本：「home または away, 回, 選手名, 打点」",gameDetailProbable:"予告先発",gamePitcherName:"投手名",gamePitcherHand:"投球腕（例：RHP / LHP）",gameDetailNotes:"試合メモ・多言語"},
+    en: {gameDetailHeading:"Game Details",gameDetailHelp:"Fill in only the sections you need. Empty sections will not appear on the public page.",gameDetailScoreboard:"Scoreboard / Inning Runs",gameAwayInnings:"Away team inning runs",gameHomeInnings:"Home team inning runs",gameInningsHelp:"Enter one run total per inning, separated by commas. Use 0 for a scoreless inning.",gameAwayHits:"Away team hits",gameHomeHits:"Home team hits",gameAwayErrors:"Away team errors",gameHomeErrors:"Home team errors",gameHitErrorHelp:"Enter hits and errors. Leave a field blank if it was not recorded.",gameDetailLineups:"Starting Lineups & Bench",gameDhEnabled:"Designated hitter (DH)",gameStarters:"Starting lineup (one player per line)",gameBench:"Bench (one player per line)",gameLineupHelp:"Enter each player as “Player name, Position”. Position is optional.",gameDetailPitching:"Pitching Decisions",gamePitchWin:"Winning pitcher",gamePitchLoss:"Losing pitcher",gamePitchSave:"Save",gamePitchHolds:"Holds (one player per line)",gameDetailHomeRuns:"Home Runs",gameHomeRunsHelp:"One per line: “home or away, inning, player, RBI”",gameDetailProbable:"Probable Starters",gamePitcherName:"Pitcher",gamePitcherHand:"Throwing hand (e.g. RHP / LHP)",gameDetailNotes:"Game Notes / Languages"},
+    ko: {gameDetailHeading:"경기 상세 정보",gameDetailHelp:"필요한 항목만 입력하세요. 비어 있는 항목은 공개 페이지에 표시되지 않습니다.",gameDetailScoreboard:"스코어보드 / 이닝별 득점",gameAwayInnings:"원정팀 이닝별 득점",gameHomeInnings:"홈팀 이닝별 득점",gameInningsHelp:"이닝별 득점을 쉼표로 구분해 입력하세요. 무득점은 0입니다.",gameAwayHits:"원정팀 안타",gameHomeHits:"홈팀 안타",gameAwayErrors:"원정팀 실책",gameHomeErrors:"홈팀 실책",gameHitErrorHelp:"안타와 실책 수를 입력하세요. 기록이 없으면 비워 두세요.",gameDetailLineups:"선발 라인업 및 벤치",gameDhEnabled:"지명타자(DH) 제도 사용",gameStarters:"선발 명단 (한 줄에 한 명)",gameBench:"벤치 선수 (한 줄에 한 명)",gameLineupHelp:"“선수명, 포지션” 형식으로 입력하세요. 포지션은 생략할 수 있습니다.",gameDetailPitching:"투수 기록",gamePitchWin:"승리 투수",gamePitchLoss:"패전 투수",gamePitchSave:"세이브",gamePitchHolds:"홀드 (한 줄에 한 명)",gameDetailHomeRuns:"홈런",gameHomeRunsHelp:"한 줄에 하나: “home 또는 away, 이닝, 선수명, 타점”",gameDetailProbable:"예고 선발",gamePitcherName:"투수명",gamePitcherHand:"투구 손 (예: RHP / LHP)",gameDetailNotes:"경기 메모 / 다국어"},
+    zh: {gameDetailHeading:"賽事詳細資料",gameDetailHelp:"只需填寫需要的項目。空白項目不會顯示於公開頁面。",gameDetailScoreboard:"記分板／各局得分",gameAwayInnings:"客隊各局得分",gameHomeInnings:"主隊各局得分",gameInningsHelp:"以半形逗號分隔各局得分，無得分請填 0。",gameAwayHits:"客隊安打數",gameHomeHits:"主隊安打數",gameAwayErrors:"客隊失誤數",gameHomeErrors:"主隊失誤數",gameHitErrorHelp:"請輸入安打數與失誤數；沒有紀錄時請留空。",gameDetailLineups:"先發陣容與替補",gameDhEnabled:"使用指定打擊制（DH）",gameStarters:"先發名單（每行一位）",gameBench:"替補球員（每行一位）",gameLineupHelp:"格式為「球員姓名, 守備位置」，守備位置可省略。",gameDetailPitching:"投手紀錄",gamePitchWin:"勝投",gamePitchLoss:"敗投",gamePitchSave:"救援成功",gamePitchHolds:"中繼成功（每行一位）",gameDetailHomeRuns:"全壘打",gameHomeRunsHelp:"每行一支：「home 或 away, 局數, 球員姓名, 打點」",gameDetailProbable:"預定先發投手",gamePitcherName:"投手姓名",gamePitcherHand:"投球慣用手（例：RHP / LHP）",gameDetailNotes:"賽事備註／多語言"}
   };
   Object.keys(gameDetailEditorTranslations).forEach(language => Object.assign(extendedTranslations[language], gameDetailEditorTranslations[language]));
   const gameStructuredInputTranslations = {
@@ -2657,8 +2661,8 @@ async function openCommunication() {
   async function loadTournamentTeams(){const tournamentId=$("tournamentTeamSelect").value;const body=$("tournamentTeamsBody");body.replaceChildren();$("tournamentPlayersBody").replaceChildren();$("tournamentStaffBody").replaceChildren();if(!tournamentId){tournamentTeamMessage("大会を選択してください。");return;}const {data,error}=await client.from("teams").select("id,tournament_id,name,short_name,overview,discord_url,is_active").eq("tournament_id",tournamentId).order("name");if(error){tournamentTeamMessage("大会チームを読み込めませんでした: "+error.message,true);return;}tournamentTeamsCache=data||[];renderTournamentRows("tournamentTeamsBody",tournamentTeamsCache,t=>[t.name,t.short_name||"—",t.is_active?"有効":"無効"],t=>{editingTournamentTeamId=t.id;$("tournamentTeamName").value=t.name||"";$("tournamentTeamShortName").value=t.short_name||"";$("tournamentTeamOverview").value=t.overview||"";$("tournamentTeamDiscord").value=t.discord_url||"";$("tournamentTeamActive").checked=!!t.is_active;$("tournamentTeamFormHeading").textContent="大会チームを編集";$("saveTournamentTeam").textContent="変更を保存";$("cancelTournamentTeamEdit").hidden=false;$("tournamentTeamForm").scrollIntoView({behavior:"smooth",block:"start"});},async t=>{if(!window.confirm("このチームを削除しますか？関連する選手・スタッフや試合がある場合は削除できません。"))return;const r=await client.from("teams").delete().eq("id",t.id).eq("tournament_id",tournamentId);if(r.error)tournamentTeamMessage("削除できませんでした: "+r.error.message,true);else await loadTournamentTeams();});const s=$("tournamentRosterTeamSelect"),prev=s.value;s.replaceChildren();for(const team of tournamentTeamsCache){const o=document.createElement("option");o.value=team.id;o.textContent=team.name;s.appendChild(o);}if(tournamentTeamsCache.some(t=>t.id===prev))s.value=prev;if(s.value)await loadTournamentRoster();tournamentTeamMessage("大会専用チーム "+tournamentTeamsCache.length+"件");}
   async function saveTournamentTeamRecord(e){e.preventDefault();if(!canManageLeagueDirectory())return;const tournamentId=$("tournamentTeamSelect").value,name=$("tournamentTeamName").value.trim(),discord=$("tournamentTeamDiscord").value.trim();if(!tournamentId||!name){tournamentTeamMessage("大会とチーム名を入力してください。",true);return;}if(discord){try{if(new URL(discord).protocol!=="https:")throw 0;}catch{tournamentTeamMessage("Discordリンクはhttps://から入力してください。",true);return;}}const p={league_id:null,tournament_id:tournamentId,name,short_name:$("tournamentTeamShortName").value.trim()||null,overview:$("tournamentTeamOverview").value.trim()||null,discord_url:discord||null,is_active:$("tournamentTeamActive").checked};const r=editingTournamentTeamId?await client.from("teams").update({name:p.name,short_name:p.short_name,overview:p.overview,discord_url:p.discord_url,is_active:p.is_active}).eq("id",editingTournamentTeamId).eq("tournament_id",tournamentId):await client.from("teams").insert(p);if(r.error){tournamentTeamMessage("チームを保存できませんでした: "+r.error.message,true);return;}resetTournamentTeamForm();await loadTournamentTeams();}
   async function loadTournamentRoster(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value;$("tournamentPlayersBody").replaceChildren();$("tournamentStaffBody").replaceChildren();if(!tournamentId||!teamId)return;const [pr,sr]=await Promise.all([client.from("team_players").select("id,team_id,tournament_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,is_active").eq("team_id",teamId).eq("tournament_id",tournamentId).order("sort_order").order("name"),client.from("team_staff").select("id,team_id,tournament_id,name,role_title,assignment,profile,is_active,sort_order").eq("team_id",teamId).eq("tournament_id",tournamentId).order("sort_order").order("name")]);if(pr.error||sr.error){tournamentTeamMessage("名簿を読み込めませんでした: "+(pr.error||sr.error).message,true);return;}tournamentPlayersCache=pr.data||[];tournamentStaffCache=sr.data||[];renderTournamentRows("tournamentPlayersBody",tournamentPlayersCache,p=>[p.jersey_number||"—",p.name,p.position||"—",p.is_active?"登録中":"非登録"],p=>{editingTournamentPlayerId=p.id;$("tournamentPlayerName").value=p.name||"";$("tournamentPlayerNumber").value=p.jersey_number||"";$("tournamentPlayerPosition").value=p.position||"";$("tournamentPlayerNationality").value=p.nationality||"";$("tournamentPlayerBatting").value=p.batting_hand||"";$("tournamentPlayerThrowing").value=p.throwing_hand||"";$("tournamentPlayerProfile").value=p.profile||"";$("tournamentPlayerNotes").value=p.notes||"";$("tournamentPlayerActive").checked=!!p.is_active;$("saveTournamentPlayer").textContent="変更を保存";$("cancelTournamentPlayerEdit").hidden=false;},async p=>{if(!window.confirm("この選手を削除しますか？"))return;const r=await client.from("team_players").delete().eq("id",p.id).eq("tournament_id",tournamentId);if(r.error)tournamentTeamMessage("選手を削除できませんでした: "+r.error.message,true);else await loadTournamentRoster();});renderTournamentRows("tournamentStaffBody",tournamentStaffCache,p=>[p.name,p.role_title||"—",p.assignment||"—",p.is_active?"登録中":"非登録"],p=>{editingTournamentStaffId=p.id;$("tournamentStaffName").value=p.name||"";$("tournamentStaffRole").value=p.role_title||"";$("tournamentStaffSortOrder").value=String(p.sort_order??1);$("tournamentStaffAssignment").value=p.assignment||"";$("tournamentStaffProfile").value=p.profile||"";$("tournamentStaffActive").checked=!!p.is_active;$("saveTournamentStaff").textContent="変更を保存";$("cancelTournamentStaffEdit").hidden=false;},async p=>{if(!window.confirm("このスタッフを削除しますか？"))return;const r=await client.from("team_staff").delete().eq("id",p.id).eq("tournament_id",tournamentId);if(r.error)tournamentTeamMessage("スタッフを削除できませんでした: "+r.error.message,true);else await loadTournamentRoster();});}
-  async function saveTournamentPlayerRecord(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value,name=$("tournamentPlayerName").value.trim();if(!tournamentId||!teamId||!name){tournamentTeamMessage("チームと選手名を入力してください。",true);return;}const p={team_id:teamId,season_id:null,tournament_id:tournamentId,name,jersey_number:$("tournamentPlayerNumber").value.trim()||null,position:$("tournamentPlayerPosition").value.trim()||null,nationality:$("tournamentPlayerNationality").value.trim()||null,batting_hand:$("tournamentPlayerBatting").value||null,throwing_hand:$("tournamentPlayerThrowing").value||null,profile:$("tournamentPlayerProfile").value.trim()||null,notes:$("tournamentPlayerNotes").value.trim()||null,is_active:$("tournamentPlayerActive").checked};const r=editingTournamentPlayerId?await client.from("team_players").update({name:p.name,jersey_number:p.jersey_number,position:p.position,nationality:p.nationality,batting_hand:p.batting_hand,throwing_hand:p.throwing_hand,profile:p.profile,notes:p.notes,is_active:p.is_active}).eq("id",editingTournamentPlayerId).eq("team_id",teamId).eq("tournament_id",tournamentId):await client.from("team_players").insert(p);if(r.error){tournamentTeamMessage("選手を保存できませんでした: "+r.error.message,true);return;}resetTournamentPlayerForm();await loadTournamentRoster();}
-  async function saveTournamentStaffRecord(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value,name=$("tournamentStaffName").value.trim();if(!tournamentId||!teamId||!name){tournamentTeamMessage("チームとスタッフ氏名を入力してください。",true);return;}const p={team_id:teamId,season_id:null,tournament_id:tournamentId,name,role_title:$("tournamentStaffRole").value.trim()||null,assignment:$("tournamentStaffAssignment").value.trim()||null,profile:$("tournamentStaffProfile").value.trim()||null,sort_order:Math.max(0,Math.trunc(Number($("tournamentStaffSortOrder").value)||0)),is_active:$("tournamentStaffActive").checked};const r=editingTournamentStaffId?await client.from("team_staff").update({name:p.name,role_title:p.role_title,sort_order:p.sort_order,assignment:p.assignment,profile:p.profile,is_active:p.is_active}).eq("id",editingTournamentStaffId).eq("team_id",teamId).eq("tournament_id",tournamentId):await client.from("team_staff").insert(p);if(r.error){tournamentTeamMessage("スタッフを保存できませんでした: "+r.error.message,true);return;}resetTournamentStaffForm();await loadTournamentRoster();}
+  async function saveTournamentPlayerRecord(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value,name=$("tournamentPlayerName").value.trim();if(!tournamentId||!teamId||!name){tournamentTeamMessage("チームと選手名を入力してください。",true);return;}const p={team_id:teamId,season_id:null,tournament_id:tournamentId,name,jersey_number:$("tournamentPlayerNumber").value.trim()||null,position:$("tournamentPlayerPosition").value.trim()||null,nationality:$("tournamentPlayerNationality").value.trim()||null,batting_hand:$("tournamentPlayerBatting").value||null,throwing_hand:$("tournamentPlayerThrowing").value||null,profile:$("tournamentPlayerProfile").value.trim()||null,notes:$("tournamentPlayerNotes").value.trim()||null,is_active:$("tournamentPlayerActive").checked};const r=editingTournamentPlayerId?await client.from("team_players").update({name:p.name,jersey_number:p.jersey_number,position:p.position,nationality:p.nationality,batting_hand:p.batting_hand,throwing_hand:p.throwing_hand,profile:p.profile,notes:p.notes,is_active:p.is_active}).eq("id",editingTournamentPlayerId).eq("team_id",teamId).eq("tournament_id",tournamentId):await client.from("team_players").insert(p);if(r.error){tournamentTeamMessage("選手を保存できませんでした: "+r.error.message,true);return;}await loadGlobalPlayers();resetTournamentPlayerForm();await loadTournamentRoster();}
+  async function saveTournamentStaffRecord(){const tournamentId=$("tournamentTeamSelect").value,teamId=$("tournamentRosterTeamSelect").value,name=$("tournamentStaffName").value.trim();if(!tournamentId||!teamId||!name){tournamentTeamMessage("チームとスタッフ氏名を入力してください。",true);return;}const p={team_id:teamId,season_id:null,tournament_id:tournamentId,name,role_title:$("tournamentStaffRole").value.trim()||null,assignment:$("tournamentStaffAssignment").value.trim()||null,profile:$("tournamentStaffProfile").value.trim()||null,sort_order:Math.max(0,Math.trunc(Number($("tournamentStaffSortOrder").value)||0)),is_active:$("tournamentStaffActive").checked};const r=editingTournamentStaffId?await client.from("team_staff").update({name:p.name,role_title:p.role_title,sort_order:p.sort_order,assignment:p.assignment,profile:p.profile,is_active:p.is_active}).eq("id",editingTournamentStaffId).eq("team_id",teamId).eq("tournament_id",tournamentId):await client.from("team_staff").insert(p);if(r.error){tournamentTeamMessage("スタッフを保存できませんでした: "+r.error.message,true);return;}await loadGlobalPlayers();resetTournamentStaffForm();await loadTournamentRoster();}
 
   function readLeaguePublicInfo() {
     const lines = $("leagueMatchSchedule").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
@@ -3108,7 +3112,7 @@ async function openCommunication() {
     const linkedPlayer=globalPlayers.find(item=>item.id===$("playerGlobalSelect").value);
     const payload={team_id:teamId,season_id:seasonId,player_id:linkedPlayer?.id||null,name:linkedPlayer?.display_name||$("playerName").value.trim(),jersey_number:$("playerNumber").value.trim()||null,position:$("playerPosition").value.trim()||null,nationality:$("playerNationality").value.trim()||null,batting_hand:$("playerBatting").value||null,throwing_hand:$("playerThrowing").value||null,profile:$("playerProfile").value.trim()||null,notes:$("playerNotes").value.trim()||null,is_active:$("playerActive").checked};
     if(!payload.name)return;const button=$("savePlayerButton");button.disabled=true;
-    try{const result=editingPlayerId?await client.from("team_players").update({...payload,team_id:undefined,season_id:undefined}).eq("id",editingPlayerId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_players").insert(payload);if(result.error)throw result.error;resetPlayerForm();await loadRosterRecords();}
+    try{const result=editingPlayerId?await client.from("team_players").update({...payload,team_id:undefined,season_id:undefined}).eq("id",editingPlayerId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_players").insert(payload);if(result.error)throw result.error;await loadGlobalPlayers();resetPlayerForm();await loadRosterRecords();}
     catch(error){rosterMessage(t("savePlayerError")+error.message,true);}finally{button.disabled=false;}
   }
   async function saveStaffRecord(event) {
@@ -3116,7 +3120,7 @@ async function openCommunication() {
     if(!teamId||!seasonId||!canManageLeagueOperations())return;
     const payload={team_id:teamId,season_id:seasonId,name:$("staffName").value.trim(),role_title:$("staffRole").value.trim()||null,sort_order:Math.max(0,Math.trunc(Number($("staffSortOrder").value)||0)),assignment:$("staffAssignment").value.trim()||null,profile:$("staffProfile").value.trim()||null,is_active:$("staffActive").checked};
     if(!payload.name)return;const button=$("saveStaffButton");button.disabled=true;
-    try{const result=editingStaffId?await client.from("team_staff").update({name:payload.name,role_title:payload.role_title,sort_order:payload.sort_order,assignment:payload.assignment,profile:payload.profile,is_active:payload.is_active}).eq("id",editingStaffId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_staff").insert(payload);if(result.error)throw result.error;resetStaffForm();await loadRosterRecords();}
+    try{const result=editingStaffId?await client.from("team_staff").update({name:payload.name,role_title:payload.role_title,sort_order:payload.sort_order,assignment:payload.assignment,profile:payload.profile,is_active:payload.is_active}).eq("id",editingStaffId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_staff").insert(payload);if(result.error)throw result.error;await loadGlobalPlayers();resetStaffForm();await loadRosterRecords();}
     catch(error){rosterMessage(t("saveStaffError")+error.message,true);}finally{button.disabled=false;}
   }
 
@@ -3194,6 +3198,7 @@ async function openCommunication() {
         ? await client.from("league_staff").update({season_id:null,name:payload.name,role_title:payload.role_title,sort_order:payload.sort_order,assignment:payload.assignment,profile:payload.profile,is_active:payload.is_active}).eq("id",editingLeagueStaffId).eq("league_id",leagueId)
         : await client.from("league_staff").insert(payload);
       if (result.error) throw result.error;
+      await loadGlobalPlayers();
       resetLeagueStaffForm(); await loadLeagueStaffRecords();
     } catch (error) { $("leagueStaffMessage").textContent="保存できませんでした: "+error.message; }
     finally { button.disabled=false; }
@@ -3733,6 +3738,14 @@ async function openCommunication() {
     const innings = data.innings || {};
     $("gameAwayInnings").value = Array.isArray(innings.away) ? innings.away.join(", ") : "";
     $("gameHomeInnings").value = Array.isArray(innings.home) ? innings.home.join(", ") : "";
+    const hits = data.hits || {};
+    const errors = data.errors || {};
+    $("gameAwayHits").value = hits.away ?? "";
+    $("gameHomeHits").value = hits.home ?? "";
+    $("gameAwayErrors").value = errors.away ?? "";
+    $("gameHomeErrors").value = errors.home ?? "";
+    $("gameForfeitType").value = data.forfeitType || "none";
+    syncForfeitScoreInputs(false);
 
     for (const side of ["home", "away"]) {
       const lineup = data.lineups?.[side] || {};
@@ -3766,6 +3779,27 @@ async function openCommunication() {
     $("gameNoteZh").value = notes.zh || "";
   }
 
+  function syncForfeitScoreInputs(applyScores = false) {
+    const type = $("gameForfeitType").value || "none";
+    const homeInput = $("gameHomeScore");
+    const awayInput = $("gameAwayScore");
+    const isForfeit = type !== "none";
+    homeInput.disabled = isForfeit;
+    awayInput.disabled = isForfeit;
+    if (!isForfeit || !applyScores) return;
+
+    $("gameStatus").value = "final";
+    const scores = {
+      home_short: { home: 0, away: 9 },
+      away_short: { home: 9, away: 0 },
+      both_short: { home: 9, away: 9 }
+    }[type];
+    if (scores) {
+      homeInput.value = String(scores.home);
+      awayInput.value = String(scores.away);
+    }
+  }
+
   function collectGameDetailInputs() {
     const detail = {};
     const roundTitle = $("gameRoundTitle").value.trim();
@@ -3777,6 +3811,27 @@ async function openCommunication() {
     if (awayInnings.length || homeInnings.length) {
       detail.innings = { away: awayInnings, home: homeInnings };
     }
+    const parseOptionalStat = id => {
+      const raw = $(id).value.trim();
+      if (raw === "") return null;
+      const value = Number(raw);
+      if (!Number.isInteger(value) || value < 0 || value > 99) {
+        throw new Error("安打数・失策数は0～99の整数で入力してください。");
+      }
+      return value;
+    };
+    const hits = {
+      away: parseOptionalStat("gameAwayHits"),
+      home: parseOptionalStat("gameHomeHits")
+    };
+    const errors = {
+      away: parseOptionalStat("gameAwayErrors"),
+      home: parseOptionalStat("gameHomeErrors")
+    };
+    if (Object.values(hits).some(value => value !== null)) detail.hits = hits;
+    if (Object.values(errors).some(value => value !== null)) detail.errors = errors;
+    const forfeitType = $("gameForfeitType").value || "none";
+    if (forfeitType !== "none") detail.forfeitType = forfeitType;
 
     const homeLineup = {
       dh: $("gameHomeDh").checked,
@@ -4594,9 +4649,19 @@ async function openCommunication() {
     if (!validCompetition || !home || !away || !validTeamScope || homeId === awayId) {
       gamesMessage(t("gameSelectTeams"), true); return;
     }
-    const status = $("gameStatus").value;
-    const homeRaw = $("gameHomeScore").value.trim();
-    const awayRaw = $("gameAwayScore").value.trim();
+    const forfeitType = $("gameForfeitType").value || "none";
+    const status = forfeitType !== "none" ? "final" : $("gameStatus").value;
+    let homeRaw = $("gameHomeScore").value.trim();
+    let awayRaw = $("gameAwayScore").value.trim();
+    const forfeitScores = {
+      home_short: { home: "0", away: "9" },
+      away_short: { home: "9", away: "0" },
+      both_short: { home: "9", away: "9" }
+    }[forfeitType];
+    if (forfeitScores) {
+      homeRaw = forfeitScores.home;
+      awayRaw = forfeitScores.away;
+    }
     if (status === "final" && (homeRaw === "" || awayRaw === "")) {
       gamesMessage(t("gameFinalScoreRequired"), true); return;
     }
@@ -5066,6 +5131,7 @@ $("messageForm").addEventListener(
     $("gameTournamentSelect").addEventListener("change", async () => { resetGameForm(); refreshGameTeamOptions(); await refreshGameLineupRosters(); await loadGames(); });
     $("gameHomeTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
+    $("gameForfeitType").addEventListener("change", () => syncForfeitScoreInputs(true));
     $("gameForm").addEventListener("submit", saveGameRecord);
     $("gameForm").addEventListener("input", event => {
       const playerInput = event.target.closest("[data-player-name]");

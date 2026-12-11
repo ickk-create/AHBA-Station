@@ -3015,3 +3015,18 @@ footer {
   .header-language button { padding: 6px 5px; }
   .section-head { align-items: flex-start; flex-direction: column; }
 }
+
+
+/* Keep the homepage header clock from shifting navigation as seconds change. */
+.home-page .header-clock {
+  width: 180px;
+  min-width: 180px;
+  flex: 0 0 180px;
+}
+.home-page .header-clock span {
+  display: block;
+  width: 100%;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

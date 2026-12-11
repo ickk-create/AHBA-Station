@@ -79,9 +79,10 @@
     const tz = document.getElementById("tz");
     const zone = getTimeZone();
     if (clock) {
-      clock.textContent = formatDate(new Date(), {
-        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
-      });
+      const clockOptions = document.body.classList.contains("home-page")
+        ? { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }
+        : { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
+      clock.textContent = formatDate(new Date(), clockOptions);
     }
     if (tz) tz.textContent = getTimeZoneLabel(zone);
   }
@@ -147,7 +148,7 @@
 
   function init() {
     refreshHeader();
-    setInterval(refreshHeader, 1000);
+    setInterval(updateClock, 1000);
     window.addEventListener("ahba-language-change", refreshHeader);
   }
 
