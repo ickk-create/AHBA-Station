@@ -3019,9 +3019,9 @@ footer {
 
 /* Keep the homepage header clock from shifting navigation as seconds change. */
 .home-page .header-clock {
-  width: 104px;
-  min-width: 104px;
-  flex: 0 0 104px;
+  width: 180px;
+  min-width: 180px;
+  flex: 0 0 180px;
 }
 .home-page .header-clock span {
   display: block;
