@@ -35,6 +35,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "スコアボード",
+        forfeit: "没収試合"
 
         pitchingEyebrow: "PITCHING",
         pitching: "投手成績",
@@ -103,6 +104,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "스코어보드",
+        forfeit: "몰수 경기"
 
         pitchingEyebrow: "PITCHING",
         pitching: "투수 기록",
@@ -171,6 +173,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "Scoreboard",
+        forfeit: "Forfeit"
 
         pitchingEyebrow: "PITCHING",
         pitching: "Pitching",
@@ -239,6 +242,7 @@
 
         scoreboardEyebrow: "SCOREBOARD",
         scoreboard: "記分板",
+        forfeit: "棄權賽"
 
         pitchingEyebrow: "PITCHING",
         pitching: "投手記錄",
@@ -733,6 +737,10 @@
     tbody.innerHTML = "";
 
     const detail = game?.detail || {};
+    let caption = table.querySelector("caption");
+    if (!caption) caption = table.createCaption();
+    caption.textContent = detail.forfeitType ? t("game.forfeit") : "";
+    caption.hidden = !detail.forfeitType;
     const innings = detail.innings || {};
     const homeInnings = Array.isArray(innings.home) ? innings.home : [];
     const awayInnings = Array.isArray(innings.away) ? innings.away : [];
