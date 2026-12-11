@@ -147,7 +147,7 @@
 
   function init() {
     refreshHeader();
-    setInterval(refreshHeader, 1000);
+    setInterval(updateClock, 1000);
     window.addEventListener("ahba-language-change", refreshHeader);
   }
 
