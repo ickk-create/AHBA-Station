@@ -613,3 +613,9 @@
   .final-score-number strong { min-width: 34px; }
   .section { padding-top: 34px; padding-bottom: 34px; }
 }
+
+
+.scoreboard .stat-total {
+  color: #eaf7ff;
+  font-weight: 700;
+}
