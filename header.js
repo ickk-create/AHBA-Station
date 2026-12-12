@@ -111,7 +111,8 @@
         const nextDate = new Intl.DateTimeFormat(getLocale(), {
           timeZone: zone,
           year: "numeric",
-          month: "long"
+          month: "2-digit",
+          day: "2-digit"
         }).format(now);
         if (dateLabel.textContent !== nextDate) dateLabel.textContent = nextDate;
       }
