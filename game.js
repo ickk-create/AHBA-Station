@@ -702,7 +702,7 @@
 
     const inningCount = Math.max(homeInnings.length, awayInnings.length);
     const sumInningRuns = values => values.reduce((sum, value) => {
-      const match = String(value ?? "").match(/^(\\d+)/);
+      const match = String(value ?? "").match(/^(\d+)/);
       return sum + (match ? Number(match[1]) : 0);
     }, 0);
     const awayTotal = game?.awayScore ?? sumInningRuns(awayInnings);
