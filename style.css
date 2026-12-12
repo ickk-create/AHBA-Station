@@ -3017,28 +3017,18 @@ footer {
 }
 
 
-/* Keep the homepage header clock from shifting navigation as seconds change. */
-.home-page .header-clock {
+/* One consistent date-and-clock layout across every page. */
+.site-header .header-clock {
   width: 180px;
   min-width: 180px;
   flex: 0 0 180px;
+  align-items: flex-end;
 }
-.home-page .header-clock span {
+.site-header .header-clock span {
   display: block;
   width: 100%;
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-
-/* Stable shared header clock and month label on secondary pages. */
-.header-clock {
-  min-width: 116px;
-}
-.header-clock span {
-  display: block;
   min-height: 1.2em;
+  text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -3050,9 +3040,6 @@ footer {
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: .04em;
-}
-.home-page .header-clock {
-  min-width: 180px;
 }
 
 
