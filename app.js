@@ -881,6 +881,17 @@ playerProfileClose: "關閉",
   }
 
 
+  function getGameLocation(game) {
+    return displayText(
+      game?.detail?.gameLocation ??
+      game?.detail?.location ??
+      game?.gameLocation ??
+      game?.game_location,
+      ""
+    );
+  }
+
+
   function getGameAway(game) {
 
     return displayText(
@@ -1683,6 +1694,12 @@ playerProfileClose: "關閉",
           )}
         </div>
 
+        ${getGameLocation(game) ? `
+          <div class="next-game-server">
+            <span class="game-server">${escapeHTML(getGameLocation(game))}</span>
+          </div>
+        ` : ""}
+
       ${renderProbableStarters(game)}
 
       </div>
@@ -1879,6 +1896,8 @@ playerProfileClose: "關閉",
         ""
       );
 
+    const gameLocation = getGameLocation(game);
+
     const gameId =
       game?.id ?? "";
 
@@ -1909,6 +1928,9 @@ playerProfileClose: "關閉",
           )}
         </div>
 
+        ${gameLocation ? `
+          <span class="game-server">${escapeHTML(gameLocation)}</span>
+        ` : ""}
 
         <div class="game-teams">
 
