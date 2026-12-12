@@ -3054,3 +3054,58 @@ footer {
 .home-page .header-clock {
   min-width: 180px;
 }
+
+
+/* Shared header typography: keep every page aligned with the homepage. */
+.site-header,
+.site-header a,
+.site-header button,
+.site-header select {
+  font-family: "Noto Sans JP", sans-serif;
+}
+.site-header .site-brand-main,
+.site-header .site-brand-sub,
+.site-header .header-clock span {
+  font-family: Orbitron, sans-serif;
+}
+.site-header .main-nav a {
+  font-size: .82rem;
+  font-weight: 600;
+}
+.site-header .header-language button {
+  font-size: .65rem;
+  font-weight: 700;
+}
+
+/* Align the NEXT GAME panel with the padded homepage sections. */
+.next-card {
+  padding-right: clamp(16px, 5vw, 64px);
+  padding-left: clamp(16px, 5vw, 64px);
+}
+
+/* Game server / location label on homepage match cards. */
+.game-server {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 5px 10px;
+  border: 1px solid rgba(111, 220, 255, .2);
+  border-radius: 999px;
+  background: rgba(85, 216, 255, .07);
+  color: #8fdfff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.next-game-server {
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+.next-game-server .game-server {
+  margin-top: 0;
+}
