@@ -82,9 +82,12 @@
     const now = new Date();
 
     if (clock) {
-      const clockOptions = isHome
-        ? { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }
-        : { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" };
+      const clockOptions = {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23"
+      };
       const nextText = formatDate(now, clockOptions);
 
       // Update the existing text node instead of replacing the clock element's contents.
@@ -98,24 +101,22 @@
       }
     }
 
-    if (!isHome) {
-      const headerClock = document.querySelector(".header-clock");
-      if (headerClock) {
-        let dateLabel = document.getElementById("headerDate");
-        if (!dateLabel) {
-          dateLabel = document.createElement("span");
-          dateLabel.id = "headerDate";
-          dateLabel.className = "header-date";
-          headerClock.insertBefore(dateLabel, clock || headerClock.firstChild);
-        }
-        const nextDate = new Intl.DateTimeFormat(getLocale(), {
-          timeZone: zone,
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit"
-        }).format(now);
-        if (dateLabel.textContent !== nextDate) dateLabel.textContent = nextDate;
+    const headerClock = document.querySelector(".header-clock");
+    if (headerClock) {
+      let dateLabel = document.getElementById("headerDate");
+      if (!dateLabel) {
+        dateLabel = document.createElement("span");
+        dateLabel.id = "headerDate";
+        dateLabel.className = "header-date";
+        headerClock.insertBefore(dateLabel, clock || headerClock.firstChild);
       }
+      const nextDate = new Intl.DateTimeFormat(getLocale(), {
+        timeZone: zone,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).format(now);
+      if (dateLabel.textContent !== nextDate) dateLabel.textContent = nextDate;
     }
 
     if (tz) {
