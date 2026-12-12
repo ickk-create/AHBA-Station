@@ -1286,10 +1286,10 @@
             <details class="game-detail-group" open>
               <summary data-i18n="gameDetailScoreboard">スコアボード・各回得点</summary>
               <div class="league-ops-grid">
-                <div><label for="gameAwayInnings" data-i18n="gameAwayInnings">ビジター（先攻）の各回得点</label><input id="gameAwayInnings" placeholder="e.g. 0, 1, 0, 2 / 例：0, 1, 0, 2 / 예: 0, 1, 0, 2 / 例如：0, 1, 0, 2"></div>
-                <div><label for="gameHomeInnings" data-i18n="gameHomeInnings">ホーム（後攻）の各回得点</label><input id="gameHomeInnings" placeholder="e.g. 0, 0, 1, 0 / 例：0, 0, 1, 0 / 예: 0, 0, 1, 0 / 例如：0, 0, 1, 0"></div>
+                <div><label for="gameAwayInnings" data-i18n="gameAwayInnings">ビジター（先攻）の各回得点</label><input id="gameAwayInnings" placeholder="例：0, 1, 0, 2（攻撃なし：×／サヨナラ：1×）"></div>
+                <div><label for="gameHomeInnings" data-i18n="gameHomeInnings">ホーム（後攻）の各回得点</label><input id="gameHomeInnings" placeholder="例：0, 0, 1, 0, ×（サヨナラ：1×）"></div>
               </div>
-              <p class="muted" data-i18n="gameInningsHelp">各回の得点を半角カンマ区切りで入力します。0は無得点です。</p>
+              <p class="muted" data-i18n="gameInningsHelp">各回の得点をカンマ区切りで入力します。0は無得点、×は攻撃なし、1×はサヨナラ（1得点）です。x／1xでも入力できます。</p>
               <div class="league-ops-grid">
                 <div><label for="gameAwayHits" data-i18n="gameAwayHits">ビジターの安打数</label><input id="gameAwayHits" type="number" min="0" max="99" step="1" inputmode="numeric"></div>
                 <div><label for="gameAwayErrors" data-i18n="gameAwayErrors">ビジターの失策数</label><input id="gameAwayErrors" type="number" min="0" max="99" step="1" inputmode="numeric"></div>
