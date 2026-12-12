@@ -3656,7 +3656,7 @@ async function openCommunication() {
     return raw.split(/[,，、]/).map(value => {
       const token = value.trim().replace(/[xX]/g, "×");
       if (token === "×") return "×";
-      if (/^[1-9]\\d?×$/.test(token)) return token;
+      if (/^[1-9]\d?×$/.test(token)) return token;
       const number = Number(token);
       if (!Number.isInteger(number) || number < 0 || number > 99) {
         throw new Error("各回得点は0〜99の整数、または「×」「1×」などをカンマ区切りで入力してください。");
