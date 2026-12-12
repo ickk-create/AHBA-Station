@@ -701,8 +701,12 @@
     }
 
     const inningCount = Math.max(homeInnings.length, awayInnings.length);
-    const awayTotal = game?.awayScore ?? awayInnings.reduce((sum, value) => sum + Number(value || 0), 0);
-    const homeTotal = game?.homeScore ?? homeInnings.reduce((sum, value) => sum + Number(value || 0), 0);
+    const sumInningRuns = values => values.reduce((sum, value) => {
+      const match = String(value ?? "").match(/^(\\d+)/);
+      return sum + (match ? Number(match[1]) : 0);
+    }, 0);
+    const awayTotal = game?.awayScore ?? sumInningRuns(awayInnings);
+    const homeTotal = game?.homeScore ?? sumInningRuns(homeInnings);
     const displayStat = value => value === null || value === undefined || value === ""
       ? "—"
       : escapeHTML(value);
@@ -715,7 +719,8 @@
     const renderTeamRow = (name, inningRuns, total, hitCount, errorCount) => {
       let html = `<tr><th>${escapeHTML(name || "--")}</th>`;
       for (let i = 0; i < inningCount; i++) {
-        html += `<td>${escapeHTML(inningRuns[i] ?? 0)}</td>`;
+        const value = inningRuns[i] ?? 0;
+        html += `<td>${escapeHTML(value)}</td>`;
       }
       html += `<td class="total">${escapeHTML(total)}</td>
         <td class="stat-total">${displayStat(hitCount)}</td>
