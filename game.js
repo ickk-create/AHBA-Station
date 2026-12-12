@@ -402,65 +402,6 @@
 
 
   /* =======================================================
-     CLOCK
-     ======================================================= */
-
-  function updateClock() {
-
-    const clock =
-      document.getElementById("clock");
-
-    const tz =
-      document.getElementById("tz");
-
-    if (!clock) {
-      return;
-    }
-
-
-    const locale = languageLocales[currentLanguage] || "ja-JP";
-    currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
-    const zoneLabel = window.AHBA_TIMEZONE?.getTimeZoneLabel(currentZone) || currentZone;
-
-
-    try {
-
-      clock.textContent =
-        new Intl.DateTimeFormat(
-          locale,
-          {
-            timeZone: currentZone,
-
-            year: "numeric",
-            month: "2-digit",
-            day: "2-digit",
-
-            hour: "2-digit",
-            minute: "2-digit",
-            second: "2-digit",
-
-            hour12: false
-          }
-        ).format(new Date());
-
-    } catch {
-
-      clock.textContent =
-        new Date().toLocaleString();
-
-    }
-
-
-    if (tz) {
-
-      tz.textContent = zoneLabel;
-
-    }
-
-  }
-
-
-  /* =======================================================
      DATE
      ======================================================= */
 
@@ -714,7 +655,7 @@
       });
 
 
-    updateClock();
+    window.dispatchEvent(new Event("ahba-language-change"));
 
     renderGame();
 
@@ -1524,7 +1465,6 @@
 
   window.addEventListener("ahba-timezone-change", () => {
     currentZone = window.AHBA_TIMEZONE?.getTimeZone() || currentZone;
-    updateClock();
     renderGame();
   });
 
@@ -1539,18 +1479,6 @@
       await loadDatabaseGame();
       applyLanguage();
 
-
-      /*
-       * 時計は試合描画とは独立して動かす。
-       * これにより、試合ページを開いた瞬間から表示される。
-       */
-
-      updateClock();
-
-      setInterval(
-        updateClock,
-        1000
-      );
 
     }
   );
