@@ -77,14 +77,50 @@
   function updateClock() {
     const clock = document.getElementById("clock");
     const tz = document.getElementById("tz");
+    const isHome = document.body.classList.contains("home-page");
     const zone = getTimeZone();
+    const now = new Date();
+
     if (clock) {
-      const clockOptions = document.body.classList.contains("home-page")
-        ? { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }
-        : { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false };
-      clock.textContent = formatDate(new Date(), clockOptions);
+      const clockOptions = isHome
+        ? { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }
+        : { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" };
+      const nextText = formatDate(now, clockOptions);
+
+      // Update the existing text node instead of replacing the clock element's contents.
+      // This keeps the header stable while the seconds change.
+      if (clock.textContent !== nextText) {
+        if (clock.firstChild && clock.firstChild.nodeType === 3) {
+          clock.firstChild.nodeValue = nextText;
+        } else {
+          clock.textContent = nextText;
+        }
+      }
     }
-    if (tz) tz.textContent = getTimeZoneLabel(zone);
+
+    if (!isHome) {
+      const headerClock = document.querySelector(".header-clock");
+      if (headerClock) {
+        let dateLabel = document.getElementById("headerDate");
+        if (!dateLabel) {
+          dateLabel = document.createElement("span");
+          dateLabel.id = "headerDate";
+          dateLabel.className = "header-date";
+          headerClock.insertBefore(dateLabel, clock || headerClock.firstChild);
+        }
+        const nextDate = new Intl.DateTimeFormat(getLocale(), {
+          timeZone: zone,
+          year: "numeric",
+          month: "long"
+        }).format(now);
+        if (dateLabel.textContent !== nextDate) dateLabel.textContent = nextDate;
+      }
+    }
+
+    if (tz) {
+      const nextZoneLabel = getTimeZoneLabel(zone);
+      if (tz.textContent !== nextZoneLabel) tz.textContent = nextZoneLabel;
+    }
   }
 
   function mountTimezonePicker() {
