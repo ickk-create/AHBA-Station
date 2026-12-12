@@ -3096,3 +3096,65 @@ footer {
 .next-game-server .game-server {
   margin-top: 0;
 }
+
+
+/* Prevent the shared header from extending beyond the viewport. */
+.site-header {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.header-inner {
+  width: 100%;
+  min-width: 0;
+}
+
+.header-inner > *,
+.header-right,
+.main-nav {
+  min-width: 0;
+}
+
+@media (max-width: 1200px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .site-brand {
+    margin-right: auto;
+  }
+
+  .header-right {
+    margin-left: auto;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    min-width: 0;
+    margin-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-inner {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .header-right {
+    max-width: 100%;
+  }
+
+  .header-language {
+    flex-shrink: 0;
+  }
+}
