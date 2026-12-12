@@ -3042,7 +3042,7 @@ footer {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
-.header-clock .header-date {
+.site-header .header-clock .header-date {
   min-height: 1.2em;
   color: #91a0b4;
   font-family: "Noto Sans JP", sans-serif;
