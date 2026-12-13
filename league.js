@@ -64,7 +64,7 @@
         empty:
           "参加チーム情報はありません。"
       },
-      games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止", viewDetail: "試合詳細を見る", standingsTitle: "順位表", noStandings: "このシーズンの順位表はありません。", rank: "順位", team: "チーム", played: "試合", wins: "勝", losses: "敗", draws: "分", pct: "勝率", runsFor: "得点", runsAgainst: "失点", runDiff: "得失点", points: "勝点", season: "シーズン", allTeams: "すべてのチーム", allStatus: "すべての試合", rankingTitle: "個人成績ランキング", rankingCategory: "成績カテゴリ", noRanking: "このシーズンの個人成績はありません。", record: "記録", player: "選手" },
+      games: { title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止", viewDetail: "試合詳細を見る", standingsTitle: "順位表", noStandings: "このシーズンの順位表はありません。", rank: "順位", team: "チーム", played: "試合", wins: "勝", losses: "敗", draws: "分", pct: "勝率", runsFor: "得点", runsAgainst: "失点", runDiff: "得失点", points: "勝点", season: "シーズン", allTeams: "すべてのチーム", allStatus: "すべての試合", rankingTitle: "個人順位", todayTitle: "本日の試合", noTodayGames: "本日の試合はありません。", rankingCategory: "成績カテゴリ", noRanking: "このシーズンの個人成績はありません。", record: "記録", player: "選手" },
       staff: { title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
       news: { title: "リーグニュース", empty: "このリーグのニュースはまだありません。", date: "掲載日", issuer: "発信元" },
       roblox: { title: "公式Robloxコミュニティ", description: "このリーグのRobloxコミュニティに参加できます。", button: "Robloxコミュニティへ" },
@@ -125,7 +125,7 @@
         empty:
           "참가 팀 정보가 없습니다."
       },
-      games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소", viewDetail: "경기 상세 보기", standingsTitle: "순위표", noStandings: "이 시즌의 순위표가 없습니다.", rank: "순위", team: "팀", played: "경기", wins: "승", losses: "패", draws: "무", pct: "승률", runsFor: "득점", runsAgainst: "실점", runDiff: "득실차", points: "승점", season: "시즌", allTeams: "모든 팀", allStatus: "모든 경기", rankingTitle: "개인 기록 순위", rankingCategory: "기록 항목", noRanking: "이 시즌의 개인 기록이 없습니다.", record: "기록", player: "선수" },
+      games: { title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소", viewDetail: "경기 상세 보기", standingsTitle: "순위표", noStandings: "이 시즌의 순위표가 없습니다.", rank: "순위", team: "팀", played: "경기", wins: "승", losses: "패", draws: "무", pct: "승률", runsFor: "득점", runsAgainst: "실점", runDiff: "득실차", points: "승점", season: "시즌", allTeams: "모든 팀", allStatus: "모든 경기", rankingTitle: "개인 순위", todayTitle: "오늘의 경기", noTodayGames: "오늘 예정된 경기가 없습니다.", rankingCategory: "기록 항목", noRanking: "이 시즌의 개인 기록이 없습니다.", record: "기록", player: "선수" },
       staff: { title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
       news: { title: "리그 뉴스", empty: "아직 이 리그의 뉴스가 없습니다.", date: "게시일", issuer: "발신처" },
       roblox: { title: "공식 Roblox 커뮤니티", description: "이 리그의 Roblox 커뮤니티에 참여할 수 있습니다.", button: "Roblox 커뮤니티로 이동" },
@@ -186,7 +186,7 @@
         empty:
           "目前沒有參賽隊伍資訊。"
       },
-      games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消", viewDetail: "查看比賽詳情", standingsTitle: "積分榜", noStandings: "本賽季沒有積分榜。", rank: "排名", team: "球隊", played: "場次", wins: "勝", losses: "敗", draws: "和", pct: "勝率", runsFor: "得分", runsAgainst: "失分", runDiff: "得失分差", points: "積分", season: "賽季", allTeams: "所有球隊", allStatus: "所有比賽", rankingTitle: "個人成績排名", rankingCategory: "成績項目", noRanking: "本賽季沒有個人成績。", record: "紀錄", player: "選手" },
+      games: { title: "比賽結果與賽程", noGames: "本賽季沒有比賽。", upcoming: "預定", finished: "已結束", live: "比賽中", cancelled: "取消", viewDetail: "查看比賽詳情", standingsTitle: "積分榜", noStandings: "本賽季沒有積分榜。", rank: "排名", team: "球隊", played: "場次", wins: "勝", losses: "敗", draws: "和", pct: "勝率", runsFor: "得分", runsAgainst: "失分", runDiff: "得失分差", points: "積分", season: "賽季", allTeams: "所有球隊", allStatus: "所有比賽", rankingTitle: "個人排名", todayTitle: "今日賽事", noTodayGames: "今天沒有比賽。", rankingCategory: "成績項目", noRanking: "本賽季沒有個人成績。", record: "紀錄", player: "選手" },
       staff: { title: "聯賽工作人員", empty: "目前沒有聯賽工作人員資訊。" },
       news: { title: "聯賽新聞", empty: "目前沒有此聯賽的新聞。", date: "發布日期", issuer: "發布方" },
       roblox: { title: "官方 Roblox 社群", description: "加入此聯賽的 Roblox 社群。", button: "前往 Roblox 社群" },
@@ -247,7 +247,7 @@
         empty:
           "No participating team information is available."
       },
-      games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled", viewDetail: "View match details", standingsTitle: "Standings", noStandings: "No standings are available for this season.", rank: "Rank", team: "Team", played: "GP", wins: "W", losses: "L", draws: "D", pct: "PCT", runsFor: "RS", runsAgainst: "RA", runDiff: "DIFF", points: "PTS", season: "Season", allTeams: "All teams", allStatus: "All games", rankingTitle: "Player Rankings", rankingCategory: "Stat category", noRanking: "No player rankings are available for this season.", record: "Value", player: "Player" },
+      games: { title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled", viewDetail: "View match details", standingsTitle: "Standings", noStandings: "No standings are available for this season.", rank: "Rank", team: "Team", played: "GP", wins: "W", losses: "L", draws: "D", pct: "PCT", runsFor: "RS", runsAgainst: "RA", runDiff: "DIFF", points: "PTS", season: "Season", allTeams: "All teams", allStatus: "All games", rankingTitle: "Player Rankings", todayTitle: "TODAY'S GAMES", noTodayGames: "There are no games scheduled for today.", rankingCategory: "Stat category", noRanking: "No player rankings are available for this season.", record: "Value", player: "Player" },
       staff: { title: "League Staff", empty: "No league staff information is available." },
       news: { title: "League News", empty: "There is no news for this league yet.", date: "DATE", issuer: "ISSUED BY" },
       roblox: { title: "Official Roblox Community", description: "Join the Roblox community for this league.", button: "Visit Roblox Community" },
@@ -739,6 +739,7 @@
        ----------------------------------------------- */
 
     renderMatchSchedule(league);
+    renderLeagueTodayGames(league);
     renderLeagueGames(league);
     renderLeagueStandings(league);
     renderLeaguePlayerRankings(league);
@@ -967,6 +968,65 @@
       `;
       container.appendChild(card);
     }
+  }
+
+  function getLeagueDateKey(value, timeZone = getViewerTimeZone()) {
+    if (!value) return "";
+    const date = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date);
+      const part = type => parts.find(item => item.type === type)?.value || "";
+      return part("year") + "-" + part("month") + "-" + part("day");
+    } catch {
+      return date.toISOString().slice(0, 10);
+    }
+  }
+
+  function renderLeagueTodayGames(league) {
+    const section = $("#leagueTodayGamesSection");
+    const container = $("#leagueTodayGamesList");
+    if (!section || !container) return;
+    const seasons = Array.isArray(league.seasons) ? league.seasons : [];
+    const currentSeason = seasons.find(season => season.is_current) || seasons[0];
+    const games = Array.isArray(league.games) ? league.games : [];
+    if (!currentSeason) {
+      section.hidden = true;
+      return;
+    }
+    const timeZone = getViewerTimeZone();
+    const todayKey = getLeagueDateKey(new Date(), timeZone);
+    const labels = leagueTranslations[currentLanguage].games;
+    const todayGames = games.filter(game => {
+      const status = String(game.status || "scheduled").toLowerCase();
+      return String(game.season_id) === String(currentSeason.id)
+        && status !== "cancelled"
+        && getLeagueDateKey(game.scheduled_at, timeZone) === todayKey;
+    }).sort((a, b) => new Date(a.scheduled_at) - new Date(b.scheduled_at));
+    section.hidden = false;
+    if (!todayGames.length) {
+      container.innerHTML = '<div class="league-games-empty">' + escapeHTML(labels.noTodayGames) + '</div>';
+      return;
+    }
+    const locale = (languageTimeZones[currentLanguage] || languageTimeZones.ja).locale;
+    container.innerHTML = '<div class="league-game-cards">' + todayGames.map(game => {
+      const status = String(game.status || "scheduled").toLowerCase();
+      const finished = ["final", "finished", "completed"].includes(status);
+      const live = status === "live";
+      const statusLabel = live ? labels.live : finished ? labels.finished : labels.upcoming;
+      const time = game.scheduled_at ? new Intl.DateTimeFormat(locale, {
+        dateStyle: "medium", timeStyle: "short", timeZone
+      }).format(new Date(game.scheduled_at)) + " (" + (window.AHBA_TIMEZONE?.getTimeZoneLabel(timeZone) || timeZone) + ")" : "—";
+      const score = game.home_score !== null && game.home_score !== undefined && game.away_score !== null && game.away_score !== undefined
+        ? game.home_score + " – " + game.away_score : "VS";
+      const round = localized(game.detail?.round || game.detail?.roundTitle || "");
+      return '<a class="league-game-card league-today-game-card" href="game.html?id=' + encodeURIComponent(game.id) + '">'
+        + '<div class="league-game-meta"><time>' + escapeHTML(time) + '</time><span class="league-game-status ' + (finished ? "finished" : live ? "live" : "") + '">' + escapeHTML(statusLabel) + '</span></div>'
+        + (round ? '<div class="league-game-card-round">' + escapeHTML(round) + '</div>' : "")
+        + (game.detail?.gameLocation || game.detail?.location ? '<div class="league-game-card-round">📍 ' + escapeHTML(game.detail.gameLocation || game.detail.location) + '</div>' : "")
+        + '<div class="league-game-teams"><span>' + escapeHTML(game.home?.name || "—") + '</span><strong class="league-game-score">' + escapeHTML(score) + '</strong><span>' + escapeHTML(game.away?.name || "—") + '</span></div>'
+        + '<div class="league-game-detail-link">' + escapeHTML(labels.viewDetail) + ' <span aria-hidden="true">→</span></div></a>';
+    }).join("") + '</div>';
   }
 
   function renderLeagueGames(league) {

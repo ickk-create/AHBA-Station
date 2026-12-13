@@ -3158,3 +3158,22 @@ footer {
     flex-shrink: 0;
   }
 }
+
+
+/* Match Center: current season / archive tabs and pagination */
+.game-view-tabs { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+.game-view-tabs button, .games-page-button { border:1px solid var(--line, rgba(255,255,255,.14)); border-radius:999px; padding:9px 16px; color:var(--muted, #9aabba); background:rgba(255,255,255,.035); font:inherit; font-size:12px; font-weight:700; cursor:pointer; transition:color .18s ease, border-color .18s ease, background .18s ease; }
+.game-view-tabs button.active, .game-view-tabs button[aria-pressed="true"] { color:var(--text, #f4f0e8); border-color:var(--accent, #6fdcff); background:rgba(85,216,255,.1); }
+.games-pagination { display:flex; align-items:center; justify-content:center; gap:14px; margin-top:24px; }
+.games-page-button:disabled { opacity:.35; cursor:not-allowed; }
+.games-page-count { color:var(--muted, #9aabba); font-size:12px; font-variant-numeric:tabular-nums; }
+.next-game-card-meta { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+.next-game-card-meta .next-game-league { margin:0; }
+.next-game-status { padding:5px 9px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:#9aabba; font-size:10px; font-weight:800; }
+.next-game-status.live { color:#ff8c8c; border-color:rgba(255,100,100,.3); }
+.next-game-status.upcoming { color:#7cddff; border-color:rgba(85,216,255,.25); }
+.next-game-score { display:flex; align-items:center; justify-content:center; gap:8px; color:#f4f8ff; font:800 22px Orbitron,sans-serif; font-variant-numeric:tabular-nums; }
+.next-game-score span { min-width:22px; text-align:center; }
+.next-game-score b { color:#91a8bd; font-size:14px; }
+.next-game-card + .next-game-card { margin-top:14px; }
+@media (max-width:520px) { .game-view-tabs { width:100%; } .game-view-tabs button { flex:1; } .games-pagination { gap:10px; } .games-page-button { padding:8px 12px; } }

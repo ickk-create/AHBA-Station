@@ -680,3 +680,12 @@
   .league-game-card { padding: 16px; }
   .league-section-filters { gap: 8px; }
 }
+
+
+/* League detail: today's matches */
+.league-today-section .league-games-list { margin-top: 4px; }
+.league-today-game-card { min-width: 0; }
+.league-today-game-card .league-game-status.live { color: #ff8585; border-color: rgba(255, 100, 100, .35); }
+@media (max-width: 640px) {
+  .league-today-section .league-game-cards { grid-template-columns: 1fr; }
+}
