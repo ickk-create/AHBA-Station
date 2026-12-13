@@ -635,3 +635,29 @@
 .scoreboard caption[hidden] {
   display: none;
 }
+
+
+/* Game detail: battery */
+.battery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.battery-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--border-color, rgba(255,255,255,.12));
+  border-radius: 14px;
+  background: var(--card-background, rgba(255,255,255,.025));
+}
+.battery-card h3 {
+  margin: 0 0 12px;
+}
+.battery-card .result-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.battery-card .result-value {
+  text-align: right;
+}
