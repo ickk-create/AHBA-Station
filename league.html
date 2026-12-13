@@ -26,8 +26,8 @@
     rel="stylesheet"
   >
   
-  <link rel="stylesheet" href="style.css?v=20261212-3">
-  <link rel="stylesheet" href="league.css?v=20261210-1">
+  <link rel="stylesheet" href="style.css?v=20261213-1">
+  <link rel="stylesheet" href="league.css?v=20261213-1">
 
 </head>
 
@@ -80,7 +80,7 @@
       </a>
 
       <a
-        href="index.html#schedule"
+        href="index.html#games"
         data-league-i18n="nav.schedule"
       >
         時間表
@@ -335,6 +335,19 @@
     <div id="leagueTodayGamesList" class="league-games-list"></div>
   </section>
 
+  <section class="section" id="leagueGamesSection" hidden>
+    <div class="section-header league-filter-header">
+      <div><div class="eyebrow">SEASON MATCHES</div><h2 data-league-i18n="games.title">試合結果・予定</h2></div>
+      <div class="league-section-filters">
+        <label class="league-season-filter" for="leagueGamesSeasonSelect"><span data-league-i18n="games.season">シーズン</span><select id="leagueGamesSeasonSelect"></select></label>
+        <label class="league-season-filter" for="leagueGamesTeamSelect"><span data-league-i18n="games.team">チーム</span><select id="leagueGamesTeamSelect"></select></label>
+        <label class="league-season-filter" for="leagueGamesStatusSelect"><span data-league-i18n="games.allStatus">予定・終了</span><select id="leagueGamesStatusSelect"></select></label>
+      </div>
+    </div>
+    <div id="leagueGamesList" class="league-games-list"></div>
+  </section>
+
+
   <!-- =====================================================
        TEAMS
        ===================================================== -->
@@ -390,18 +403,6 @@
       </div>
     </div>
     <div id="leaguePlayerRankingsContent"></div>
-  </section>
-
-  <section class="section" id="leagueGamesSection" hidden>
-    <div class="section-header league-filter-header">
-      <div><div class="eyebrow">SEASON MATCHES</div><h2 data-league-i18n="games.title">試合結果・予定</h2></div>
-      <div class="league-section-filters">
-        <label class="league-season-filter" for="leagueGamesSeasonSelect"><span data-league-i18n="games.season">シーズン</span><select id="leagueGamesSeasonSelect"></select></label>
-        <label class="league-season-filter" for="leagueGamesTeamSelect"><span data-league-i18n="games.team">チーム</span><select id="leagueGamesTeamSelect"></select></label>
-        <label class="league-season-filter" for="leagueGamesStatusSelect"><span data-league-i18n="games.allStatus">予定・終了</span><select id="leagueGamesStatusSelect"></select></label>
-      </div>
-    </div>
-    <div id="leagueGamesList" class="league-games-list"></div>
   </section>
 
   <section class="section" id="leagueNewsSection" hidden>

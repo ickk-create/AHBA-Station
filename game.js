@@ -38,7 +38,8 @@
         forfeit: "没収試合",
 
         pitchingEyebrow: "PITCHING",
-        pitching: "投手成績",
+        pitching: "責任投手",
+        battery: "バッテリー",
 
         homeRunsEyebrow: "HOME RUNS",
         homeRuns: "ホームラン",
@@ -76,6 +77,8 @@
         tournament: "大会",
         ahba: "AHBA公式試合",
 
+        pitcher: "投手",
+        catcher: "捕手",
         probableStarters: "予告先発"
       },
 
@@ -107,7 +110,8 @@
         forfeit: "몰수 경기",
 
         pitchingEyebrow: "PITCHING",
-        pitching: "투수 기록",
+        pitching: "책임 투수",
+        battery: "배터리",
 
         homeRunsEyebrow: "HOME RUNS",
         homeRuns: "홈런",
@@ -145,6 +149,8 @@
         tournament: "대회",
         ahba: "AHBA 공식 경기",
 
+        pitcher: "투수",
+        catcher: "포수",
         probableStarters: "예고 선발"
       },
 
@@ -176,7 +182,8 @@
         forfeit: "Forfeit",
 
         pitchingEyebrow: "PITCHING",
-        pitching: "Pitching",
+        pitching: "Pitching Decisions",
+        battery: "Battery",
 
         homeRunsEyebrow: "HOME RUNS",
         homeRuns: "Home Runs",
@@ -214,6 +221,8 @@
         tournament: "Tournament",
         ahba: "AHBA Official Game",
 
+        pitcher: "Pitcher",
+        catcher: "Catcher",
         probableStarters: "Probable Pitchers"
       },
 
@@ -245,7 +254,8 @@
         forfeit: "棄權賽",
 
         pitchingEyebrow: "PITCHING",
-        pitching: "投手記錄",
+        pitching: "責任投手",
+        battery: "投捕搭檔",
 
         homeRunsEyebrow: "HOME RUNS",
         homeRuns: "本壘打",
@@ -283,6 +293,8 @@
         tournament: "賽事",
         ahba: "AHBA官方比賽",
 
+        pitcher: "投手",
+        catcher: "捕手",
         probableStarters: "預告先發"
       },
 
@@ -924,6 +936,45 @@
 
    
   /* =======================================================
+     BATTERY
+     ======================================================= */
+  function renderBattery(game) {
+    const section = $("#batterySection");
+    const container = $("#batteryResults");
+    if (!section || !container) return;
+
+    const lineups = game?.detail?.lineups || {};
+    const teams = [
+      { side: "home", name: game.home, data: lineups.home || {} },
+      { side: "away", name: game.away, data: lineups.away || {} }
+    ];
+
+    const cards = teams.map(team => {
+      const starters = Array.isArray(team.data.starters) ? team.data.starters : [];
+      const pitcher = starters.find(player => String(player?.position || "").trim().toUpperCase() === "P" && player?.player);
+      const catcher = starters.find(player => String(player?.position || "").trim().toUpperCase() === "C" && player?.player);
+      if (!pitcher && !catcher) return "";
+      return `
+        <article class="battery-card">
+          <h3>${escapeHTML(team.name || "--")}</h3>
+          <div class="result-row">
+            <span class="result-label">${escapeHTML(t("game.pitcher"))}</span>
+            <strong class="result-value">${escapeHTML(pitcher?.player || t("game.noData"))}</strong>
+          </div>
+          <div class="result-row">
+            <span class="result-label">${escapeHTML(t("game.catcher"))}</span>
+            <strong class="result-value">${escapeHTML(catcher?.player || t("game.noData"))}</strong>
+          </div>
+        </article>
+      `;
+    }).filter(Boolean);
+
+    container.innerHTML = cards.join("");
+    section.hidden = cards.length === 0;
+  }
+
+
+  /* =======================================================
      PITCHING
      ======================================================= */
 
@@ -1412,11 +1463,13 @@
 
     renderScoreboard(game);
 
-    renderLineups(game);
-
     renderPitching(game);
 
     renderHomeRuns(game);
+
+    renderBattery(game);
+
+    renderLineups(game);
 
     renderNotes(game);
 
