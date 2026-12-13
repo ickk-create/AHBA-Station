@@ -109,6 +109,7 @@
 　　　　  upcoming: "予定",
         finished: "終了",
 　　　　  noGames: "表示できる試合がありません",
+        search: "検索", searchPlaceholder: "試合・チーム・選手を検索",
         currentGames: "現行シーズン", pastGames: "過去シーズン", previousPage: "前へ", nextPage: "次へ"
 　　　　},
 
@@ -289,6 +290,7 @@ playerProfileClose: "閉じる",
         upcoming: "예정",
         finished: "종료",
         noGames: "표시할 경기가 없습니다",
+        search: "검색", searchPlaceholder: "경기·팀·선수 검색",
         currentGames: "현재 시즌", pastGames: "지난 시즌", previousPage: "이전", nextPage: "다음"
       },
 
@@ -469,6 +471,7 @@ playerProfileClose: "닫기",
         upcoming: "Upcoming",
         finished: "Finished",
         noGames: "No games to display.",
+        search: "Search", searchPlaceholder: "Search games, teams or players",
         currentGames: "Current Season", pastGames: "Past Seasons", previousPage: "Previous", nextPage: "Next"
       },
 
@@ -649,6 +652,7 @@ playerProfileClose: "Close",
         upcoming: "即將進行",
         finished: "已結束",
         noGames: "沒有可顯示的比賽",
+        search: "搜尋", searchPlaceholder: "搜尋比賽、球隊或選手",
         currentGames: "目前賽季", pastGames: "過往賽季", previousPage: "上一頁", nextPage: "下一頁"
       },
 
@@ -1237,6 +1241,12 @@ playerProfileClose: "關閉",
     document.documentElement.lang =
       currentLang;
 
+    const gameSearch = $("#gameSearch");
+    if (gameSearch) {
+      const searchLabel = t("matchCenter.searchPlaceholder");
+      gameSearch.placeholder = searchLabel;
+      gameSearch.setAttribute("aria-label", searchLabel);
+    }
 
     /*
      * 言語ごとの標準タイムゾーン
@@ -1674,12 +1684,27 @@ playerProfileClose: "關閉",
     if (!container) return;
     const leagueFilter = $("#leagueFilter"), seasonFilter = $("#seasonFilter"), statusFilter = $("#statusFilter");
     const selectedEvent = leagueFilter?.value || "", selectedSeason = seasonFilter?.value || "", selectedStatus = statusFilter?.value || "";
+    const searchQuery = ($("#gameSearch")?.value || "").trim().toLocaleLowerCase();
     let games = (Array.isArray(D.games) ? [...D.games] : [])
       .filter(game => currentGameView === "archive" ? !isCurrentMatchCenterGame(game) : isCurrentMatchCenterGame(game));
     if (selectedEvent) games = games.filter(game => String(getGameEventId(game)) === String(selectedEvent));
     if (selectedSeason) games = games.filter(game => String(game.seasonId || "") === String(selectedSeason));
     if (selectedStatus === "finished") games = games.filter(game => isFinished(game));
     else if (selectedStatus === "upcoming") games = games.filter(game => !isFinished(game) && !isCancelled(game));
+    if (searchQuery) {
+      games = games.filter(game => {
+        const searchableText = [
+          getGameHome(game),
+          getGameAway(game),
+          game?.seasonName || "",
+          game?.round || "",
+          game?.detail?.round || "",
+          game?.detail?.roundTitle || "",
+          JSON.stringify(game || {})
+        ].join(" ").toLocaleLowerCase();
+        return searchableText.includes(searchQuery);
+      });
+    }
     games.sort(sortByTimeAscending);
     const count = $("#gamesCount");
     if (count) count.textContent = String(games.length);
@@ -3132,6 +3157,13 @@ function createNoticeCard(notice) {
   function setupFilters() {
     const leagueFilter = $("#leagueFilter"), statusFilter = $("#statusFilter"), seasonFilter = $("#seasonFilter");
     const gameViewTabs = $("#gameViewTabs"), pagination = $("#gamesPagination");
+    const searchInput = $("#gameSearch");
+    if (searchInput) {
+      searchInput.addEventListener("input", () => {
+        gamesPage = 1;
+        renderGames();
+      });
+    }
     if (gameViewTabs) {
       gameViewTabs.addEventListener("click", event => {
         const button = event.target.closest("[data-game-view]");
