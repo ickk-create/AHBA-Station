@@ -68,7 +68,7 @@
 　　　　},
 
       next: {
-　　　　  title: "本日の試合",
+　　　　  title: "TODAY'S GAMES",
         upcomingTitle: "次回の試合"
 　　　　},
 
@@ -109,7 +109,7 @@
 　　　　  upcoming: "予定",
         finished: "終了",
 　　　　  noGames: "表示できる試合がありません",
-        currentGames: "現行シーズン", pastGames: "過去の試合", previousPage: "前へ", nextPage: "次へ"
+        currentGames: "現行シーズン", pastGames: "過去シーズン", previousPage: "前へ", nextPage: "次へ"
 　　　　},
 
       standings: {
@@ -248,7 +248,7 @@ playerProfileClose: "閉じる",
 　　　　},
 
       next: {
-　　　　  title: "오늘의 경기",
+　　　　  title: "TODAY'S GAMES",
         upcomingTitle: "다음 경기"
 　　　　},
 
@@ -289,7 +289,7 @@ playerProfileClose: "閉じる",
         upcoming: "예정",
         finished: "종료",
         noGames: "표시할 경기가 없습니다",
-        currentGames: "현재 시즌", pastGames: "지난 경기", previousPage: "이전", nextPage: "다음"
+        currentGames: "현재 시즌", pastGames: "지난 시즌", previousPage: "이전", nextPage: "다음"
       },
 
       standings: {
@@ -469,7 +469,7 @@ playerProfileClose: "닫기",
         upcoming: "Upcoming",
         finished: "Finished",
         noGames: "No games to display.",
-        currentGames: "Current Season", pastGames: "Past Games", previousPage: "Previous", nextPage: "Next"
+        currentGames: "Current Season", pastGames: "Past Seasons", previousPage: "Previous", nextPage: "Next"
       },
 
       standings: {
@@ -608,7 +608,7 @@ playerProfileClose: "Close",
       },
 
       next: {
-        title: "今日賽事",
+        title: "TODAY'S GAMES",
         upcomingTitle: "即將舉行的賽事"
       },
 
@@ -649,7 +649,7 @@ playerProfileClose: "Close",
         upcoming: "即將進行",
         finished: "已結束",
         noGames: "沒有可顯示的比賽",
-        currentGames: "目前賽季", pastGames: "過往比賽", previousPage: "上一頁", nextPage: "下一頁"
+        currentGames: "目前賽季", pastGames: "過往賽季", previousPage: "上一頁", nextPage: "下一頁"
       },
 
       standings: {
