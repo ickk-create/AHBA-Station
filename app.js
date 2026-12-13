@@ -1669,125 +1669,38 @@ playerProfileClose: "關閉",
      --------------------------------------------------------- */
 
   function renderGames() {
-
-    const container =
-      $("#gamesGrid");
-
-    if (!container) {
-      return;
-    }
-
-
-    const leagueFilter =
-      $("#leagueFilter");
-
-    const seasonFilter =
-      $("#seasonFilter");
-
-    const statusFilter =
-      $("#statusFilter");
-
-
-    const selectedEvent =
-      leagueFilter?.value || "";
-
-    const selectedSeason =
-      seasonFilter?.value || "";
-
-    const selectedStatus =
-      statusFilter?.value || "";
-
-
-    let games =
-      Array.isArray(D.games)
-        ? [...D.games]
-        : [];
-
-
-    /*
-     * リーグ
-     */
-    if (selectedEvent) {
-
-      games =
-        games.filter(
-          game =>
-            String(
-              getGameEventId(game)
-            ) === String(
-              selectedEvent
-            )
-        );
-
-    }
-
-
-    /*
-     * シーズン
-     */
-    if (selectedSeason) {
-      games = games.filter(game => String(game.seasonId || "") === String(selectedSeason));
-    }
-
-
-    /*
-     * ステータス
-     */
-    if (selectedStatus === "finished") {
-
-      games =
-        games.filter(
-          game => isFinished(game)
-        );
-
-    } else if (
-      selectedStatus === "upcoming"
-    ) {
-
-      games = games.filter(game => !isFinished(game) && !isCancelled(game));
-
-    }
-
-
-    games.sort(
-      sortByTimeAscending
-    );
-
-
-    const count =
-      $("#gamesCount");
-
-    if (count) {
-      count.textContent =
-        String(games.length);
-    }
-
-
+    const container = $("#gamesGrid");
+    if (!container) return;
+    const leagueFilter = $("#leagueFilter"), seasonFilter = $("#seasonFilter"), statusFilter = $("#statusFilter");
+    const selectedEvent = leagueFilter?.value || "", selectedSeason = seasonFilter?.value || "", selectedStatus = statusFilter?.value || "";
+    let games = (Array.isArray(D.games) ? [...D.games] : [])
+      .filter(game => currentGameView === "archive" ? !isCurrentMatchCenterGame(game) : isCurrentMatchCenterGame(game));
+    if (selectedEvent) games = games.filter(game => String(getGameEventId(game)) === String(selectedEvent));
+    if (selectedSeason) games = games.filter(game => String(game.seasonId || "") === String(selectedSeason));
+    if (selectedStatus === "finished") games = games.filter(game => isFinished(game));
+    else if (selectedStatus === "upcoming") games = games.filter(game => !isFinished(game) && !isCancelled(game));
+    games.sort(sortByTimeAscending);
+    const count = $("#gamesCount");
+    if (count) count.textContent = String(games.length);
+    const pagination = $("#gamesPagination");
     if (!games.length) {
-
-      container.innerHTML = `
-        <div class="empty-state">
-          ${escapeHTML(
-            t("matchCenter.noGames")
-          )}
-        </div>
-      `;
-
+      container.innerHTML = `<div class="empty-state">${escapeHTML(t("matchCenter.noGames"))}</div>`;
+      if (pagination) pagination.innerHTML = "";
+      gamesPage = 1;
       return;
-
     }
-
-
-    container.innerHTML =
-      games
-        .map(
-          game =>
-            createGameCard(game)
-        )
-        .join("");
-
+    const totalPages = Math.max(1, Math.ceil(games.length / gamesPageSize));
+    gamesPage = Math.min(Math.max(1, gamesPage), totalPages);
+    const start = (gamesPage - 1) * gamesPageSize;
+    container.innerHTML = games.slice(start, start + gamesPageSize).map(createGameCard).join("");
+    if (pagination) {
+      pagination.innerHTML = totalPages > 1 ? `
+        <button type="button" class="games-page-button" data-games-page="${gamesPage - 1}" ${gamesPage <= 1 ? "disabled" : ""}>${escapeHTML(t("matchCenter.previousPage"))}</button>
+        <span class="games-page-count">${gamesPage} / ${totalPages}</span>
+        <button type="button" class="games-page-button" data-games-page="${gamesPage + 1}" ${gamesPage >= totalPages ? "disabled" : ""}>${escapeHTML(t("matchCenter.nextPage"))}</button>
+      ` : "";
+    }
   }
-
 
   function createGameCard(game) {
 
