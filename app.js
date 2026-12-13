@@ -24,6 +24,9 @@
   let databaseStandings = null;
   let databaseGames = [];
   let databaseEvents = [];
+  let currentGameView = "current";
+  let gamesPage = 1;
+  const gamesPageSize = 20;
 
   /* ---------------------------------------------------------
      STATE
@@ -48,7 +51,7 @@
       nav: {
         games: "試合情報",
         standings: "順位表",
-        playerRankings: "個人成績",
+        playerRankings: "個人順位",
         schedule: "日程",
         leagues: "リーグ紹介",
         about: "AHBAについて"
@@ -65,7 +68,8 @@
 　　　　},
 
       next: {
-　　　　  title: "NEXT GAME"
+　　　　  title: "TODAY'S GAMES",
+        upcomingTitle: "UPCOMING GAMES"
 　　　　},
 
 　　　　games: {
@@ -87,8 +91,8 @@
 　　　　},
        
       nextGame: {
-        eyebrow: "NEXT GAME",
-        noGame: "現在予定されている試合はありません",
+        eyebrow: "TODAY'S GAMES",
+        noGame: "本日および今後の試合予定はありません",
         tbd: "対戦カード未定",
         probable: "予告先発"
       },
@@ -104,7 +108,8 @@
 　　　　  allStatus: "すべての試合",
 　　　　  upcoming: "予定",
         finished: "終了",
-　　　　  noGames: "表示できる試合がありません"
+　　　　  noGames: "表示できる試合がありません",
+        currentGames: "現行シーズン", pastGames: "過去の試合", previousPage: "前へ", nextPage: "次へ"
 　　　　},
 
       standings: {
@@ -126,7 +131,7 @@
 　　　　  noData: "順位表のデータがありません",
         currentSeasonTag: "現行",
         archivedSeasonTag: "アーカイブ",
-        playerTitle: "個人成績ランキング",
+        playerTitle: "個人順位",
         playerEyebrow: "PLAYER RANKINGS",
         playerEvent: "リーグ・大会",
         playerSeason: "シーズン",
@@ -135,7 +140,7 @@
         playerName: "選手",
         playerTeam: "チーム",
         playerValue: "記録",
-playerNoData: "表示できる個人成績がありません",
+playerNoData: "表示できる個人順位がありません",
         playerSelectEvent: "リーグ・大会を選択してください",
 playerProfile: "選手詳細",
 playerProfileSeason: "シーズン",
@@ -162,8 +167,8 @@ playerProfileClose: "閉じる",
         playerProfileCurrentValue: "選択中記録",
         playerNoSeasons: "公開中のランキングシーズンはありません",
         playerNoCategories: "このシーズンには公開中の成績カテゴリがありません",
-        playerLoading: "個人成績を読み込んでいます…",
-        playerLoadError: "個人成績を読み込めませんでした。時間をおいて再度お試しください"
+        playerLoading: "個人順位を読み込んでいます…",
+        playerLoadError: "個人順位を読み込めませんでした。時間をおいて再度お試しください"
 　　　　},
 
       schedule: {
@@ -226,7 +231,7 @@ playerProfileClose: "閉じる",
       nav: {
         games: "경기 정보",
         standings: "순위표",
-        playerRankings: "개인 기록",
+        playerRankings: "개인 순위",
         schedule: "일정",
         leagues: "리그 소개",
         about: "AHBA 소개"
@@ -243,7 +248,8 @@ playerProfileClose: "閉じる",
 　　　　},
 
       next: {
-　　　　  title: "NEXT GAME"
+　　　　  title: "TODAY'S GAMES",
+        upcomingTitle: "UPCOMING GAMES"
 　　　　},
 
 　　　　games: {
@@ -265,8 +271,8 @@ playerProfileClose: "閉じる",
 　　　　},
        
       nextGame: {
-        eyebrow: "NEXT GAME",
-        noGame: "현재 예정된 경기가 없습니다",
+        eyebrow: "TODAY'S GAMES",
+        noGame: "오늘 및 향후 예정된 경기가 없습니다",
         tbd: "대진 미정",
         probable: "예고 선발"
       },
@@ -282,7 +288,8 @@ playerProfileClose: "閉じる",
         allStatus: "모든 경기",
         upcoming: "예정",
         finished: "종료",
-        noGames: "표시할 경기가 없습니다"
+        noGames: "표시할 경기가 없습니다",
+        currentGames: "현재 시즌", pastGames: "지난 경기", previousPage: "이전", nextPage: "다음"
       },
 
       standings: {
@@ -304,7 +311,7 @@ playerProfileClose: "閉じる",
 　　　　  noData: "순위표 데이터가 없습니다",
         currentSeasonTag: "현재",
         archivedSeasonTag: "보관됨",
-        playerTitle: "개인 기록 순위",
+        playerTitle: "개인 순위",
         playerEyebrow: "PLAYER RANKINGS",
         playerEvent: "리그·대회",
         playerSeason: "시즌",
@@ -404,7 +411,7 @@ playerProfileClose: "닫기",
       nav: {
         games: "GAMES",
         standings: "STANDINGS",
-        playerRankings: "PLAYER STATS",
+        playerRankings: "PLAYER RANKINGS",
         schedule: "SCHEDULE",
         leagues: "LEAGUES",
         about: "ABOUT AHBA"
@@ -421,7 +428,8 @@ playerProfileClose: "닫기",
 　　　　},
 
       next: {
-　　　　  title: "NEXT GAME"
+　　　　  title: "TODAY'S GAMES",
+        upcomingTitle: "UPCOMING GAMES"
 　　　　},
 
 　　　　games: {
@@ -443,8 +451,8 @@ playerProfileClose: "닫기",
 　　　　},
        
       nextGame: {
-        eyebrow: "NEXT GAME",
-        noGame: "There are currently no scheduled games.",
+        eyebrow: "TODAY'S GAMES",
+        noGame: "There are no games scheduled today or in the future.",
         tbd: "TBD",
         probable: "Probable Pitchers"
       },
@@ -460,7 +468,8 @@ playerProfileClose: "닫기",
         allStatus: "All Games",
         upcoming: "Upcoming",
         finished: "Finished",
-        noGames: "No games to display."
+        noGames: "No games to display.",
+        currentGames: "Current Season", pastGames: "Past Games", previousPage: "Previous", nextPage: "Next"
       },
 
       standings: {
@@ -582,7 +591,7 @@ playerProfileClose: "Close",
       nav: {
         games: "比賽資訊",
         standings: "積分榜",
-        playerRankings: "個人成績",
+        playerRankings: "個人順位",
         schedule: "賽程",
         leagues: "聯賽介紹",
         about: "關於 AHBA"
@@ -599,7 +608,8 @@ playerProfileClose: "Close",
       },
 
       next: {
-        title: "NEXT GAME"
+        title: "TODAY'S GAMES",
+        upcomingTitle: "UPCOMING GAMES"
       },
 
       games: {
@@ -621,7 +631,7 @@ playerProfileClose: "Close",
       },
 
       nextGame: {
-        eyebrow: "NEXT GAME",
+        eyebrow: "TODAY'S GAMES",
         noGame: "目前沒有安排中的比賽",
         tbd: "待定",
         probable: "預告先發"
@@ -638,7 +648,8 @@ playerProfileClose: "Close",
         allStatus: "所有比賽",
         upcoming: "即將進行",
         finished: "已結束",
-        noGames: "沒有可顯示的比賽"
+        noGames: "沒有可顯示的比賽",
+        currentGames: "目前賽季", pastGames: "過往比賽", previousPage: "上一頁", nextPage: "下一頁"
       },
 
       standings: {
@@ -660,7 +671,7 @@ playerProfileClose: "Close",
         noData: "暫無積分榜資料",
         currentSeasonTag: "目前",
         archivedSeasonTag: "已封存",
-        playerTitle: "個人成績排行榜",
+        playerTitle: "個人排名",
         playerEyebrow: "PLAYER RANKINGS",
         playerEvent: "聯賽／大會",
         playerSeason: "賽季",
@@ -669,7 +680,7 @@ playerProfileClose: "Close",
         playerName: "選手",
         playerTeam: "球隊",
         playerValue: "數值",
-playerNoData: "目前沒有可顯示的個人成績",
+playerNoData: "目前沒有可顯示的個人排名",
         playerSelectEvent: "請先選擇聯賽或大會",
 playerProfile: "選手詳細資料",
 playerProfileSeason: "賽季",
@@ -1604,137 +1615,37 @@ playerProfileClose: "關閉",
   }
 
    
+  function getDateKeyInZone(value, zone = currentZone) {
+    const date = value instanceof Date ? value : new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    try { const parts = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date); const part = type => parts.find(item => item.type === type)?.value || ""; return `${part("year")}-${part("month")}-${part("day")}`; }
+    catch { return date.toISOString().slice(0, 10); }
+  }
   function renderNextGame() {
-
-    const container =
-      $("#nextGame");
-
-    if (!container) {
-      return;
-    }
-
-
-    const games =
-      Array.isArray(D.games)
-        ? D.games
-        : [];
-
-    const now = Date.now();
-
-    const upcoming =
-      games
-        .filter(game => !isFinished(game) && !isCancelled(game) && !isLive(game))
-        .filter(game => {
-          const time = new Date(getGameTime(game)).getTime();
-          return Number.isFinite(time) && time >= now;
-        })
-        .sort(sortByTimeAscending);
-
-    if (!upcoming.length) {
-
-      container.innerHTML = `
-        <div class="next-game-empty">
-          ${escapeHTML(
-            t("nextGame.noGame")
-          )}
-        </div>
-      `;
-
-      updateTicker(null);
-
-      return;
-
-    }
-
-
-    const game =
-      upcoming[0];
-
-    const event =
-      getEventName(
-        getGameEventId(game)
-      );
-
-
-    const home =
-      getGameHome(game);
-
-    const away =
-      getGameAway(game);
-
-
-    container.innerHTML = `
+    const container=$("#nextGame"); if(!container)return;
+    const games=Array.isArray(D.games)?D.games:[], todayKey=getDateKeyInZone(new Date());
+    const validGames=games.filter(game=>!isCancelled(game)&&!!getDateKeyInZone(getGameTime(game))).sort(sortByTimeAscending);
+    const todayGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))===todayKey);
+    let displayGames=todayGames, isToday=true;
+    if(!displayGames.length){const futureGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))>todayKey);if(futureGames.length){const nextDate=getDateKeyInZone(getGameTime(futureGames[0]));displayGames=futureGames.filter(game=>getDateKeyInZone(getGameTime(game))===nextDate);isToday=false;}}
+    const heading=document.querySelector(".next-card > .section-mini");if(heading)heading.textContent=t(isToday?"next.title":"next.upcomingTitle");
+    if(!displayGames.length){container.innerHTML=`<div class="next-game-empty">${escapeHTML(t("nextGame.noGame"))}</div>`;updateTicker([]);return;}
+    container.innerHTML=displayGames.map(game=>{const showScore=isFinished(game)||isLive(game);const score=showScore?`<div class="next-game-score"><span>${escapeHTML(getHomeScore(game))}</span><b>:</b><span>${escapeHTML(getAwayScore(game))}</span></div>`:`<span class="next-game-vs">VS</span>`;return `
       <div class="next-game-card">
-
-        <div class="next-game-league">
-          ${escapeHTML(event)}
-        </div>
-
-        <div class="next-game-teams">
-
-          <strong>
-            ${escapeHTML(home)}
-          </strong>
-
-          <span class="next-game-vs">
-            VS
-          </span>
-
-          <strong>
-            ${escapeHTML(away)}
-          </strong>
-
-        </div>
-
-        <div class="next-game-time">
-          ${escapeHTML(
-            formatDate(
-              getGameTime(game)
-            )
-          )}
-        </div>
-
-        ${getGameLocation(game) ? `
-          <div class="next-game-server">
-            <span class="game-server">${escapeHTML(getGameLocation(game))}</span>
-          </div>
-        ` : ""}
-
-      ${renderProbableStarters(game)}
-
-      </div>
-    `;
-
-
-    updateTicker(game);
-
+        <div class="next-game-card-meta"><div class="next-game-league">${escapeHTML(getEventName(getGameEventId(game)))}</div><span class="next-game-status ${isFinished(game)?"finished":isLive(game)?"live":"upcoming"}">${escapeHTML(getGameStatusLabel(game))}</span></div>
+        <div class="next-game-teams"><strong>${escapeHTML(getGameHome(game))}</strong>${score}<strong>${escapeHTML(getGameAway(game))}</strong></div>
+        <div class="next-game-time">${escapeHTML(formatDate(getGameTime(game)))}</div>
+        ${getGameLocation(game)?`<div class="next-game-server"><span class="game-server">${escapeHTML(getGameLocation(game))}</span></div>`:""}
+        ${renderProbableStarters(game)}
+      </div>`;}).join("");
+    updateTicker(displayGames);
   }
-
-
-  function updateTicker(game) {
-
-    const ticker =
-      $("#tickerText");
-
-    if (!ticker) {
-      return;
-    }
-
-    if (!game) {
-
-      ticker.textContent =
-        t("nextGame.noGame");
-
-      return;
-
-    }
-
-    ticker.textContent =
-      `${getGameHome(game)}  VS  ${getGameAway(game)}  ·  ` +
-      `${formatDate(getGameTime(game))}`;
-
+  function updateTicker(games) {
+    const ticker=$("#tickerText");if(!ticker)return;
+    if(!Array.isArray(games)||!games.length){ticker.textContent=t("nextGame.noGame");return;}
+    const first=games[0], countLabel=games.length>1?` · ${games.length} GAMES`:"";
+    ticker.textContent=`${getGameHome(first)} VS ${getGameAway(first)} · ${formatDate(getGameTime(first))}${countLabel}`;
   }
-
 
   /* ---------------------------------------------------------
      MATCH CENTER
