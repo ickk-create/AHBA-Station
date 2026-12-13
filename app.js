@@ -68,8 +68,8 @@
 　　　　},
 
       next: {
-　　　　  title: "TODAY'S GAMES",
-        upcomingTitle: "UPCOMING GAMES"
+　　　　  title: "本日の試合",
+        upcomingTitle: "次回の試合"
 　　　　},
 
 　　　　games: {
@@ -248,8 +248,8 @@ playerProfileClose: "閉じる",
 　　　　},
 
       next: {
-　　　　  title: "TODAY'S GAMES",
-        upcomingTitle: "UPCOMING GAMES"
+　　　　  title: "오늘의 경기",
+        upcomingTitle: "다음 경기"
 　　　　},
 
 　　　　games: {
@@ -428,8 +428,8 @@ playerProfileClose: "닫기",
 　　　　},
 
       next: {
-　　　　  title: "TODAY'S GAMES",
-        upcomingTitle: "UPCOMING GAMES"
+　　　　  title: "今日賽事",
+        upcomingTitle: "即將舉行的賽事"
 　　　　},
 
 　　　　games: {
@@ -591,7 +591,7 @@ playerProfileClose: "Close",
       nav: {
         games: "比賽資訊",
         standings: "積分榜",
-        playerRankings: "個人順位",
+        playerRankings: "個人排名",
         schedule: "賽程",
         leagues: "聯賽介紹",
         about: "關於 AHBA"
@@ -707,8 +707,8 @@ playerProfileClose: "關閉",
         playerProfileCurrentValue: "目前賽季數值",
         playerNoSeasons: "目前沒有已公開的排名賽季",
         playerNoCategories: "此賽季沒有已公開的成績項目",
-        playerLoading: "正在載入個人成績…",
-        playerLoadError: "無法載入個人成績，請稍後再試"
+        playerLoading: "正在載入個人排名…",
+        playerLoadError: "無法載入個人排名，請稍後再試"
       },
 
       schedule: {
@@ -1631,7 +1631,7 @@ playerProfileClose: "關閉",
     }
     if (game?.tournamentId) {
       const today = getDateKeyInZone(new Date());
-      const tournamentEnd = game.tournamentEndDate ? getDateKeyInZone(`${game.tournamentEndDate}T23:59:59`) : "";
+      const tournamentEnd = game.tournamentEndDate ? String(game.tournamentEndDate).slice(0, 10) : "";
       if (tournamentEnd) return tournamentEnd >= today;
       const gameDate = getDateKeyInZone(getGameTime(game));
       return !!gameDate && gameDate >= today;
