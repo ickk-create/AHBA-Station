@@ -1621,6 +1621,23 @@ playerProfileClose: "關閉",
     try { const parts = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(date); const part = type => parts.find(item => item.type === type)?.value || ""; return `${part("year")}-${part("month")}-${part("day")}`; }
     catch { return date.toISOString().slice(0, 10); }
   }
+  function isCurrentMatchCenterGame(game) {
+    if (game?.seasonId) {
+      if (typeof game.seasonIsCurrent === "boolean" || typeof game.seasonIsArchived === "boolean") {
+        return game.seasonIsCurrent === true && game.seasonIsArchived !== true;
+      }
+      return true;
+    }
+    if (game?.tournamentId) {
+      const today = getDateKeyInZone(new Date());
+      const tournamentEnd = game.tournamentEndDate ? getDateKeyInZone(`${game.tournamentEndDate}T23:59:59`) : "";
+      if (tournamentEnd) return tournamentEnd >= today;
+      const gameDate = getDateKeyInZone(getGameTime(game));
+      return !!gameDate && gameDate >= today;
+    }
+    return true;
+  }
+
   function renderNextGame() {
     const container=$("#nextGame"); if(!container)return;
     const games=Array.isArray(D.games)?D.games:[], todayKey=getDateKeyInZone(new Date());
