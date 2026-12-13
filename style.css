@@ -3190,7 +3190,7 @@ footer {
   outline: 2px solid var(--accent); outline-offset: 3px;
 }
 @media (max-width: 760px) {
-  .filters { width: 100%; }
+  .filters { width: 100%; flex-wrap: wrap; align-items: flex-end; }
   .match-search { flex: 1 1 100%; }
   .match-search input { width: 100%; min-width: 0; }
   .filters select { max-width: 100%; }
