@@ -3129,41 +3129,40 @@ function createNoticeCard(notice) {
      --------------------------------------------------------- */
 
   function setupFilters() {
-
-    const leagueFilter =
-      $("#leagueFilter");
-
-    const statusFilter =
-      $("#statusFilter");
-
-
-    if (leagueFilter) {
-
-      leagueFilter.addEventListener(
-        "change",
-        () => {
-          updateFilterTexts();
-          renderGames();
-        }
-      );
-
+    const leagueFilter = $("#leagueFilter"), statusFilter = $("#statusFilter"), seasonFilter = $("#seasonFilter");
+    const gameViewTabs = $("#gameViewTabs"), pagination = $("#gamesPagination");
+    if (gameViewTabs) {
+      gameViewTabs.addEventListener("click", event => {
+        const button = event.target.closest("[data-game-view]");
+        if (!button) return;
+        currentGameView = button.dataset.gameView === "archive" ? "archive" : "current";
+        gamesPage = 1;
+        gameViewTabs.querySelectorAll("[data-game-view]").forEach(item => {
+          const active = item.dataset.gameView === currentGameView;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        updateFilterTexts();
+        renderGames();
+      });
     }
-
-
-    if (statusFilter) {
-
-      statusFilter.addEventListener(
-        "change",
-        renderGames
-      );
-
+    if (pagination) {
+      pagination.addEventListener("click", event => {
+        const button = event.target.closest("[data-games-page]");
+        if (!button || button.disabled) return;
+        gamesPage = Number(button.dataset.gamesPage) || 1;
+        renderGames();
+        $("#games")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
-
-    const seasonFilter = $("#seasonFilter");
-    if (seasonFilter) seasonFilter.addEventListener("change", renderGames);
-
+    if (leagueFilter) leagueFilter.addEventListener("change", () => {
+      gamesPage = 1;
+      updateFilterTexts();
+      renderGames();
+    });
+    if (statusFilter) statusFilter.addEventListener("change", () => { gamesPage = 1; renderGames(); });
+    if (seasonFilter) seasonFilter.addEventListener("change", () => { gamesPage = 1; renderGames(); });
   }
-
 
   /* ---------------------------------------------------------
      LANGUAGE EVENTS
