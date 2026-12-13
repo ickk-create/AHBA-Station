@@ -428,8 +428,8 @@ playerProfileClose: "닫기",
 　　　　},
 
       next: {
-　　　　  title: "今日賽事",
-        upcomingTitle: "即將舉行的賽事"
+　　　　  title: "TODAY'S GAMES",
+        upcomingTitle: "UPCOMING GAMES"
 　　　　},
 
 　　　　games: {
@@ -608,8 +608,8 @@ playerProfileClose: "Close",
       },
 
       next: {
-        title: "TODAY'S GAMES",
-        upcomingTitle: "UPCOMING GAMES"
+        title: "今日賽事",
+        upcomingTitle: "即將舉行的賽事"
       },
 
       games: {
@@ -632,7 +632,7 @@ playerProfileClose: "Close",
 
       nextGame: {
         eyebrow: "TODAY'S GAMES",
-        noGame: "目前沒有安排中的比賽",
+        noGame: "今天及未來沒有預定的比賽",
         tbd: "待定",
         probable: "預告先發"
       },
