@@ -35,7 +35,7 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="style.css?v=20261212-3">
-  <link rel="stylesheet" href="game.css?v=20261211-2">
+  <link rel="stylesheet" href="game.css?v=20261213-1">
 
 </head>
 
@@ -341,105 +341,51 @@
 
 
     <!-- ===================================================
-     BATTING LINEUP
-     =================================================== -->
-
-    <section
-      class="section"
-      id="lineupSection"
-      hidden
-    >
-
-      <div class="section-header">
-
-        <div>
-          <div class="eyebrow">
-            BATTING LINEUP
-          </div>
-
-          <h2 data-i18n="game.lineup">
-            打順・ベンチ入り
-          </h2>
-        </div>
-
-        <button
-          id="togglePositions"
-          class="lineup-toggle"
-          type="button"
-        >
-          守備位置を非表示
-        </button>
-
-      </div>
-
-      <div
-        id="lineupResults"
-        class="lineup-grid"
-      ></div>
-
-    </section>
-
-    
-    <!-- ===================================================
-         PITCHING / HOME RUNS
+         RESPONSIBLE PITCHERS
          =================================================== -->
-
     <section class="section">
-
-      <div class="detail-grid">
-
-
-        <!-- Pitching -->
-
-        <div class="detail-card">
-
-          <div
-            class="eyebrow"
-            data-i18n="game.pitchingEyebrow"
-          >
-            PITCHING
-          </div>
-
-          <h2 data-i18n="game.pitching">
-            投手成績
-          </h2>
-
-
-          <div
-            id="pitchingResults"
-            class="result-list"
-          ></div>
-
-        </div>
-
-
-        <!-- Home Runs -->
-
-        <div class="detail-card">
-
-          <div
-            class="eyebrow"
-            data-i18n="game.homeRunsEyebrow"
-          >
-            HOME RUNS
-          </div>
-
-          <h2 data-i18n="game.homeRuns">
-            ホームラン
-          </h2>
-
-
-          <div
-            id="homeRuns"
-            class="result-list"
-          ></div>
-
-        </div>
-
+      <div class="detail-card">
+        <div class="eyebrow" data-i18n="game.pitchingEyebrow">PITCHING</div>
+        <h2 data-i18n="game.pitching">責任投手</h2>
+        <div id="pitchingResults" class="result-list"></div>
       </div>
-
     </section>
 
+    <!-- ===================================================
+         HOME RUNS
+         =================================================== -->
+    <section class="section">
+      <div class="detail-card">
+        <div class="eyebrow" data-i18n="game.homeRunsEyebrow">HOME RUNS</div>
+        <h2 data-i18n="game.homeRuns">本塁打</h2>
+        <div id="homeRuns" class="result-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         BATTERY
+         =================================================== -->
+    <section class="section" id="batterySection" hidden>
+      <div class="detail-card">
+        <div class="eyebrow">BATTERY</div>
+        <h2 data-i18n="game.battery">バッテリー</h2>
+        <div id="batteryResults" class="battery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================
+         STARTING LINEUP & BENCH
+         =================================================== -->
+    <section class="section" id="lineupSection" hidden>
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">STARTING LINEUP</div>
+          <h2 data-i18n="game.lineup">スタメン・ベンチ</h2>
+        </div>
+        <button id="togglePositions" class="lineup-toggle" type="button">守備位置を非表示</button>
+      </div>
+      <div id="lineupResults" class="lineup-grid"></div>
+    </section>
 
     <!-- ===================================================
          GAME NOTES
