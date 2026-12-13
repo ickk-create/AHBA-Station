@@ -1433,7 +1433,8 @@ playerProfileClose: "關閉",
       const previous = seasonFilter.value;
       const selectedEvent = leagueFilter?.value || "";
       const relevantGames = (D.games || []).filter(game =>
-        !selectedEvent || String(getGameEventId(game)) === String(selectedEvent)
+        (!selectedEvent || String(getGameEventId(game)) === String(selectedEvent)) &&
+        (currentGameView === "archive" ? !isCurrentMatchCenterGame(game) : isCurrentMatchCenterGame(game))
       );
       const seasonMap = new Map();
       relevantGames.forEach(game => {
@@ -3317,8 +3318,8 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const baseSelect = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)";
-      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published),league:leagues(name,is_published)";
-      const tournamentSelect = baseSelect + ",tournament:tournaments!inner(name,description,is_published)";
+      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published,is_current,is_archived),league:leagues(name,is_published)";
+      const tournamentSelect = baseSelect + ",tournament:tournaments!inner(name,description,is_published,end_date)";
       const headers = {
         apikey: SUPABASE_PUBLISHABLE_KEY,
         Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
@@ -3400,6 +3401,9 @@ function createNoticeCard(notice) {
           status: String(row.status || "scheduled").toLowerCase(),
           round: row.detail?.round || row.detail?.roundTitle || "",
           seasonName: row.season?.name || "",
+          seasonIsCurrent: typeof row.season?.is_current === "boolean" ? row.season.is_current : undefined,
+          seasonIsArchived: typeof row.season?.is_archived === "boolean" ? row.season.is_archived : undefined,
+          tournamentEndDate: row.tournament?.end_date || "",
           countsForStandings: row.counts_for_standings,
           detail: row.detail || null,
           source: "supabase"
