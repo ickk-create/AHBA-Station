@@ -14,7 +14,7 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="./style.css?v=20261212-3">
+  <link rel="stylesheet" href="./style.css?v=20261213-1">
 
   <style>
 
@@ -351,6 +351,10 @@
 
     <div class="filters">
 
+      <label class="match-filter match-search">
+        <span data-i18n="matchCenter.search">検索</span>
+        <input id="gameSearch" type="search" autocomplete="off" placeholder="試合・チーム・選手を検索" aria-label="試合・チーム・選手を検索">
+      </label>
       <label class="match-filter">
         <span data-i18n="matchCenter.eventFilter">リーグ・大会</span>
         <select id="leagueFilter" aria-label="リーグ・大会"></select>
@@ -636,7 +640,7 @@
 
 <script src="./data.js"></script>
 <script src="./header.js?v=20261212-2"></script>
-<script src="./app.js?v=20261211-1"></script>
+<script src="./app.js?v=20261213-1"></script>
   
 </body>
 </html>
