@@ -141,7 +141,7 @@
       </a>
 
       <a href="#player-rankings" data-i18n="nav.playerRankings">
-        個人成績
+        個人順位
       </a>
 
       <a href="#leagues" data-i18n="nav.leagues">
@@ -391,7 +391,12 @@
   </div>
 
 
+  <div id="gameViewTabs" class="game-view-tabs" role="group" aria-label="試合表示">
+    <button type="button" class="active" data-game-view="current" aria-pressed="true" data-i18n="matchCenter.currentGames">現行シーズン</button>
+    <button type="button" data-game-view="archive" aria-pressed="false" data-i18n="matchCenter.pastGames">過去の試合</button>
+  </div>
   <div id="gamesGrid" class="games-grid"></div>
+  <div id="gamesPagination" class="games-pagination" aria-label="試合一覧ページ"></div>
 
 </section>
 
@@ -465,7 +470,7 @@
   <div class="section-head">
     <div>
       <div class="eyebrow" data-i18n="standings.playerEyebrow">PLAYER RANKINGS</div>
-      <h2 data-i18n="standings.playerTitle">個人成績ランキング</h2>
+      <h2 data-i18n="standings.playerTitle">個人順位</h2>
     </div>
     <div class="ranking-filters">
       <label class="ranking-filter">
