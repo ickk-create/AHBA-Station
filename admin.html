@@ -1323,6 +1323,29 @@
             </details>
 
             <details class="game-detail-group">
+              <summary data-i18n="gameDetailBattery">バッテリー</summary>
+              <div class="league-ops-grid">
+                <div>
+                  <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
+                  <label class="league-publish-toggle"><input id="gameHomeBatteryEnabled" type="checkbox"><span data-i18n="gameBatteryOverride">バッテリーを個別に指定する</span></label>
+                  <label for="gameHomeBatteryPitcher" data-i18n="gameBatteryPitcher">投手</label>
+                  <input id="gameHomeBatteryPitcher" maxlength="100">
+                  <label for="gameHomeBatteryCatcher" data-i18n="gameBatteryCatcher">捕手</label>
+                  <input id="gameHomeBatteryCatcher" maxlength="100">
+                </div>
+                <div>
+                  <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
+                  <label class="league-publish-toggle"><input id="gameAwayBatteryEnabled" type="checkbox"><span data-i18n="gameBatteryOverride">バッテリーを個別に指定する</span></label>
+                  <label for="gameAwayBatteryPitcher" data-i18n="gameBatteryPitcher">投手</label>
+                  <input id="gameAwayBatteryPitcher" maxlength="100">
+                  <label for="gameAwayBatteryCatcher" data-i18n="gameBatteryCatcher">捕手</label>
+                  <input id="gameAwayBatteryCatcher" maxlength="100">
+                </div>
+              </div>
+              <p class="muted" data-i18n="gameBatteryHelp">個別指定を有効にすると、スタメンの守備位置からの自動表示より優先されます。</p>
+            </details>
+
+            <details class="game-detail-group">
               <summary data-i18n="gameDetailPitching">投手記録</summary>
               <div class="league-ops-grid">
                 <div><label for="gamePitchWin" data-i18n="gamePitchWin">勝利投手</label><input id="gamePitchWin"></div>
