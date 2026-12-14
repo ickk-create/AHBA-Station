@@ -944,16 +944,22 @@
     if (!section || !container) return;
 
     const lineups = game?.detail?.lineups || {};
+    const manualBattery = game?.detail?.battery || {};
     const teams = [
-      { side: "home", name: game.home, data: lineups.home || {} },
-      { side: "away", name: game.away, data: lineups.away || {} }
+      { side: "home", name: game.home, data: lineups.home || {}, battery: manualBattery.home || {} },
+      { side: "away", name: game.away, data: lineups.away || {}, battery: manualBattery.away || {} }
     ];
 
     const cards = teams.map(team => {
       const starters = Array.isArray(team.data.starters) ? team.data.starters : [];
-      const pitcher = starters.find(player => String(player?.position || "").trim().toUpperCase() === "P" && player?.player);
-      const catcher = starters.find(player => String(player?.position || "").trim().toUpperCase() === "C" && player?.player);
-      if (!pitcher && !catcher) return "";
+      const manuallySet = team.battery.enabled === true;
+      const pitcher = manuallySet
+        ? (team.battery.pitcher ? { player: team.battery.pitcher } : null)
+        : starters.find(player => String(player?.position || "").trim().toUpperCase() === "P" && player?.player);
+      const catcher = manuallySet
+        ? (team.battery.catcher ? { player: team.battery.catcher } : null)
+        : starters.find(player => String(player?.position || "").trim().toUpperCase() === "C" && player?.player);
+      if (!pitcher && !catcher && !manuallySet) return "";
       return `
         <article class="battery-card">
           <h3>${escapeHTML(team.name || "--")}</h3>
