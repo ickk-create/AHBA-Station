@@ -403,10 +403,10 @@
   };
   Object.keys(gameDetailEditorTranslations).forEach(language => Object.assign(extendedTranslations[language], gameDetailEditorTranslations[language]));
   const gameStructuredInputTranslations = {
-    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"選手名とポジションをそれぞれ入力してください。ポジションは省略できます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。"},
-    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Enter player name and position in separate fields. Position is optional.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately."},
-    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선수 이름과 포지션을 각각 입력하세요. 포지션은 선택 사항입니다.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요."},
-    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"請分別輸入球員姓名與守備位置。守備位置可留空。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。"}
+    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"選手名とポジションをそれぞれ入力してください。ポジションは省略できます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。",gameDetailBattery:"バッテリー",gameBatteryOverride:"バッテリーを個別に指定する",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"個別指定を有効にすると、スタメンの守備位置からの自動表示より優先されます。"},
+    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Enter player name and position in separate fields. Position is optional.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately.",gameDetailBattery:"Battery",gameBatteryOverride:"Set battery manually",gameBatteryPitcher:"Pitcher",gameBatteryCatcher:"Catcher",gameBatteryHelp:"When enabled, this takes priority over the battery inferred from starting lineup positions."},
+    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선수 이름과 포지션을 각각 입력하세요. 포지션은 선택 사항입니다.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요.",gameDetailBattery:"배터리",gameBatteryOverride:"배터리 직접 지정",gameBatteryPitcher:"투수",gameBatteryCatcher:"포수",gameBatteryHelp:"직접 지정을 사용하면 선발 라인업의 수비 위치에서 자동으로 표시되는 정보보다 우선합니다."},
+    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"請分別輸入球員姓名與守備位置。守備位置可留空。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。",gameDetailBattery:"投捕搭檔",gameBatteryOverride:"手動指定投捕搭檔",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"啟用手動指定後，將優先於依先發陣容守備位置自動顯示的資料。"}
   };
   Object.keys(gameStructuredInputTranslations).forEach(language => Object.assign(extendedTranslations[language], gameStructuredInputTranslations[language]));
   const gameTournamentTranslations = {
@@ -3764,6 +3764,15 @@ async function openCommunication() {
     $("gamePitchSave").value = pitching.save || "";
     $("gamePitchHolds").value = Array.isArray(pitching.holds) ? pitching.holds.join("\n") : "";
 
+    const battery = data.battery || {};
+    for (const side of ["home", "away"]) {
+      const prefix = side === "home" ? "gameHome" : "gameAway";
+      const teamBattery = battery[side] || {};
+      $(prefix + "BatteryEnabled").checked = teamBattery.enabled === true;
+      $(prefix + "BatteryPitcher").value = teamBattery.pitcher || "";
+      $(prefix + "BatteryCatcher").value = teamBattery.catcher || "";
+    }
+
     $("gameHomeRunsRows").replaceChildren();
     (Array.isArray(data.homeRuns) ? data.homeRuns : []).forEach(addHomeRunRow);
     if (!Array.isArray(data.homeRuns) || !data.homeRuns.length) addHomeRunRow();
@@ -3857,6 +3866,19 @@ async function openCommunication() {
       holds: readLineValues("gamePitchHolds")
     };
     if (pitching.win || pitching.loss || pitching.save || pitching.holds.length) detail.pitching = pitching;
+
+    const battery = {};
+    for (const side of ["home", "away"]) {
+      const prefix = side === "home" ? "gameHome" : "gameAway";
+      if ($(prefix + "BatteryEnabled").checked) {
+        battery[side] = {
+          enabled: true,
+          pitcher: $(prefix + "BatteryPitcher").value.trim(),
+          catcher: $(prefix + "BatteryCatcher").value.trim()
+        };
+      }
+    }
+    if (Object.keys(battery).length) detail.battery = battery;
 
     const homeRuns = [...$("gameHomeRunsRows").querySelectorAll(".game-home-run-row")].map((row, index) => {
       const team = row.querySelector("[data-home-run-team]").value;
