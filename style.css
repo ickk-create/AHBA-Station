@@ -532,16 +532,6 @@ select {
 
 
 
-/* Homepage battery display */
-.home-battery { margin-top: 13px; padding: 11px 12px; border: 1px solid rgba(100, 215, 255, .16); border-radius: 9px; background: rgba(5, 12, 22, .42); }
-.home-battery-title { margin-bottom: 8px; color: var(--accent); font: 700 9px Orbitron, sans-serif; letter-spacing: 1.5px; }
-.home-battery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.home-battery-team { display: grid; gap: 5px; min-width: 0; }
-.home-battery-team-name { overflow-wrap: anywhere; font-size: 11px; }
-.home-battery-team span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; font-size: 10px; }
-.home-battery-team small { flex: 0 0 auto; color: var(--muted); }
-.home-battery-team b { overflow-wrap: anywhere; text-align: right; font-weight: 600; }
-@media (max-width: 420px) { .home-battery-grid { grid-template-columns: 1fr; } }
 /* =========================
    STANDINGS
 ========================= */
