@@ -1649,6 +1649,31 @@ playerProfileClose: "關閉",
     return true;
   }
 
+  function renderHomepageBattery(game) {
+    const lineups = game?.detail?.lineups || {};
+    const manualBattery = game?.detail?.battery || {};
+    const labels = {
+      ja: { title: "BATTERY", pitcher: "投手", catcher: "捕手", noData: "未設定" },
+      ko: { title: "배터리", pitcher: "투수", catcher: "포수", noData: "미등록" },
+      zh: { title: "投捕搭檔", pitcher: "投手", catcher: "捕手", noData: "未設定" },
+      en: { title: "BATTERY", pitcher: "PITCHER", catcher: "CATCHER", noData: "TBD" }
+    };
+    const label = labels[currentLang] || labels.en;
+    const teams = [
+      { name: getGameHome(game), data: lineups.home || {}, battery: manualBattery.home || {} },
+      { name: getGameAway(game), data: lineups.away || {}, battery: manualBattery.away || {} }
+    ];
+    const cards = teams.map(team => {
+      const starters = Array.isArray(team.data.starters) ? team.data.starters : [];
+      const manuallySet = team.battery.enabled === true;
+      const pitcher = manuallySet ? String(team.battery.pitcher || "").trim() : (starters.find(player => String(player?.position || "").trim().toUpperCase() === "P" && player?.player)?.player || "");
+      const catcher = manuallySet ? String(team.battery.catcher || "").trim() : (starters.find(player => String(player?.position || "").trim().toUpperCase() === "C" && player?.player)?.player || "");
+      if (!pitcher && !catcher && !manuallySet) return '';
+      return '<div class="home-battery-team"><strong class="home-battery-team-name">' + escapeHTML(team.name || "—") + '</strong><span><small>' + escapeHTML(label.pitcher) + '</small><b>' + escapeHTML(pitcher || label.noData) + '</b></span><span><small>' + escapeHTML(label.catcher) + '</small><b>' + escapeHTML(catcher || label.noData) + '</b></span></div>';
+    }).filter(Boolean);
+    if (!cards.length) return '';
+    return '<div class="home-battery"><div class="home-battery-title">' + escapeHTML(label.title) + '</div><div class="home-battery-grid">' + cards.join("") + '</div></div>';
+  }
   function renderNextGame() {
     const container=$("#nextGame"); if(!container)return;
     const games=Array.isArray(D.games)?D.games:[], todayKey=getDateKeyInZone(new Date());
@@ -1664,6 +1689,7 @@ playerProfileClose: "關閉",
         <div class="next-game-teams"><strong>${escapeHTML(getGameHome(game))}</strong>${score}<strong>${escapeHTML(getGameAway(game))}</strong></div>
         <div class="next-game-time">${escapeHTML(formatDate(getGameTime(game)))}</div>
         ${getGameLocation(game)?`<div class="next-game-server"><span class="game-server">${escapeHTML(getGameLocation(game))}</span></div>`:""}
+        ${renderHomepageBattery(game)}
         ${renderProbableStarters(game)}
       </div>`;}).join("");
     updateTicker(displayGames);
@@ -1846,6 +1872,8 @@ playerProfileClose: "關閉",
             : ""
         }
 
+
+        ${renderHomepageBattery(game)}
 
         <div class="game-card-detail-link">
 
