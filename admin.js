@@ -616,7 +616,7 @@
       regionHelp:"国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。",leagueDescriptions:"リーグ紹介文（多言語）",country:"国・国名",timezone:"タイムゾーン（IANA形式）",schedule:"試合日程（1行に1日・時刻）",scheduleHelp:"曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。",owner:"運営者・オーナー",discordUrl:"Discord招待URL",discordCode:"Discordサーバーコード",
       rankingSettingsTitle:"順位決定方式・勝ち点設定（新規作成／編集）",rankingSettingsHelp:"既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。",tieBreakerTitle:"同率時の順位決定順",operationRankingHelp:"選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。",
       teamName:"チーム名",shortName:"略称",seasonName:"シーズン名",period:"期間",current:"現行",published:"公開",status:"状態",actions:"操作",jersey:"背番号",playerName:"選手名",position:"ポジション",
-      adminCreateTitle:"管理者アカウントの新規登録",adminCreateDesc:"登録後、初期設定コードを本人へDiscordのDMで送信してください。",close:"閉じる",loginId:"AHBAログインID",displayName:"表示名（Robloxユーザー名）",adminRoles:"管理者権限（複数選択可）",assignedLeagues:"担当大会・リーグ（LEAGUE ADMINのみ）",loadingLeagues:"リーグ一覧を読み込んでいます...",createAdmin:"管理者アカウントを作成",setupLink:"初期設定コード（本人にのみ共有）",copyLink:"コードをコピー",setupWarning:"コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
+      adminCreateTitle:"管理者アカウントの新規登録",adminCreateDesc:"登録後、初期設定コードを本人へDiscordのDMで送信してください。",close:"閉じる",loginId:"AHBAログインID",displayName:"表示名（Robloxユーザー名）",adminRoles:"管理者権限（複数選択可）",assignedLeagues:"担当大会・リーグ（LEAGUE ADMINのみ）",loadingLeagues:"リーグ一覧を読み込んでいます...",createAdmin:"管理者アカウントを作成",setupLink:"初期設定コード／トークン（本人にのみ共有）",copyLink:"コードをコピー",setupWarning:"コードは本人にのみDiscordのDMで送信してください。第三者に共有しないでください。有効期限はSupabase Authの設定に従います。",
       adminListTitle:"管理者一覧",adminListDesc:"登録されている管理者アカウントと担当リーグを確認できます。",refresh:"再読み込み",loginIdColumn:"ログインID",displayNameColumn:"表示名",roleColumn:"権限",leagueColumn:"担当リーグ",statusColumn:"状態",actionsColumn:"操作",
       auditTitle:"管理者操作履歴",auditDesc:"管理者アカウントに関する操作の記録を確認できます。",auditLoading:"操作履歴を読み込んでいません。",keyword:"キーワード検索",actorTarget:"操作者・対象者の名前",actionType:"操作種別",allActions:"すべての操作",adminCreated:"管理者作成",adminUpdated:"管理者情報編集",accountDisabled:"アカウント停止",accountEnabled:"アカウント再有効化",dateFrom:"期間（開始日）",dateTo:"期間（終了日）",reset:"条件をリセット",dateTime:"日時",actor:"操作者",action:"操作",target:"対象",changes:"変更内容",
       authAuditTitle:"ログイン履歴・認証記録",authAuditDesc:"管理者のログイン・ログアウト・認証イベントを確認できます。",authAuditLoading:"認証履歴を読み込んでいません。",loginNamePlaceholder:"ログインID・表示名",eventType:"イベント種別",allEvents:"すべてのイベント",login:"ログイン",loginFailed:"ログイン失敗",logout:"ログアウト",tokenRefreshed:"トークン更新",tokenRevoked:"トークン失効",event:"イベント",authMethod:"認証方式",
@@ -628,7 +628,7 @@
       regionHelp:"Country indicates the league's home country; region describes its operating area or geographic scope. Use a broad region for leagues spanning multiple countries.",leagueDescriptions:"League Descriptions (Multilingual)",country:"Country",timezone:"Time Zone (IANA)",schedule:"Match Schedule (one day/time per line)",scheduleHelp:"Use weekday names Monday–Sunday and 24-hour time (HH:MM).",owner:"Owner / Operator",discordUrl:"Discord Invite URL",discordCode:"Discord Server Code",
       rankingSettingsTitle:"Standings & Points Settings (Create / Edit)",rankingSettingsHelp:"You can also change the standings method and points when editing an existing league.",tieBreakerTitle:"Tiebreaker Priority",operationRankingHelp:"Set the standings calculation method and points for the selected league.",
       teamName:"Team Name",shortName:"Short Name",seasonName:"Season Name",period:"Period",current:"Current",published:"Published",status:"Status",actions:"Actions",jersey:"No.",playerName:"Player Name",position:"Position",
-      adminCreateTitle:"Create Administrator Account",adminCreateDesc:"After creating the account, send the initial setup link to the user via Discord DM.",close:"Close",loginId:"AHBA Login ID",displayName:"Display Name (Roblox Username)",adminRoles:"Administrator Roles (Select Multiple)",assignedLeagues:"Assigned Leagues & Tournaments (LEAGUE ADMIN only)",loadingLeagues:"Loading leagues...",createAdmin:"Create Administrator Account",setupLink:"Initial Setup Code (share with the user only)",copyLink:"Copy Code",setupWarning:"Send this code only to the account owner through Discord DM. Do not share it with anyone else. Its expiration follows Supabase Auth settings.",
+      adminCreateTitle:"Create Administrator Account",adminCreateDesc:"After creating the account, send the initial setup link to the user via Discord DM.",close:"Close",loginId:"AHBA Login ID",displayName:"Display Name (Roblox Username)",adminRoles:"Administrator Roles (Select Multiple)",assignedLeagues:"Assigned Leagues & Tournaments (LEAGUE ADMIN only)",loadingLeagues:"Loading leagues...",createAdmin:"Create Administrator Account",setupLink:"Initial Setup Code / Token (share only with the user)",copyLink:"Copy Code",setupWarning:"Send this code only to the account owner through Discord DM. Do not share it with anyone else. Its expiration follows Supabase Auth settings.",
       adminListTitle:"Administrator List",adminListDesc:"View registered administrator accounts and their assigned leagues.",refresh:"Refresh",loginIdColumn:"Login ID",displayNameColumn:"Display Name",roleColumn:"Role",leagueColumn:"Assigned Leagues",statusColumn:"Status",actionsColumn:"Actions",
       auditTitle:"Administrator Activity Log",auditDesc:"Review actions performed on administrator accounts.",auditLoading:"Activity logs have not been loaded.",keyword:"Keyword Search",actorTarget:"Actor or target name",actionType:"Action Type",allActions:"All Actions",adminCreated:"Administrator Created",adminUpdated:"Administrator Updated",accountDisabled:"Account Disabled",accountEnabled:"Account Re-enabled",dateFrom:"From",dateTo:"To",reset:"Reset Filters",dateTime:"Date & Time",actor:"Actor",action:"Action",target:"Target",changes:"Changes",
       authAuditTitle:"Login & Authentication History",authAuditDesc:"Review administrator login, logout, and authentication events.",authAuditLoading:"Authentication history has not been loaded.",loginNamePlaceholder:"Login ID or display name",eventType:"Event Type",allEvents:"All Events",login:"Login",loginFailed:"Login Failed",logout:"Logout",tokenRefreshed:"Token Refreshed",tokenRevoked:"Token Revoked",event:"Event",authMethod:"Authentication Method",
@@ -640,7 +640,7 @@
       regionHelp:"국가는 소속 국가를, 지역은 활동 범위와 지리적 구분을 의미합니다. 여러 국가에 걸친 리그는 넓은 지역으로 설정할 수 있습니다.",leagueDescriptions:"리그 소개 (다국어)",country:"국가",timezone:"시간대 (IANA 형식)",schedule:"경기 일정 (한 줄에 요일·시간)",scheduleHelp:"요일은 Monday~Sunday, 시간은 24시간제(HH:MM)로 입력하세요.",owner:"운영자 / 오너",discordUrl:"Discord 초대 URL",discordCode:"Discord 서버 코드",
       rankingSettingsTitle:"순위 결정 방식 및 승점 설정 (등록 / 수정)",rankingSettingsHelp:"기존 리그를 수정할 때도 순위 결정 방식과 승점을 변경할 수 있습니다.",tieBreakerTitle:"동률 시 순위 결정 순서",operationRankingHelp:"선택한 담당 리그의 순위표 계산 방식과 승점을 설정합니다.",
       teamName:"팀명",shortName:"약칭",seasonName:"시즌명",period:"기간",current:"현재",published:"공개",status:"상태",actions:"작업",jersey:"등번호",playerName:"선수명",position:"포지션",
-      adminCreateTitle:"관리자 계정 등록",adminCreateDesc:"계정 생성 후 초기 설정 코드를 Discord DM으로 본인에게 보내세요.",close:"닫기",loginId:"AHBA 로그인 ID",displayName:"표시 이름 (Roblox 사용자명)",adminRoles:"관리자 권한 (복수 선택 가능)",assignedLeagues:"담당 리그·대회 (LEAGUE ADMIN만)",loadingLeagues:"리그 목록을 불러오는 중...",createAdmin:"관리자 계정 만들기",setupLink:"초기 설정 코드 (본인에게만 공유)",copyLink:"코드 복사",setupWarning:"이 코드는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
+      adminCreateTitle:"관리자 계정 등록",adminCreateDesc:"계정 생성 후 초기 설정 코드를 Discord DM으로 본인에게 보내세요.",close:"닫기",loginId:"AHBA 로그인 ID",displayName:"표시 이름 (Roblox 사용자명)",adminRoles:"관리자 권한 (복수 선택 가능)",assignedLeagues:"담당 리그·대회 (LEAGUE ADMIN만)",loadingLeagues:"리그 목록을 불러오는 중...",createAdmin:"관리자 계정 만들기",setupLink:"초기 설정 코드 / 토큰 (본인에게만 공유)",copyLink:"코드 복사",setupWarning:"이 코드는 Discord DM으로 본인에게만 보내세요. 다른 사람과 공유하지 마세요. 만료 기간은 Supabase Auth 설정을 따릅니다.",
       adminListTitle:"관리자 목록",adminListDesc:"등록된 관리자 계정과 담당 리그를 확인할 수 있습니다.",refresh:"새로고침",loginIdColumn:"로그인 ID",displayNameColumn:"표시 이름",roleColumn:"권한",leagueColumn:"담당 리그",statusColumn:"상태",actionsColumn:"작업",
       auditTitle:"관리자 작업 기록",auditDesc:"관리자 계정과 관련된 작업 기록을 확인할 수 있습니다.",auditLoading:"작업 기록을 불러오지 않았습니다.",keyword:"키워드 검색",actorTarget:"작업자 또는 대상자 이름",actionType:"작업 유형",allActions:"모든 작업",adminCreated:"관리자 생성",adminUpdated:"관리자 정보 수정",accountDisabled:"계정 비활성화",accountEnabled:"계정 재활성화",dateFrom:"시작일",dateTo:"종료일",reset:"조건 초기화",dateTime:"일시",actor:"작업자",action:"작업",target:"대상",changes:"변경 내용",
       authAuditTitle:"로그인 및 인증 기록",authAuditDesc:"관리자의 로그인, 로그아웃 및 인증 이벤트를 확인할 수 있습니다.",authAuditLoading:"인증 기록을 불러오지 않았습니다.",loginNamePlaceholder:"로그인 ID 또는 표시 이름",eventType:"이벤트 유형",allEvents:"모든 이벤트",login:"로그인",loginFailed:"로그인 실패",logout:"로그아웃",tokenRefreshed:"토큰 갱신",tokenRevoked:"토큰 폐기",event:"이벤트",authMethod:"인증 방식",
@@ -652,7 +652,7 @@
       regionHelp:"國家代表聯盟所屬國，地區則代表活動範圍或地理區域。若聯盟跨越多國，可設定較廣泛的地區。",leagueDescriptions:"聯盟介紹（多語言）",country:"國家",timezone:"時區（IANA 格式）",schedule:"賽程（每行輸入一個星期與時間）",scheduleHelp:"星期請使用 Monday–Sunday，時間請使用 24 小時制（HH:MM）。",owner:"營運者／負責人",discordUrl:"Discord 邀請網址",discordCode:"Discord 伺服器代碼",
       rankingSettingsTitle:"排名方式與積分設定（新增／編輯）",rankingSettingsHelp:"編輯既有聯盟時，也可以在此修改排名方式與積分。",tieBreakerTitle:"同分時的排名優先順序",operationRankingHelp:"設定目前所選聯盟的排名計算方式與積分。",
       teamName:"球隊名稱",shortName:"簡稱",seasonName:"賽季名稱",period:"期間",current:"目前",published:"公開",status:"狀態",actions:"操作",jersey:"背號",playerName:"球員姓名",position:"守備位置",
-      adminCreateTitle:"新增管理員帳戶",adminCreateDesc:"建立帳戶後，請透過 Discord 私訊將初始設定代碼傳送給本人。",close:"關閉",loginId:"AHBA 登入 ID",displayName:"顯示名稱（Roblox 使用者名稱）",adminRoles:"管理員權限（可複選）",assignedLeagues:"負責聯盟與盃賽（僅限 LEAGUE ADMIN）",loadingLeagues:"正在載入聯盟列表...",createAdmin:"建立管理員帳戶",setupLink:"初始設定代碼（僅供本人使用）",copyLink:"複製代碼",setupWarning:"請僅透過 Discord 私訊將代碼傳送給本人。請勿與他人分享。有效期限依 Supabase Auth 設定為準。",
+      adminCreateTitle:"新增管理員帳戶",adminCreateDesc:"建立帳戶後，請透過 Discord 私訊將初始設定代碼傳送給本人。",close:"關閉",loginId:"AHBA 登入 ID",displayName:"顯示名稱（Roblox 使用者名稱）",adminRoles:"管理員權限（可複選）",assignedLeagues:"負責聯盟與盃賽（僅限 LEAGUE ADMIN）",loadingLeagues:"正在載入聯盟列表...",createAdmin:"建立管理員帳戶",setupLink:"初始設定代碼／權杖（僅供本人使用）",copyLink:"複製代碼",setupWarning:"請僅透過 Discord 私訊將代碼傳送給本人。請勿與他人分享。有效期限依 Supabase Auth 設定為準。",
       adminListTitle:"管理員列表",adminListDesc:"查看已登錄的管理員帳戶及其負責聯盟。",refresh:"重新載入",loginIdColumn:"登入 ID",displayNameColumn:"顯示名稱",roleColumn:"權限",leagueColumn:"負責聯盟",statusColumn:"狀態",actionsColumn:"操作",
       auditTitle:"管理員操作紀錄",auditDesc:"查看管理員帳戶相關操作的紀錄。",auditLoading:"尚未載入操作紀錄。",keyword:"關鍵字搜尋",actorTarget:"操作者或對象名稱",actionType:"操作類型",allActions:"所有操作",adminCreated:"建立管理員",adminUpdated:"編輯管理員資料",accountDisabled:"停用帳戶",accountEnabled:"重新啟用帳戶",dateFrom:"開始日期",dateTo:"結束日期",reset:"重設條件",dateTime:"日期與時間",actor:"操作者",action:"操作",target:"對象",changes:"變更內容",
       authAuditTitle:"登入與驗證紀錄",authAuditDesc:"查看管理員的登入、登出及驗證事件。",authAuditLoading:"尚未載入驗證紀錄。",loginNamePlaceholder:"登入 ID／顯示名稱",eventType:"事件類型",allEvents:"所有事件",login:"登入",loginFailed:"登入失敗",logout:"登出",tokenRefreshed:"權杖更新",tokenRevoked:"權杖撤銷",event:"事件",authMethod:"驗證方式",
@@ -5424,10 +5424,19 @@ $("messageForm").addEventListener(
             }
           });
 
-        if (error || !data?.success || !data?.setup_code) {
+        let responseData = data;
+        if (error?.context && typeof error.context.clone === "function") {
+          try {
+            responseData = await error.context.clone().json();
+          } catch (_parseError) {
+            // Keep the original Functions error when no JSON response is available.
+          }
+        }
+
+        if (error || !responseData?.success || !responseData?.setup_code) {
           title.textContent = art("createFailed");
           resultText.textContent =
-            data?.error || error?.message ||
+            responseData?.error || responseData?.detail || error?.message ||
             art("setupLinkMissing");
           linkOutput.value = "";
           result.hidden = false;
@@ -5436,10 +5445,10 @@ $("messageForm").addEventListener(
 
         title.textContent = art("created");
         resultText.textContent =
-          data.login_id + " / " + data.display_name +
-          " (" + (Array.isArray(data.roles) ? data.roles.join(" + ") : data.role) + ")";
+          responseData.login_id + " / " + responseData.display_name +
+          " (" + (Array.isArray(responseData.roles) ? responseData.roles.join(" + ") : responseData.role) + ")";
 
-        linkOutput.value = data.setup_code;
+        linkOutput.value = responseData.setup_code;
         result.hidden = false;
 
         $("adminCreateForm").reset();
