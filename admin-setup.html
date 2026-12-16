@@ -29,12 +29,12 @@ body{font-family:Arial,sans-serif}
 </div>
 <div class="admin-brand"><span class="brand-mark">AHBA</span><span class="brand-subtitle">ADMINISTRATION</span></div>
 <h1 data-i18n="title">管理者パスワード設定・再設定</h1>
-<p data-i18n="description">SUPER ADMINから受け取ったログインIDと6桁コードを入力し、新しいパスワードを設定してください。</p>
+<p data-i18n="description">SUPER ADMINから受け取ったログインIDと設定コード（またはトークン）を入力し、新しいパスワードを設定してください。</p>
 <form id="setupForm">
 <label for="loginId" data-i18n="loginIdLabel">AHBAログインID</label>
 <input id="loginId" type="email" autocomplete="username" required>
-<label for="otp" data-i18n="codeLabel">6桁の設定コード</label>
-<input id="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+<label for="otp" data-i18n="codeLabel">設定コード／トークン</label>
+<input id="otp" type="text" inputmode="text" maxlength="128" autocomplete="one-time-code" required>
 <label for="password" data-i18n="passwordLabel">新しいパスワード（12文字以上）</label>
 <input id="password" type="password" minlength="12" autocomplete="new-password" required>
 <label for="passwordConfirm" data-i18n="confirmLabel">新しいパスワード（確認）</label>
@@ -51,10 +51,10 @@ const SUPABASE_URL="https://lirtzfvxyejztnqtojor.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const translations={
-ja:{title:"管理者パスワード設定・再設定",description:"SUPER ADMINから受け取ったログインIDと6桁コードを入力し、新しいパスワードを設定してください。",loginIdLabel:"AHBAログインID",codeLabel:"6桁の設定コード",passwordLabel:"新しいパスワード（12文字以上）",confirmLabel:"新しいパスワード（確認）",submit:"パスワードを設定",processing:"確認・更新しています...",invalidCode:"ログインIDまたはコードが正しくないか、有効期限が切れています。SUPER ADMINに新しいコードを依頼してください。",mismatch:"2つのパスワードが一致しません。",tooShort:"パスワードは12文字以上にしてください。",failed:"パスワードを設定できませんでした。入力内容とコードの有効期限を確認してください。",success:"パスワードを設定しました。管理者ログインページからログインしてください。",signOutFailed:"パスワードは更新されましたが、ログアウトに失敗しました。ページを閉じて管理者ログインページからログインしてください。",backToLogin:"管理者ログインへ戻る"},
-en:{title:"Set or reset administrator password",description:"Enter the AHBA Login ID and 6-digit code provided by the SUPER ADMIN, then set a new password.",loginIdLabel:"AHBA Login ID",codeLabel:"6-digit setup code",passwordLabel:"New password (at least 12 characters)",confirmLabel:"Confirm new password",submit:"Set password",processing:"Verifying and updating...",invalidCode:"The Login ID or code is incorrect, or the code has expired. Ask the SUPER ADMIN for a new code.",mismatch:"The passwords do not match.",tooShort:"Your password must be at least 12 characters.",failed:"Could not set the password. Check your details and whether the code has expired.",success:"Your password has been set. You can now sign in through the AHBA Administration Portal.",signOutFailed:"Your password was updated, but sign-out failed. Close this page and sign in through the administration portal.",backToLogin:"Back to administrator login"},
-ko:{title:"관리자 비밀번호 설정 및 재설정",description:"SUPER ADMIN에게 받은 AHBA 로그인 ID와 6자리 코드를 입력한 후 새 비밀번호를 설정하세요.",loginIdLabel:"AHBA 로그인 ID",codeLabel:"6자리 설정 코드",passwordLabel:"새 비밀번호 (12자 이상)",confirmLabel:"새 비밀번호 확인",submit:"비밀번호 설정",processing:"확인 및 변경 중...",invalidCode:"로그인 ID 또는 코드가 올바르지 않거나 만료되었습니다. SUPER ADMIN에게 새 코드를 요청하세요.",mismatch:"두 비밀번호가 일치하지 않습니다.",tooShort:"비밀번호는 12자 이상이어야 합니다.",failed:"비밀번호를 설정하지 못했습니다. 입력 정보와 코드 만료 여부를 확인하세요.",success:"비밀번호 설정이 완료되었습니다. AHBA 관리자 로그인 페이지에서 로그인하세요.",signOutFailed:"비밀번호는 변경되었지만 로그아웃에 실패했습니다. 페이지를 닫고 관리자 로그인 페이지에서 로그인하세요.",backToLogin:"관리자 로그인으로 돌아가기"},
-zh:{title:"管理員密碼設定與重設",description:"請輸入 SUPER ADMIN 提供的 AHBA 登入 ID 與 6 位數代碼，再設定新密碼。",loginIdLabel:"AHBA 登入 ID",codeLabel:"6 位數設定代碼",passwordLabel:"新密碼（至少 12 個字元）",confirmLabel:"確認新密碼",submit:"設定密碼",processing:"正在驗證與更新...",invalidCode:"登入 ID 或代碼不正確，或代碼已過期。請向 SUPER ADMIN 重新索取代碼。",mismatch:"兩次輸入的密碼不一致。",tooShort:"密碼至少需要 12 個字元。",failed:"無法設定密碼。請確認輸入資料及代碼是否過期。",success:"密碼設定完成。您現在可以透過 AHBA 管理入口登入。",signOutFailed:"密碼已更新，但登出失敗。請關閉此頁面並從管理入口登入。",backToLogin:"返回管理員登入"}
+ja:{title:"管理者パスワード設定・再設定",description:"SUPER ADMINから受け取ったログインIDと設定コード（またはトークン）を入力し、新しいパスワードを設定してください。",loginIdLabel:"AHBAログインID",codeLabel:"設定コード／トークン",passwordLabel:"新しいパスワード（12文字以上）",confirmLabel:"新しいパスワード（確認）",submit:"パスワードを設定",processing:"確認・更新しています...",invalidCode:"ログインIDまたはコードが正しくないか、有効期限が切れています。SUPER ADMINに新しいコードを依頼してください。",mismatch:"2つのパスワードが一致しません。",tooShort:"パスワードは12文字以上にしてください。",failed:"パスワードを設定できませんでした。入力内容とコードの有効期限を確認してください。",success:"パスワードを設定しました。管理者ログインページからログインしてください。",signOutFailed:"パスワードは更新されましたが、ログアウトに失敗しました。ページを閉じて管理者ログインページからログインしてください。",backToLogin:"管理者ログインへ戻る"},
+en:{title:"Set or reset administrator password",description:"Enter the AHBA Login ID and setup code or token provided by the SUPER ADMIN, then set a new password.",loginIdLabel:"AHBA Login ID",codeLabel:"Setup code / token",passwordLabel:"New password (at least 12 characters)",confirmLabel:"Confirm new password",submit:"Set password",processing:"Verifying and updating...",invalidCode:"The Login ID or code is incorrect, or the code has expired. Ask the SUPER ADMIN for a new code.",mismatch:"The passwords do not match.",tooShort:"Your password must be at least 12 characters.",failed:"Could not set the password. Check your details and whether the code has expired.",success:"Your password has been set. You can now sign in through the AHBA Administration Portal.",signOutFailed:"Your password was updated, but sign-out failed. Close this page and sign in through the administration portal.",backToLogin:"Back to administrator login"},
+ko:{title:"관리자 비밀번호 설정 및 재설정",description:"SUPER ADMIN에게 받은 AHBA 로그인 ID와 설정 코드 또는 토큰을 입력한 후 새 비밀번호를 설정하세요.",loginIdLabel:"AHBA 로그인 ID",codeLabel:"설정 코드 / 토큰",passwordLabel:"새 비밀번호 (12자 이상)",confirmLabel:"새 비밀번호 확인",submit:"비밀번호 설정",processing:"확인 및 변경 중...",invalidCode:"로그인 ID 또는 코드가 올바르지 않거나 만료되었습니다. SUPER ADMIN에게 새 코드를 요청하세요.",mismatch:"두 비밀번호가 일치하지 않습니다.",tooShort:"비밀번호는 12자 이상이어야 합니다.",failed:"비밀번호를 설정하지 못했습니다. 입력 정보와 코드 만료 여부를 확인하세요.",success:"비밀번호 설정이 완료되었습니다. AHBA 관리자 로그인 페이지에서 로그인하세요.",signOutFailed:"비밀번호는 변경되었지만 로그아웃에 실패했습니다. 페이지를 닫고 관리자 로그인 페이지에서 로그인하세요.",backToLogin:"관리자 로그인으로 돌아가기"},
+zh:{title:"管理員密碼設定與重設",description:"請輸入 SUPER ADMIN 提供的 AHBA 登入 ID 與設定代碼或權杖，再設定新密碼。",loginIdLabel:"AHBA 登入 ID",codeLabel:"設定代碼／權杖",passwordLabel:"新密碼（至少 12 個字元）",confirmLabel:"確認新密碼",submit:"設定密碼",processing:"正在驗證與更新...",invalidCode:"登入 ID 或代碼不正確，或代碼已過期。請向 SUPER ADMIN 重新索取代碼。",mismatch:"兩次輸入的密碼不一致。",tooShort:"密碼至少需要 12 個字元。",failed:"無法設定密碼。請確認輸入資料及代碼是否過期。",success:"密碼設定完成。您現在可以透過 AHBA 管理入口登入。",signOutFailed:"密碼已更新，但登出失敗。請關閉此頁面並從管理入口登入。",backToLogin:"返回管理員登入"}
 };
 const languageSelect=document.getElementById("languageSelect");
 let currentLanguage=localStorage.getItem("ahbaAdminSetupLanguage");
@@ -73,12 +73,17 @@ const email=document.getElementById("loginId").value.trim().toLowerCase();
 const token=document.getElementById("otp").value.trim();
 const password=document.getElementById("password").value;
 const confirmation=document.getElementById("passwordConfirm").value;
-if(!/^[0-9]{6}$/.test(token)){showNotice(t("invalidCode"));return;}
+const isOtp=/^[0-9]{6,12}$/.test(token);
+const isTokenHash=/^[a-f0-9]{32,128}$/i.test(token);
+if(!isOtp&&!isTokenHash){showNotice(t("invalidCode"));return;}
 if(password.length<12){showNotice(t("tooShort"));return;}
 if(password!==confirmation){showNotice(t("mismatch"));return;}
 button.disabled=true;button.textContent=t("processing");notice.hidden=true;
 try{
-const {data,error}=await client.auth.verifyOtp({email,token,type:"recovery"});
+const verificationParams=isOtp
+?{email,token,type:"recovery"}
+:{token_hash:token,type:"recovery"};
+const {data,error}=await client.auth.verifyOtp(verificationParams);
 if(error||!data?.session||!data?.user){console.error(error);showNotice(t("invalidCode"));return;}
 if(String(data.user.email||"").toLowerCase()!==email){showNotice(t("invalidCode"));return;}
 const {error:updateError}=await client.auth.updateUser({password});

@@ -124,9 +124,26 @@ Deno.serve(async (req: Request) => {
       type: "recovery",
       email: loginId,
     });
-    const setupCode = linkData?.properties?.email_otp;
-    if (linkError || typeof setupCode !== "string" || !/^\d{6}$/.test(setupCode)) {
-      throw new Error("Setup code generation failed: " + (linkError?.message ?? "No valid six-digit OTP"));
+    const emailOtp = linkData?.properties?.email_otp;
+    const hashedToken = linkData?.properties?.hashed_token;
+    let setupCode: string | null = null;
+    let setupCodeType: "otp" | "token_hash" | null = null;
+
+    if (linkError) {
+      throw new Error("Setup credential generation failed: " + linkError.message);
+    }
+
+    // Supabase Auth allows projects to configure an OTP length other than six digits.
+    // Prefer the raw OTP when it is a supported numeric code; otherwise use the
+    // recovery token hash and verify it with verifyOtp({ token_hash, type: "recovery" }).
+    if (typeof emailOtp === "string" && /^\d{6,12}$/.test(emailOtp)) {
+      setupCode = emailOtp;
+      setupCodeType = "otp";
+    } else if (typeof hashedToken === "string" && /^[a-f0-9]{32,128}$/i.test(hashedToken)) {
+      setupCode = hashedToken;
+      setupCodeType = "token_hash";
+    } else {
+      throw new Error("Setup credential generation failed: no usable recovery OTP or token hash");
     }
 
     const { error: auditError } = await adminClient.from("admin_audit_logs").insert({
@@ -138,7 +155,7 @@ Deno.serve(async (req: Request) => {
       throw new Error("Audit log creation failed");
     }
 
-    return json({ success: true, login_id: loginId, display_name: displayName, role, roles, league_ids: mappedIds, setup_code: setupCode }, 200, cors);
+    return json({ success: true, login_id: loginId, display_name: displayName, role, roles, league_ids: mappedIds, setup_code: setupCode, setup_code_type: setupCodeType }, 200, cors);
   } catch (error) {
     let cleanupFailed = false;
     if (createdUserId && adminClient) {
