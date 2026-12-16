@@ -6,10 +6,10 @@
   // ======================================
 
   const SUPABASE_URL =
-    "https://lirtzfvxyejztnqtojor.supabase.co";
+    "https://biikwojkupwpysnbktcu.supabase.co";
 
   const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+    "sb_publishable_4fInVLqV-Su8ZidTUchQ7A_9xKQaxW6";
 
 
   // ======================================
