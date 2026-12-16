@@ -47,8 +47,8 @@ body{font-family:Arial,sans-serif}
 </main>
 <script>
 "use strict";
-const SUPABASE_URL="https://lirtzfvxyejztnqtojor.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+const SUPABASE_URL="https://biikwojkupwpysnbktcu.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_4fInVLqV-Su8ZidTUchQ7A_9xKQaxW6";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const translations={
 ja:{title:"管理者パスワード設定・再設定",description:"SUPER ADMINから受け取ったログインIDと設定コード（またはトークン）を入力し、新しいパスワードを設定してください。",loginIdLabel:"AHBAログインID",codeLabel:"設定コード／トークン",passwordLabel:"新しいパスワード（12文字以上）",confirmLabel:"新しいパスワード（確認）",submit:"パスワードを設定",processing:"確認・更新しています...",invalidCode:"ログインIDまたはコードが正しくないか、有効期限が切れています。SUPER ADMINに新しいコードを依頼してください。",mismatch:"2つのパスワードが一致しません。",tooShort:"パスワードは12文字以上にしてください。",failed:"パスワードを設定できませんでした。入力内容とコードの有効期限を確認してください。",success:"パスワードを設定しました。管理者ログインページからログインしてください。",signOutFailed:"パスワードは更新されましたが、ログアウトに失敗しました。ページを閉じて管理者ログインページからログインしてください。",backToLogin:"管理者ログインへ戻る"},
