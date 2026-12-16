@@ -19,8 +19,8 @@
           standings: {}
         };
 
-  const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  const SUPABASE_URL = "https://biikwojkupwpysnbktcu.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4fInVLqV-Su8ZidTUchQ7A_9xKQaxW6";
   let databaseStandings = null;
   let databaseGames = [];
   let databaseEvents = [];
