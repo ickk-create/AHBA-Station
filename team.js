@@ -1,7 +1,7 @@
 (() => {
   "use strict";
-  const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
+  const SUPABASE_URL = "https://biikwojkupwpysnbktcu.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_4fInVLqV-Su8ZidTUchQ7A_9xKQaxW6";
   const text = {
     ja:{roster:"選手名簿",staff:"チームスタッフ",season:"シーズン",notFound:"チームが見つかりません",notFoundDesc:"指定されたチームは存在しないか、公開されていません。",emptyPlayers:"このシーズンの選手情報はありません。",emptyStaff:"このシーズンのスタッフ情報はありません。",loading:"読み込み中...",loadError:"情報を読み込めませんでした。",back:"← リーグへ戻る",tournamentBack:"← 大会・試合一覧へ戻る",tournament:"大会",discord:"Discord"},
     ko:{roster:"선수 명단",staff:"팀 스태프",season:"시즌",notFound:"팀을 찾을 수 없습니다",notFoundDesc:"지정된 팀이 존재하지 않거나 공개되지 않았습니다.",emptyPlayers:"이 시즌의 선수 정보가 없습니다.",emptyStaff:"이 시즌의 스태프 정보가 없습니다.",loading:"불러오는 중...",loadError:"정보를 불러오지 못했습니다.",back:"← 리그로 돌아가기",tournamentBack:"← 대회·경기 목록으로 돌아가기",tournament:"대회",discord:"Discord"},
