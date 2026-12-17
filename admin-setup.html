@@ -78,11 +78,10 @@ const isOtp=/^[0-9]{6,12}$/.test(token);
 const isTokenHash=/^[a-f0-9]{32,128}$/i.test(token);
 if(!isOtp&&!isTokenHash){showNotice(t("invalidCode"));return;}
 if(password.length<12){showNotice(t("tooShort"));return;}
-const requiredSymbols="!@#$%^&*()_+-=[]{};:'"\\|,<.>/?`~";
 const hasUpper=/[A-Z]/.test(password);
 const hasLower=/[a-z]/.test(password);
 const hasNumber=/[0-9]/.test(password);
-const hasSymbol=[...password].some(char=>requiredSymbols.includes(char));
+const hasSymbol=[...password].some(char=>!/[A-Za-z0-9]/.test(char)&&!/\\s/.test(char));
 if(!hasUpper||!hasLower||!hasNumber||!hasSymbol){showNotice(t("weakPassword"));return;}
 if(password!==confirmation){showNotice(t("mismatch"));return;}
 button.disabled=true;button.textContent=t("processing");notice.hidden=true;
