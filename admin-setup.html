@@ -81,7 +81,7 @@ if(password.length<12){showNotice(t("tooShort"));return;}
 const hasUpper=/[A-Z]/.test(password);
 const hasLower=/[a-z]/.test(password);
 const hasNumber=/[0-9]/.test(password);
-const hasSymbol=[...password].some(char=>!/[A-Za-z0-9]/.test(char)&&!/\\s/.test(char));
+const hasSymbol=[...password].some(char=>!/[A-Za-z0-9]/.test(char)&&char.trim().length>0);
 if(!hasUpper||!hasLower||!hasNumber||!hasSymbol){showNotice(t("weakPassword"));return;}
 if(password!==confirmation){showNotice(t("mismatch"));return;}
 button.disabled=true;button.textContent=t("processing");notice.hidden=true;
