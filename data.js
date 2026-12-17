@@ -567,6 +567,44 @@ const ALLIANCE_DATA = {
     }
 
   }
+,
+  /* =====================================================
+     PREVIEW TEST LEAGUE
+     ===================================================== */
+
+  {
+    id: "TEST",
+    name: {
+      ja: "A League(TEST)",
+      ko: "A League(TEST)",
+      en: "A League(TEST)",
+      zh: "A League(TEST)"
+    },
+    country: { ja: "日本", ko: "일본", en: "Japan", zh: "日本" },
+    region: { ja: "日本", ko: "일본", en: "Japan", zh: "日本" },
+    matchSchedule: [
+      { day: "Tuesday", time: "18:00" },
+      { day: "Thursday", time: "18:00" },
+      { day: "Saturday", time: "14:00" },
+      { day: "Sunday", time: "14:00" }
+    ],
+    timezone: "Asia/Tokyo",
+    description: {
+      ja: "AHBA Stationの動作確認用テストリーグです。",
+      ko: "AHBA Station 기능 확인을 위한 테스트 리그입니다.",
+      en: "A test league for verifying AHBA Station features.",
+      zh: "用於測試 AHBA Station 功能的測試聯盟。"
+    },
+    owner: "Owner",
+    teams: [
+      { id: "Team 01", name: "Team 01" },
+      { id: "Team 02", name: "Team 02" }
+    ],
+    discord: {
+      url: "https://discord.com/invite/rCmEV2EjTP",
+      code: "K018AZ"
+    }
+  }
 
 ],
      
