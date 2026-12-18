@@ -60,6 +60,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "参加チーム",
         count: "チーム",
+        detail: "チーム詳細",
         season: "シーズン",
         empty:
           "参加チーム情報はありません。"
@@ -121,6 +122,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "참가 팀",
         count: "팀",
+        detail: "팀 상세 정보",
         season: "시즌",
         empty:
           "참가 팀 정보가 없습니다."
@@ -182,6 +184,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "參賽隊伍",
         count: "隊",
+        detail: "隊伍詳情",
         season: "賽季",
         empty:
           "目前沒有參賽隊伍資訊。"
@@ -243,6 +246,7 @@
         eyebrow: "PARTICIPATING TEAMS",
         title: "Participating Teams",
         count: "teams",
+        detail: "Team details",
         season: "Season",
         empty:
           "No participating team information is available."
@@ -571,6 +575,9 @@
 
   function updateStaticTranslations() {
 
+    const documentLanguages = { ja: "ja", en: "en", ko: "ko", zh: "zh-Hant" };
+    document.documentElement.lang = documentLanguages[currentLanguage] || "ja";
+
     document
       .querySelectorAll(
         "[data-league-i18n]"
@@ -841,7 +848,7 @@
               <div class="team-main">
                 <div class="team-name">${escapeHTML(teamName)}</div>
               </div>
-              <div class="league-view"><span>チーム詳細</span><span>→</span></div>
+              <div class="league-view"><span>${escapeHTML(leagueTranslations[currentLanguage].teams.detail)}</span><span>→</span></div>
             </a>
           `
         );
@@ -854,10 +861,10 @@
       staffList.innerHTML = staff.length ? staff.map(person => `
         <article class="team-card">
           <div class="team-main">
-            <div class="team-name">${escapeHTML(person.name || "")}</div>
-            <div class="team-country">${escapeHTML(person.role_title || "")}</div>
-            ${person.assignment ? `<p>${escapeHTML(person.assignment)}</p>` : ""}
-            ${person.profile ? `<p>${escapeHTML(person.profile)}</p>` : ""}
+            <div class="team-name">${escapeHTML(localized(person.name) || "")}</div>
+            <div class="team-country">${escapeHTML(localized(person.role_title) || "")}</div>
+            ${person.assignment ? `<p>${escapeHTML(localized(person.assignment))}</p>` : ""}
+            ${person.profile ? `<p>${escapeHTML(localized(person.profile))}</p>` : ""}
           </div>
         </article>
       `).join("") : `<div class="empty-result">${escapeHTML(leagueTranslations[currentLanguage].staff.empty)}</div>`;
@@ -1287,7 +1294,7 @@
       }
       const decimals=Math.max(0,Math.min(6,Number(category.decimal_places||0)));
       const suffix=category.value_suffix||"";
-      container.innerHTML='<div class="league-standings-table-wrap"><table class="league-standings-table league-player-rankings-table"><thead><tr><th>'+escapeHTML(labels.rank)+'</th><th>'+escapeHTML(currentLanguage==="ja"?"選手":currentLanguage==="ko"?"선수":currentLanguage==="zh"?"選手":"Player")+'</th><th>'+escapeHTML(labels.team)+'</th><th>'+escapeHTML(labels.record)+'</th></tr></thead><tbody>'+
+      container.innerHTML='<div class="league-standings-table-wrap"><table class="league-standings-table league-player-rankings-table"><thead><tr><th>'+escapeHTML(labels.rank)+'</th><th>'+escapeHTML(labels.player)+'</th><th>'+escapeHTML(labels.team)+'</th><th>'+escapeHTML(labels.record)+'</th></tr></thead><tbody>'+
         rows.map(row=>{
           const player=row.players?.display_name||row.player_name||"—";
           const value=Number(row.value);
