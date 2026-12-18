@@ -32,7 +32,10 @@ document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener
  const lang=button.dataset.lang;if(!I18N[lang])return;
  currentLang=lang;localStorage.setItem("asiaHCBBLanguage",lang);
  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
- updateStaticLanguage();render();
+ updateStaticLanguage();
+ window.dispatchEvent(new Event("ahba-language-change"));
+ if(window.refreshAHBAHeader)window.refreshAHBAHeader();
+ render();
 }));
 
 const params=new URLSearchParams(location.search);
@@ -92,12 +95,55 @@ function render(){
  root.querySelectorAll("[data-date]").forEach(b=>b.addEventListener("click",()=>{const [y,m,d]=b.dataset.date.split("-").map(Number);state.selected=new Date(y,m-1,d);state.date=new Date(y,m-1,d);if(state.view==="week")state.view="month";render()}));
 }
 function move(delta){if(state.view==="month")state.date.setMonth(state.date.getMonth()+delta);else if(state.view==="week")state.date.setDate(state.date.getDate()+delta*7);else state.date.setMonth(state.date.getMonth()+delta);state.selected=new Date(state.date);render()}
-async function load(){root.innerHTML='<div class="calendar-empty">'+tr("loading")+'</div>';const headers={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY};const base="id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home_team_id,away_team_id,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)";
-const [s,t,l]=await Promise.all([
-fetch(SUPABASE_URL+"/rest/v1/games?"+new URLSearchParams({select:base+",season:seasons!inner(name,is_published),league:leagues(name)", "season.is_published":"eq.true",league_id:"not.is.null",tournament_id:"is.null",order:"scheduled_at.asc.nullslast"}),{headers}),
-fetch(SUPABASE_URL+"/rest/v1/games?"+new URLSearchParams({select:base+",tournament:tournaments!inner(name,is_published,owner_league_id)", "tournament.is_published":"eq.true",tournament_id:"not.is.null",order:"scheduled_at.asc.nullslast"}),{headers}),
-fetch(SUPABASE_URL+"/rest/v1/leagues?"+new URLSearchParams({select:"id,name,is_published",is_published:"eq.true",order:"name.asc"}),{headers})
-]);if(!s.ok||!t.ok||!l.ok)throw new Error("公開日程データの取得に失敗しました。");const [sr,tr,lr]=await Promise.all([s.json(),t.json(),l.json()]);state.leagues=lr||[];state.games=[...(sr||[]).filter(g=>g.detail?._ahba_hidden!==true).map(g=>({...g,eventName:g.league?.name||g.league_id,leagueId:g.league_id,home:g.home?.name||"—",away:g.away?.name||"—",homeTeamId:g.home_team_id,awayTeamId:g.away_team_id,time:g.scheduled_at,homeScore:g.home_score,awayScore:g.away_score})),...(tr||[]).filter(g=>g.detail?._ahba_hidden!==true).map(g=>({...g,eventName:g.tournament?.name||"大会",leagueId:g.tournament?.owner_league_id||"",home:g.home?.name||"—",away:g.away?.name||"—",homeTeamId:g.home_team_id,awayTeamId:g.away_team_id,time:g.scheduled_at,homeScore:g.home_score,awayScore:g.away_score}))];if(fixedLeague)state.league=fixedLeague;render()}
+async function load(){
+ root.innerHTML='<div class="calendar-empty">'+tr("loading")+'</div>';
+ const headers={apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY};
+ const base="id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,detail,home_team_id,away_team_id,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)";
+ const urls=[
+  SUPABASE_URL+"/rest/v1/games?"+new URLSearchParams({select:base+",season:seasons!inner(name,is_published),league:leagues(name)","season.is_published":"eq.true",league_id:"not.is.null",tournament_id:"is.null",order:"scheduled_at.asc.nullslast"}),
+  SUPABASE_URL+"/rest/v1/games?"+new URLSearchParams({select:base+",tournament:tournaments!inner(name,is_published,owner_league_id)","tournament.is_published":"eq.true",tournament_id:"not.is.null",order:"scheduled_at.asc.nullslast"}),
+  SUPABASE_URL+"/rest/v1/leagues?"+new URLSearchParams({select:"id,name,is_published",is_published:"eq.true",order:"name.asc"})
+ ];
+ const results=await Promise.allSettled(urls.map(url=>fetch(url,{headers})));
+ const errors=[];
+ async function readResult(result,label){
+  if(result.status!=="fulfilled"){errors.push(label+": "+String(result.reason||"network error"));return [];}
+  const response=result.value;
+  if(!response.ok){let detail="";try{detail=(await response.text()).slice(0,220)}catch(_){}errors.push(label+": HTTP "+response.status+(detail?" — "+detail:""));return [];}
+  try{return await response.json();}catch(error){errors.push(label+": invalid response");return [];}
+ }
+ const [sr,tr,lr]=await Promise.all([
+  readResult(results[0],"League games"),
+  readResult(results[1],"Tournament games"),
+  readResult(results[2],"Leagues")
+ ]);
+ if(results[0].status!=="fulfilled"&&results[1].status!=="fulfilled"||
+    results[0].status==="fulfilled"&&!results[0].value.ok&&results[1].status==="fulfilled"&&!results[1].value.ok){
+  throw new Error(errors.join(" / ")||"公開日程データを取得できませんでした。");
+ }
+ state.leagues=Array.isArray(lr)?lr:[];
+ const leagueMap=new Map(state.leagues.map(l=>[String(l.id),l.name]));
+ const leagueGames=(Array.isArray(sr)?sr:[]).filter(g=>g.detail?._ahba_hidden!==true).map(g=>({
+  ...g,eventName:g.league?.name||leagueMap.get(String(g.league_id))||g.league_id,
+  leagueId:g.league_id,home:g.home?.name||"—",away:g.away?.name||"—",
+  homeTeamId:g.home_team_id,awayTeamId:g.away_team_id,time:g.scheduled_at,
+  homeScore:g.home_score,awayScore:g.away_score
+ }));
+ const tournamentGames=(Array.isArray(tr)?tr:[]).filter(g=>g.detail?._ahba_hidden!==true).map(g=>({
+  ...g,eventName:g.tournament?.name||"大会",
+  leagueId:g.tournament?.owner_league_id||"",home:g.home?.name||"—",away:g.away?.name||"—",
+  homeTeamId:g.home_team_id,awayTeamId:g.away_team_id,time:g.scheduled_at,
+  homeScore:g.home_score,awayScore:g.away_score
+ }));
+ state.games=[...leagueGames,...tournamentGames];
+ if(!state.leagues.length){
+  const derived=new Map();
+  state.games.forEach(g=>{if(g.leagueId&&!derived.has(String(g.leagueId)))derived.set(String(g.leagueId),{id:g.leagueId,name:g.eventName});});
+  state.leagues=Array.from(derived.values());
+ }
+ if(fixedLeague)state.league=fixedLeague;
+ render();
+}
 updateStaticLanguage();
 load().catch(e=>{console.error(e);root.innerHTML='<div class="calendar-empty">'+tr("loadError")+'</div>'});
 })();
