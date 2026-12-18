@@ -10,7 +10,7 @@ const I18N = {
  ko:{title:"경기 일정 캘린더",description:"모든 리그와 대회의 일정을 한곳에서 확인할 수 있습니다.",navGames:"경기",navCalendar:"일정 캘린더",navStandings:"순위",navLeagues:"리그",navAbout:"AHBA 소개",loading:"경기 일정을 불러오는 중…",loadError:"일정을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.",allLeagues:"모든 리그·대회",allTeams:"모든 팀",allStatuses:"전체",leagueFilter:"리그 / 대회",teamFilter:"팀",statusFilter:"경기 상태",upcoming:"예정",live:"LIVE",finished:"종료",cancelled:"취소",month:"월",week:"주",list:"목록",today:"오늘",noGames:"이 날짜에는 예정된 경기가 없습니다.",noList:"표시할 경기가 없습니다.",timeUnset:"시간 미정",games:"경기",allPeriod:"전체 기간"},
  zh:{title:"賽事日程月曆",description:"一次查看所有聯盟與賽事的比賽日程。",navGames:"賽事",navCalendar:"日程月曆",navStandings:"排名",navLeagues:"聯盟",navAbout:"關於 AHBA",loading:"正在載入賽事日程…",loadError:"無法載入日程，請稍後重新整理。",allLeagues:"所有聯盟與賽事",allTeams:"所有隊伍",allStatuses:"全部",leagueFilter:"聯盟／賽事",teamFilter:"隊伍",statusFilter:"賽事狀態",upcoming:"預定",live:"進行中",finished:"已結束",cancelled:"已取消",month:"月",week:"週",list:"列表",today:"今天",noGames:"這一天沒有安排賽事。",noList:"目前沒有可顯示的賽事。",timeUnset:"時間未定",games:"場",allPeriod:"所有日期"}
 };
-let currentLang=localStorage.getItem("asiaHCBBLanguage")||document.documentElement.lang||"ja";
+let currentLang=localStorage.getItem("asiaHCBBLanguage")||"en";
 if(!I18N[currentLang])currentLang="ja";
 const tr=key=>I18N[currentLang][key]||I18N.ja[key]||key;
 const locale=()=>({ja:"ja-JP",en:"en-US",ko:"ko-KR",zh:"zh-TW"}[currentLang]||"ja-JP");
@@ -18,8 +18,13 @@ function updateStaticLanguage(){
  document.documentElement.lang=currentLang;
  const title=document.querySelector(".calendar-page h1");if(title)title.textContent=tr("title");
  const desc=document.querySelector(".calendar-page .muted");if(desc)desc.textContent=tr("description");
- const nav=document.querySelectorAll(".main-nav a");
- ["navGames","navCalendar","navStandings","navLeagues","navAbout"].forEach((key,i)=>{if(nav[i])nav[i].textContent=tr(key)});
+ if(title){
+  const nav=document.querySelectorAll(".main-nav a");
+  ["navGames","navCalendar","navStandings","navLeagues","navAbout"].forEach((key,i)=>{if(nav[i])nav[i].textContent=tr(key)});
+ }else{
+  const navKeys={"nav.games":"navGames","nav.standings":"navStandings","nav.schedule":"navCalendar","nav.leagues":"navLeagues","nav.about":"navAbout"};
+  document.querySelectorAll("[data-league-i18n]").forEach(el=>{const key=navKeys[el.dataset.leagueI18n];if(key)el.textContent=tr(key)});
+ }
 }
 document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
  const lang=button.dataset.lang;if(!I18N[lang])return;
