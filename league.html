@@ -330,7 +330,7 @@
 
   <section class="section league-today-section" id="leagueTodayGamesSection" hidden>
     <div class="section-header">
-      <div><div class="eyebrow">TODAY'S GAMES</div><h2 data-league-i18n="today.title">本日の試合</h2></div>
+      <div><div class="eyebrow">TODAY'S GAMES</div><h2 data-league-i18n="games.todayTitle">本日の試合</h2></div>
     </div>
     <div id="leagueTodayGamesList" class="league-games-list"></div>
   </section>
@@ -507,17 +507,18 @@
 
     <div class="detail-card">
 
-      <h2>
+      <h2 data-league-i18n="error.title">
         リーグが見つかりません
       </h2>
 
-      <p>
+      <p data-league-i18n="error.description">
         指定されたリーグは存在しません。
       </p>
 
       <a
         href="index.html#leagues"
         class="primary-button"
+        data-league-i18n="back"
       >
         リーグ紹介へ戻る
       </a>
