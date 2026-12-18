@@ -16,6 +16,7 @@ const tr=key=>I18N[currentLang][key]||I18N.ja[key]||key;
 const locale=()=>({ja:"ja-JP",en:"en-US",ko:"ko-KR",zh:"zh-TW"}[currentLang]||"ja-JP");
 function updateStaticLanguage(){
  document.documentElement.lang=currentLang;
+ document.querySelectorAll("[data-lang]").forEach(button=>button.classList.toggle("active",button.dataset.lang===currentLang));
  const title=document.querySelector(".calendar-page h1");if(title)title.textContent=tr("title");
  const desc=document.querySelector(".calendar-page .muted");if(desc)desc.textContent=tr("description");
  if(title){
