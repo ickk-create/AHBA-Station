@@ -1386,11 +1386,162 @@
       </section>
 
 
-      <section id="globalPlayersPanel" class="admin-create-panel league-management-panel" hidden>
-        <div class="panel-heading"><div><p class="eyebrow">AHBA GLOBAL PLAYER DATABASE</p><h2 data-i18n="globalPlayersTitle">選手マスター管理</h2><p class="muted" data-i18n="globalPlayersHelp">選手IDを全リーグ・全チーム・全シーズンで共通利用します。削除せず、引退・登録解除は無効化してください。</p></div><div class="league-panel-actions"><button type="button" id="refreshGlobalPlayers" class="outline-button" data-i18n="reload">再読み込み</button><button type="button" id="closeGlobalPlayers" class="outline-button" data-i18n="close">閉じる</button></div></div>
-        <p id="globalPlayersMessage" class="muted" role="status"></p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th data-i18n="globalPlayerName">選手名</th><th data-i18n="globalPlayerId">選手ID</th><th data-i18n="globalPlayerNationality">国籍</th><th data-i18n="globalPlayerStatus">状態</th><th data-i18n="actions">操作</th></tr></thead><tbody id="globalPlayersBody"></tbody></table></div>
-        <form id="globalPlayerForm" class="admin-create-form league-form"><h3 id="globalPlayerFormHeading" data-i18n="globalPlayerNew">選手を新規登録</h3><label for="globalPlayerName" data-i18n="globalPlayerName">選手名</label><input id="globalPlayerName" maxlength="100" required><label for="globalPlayerFormerNames" data-i18n="globalPlayerFormerNames">旧姓・別名（カンマまたは改行区切り）</label><textarea id="globalPlayerFormerNames" rows="2" maxlength="1000"></textarea><label for="globalPlayerNationality" data-i18n="globalPlayerNationality">国籍</label><input id="globalPlayerNationality" maxlength="80"><label for="globalPlayerProfile" data-i18n="globalPlayerProfile">プロフィール</label><textarea id="globalPlayerProfile" rows="3" maxlength="1000"></textarea><label class="league-publish-toggle"><input id="globalPlayerActive" type="checkbox" checked> <span data-i18n="globalPlayerActive">有効な選手</span></label><div class="league-panel-actions"><button type="submit" id="saveGlobalPlayer" class="primary-button" data-i18n="globalPlayerSave">選手を保存</button><button type="button" id="cancelGlobalPlayerEdit" class="outline-button" hidden data-i18n="cancel">キャンセル</button></div></form>
-      </section>
+      <section id="globalPlayersPanel" class="admin-create-panel league-management-panel player-center" hidden>
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">AHBA GLOBAL PLAYER DATABASE</p>
+      <h2>選手センター</h2>
+      <p class="muted">AHBA共通の選手情報・所属情報・成績・運営履歴を一元管理します。</p>
+    </div>
+    <div class="league-panel-actions">
+      <button type="button" id="refreshGlobalPlayers" class="outline-button">再読み込み</button>
+      <button type="button" id="closeGlobalPlayers" class="outline-button">閉じる</button>
+    </div>
+  </div>
+  <p id="globalPlayersMessage" class="muted" role="status" aria-live="polite"></p>
+
+  <nav class="player-center-nav" aria-label="選手センター">
+    <button type="button" class="player-center-nav-button is-active" data-player-view="list">選手一覧</button>
+    <button type="button" class="player-center-nav-button" data-player-view="audit">選手操作履歴</button>
+    <button type="button" class="player-center-nav-button" data-player-view="csv" id="playerCsvNav">CSV管理</button>
+    <button type="button" class="player-center-nav-button" data-player-view="master" id="playerMasterNav">マスター設定</button>
+  </nav>
+
+  <section id="playerListView" class="player-center-view">
+    <div class="player-center-toolbar">
+      <input id="playerCenterSearch" type="search" placeholder="選手名・選手ID・旧姓・別名で検索" aria-label="選手検索">
+      <select id="playerCenterStatus" aria-label="選手状態で絞り込み">
+        <option value="">すべての選手状態</option>
+        <option value="active">現役</option>
+        <option value="retired">引退</option>
+        <option value="departed">退団</option>
+        <option value="contract_ended">契約終了</option>
+        <option value="other">その他</option>
+        <option value="unset">未設定</option>
+      </select>
+      <select id="playerCenterActive" aria-label="有効・無効で絞り込み">
+        <option value="all">有効・無効すべて</option>
+        <option value="active">有効</option>
+        <option value="inactive">無効</option>
+      </select>
+      <button type="button" id="newGlobalPlayerButton" class="primary-button">＋ 選手を新規登録</button>
+    </div>
+    <p id="playerCenterCount" class="muted"></p>
+    <div class="admin-table-wrap">
+      <table class="admin-table player-center-table">
+        <thead><tr><th>選手ID</th><th>選手名</th><th>国籍</th><th>選手状態</th><th>登録状態</th><th>操作</th></tr></thead>
+        <tbody id="globalPlayersBody"></tbody>
+      </table>
+    </div>
+    <form id="globalPlayerForm" class="admin-create-form league-form player-center-form" hidden>
+      <div class="player-center-form-heading">
+        <h3 id="globalPlayerFormHeading">選手を新規登録</h3>
+        <span class="muted">選手IDは登録時に自動発行され、変更できません。</span>
+      </div>
+      <label for="globalPlayerName">選手名</label>
+      <input id="globalPlayerName" maxlength="100" required>
+      <label for="globalPlayerFormerNames">旧姓・別名（カンマまたは改行区切り）</label>
+      <textarea id="globalPlayerFormerNames" rows="2" maxlength="1000"></textarea>
+      <label for="globalPlayerNationality">国籍（自由入力）</label>
+      <input id="globalPlayerNationality" maxlength="160">
+      <label for="globalPlayerProfile">プロフィール</label>
+      <textarea id="globalPlayerProfile" rows="4" maxlength="4000"></textarea>
+      <label for="globalPlayerStatus">選手状態</label>
+      <select id="globalPlayerStatus">
+        <option value="">未設定</option>
+        <option value="active">現役</option>
+        <option value="retired">引退</option>
+        <option value="departed">退団</option>
+        <option value="contract_ended">契約終了</option>
+        <option value="other">その他</option>
+      </select>
+      <fieldset class="player-position-fieldset">
+        <legend>守備位置（複数選択可・優先順位なし）</legend>
+        <div id="globalPlayerPositionOptions" class="player-position-options"><span class="muted">読み込み中...</span></div>
+      </fieldset>
+      <label class="league-publish-toggle"><input id="globalPlayerActive" type="checkbox" checked> <span>システム上有効</span></label>
+      <label for="globalPlayerReason">操作理由・備考（任意）</label>
+      <textarea id="globalPlayerReason" rows="2" maxlength="1000" placeholder="空欄でも保存できます"></textarea>
+      <div class="league-panel-actions">
+        <button type="submit" id="saveGlobalPlayer" class="primary-button">選手情報を保存</button>
+        <button type="button" id="cancelGlobalPlayerEdit" class="outline-button">キャンセル</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="playerDetailView" class="player-center-view" hidden>
+    <div class="player-detail-heading">
+      <button type="button" class="outline-button" data-player-action="back-list">← 選手一覧へ</button>
+      <div><p class="eyebrow">PLAYER PROFILE</p><h3 id="playerDetailTitle">選手詳細</h3><p id="playerDetailId" class="muted"></p></div>
+      <button type="button" class="primary-button" id="playerDetailEditButton">編集</button>
+    </div>
+    <nav class="player-detail-tabs" aria-label="選手詳細">
+      <button type="button" class="is-active" data-player-detail-tab="basic">基本情報</button>
+      <button type="button" data-player-detail-tab="affiliations">所属履歴</button>
+      <button type="button" data-player-detail-tab="contracts">契約履歴</button>
+      <button type="button" data-player-detail-tab="stats">成績</button>
+      <button type="button" data-player-detail-tab="logs">操作履歴</button>
+    </nav>
+    <div id="playerDetailContent" class="player-detail-content"></div>
+  </section>
+
+  <section id="playerAuditView" class="player-center-view" hidden>
+    <div class="player-view-heading"><div><h3>選手操作履歴</h3><p class="muted">選手情報の変更・状態変更・CSV出力などを記録します。履歴は編集・削除できません。</p></div></div>
+    <div class="player-center-toolbar">
+      <input id="playerAuditIdFilter" type="search" placeholder="選手IDで絞り込み">
+      <select id="playerAuditActionFilter">
+        <option value="">すべての操作</option>
+        <option value="player_created">新規登録</option>
+        <option value="player_updated">情報編集</option>
+        <option value="player_status_changed">選手状態変更</option>
+        <option value="player_active_toggled">有効・無効切替</option>
+        <option value="csv_export">CSV出力</option>
+        <option value="operation_reason">操作理由・備考</option>
+      </select>
+      <input id="playerAuditFrom" type="date" aria-label="開始日">
+      <input id="playerAuditTo" type="date" aria-label="終了日">
+      <button type="button" class="outline-button" id="filterPlayerAudit">絞り込み</button>
+    </div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>日時</th><th>管理者ID</th><th>選手ID</th><th>操作</th><th>理由・詳細</th></tr></thead><tbody id="playerAuditBody"></tbody></table></div>
+    <p id="playerAuditMessage" class="muted"></p>
+  </section>
+
+  <section id="playerCsvView" class="player-center-view" hidden>
+    <div class="player-view-heading"><div><h3>CSV管理</h3><p class="muted">CSV出力はSUPER ADMIN限定です。選手一覧の検索・絞り込み結果を引き継ぎます。</p></div></div>
+    <div id="playerCsvDenied" class="module-notice" hidden>CSV出力はSUPER ADMINのみ利用できます。</div>
+    <div id="playerCsvControls">
+      <label for="playerCsvDataset">出力対象</label>
+      <select id="playerCsvDataset">
+        <option value="players">選手基本情報</option>
+        <option value="affiliations">所属履歴</option>
+        <option value="audit">選手操作履歴</option>
+      </select>
+      <p class="muted">出力する項目を選択してください。</p>
+      <div id="playerCsvFields" class="player-csv-fields">
+        <label><input type="checkbox" data-csv-field="id" checked> 選手ID</label>
+        <label><input type="checkbox" data-csv-field="display_name" checked> 選手名</label>
+        <label><input type="checkbox" data-csv-field="former_names" checked> 旧姓・別名</label>
+        <label><input type="checkbox" data-csv-field="nationality" checked> 国籍</label>
+        <label><input type="checkbox" data-csv-field="profile"> プロフィール</label>
+        <label><input type="checkbox" data-csv-field="player_status" checked> 選手状態</label>
+        <label><input type="checkbox" data-csv-field="is_active" checked> 有効・無効</label>
+        <label><input type="checkbox" data-csv-field="created_at"> 登録日時</label>
+      </div>
+      <button type="button" id="exportPlayerCsv" class="primary-button">CSVを出力</button>
+      <p id="playerCsvMessage" class="muted" role="status"></p>
+    </div>
+  </section>
+
+  <section id="playerMasterView" class="player-center-view" hidden>
+    <div class="player-view-heading"><div><h3>マスター設定</h3><p class="muted">守備位置などの選択肢を管理します。追加・変更はSUPER ADMIN限定です。</p></div></div>
+    <div id="playerMasterDenied" class="module-notice" hidden>マスター設定の変更はSUPER ADMINのみ利用できます。</div>
+    <form id="playerPositionOptionForm" class="player-center-toolbar">
+      <input id="newPlayerPositionLabel" maxlength="60" placeholder="新しい守備位置">
+      <button type="submit" class="primary-button">選択肢を追加</button>
+    </form>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>表示名</th><th>キー</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerPositionOptionsBody"></tbody></table></div>
+  </section>
+</section>
       <section id="rankingsManagementPanel" class="admin-create-panel league-management-panel" hidden>
         <div class="panel-heading">
           <div><p class="eyebrow">PLAYER STATISTICS</p><h2 data-i18n="rankingsPanelTitle">個人成績ランキング管理</h2><p class="muted" data-i18n="rankingsPanelDesc">シーズンごとの成績カテゴリと選手記録を登録・編集します。</p></div>
