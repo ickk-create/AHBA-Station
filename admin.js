@@ -3095,6 +3095,10 @@ async function openCommunication() {
     if (error) throw error;
     globalPlayerPositionOptions = data || [];
     renderPlayerPositionOptions();
+    if ($("playerPositionOptions")) {
+      const selected = [...$("playerPositionOptions").querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value);
+      renderRosterPositionOptions(selected);
+    }
   }
   function renderPlayerPositionOptions(selectedIds = []) {
     const host = $("globalPlayerPositionOptions");
@@ -5728,7 +5732,12 @@ $("messageForm").addEventListener(
       loadRosterRecords();
     });
     $("playerForm").addEventListener("submit", savePlayerRecord);
-    $("playerGlobalSelect").addEventListener("change",()=>syncGlobalPlayerName("playerGlobalSelect","playerName"));
+    $("playerGlobalSelect").addEventListener("change",()=>{
+      syncGlobalPlayerName("playerGlobalSelect","playerName");
+      editingPlayerContractId=null;
+      $("playerContractStart").value="";$("playerContractEnd").value="";
+      $("playerContractStatus").value="";$("playerContractNotes").value="";
+    });
     $("rankingGlobalPlayerSelect").addEventListener("change",()=>syncGlobalPlayerName("rankingGlobalPlayerSelect","rankingPlayerName"));
     $("globalPlayerForm").addEventListener("submit",saveGlobalPlayer);
     $("refreshGlobalPlayers").addEventListener("click",loadGlobalPlayers);
