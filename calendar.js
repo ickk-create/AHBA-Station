@@ -145,5 +145,5 @@ async function load(){
  render();
 }
 updateStaticLanguage();
-load().catch(e=>{console.error(e);root.innerHTML='<div class="calendar-empty">'+tr("loadError")+'</div>'});
+load().catch(e=>{console.error("[AHBA calendar] load failed:",e);const detail=esc(e&&e.message?e.message:String(e));root.innerHTML='<div class="calendar-empty calendar-load-error"><p>'+tr("loadError")+'</p><details><summary>エラー詳細 / Error details</summary><pre>'+detail+'</pre></details><button type="button" id="calendarRetry">再読み込み / Retry</button></div>';const retry=$("#calendarRetry");if(retry)retry.addEventListener("click",()=>load().catch(error=>{console.error("[AHBA calendar] retry failed:",error);const box=root.querySelector("pre");if(box)box.textContent=error&&error.message?error.message:String(error)}));});
 })();
