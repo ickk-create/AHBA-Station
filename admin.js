@@ -3120,7 +3120,7 @@ async function openCommunication() {
     try {
       const [playersResult] = await Promise.all([
         client.from("players")
-          .select("id,display_name,former_names,nationality,profile,is_active,player_status,created_at,updated_at")
+          .select("id,display_name,former_names,nationality,profile,is_active,player_status,merged_into_player_id,created_at,updated_at")
           .order("created_at", { ascending: false })
       ]);
       if (playersResult.error) throw playersResult.error;
@@ -3311,6 +3311,39 @@ async function openCommunication() {
       $("playerDetailContent").textContent = "詳細情報を読み込めませんでした: " + error.message;
     }
   }
+  async function mergeGlobalPlayerIdentity(targetPlayerId, reason) {
+    if (!canManageGlobalPlayers() || !selectedGlobalPlayerId || !targetPlayerId) return;
+    const source=globalPlayers.find(p=>p.id===selectedGlobalPlayerId);
+    const target=globalPlayers.find(p=>p.id===targetPlayerId);
+    if(!source||!target)return;
+    if(!window.confirm("「"+source.display_name+"」を「"+target.display_name+"」へ統合します。\n選手IDは削除せず、所属・成績・契約の紐付けを移します。\nこの操作を実行しますか？"))return;
+    const {data,error}=await client.rpc("merge_player_identities",{
+      source_player_id:source.id,target_player_id:target.id,operation_reason:reason||null
+    });
+    if(error){globalPlayersMessage("選手を統合できませんでした: "+error.message,true);return;}
+    await loadGlobalPlayers();
+    await openGlobalPlayerDetail(source.id);
+    globalPlayersMessage("選手を統合しました。操作ID: "+data);
+  }
+  async function splitGlobalPlayerIdentity() {
+    if(!canManageGlobalPlayers()||!selectedGlobalPlayerId)return;
+    const source=globalPlayers.find(p=>p.id===selectedGlobalPlayerId);
+    if(!source?.merged_into_player_id)return;
+    const {data:operation,error:findError}=await client.from("player_identity_merge_operations")
+      .select("id,target_player_id").eq("source_player_id",source.id).is("reversed_at",null)
+      .order("created_at",{ascending:false}).limit(1).maybeSingle();
+    if(findError){globalPlayersMessage("統合履歴を読み込めませんでした: "+findError.message,true);return;}
+    if(!operation){globalPlayersMessage("有効な統合履歴が見つかりません。",true);return;}
+    const reason=$("playerMergeReason")?.value.trim()||"";
+    if(!window.confirm("「"+source.display_name+"」の統合を解除します。\n統合時に移した所属・成績・契約などの紐付けを復元します。\n実行しますか？"))return;
+    const {error}=await client.rpc("split_player_identity_merge",{
+      operation_id:operation.id,operation_reason:reason||null
+    });
+    if(error){globalPlayersMessage("統合を解除できませんでした: "+error.message,true);return;}
+    await loadGlobalPlayers();
+    await openGlobalPlayerDetail(source.id);
+    globalPlayersMessage("選手の統合を解除しました。");
+  }
   function renderPlayerDetailTab() {
     const player = globalPlayers.find(p => p.id === selectedGlobalPlayerId);
     const host = $("playerDetailContent");
@@ -3333,6 +3366,30 @@ async function openCommunication() {
       addLine("旧姓・別名", (player.former_names || []).join("、"));
       addLine("守備位置", playerDetailCache.positions.map(x => x.player_position_options?.label).filter(Boolean).join("、"));
       addLine("プロフィール", player.profile);
+      if(player.merged_into_player_id){
+        const target=globalPlayers.find(p=>p.id===player.merged_into_player_id);
+        addLine("統合状態","統合済み："+(target?.display_name||player.merged_into_player_id));
+        const reasonLabel=document.createElement("label");reasonLabel.textContent="統合解除の理由（任意）";
+        const reasonInput=document.createElement("textarea");reasonInput.id="playerMergeReason";reasonInput.rows=2;reasonInput.maxLength=1000;
+        const split=document.createElement("button");split.type="button";split.className="outline-button";split.textContent="統合を解除";
+        split.addEventListener("click",()=>splitGlobalPlayerIdentity());
+        section.append(reasonLabel,reasonInput,split);
+      }else{
+        const mergeHeading=document.createElement("h4");mergeHeading.textContent="別の選手情報と統合";
+        const mergeHelp=document.createElement("p");mergeHelp.className="muted";mergeHelp.textContent="統合先を選択してください。別人の可能性がある場合は実行しないでください。";
+        const targetSelect=document.createElement("select");targetSelect.id="playerMergeTarget";
+        const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="統合先の選手を選択";targetSelect.appendChild(placeholder);
+        for(const candidate of globalPlayers){
+          if(candidate.id===player.id||candidate.merged_into_player_id)continue;
+          const option=document.createElement("option");option.value=candidate.id;option.textContent=candidate.display_name+" · "+candidate.id;
+          targetSelect.appendChild(option);
+        }
+        const reasonLabel=document.createElement("label");reasonLabel.textContent="統合理由（任意）";
+        const reasonInput=document.createElement("textarea");reasonInput.id="playerMergeReason";reasonInput.rows=2;reasonInput.maxLength=1000;
+        const mergeButton=document.createElement("button");mergeButton.type="button";mergeButton.className="outline-button";mergeButton.textContent="選択した選手へ統合";
+        mergeButton.addEventListener("click",()=>mergeGlobalPlayerIdentity(targetSelect.value,reasonInput.value.trim()));
+        section.append(mergeHeading,mergeHelp,targetSelect,reasonLabel,reasonInput,mergeButton);
+      }
       const edit = document.createElement("button"); edit.type = "button"; edit.className = "primary-button"; edit.textContent = "選手情報を編集";
       edit.addEventListener("click", () => openGlobalPlayerEditor(player));
       section.appendChild(edit);
