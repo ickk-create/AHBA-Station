@@ -1188,3 +1188,9 @@ main {
 #playerCsvDataset{min-height:42px;min-width:240px;margin:8px 0;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
 #playerMasterDenied{margin:14px 0}
 @media(max-width:700px){.player-center-toolbar{align-items:stretch}.player-center-toolbar>*{width:100%;min-width:0!important}.player-detail-row{grid-template-columns:1fr;gap:5px}.player-center-nav-button,.player-detail-tabs button{flex:1 1 auto}}
+
+.player-contract-fieldset{display:grid;gap:9px;border:1px solid var(--line);border-radius:9px;padding:14px;margin:8px 0}
+.player-contract-fieldset legend{color:var(--gold2);font-weight:700;padding:0 8px}
+.player-contract-fieldset input,.player-contract-fieldset select,.player-contract-fieldset textarea{width:100%;min-height:40px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text);box-sizing:border-box}
+.player-position-fieldset{display:grid;gap:10px}
+.player-position-fieldset legend{color:var(--gold2);font-weight:700;padding:0 8px}
