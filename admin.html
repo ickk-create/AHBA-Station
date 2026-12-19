@@ -741,11 +741,19 @@
                 <label for="playerGlobalSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="playerGlobalSelect"></select>
                 <label id="playerNameLabel" for="playerName">選手名</label><input id="playerName" maxlength="100" required>
                 <label id="playerNumberLabel" for="playerNumber">背番号</label><input id="playerNumber" maxlength="10">
-                <label id="playerPositionLabel" for="playerPosition">ポジション</label><input id="playerPosition" maxlength="50" placeholder="例：投手、捕手、内野手">
+                <fieldset class="player-position-fieldset"><legend id="playerPositionLabel">守備位置（マスターから複数選択）</legend><div id="playerPositionOptions" class="player-position-options"><span class="muted">読み込み中...</span></div></fieldset>
+                <div id="playerPositionLegacyWrap" hidden><label for="playerPositionLegacy">未変換の既存表記（保持用）</label><input id="playerPositionLegacy" maxlength="100" readonly><small class="muted">マスターに一致しない既存データです。削除せず保持します。</small></div>
                 <label id="playerNationalityLabel" for="playerNationality">国籍</label><input id="playerNationality" maxlength="80">
                 <label id="playerBattingLabel" for="playerBatting">打席</label><select id="playerBatting"><option value="">未設定</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select>
                 <label id="playerThrowingLabel" for="playerThrowing">投球</label><select id="playerThrowing"><option value="">未設定</option><option value="R">右</option><option value="L">左</option></select>
                 <label id="playerProfileLabel" for="playerProfile">プロフィール</label><textarea id="playerProfile" rows="2" maxlength="1000"></textarea>
+                <fieldset class="player-contract-fieldset"><legend>契約情報（AHBA共通選手との紐付けが必要）</legend>
+                  <label for="playerContractStart">契約開始日</label><input id="playerContractStart" type="date">
+                  <label for="playerContractEnd">契約終了日</label><input id="playerContractEnd" type="date">
+                  <label for="playerContractStatus">契約状態</label><select id="playerContractStatus"><option value="">未登録</option><option value="active">契約中</option><option value="ended">契約終了</option><option value="terminated">途中終了</option><option value="other">その他</option></select>
+                  <label for="playerContractNotes">契約備考（任意）</label><textarea id="playerContractNotes" rows="2" maxlength="1000"></textarea>
+                  <small class="muted">契約情報はリーグ側で登録・編集し、選手センターには履歴として反映されます。</small>
+                </fieldset>
                 <label id="playerNotesLabel" for="playerNotes">備考</label><textarea id="playerNotes" rows="2" maxlength="2000" placeholder="運営用メモ・特記事項など"></textarea>
                 <label class="league-publish-toggle"><input id="playerActive" type="checkbox" checked> <span id="playerActiveLabel">現役・登録中</span></label>
                 <div class="league-panel-actions"><button type="submit" id="savePlayerButton" class="primary-button">選手を登録</button><button type="button" id="cancelPlayerEdit" class="outline-button" hidden>キャンセル</button></div>
@@ -1514,6 +1522,7 @@
       <select id="playerCsvDataset">
         <option value="players">選手基本情報</option>
         <option value="affiliations">所属履歴</option>
+        <option value="contracts">契約履歴</option>
         <option value="audit">選手操作履歴</option>
       </select>
       <p class="muted">出力する項目を選択してください。</p>
