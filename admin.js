@@ -3504,7 +3504,21 @@ async function openCommunication() {
     let rows = [], source = [];
     if (dataset === "players") {
       source = getFilteredGlobalPlayers();
-      rows = source.map(p => fields.map(field => field === "player_status" ? (playerStatusLabels[p[field]] || "未設定") : field === "is_active" ? (p[field] ? "有効" : "無効") : p[field]));
+      const playerIds = source.map(p => p.id);
+      const positionResult = playerIds.length
+        ? await client.from("player_positions").select("player_id,player_position_options(label)").in("player_id", playerIds)
+        : { data: [], error: null };
+      if (positionResult.error) throw positionResult.error;
+      const positionLabels = new Map();
+      for (const item of positionResult.data || []) {
+        if (!positionLabels.has(item.player_id)) positionLabels.set(item.player_id, []);
+        if (item.player_position_options?.label) positionLabels.get(item.player_id).push(item.player_position_options.label);
+      }
+      rows = source.map(p => fields.map(field =>
+        field === "player_status" ? (playerStatusLabels[p[field]] || "未設定") :
+        field === "is_active" ? (p[field] ? "有効" : "無効") :
+        field === "positions" ? (positionLabels.get(p.id) || []).join("、") : p[field]
+      ));
     } else if (dataset === "affiliations") {
       const ids = getFilteredGlobalPlayers().map(p => p.id);
       let query = client.from("team_players").select("player_id,name,jersey_number,position,nationality,is_active,created_at,team:teams(name),season:seasons(name,start_date,end_date)");
@@ -5857,7 +5871,7 @@ $("messageForm").addEventListener(
     $("playerCsvDataset").addEventListener("change",()=>{
       const fields=$("playerCsvFields");
       const playerFields={
-        players:[["id","選手ID"],["display_name","選手名"],["former_names","旧姓・別名"],["nationality","国籍"],["profile","プロフィール"],["player_status","選手状態"],["is_active","有効・無効"],["created_at","登録日時"]],
+        players:[["id","選手ID"],["display_name","選手名"],["former_names","旧姓・別名"],["nationality","国籍"],["positions","守備位置"],["profile","プロフィール"],["player_status","選手状態"],["is_active","有効・無効"],["merged_into_player_id","統合先選手ID"],["created_at","登録日時"]],
         affiliations:[["player_id","選手ID"],["player_name","選手名"],["team","チーム"],["season","シーズン"],["jersey_number","背番号"],["position","守備位置"],["nationality","国籍"],["is_active","登録状態"],["created_at","登録日時"]],
         contracts:[["player_id","選手ID"],["team","チーム"],["league","リーグ"],["start_date","契約開始日"],["end_date","契約終了日"],["contract_status","契約状態"],["notes","備考"],["created_at","登録日時"]],
         audit:[["player_id","選手ID"],["actor_user_id","管理者ID"],["action","操作"],["reason","理由"],["details","詳細"],["created_at","日時"]]
