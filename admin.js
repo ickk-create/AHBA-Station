@@ -3271,6 +3271,8 @@ async function openCommunication() {
     if (!canManageGlobalPlayers()) { globalPlayersMessage(t("globalPlayerPermission"), true); return; }
     hideAllAdminModulePanels();
     $("globalPlayersPanel").hidden = false;
+    $("playerCsvNav").hidden = !isSuperAdmin();
+    $("playerMasterNav").hidden = !isSuperAdmin();
     setPlayerCenterView("list");
     resetGlobalPlayerForm();
     await loadGlobalPlayers();
