@@ -3173,9 +3173,11 @@ async function openCommunication() {
       const edit = document.createElement("button");
       edit.type = "button"; edit.className = "outline-button"; edit.textContent = "編集";
       edit.dataset.playerAction = "edit"; edit.dataset.playerId = p.id;
+      edit.disabled = !!p.merged_into_player_id;
       const toggle = document.createElement("button");
       toggle.type = "button"; toggle.className = "outline-button";
       toggle.textContent = p.is_active ? "無効化" : "有効化";
+      toggle.disabled = !!p.merged_into_player_id;
       toggle.dataset.playerAction = "toggle"; toggle.dataset.playerId = p.id;
       action.append(detail, document.createTextNode(" "), edit, document.createTextNode(" "), toggle);
       tr.appendChild(action); body.appendChild(tr);
@@ -3291,6 +3293,7 @@ async function openCommunication() {
     currentPlayerDetailTab = "basic";
     $("playerDetailTitle").textContent = player.display_name;
     $("playerDetailId").textContent = "選手ID：" + player.id;
+    $("playerDetailEditButton").hidden = !!player.merged_into_player_id;
     setPlayerCenterView("detail");
     $("playerDetailContent").textContent = "詳細情報を読み込んでいます...";
     try {
@@ -3390,9 +3393,11 @@ async function openCommunication() {
         mergeButton.addEventListener("click",()=>mergeGlobalPlayerIdentity(targetSelect.value,reasonInput.value.trim()));
         section.append(mergeHeading,mergeHelp,targetSelect,reasonLabel,reasonInput,mergeButton);
       }
-      const edit = document.createElement("button"); edit.type = "button"; edit.className = "primary-button"; edit.textContent = "選手情報を編集";
-      edit.addEventListener("click", () => openGlobalPlayerEditor(player));
-      section.appendChild(edit);
+      if(!player.merged_into_player_id){
+        const edit = document.createElement("button"); edit.type = "button"; edit.className = "primary-button"; edit.textContent = "選手情報を編集";
+        edit.addEventListener("click", () => openGlobalPlayerEditor(player));
+        section.appendChild(edit);
+      }
     } else if (currentPlayerDetailTab === "affiliations") {
       if (!playerDetailCache.affiliations.length) addLine("所属履歴", "紐付いた所属記録はありません。");
       for (const row of playerDetailCache.affiliations) {
