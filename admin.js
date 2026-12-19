@@ -3111,7 +3111,7 @@ async function openCommunication() {
     }
   }
   async function loadGlobalPlayers() {
-    if (!client || !canManageGlobalPlayers()) return;
+    if (!client) return;
     globalPlayersMessage("選手情報を読み込んでいます...");
     try {
       const [playersResult] = await Promise.all([
