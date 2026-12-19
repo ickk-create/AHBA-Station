@@ -3433,15 +3433,6 @@ async function openCommunication() {
     if (log.error) throw log.error;
     $("playerCsvMessage").textContent = source.length + "件をCSV出力しました。";
   }
-  function openGlobalPlayersManagement() {
-    if (!canManageGlobalPlayers()) { globalPlayersMessage(t("globalPlayerPermission"), true); return; }
-    hideAllAdminModulePanels();
-    $("globalPlayersPanel").hidden = false;
-    setPlayerCenterView("list");
-    resetGlobalPlayerForm();
-    loadGlobalPlayers();
-    $("globalPlayersPanel").scrollIntoView({ behavior: "smooth", block: "start" });
-  }
   function rosterMessage(message, error = false) {
     const node = $("rosterMessage");
     node.textContent = message;
@@ -5592,6 +5583,15 @@ $("messageForm").addEventListener(
     $("closeGlobalPlayers").addEventListener("click",()=>closeAdminPanel("globalPlayersPanel"));
     $("cancelGlobalPlayerEdit").addEventListener("click",resetGlobalPlayerForm);
     $("newGlobalPlayerButton").addEventListener("click",()=>openGlobalPlayerEditor());
+    $("playerDetailEditButton").addEventListener("click",async()=>{
+      const player=globalPlayers.find(p=>p.id===selectedGlobalPlayerId);
+      if(!player)return;
+      const {data,error}=await client.from("player_positions").select("position_option_id").eq("player_id",player.id);
+      if(error){globalPlayersMessage("守備位置を読み込めませんでした: "+error.message,true);return;}
+      playerDetailCache.positions=data||[];
+      setPlayerCenterView("list");
+      openGlobalPlayerEditor(player);
+    });
     $("playerCenterSearch").addEventListener("input",renderGlobalPlayers);
     $("playerCenterStatus").addEventListener("change",renderGlobalPlayers);
     $("playerCenterActive").addEventListener("change",renderGlobalPlayers);
