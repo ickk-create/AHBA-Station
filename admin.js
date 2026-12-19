@@ -3084,7 +3084,7 @@ async function openCommunication() {
     else input.readOnly = false;
   }
   function normalizedPlayerName(value) {
-    return String(value || "").normalize("NFKC").trim().toLocaleLowerCase().replace(/[\\s　]+/g, "");
+    return String(value || "").normalize("NFKC").trim().toLocaleLowerCase().replace(/[\s　]+/g, "");
   }
   async function loadGlobalPlayerPositionOptions() {
     const { data, error } = await client.from("player_position_options")
