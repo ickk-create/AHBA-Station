@@ -3421,9 +3421,11 @@ async function openCommunication() {
     $("playerAuditMessage").textContent = "履歴を読み込んでいます...";
     let query = client.from("player_audit_logs").select("id,player_id,actor_user_id,action,reason,details,created_at").order("created_at", { ascending: false }).limit(500);
     const playerId = $("playerAuditIdFilter").value.trim();
+    const actorId = $("playerAuditActorFilter").value.trim();
     const action = $("playerAuditActionFilter").value;
     const from = $("playerAuditFrom").value, to = $("playerAuditTo").value;
     if (playerId) query = query.eq("player_id", playerId);
+    if (actorId) query = query.eq("actor_user_id", actorId);
     if (action) query = query.eq("action", action);
     if (from) query = query.gte("created_at", from + "T00:00:00+09:00");
     if (to) query = query.lte("created_at", to + "T23:59:59+09:00");
@@ -3445,6 +3447,19 @@ async function openCommunication() {
       const tr = document.createElement("tr");
       [option.label, option.position_key, option.is_active ? "有効" : "無効"].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
       const td = document.createElement("td");
+      const edit = document.createElement("button"); edit.type = "button"; edit.className = "outline-button"; edit.textContent = "名称変更";
+      edit.disabled = !isSuperAdmin();
+      edit.addEventListener("click", async () => {
+        if (!isSuperAdmin()) return;
+        const nextLabel = window.prompt("守備位置の表示名を入力してください。", option.label);
+        if (nextLabel === null) return;
+        const label = nextLabel.trim();
+        if (!label || label === option.label) return;
+        const duplicate = globalPlayerPositionOptions.some(item => item.id !== option.id && item.label.trim().toLocaleLowerCase() === label.toLocaleLowerCase());
+        if (duplicate) { globalPlayersMessage("同じ表示名が既に登録されています。", true); return; }
+        const { error } = await client.from("player_position_options").update({ label, updated_at: new Date().toISOString() }).eq("id", option.id);
+        if (error) globalPlayersMessage(error.message, true); else { await loadPlayerPositionMaster(); globalPlayersMessage("守備位置名を変更しました。"); }
+      });
       const toggle = document.createElement("button"); toggle.type = "button"; toggle.className = "outline-button";
       toggle.textContent = option.is_active ? "無効化" : "有効化";
       toggle.disabled = !isSuperAdmin();
@@ -3453,10 +3468,23 @@ async function openCommunication() {
         const { error } = await client.from("player_position_options").update({ is_active: !option.is_active, updated_at: new Date().toISOString() }).eq("id", option.id);
         if (error) globalPlayersMessage(error.message, true); else await loadPlayerPositionMaster();
       });
-      td.appendChild(toggle); tr.appendChild(td); body.appendChild(tr);
+      td.append(edit, document.createTextNode(" "), toggle); tr.appendChild(td); body.appendChild(tr);
     }
     $("playerMasterDenied").hidden = isSuperAdmin();
     $("playerPositionOptionForm").hidden = !isSuperAdmin();
+    const issueBody=$("playerPositionMigrationIssuesBody");
+    issueBody.replaceChildren();
+    const issues=await client.from("player_position_migration_issues").select("id,team_player_id,original_value,created_at,resolved_at").is("resolved_at",null).order("created_at");
+    if(issues.error){
+      $("playerPositionMigrationIssuesMessage").textContent="未変換データを読み込めませんでした: "+issues.error.message;
+    }else{
+      for(const issue of issues.data||[]){
+        const row=document.createElement("tr");
+        [issue.original_value,issue.team_player_id,"未変換"].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+        issueBody.appendChild(row);
+      }
+      $("playerPositionMigrationIssuesMessage").textContent=(issues.data||[]).length+"件の未変換データ";
+    }
   }
   function updatePlayerCsvPermission() {
     const allowed = isSuperAdmin();
