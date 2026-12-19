@@ -1497,6 +1497,7 @@
     <div class="player-view-heading"><div><h3>選手操作履歴</h3><p class="muted">選手情報の変更・状態変更・CSV出力などを記録します。履歴は編集・削除できません。</p></div></div>
     <div class="player-center-toolbar">
       <input id="playerAuditIdFilter" type="search" placeholder="選手IDで絞り込み">
+      <input id="playerAuditActorFilter" type="search" placeholder="管理者IDで絞り込み">
       <select id="playerAuditActionFilter">
         <option value="">すべての操作</option>
         <option value="player_created">新規登録</option>
@@ -1561,6 +1562,9 @@
       <button type="submit" class="primary-button">選択肢を追加</button>
     </form>
     <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>表示名</th><th>キー</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerPositionOptionsBody"></tbody></table></div>
+    <div class="player-view-heading"><div><h4>未変換の既存ポジション</h4><p class="muted">マスターに一致しなかった既存表記は削除せず、ここに残します。</p></div></div>
+    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>元の登録表記</th><th>名簿レコードID</th><th>確認状態</th></tr></thead><tbody id="playerPositionMigrationIssuesBody"></tbody></table></div>
+    <p id="playerPositionMigrationIssuesMessage" class="muted"></p>
   </section>
 </section>
       <section id="rankingsManagementPanel" class="admin-create-panel league-management-panel" hidden>
