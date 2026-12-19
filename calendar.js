@@ -112,7 +112,7 @@ async function load(){
   if(!response.ok){let detail="";try{detail=(await response.text()).slice(0,220)}catch(_){}errors.push(label+": HTTP "+response.status+(detail?" — "+detail:""));return [];}
   try{return await response.json();}catch(error){errors.push(label+": invalid response");return [];}
  }
- const [sr,tr,lr]=await Promise.all([
+ const [sr,tournamentResult,lr]=await Promise.all([
   readResult(results[0],"League games"),
   readResult(results[1],"Tournament games"),
   readResult(results[2],"Leagues")
@@ -129,7 +129,7 @@ async function load(){
   homeTeamId:g.home_team_id,awayTeamId:g.away_team_id,time:g.scheduled_at,
   homeScore:g.home_score,awayScore:g.away_score
  }));
- const tournamentGames=(Array.isArray(tr)?tr:[]).filter(g=>g.detail?._ahba_hidden!==true).map(g=>({
+ const tournamentGames=(Array.isArray(tournamentResult)?tournamentResult:[]).filter(g=>g.detail?._ahba_hidden!==true).map(g=>({
   ...g,eventName:g.tournament?.name||"大会",
   leagueId:g.tournament?.owner_league_id||"",home:g.home?.name||"—",away:g.away?.name||"—",
   homeTeamId:g.home_team_id,awayTeamId:g.away_team_id,time:g.scheduled_at,
