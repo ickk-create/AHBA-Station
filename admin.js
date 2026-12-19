@@ -3164,7 +3164,7 @@ async function openCommunication() {
     }
     for (const p of rows) {
       const tr = document.createElement("tr");
-      const values = [p.id, p.display_name, p.nationality || "—", playerStatusLabels[p.player_status] || "未設定", p.is_active ? "有効" : "無効"];
+      const values = [p.id, p.display_name, p.nationality || "—", p.merged_into_player_id ? "統合済み" : (playerStatusLabels[p.player_status] || "未設定"), p.is_active ? "有効" : "無効"];
       for (const value of values) { const td = document.createElement("td"); td.textContent = value; tr.appendChild(td); }
       const action = document.createElement("td");
       const detail = document.createElement("button");
