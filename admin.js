@@ -3396,8 +3396,9 @@ async function openCommunication() {
     } else if (currentPlayerDetailTab === "affiliations") {
       if (!playerDetailCache.affiliations.length) addLine("所属履歴", "紐付いた所属記録はありません。");
       for (const row of playerDetailCache.affiliations) {
+        const period = row.season ? ((row.season.start_date || "開始日未設定") + " ～ " + (row.season.end_date || "終了日未設定")) : "期間情報なし";
         addLine((row.team?.name || "チーム未設定") + " / " + (row.season?.name || "シーズン未設定"),
-          "背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録解除"));
+          period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録解除"));
       }
     } else if (currentPlayerDetailTab === "contracts") {
       if (!playerDetailCache.contracts.length) addLine("契約履歴", "登録された契約履歴はありません。契約情報はリーグ側の選手名簿から登録できます。");
