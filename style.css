@@ -3766,3 +3766,21 @@ select option { background: #101a29; color: #f5f8fc; }
   .home-next-games .next-game-teams strong { min-height: 38px; padding: 6px 4px; font-size: 12px; }
   .home-next-games .next-game-time { font-size: 10px; }
 }
+
+/* Today's Games cards are links to their individual game pages. */
+.home-next-games a.next-game-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.home-next-games a.next-game-card:hover {
+  border-color: rgba(85,216,255,.62);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.22);
+}
+.home-next-games a.next-game-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
