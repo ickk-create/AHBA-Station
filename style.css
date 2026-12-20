@@ -3790,3 +3790,10 @@ select option { background: #101a29; color: #f5f8fc; }
 .match-list-more{display:flex;justify-content:center;margin-top:22px}
 .match-list-more .btn{display:inline-flex;align-items:center;justify-content:center;border-color:rgba(100,215,255,.3);color:var(--accent)}
 .match-list-more .btn:hover{background:rgba(100,215,255,.08);border-color:var(--accent)}
+
+/* User-managed hero slide image backgrounds */
+.hero-slide.has-background-image{grid-template-columns:minmax(0,1fr);background-size:cover;background-position:center;background-repeat:no-repeat}
+.hero-slide.has-background-image::before{background:linear-gradient(90deg,rgba(4,10,19,.96) 0%,rgba(4,10,19,.82) 48%,rgba(4,10,19,.28) 100%),linear-gradient(0deg,rgba(4,10,19,.18),rgba(4,10,19,.18))}
+.hero-slide.has-background-image .hero-slide-art{display:none}
+.hero-slide--custom{background:linear-gradient(125deg,#07111e 0%,#173047 54%,#23435a 100%)}
+.hero-slide[hidden],.hero-carousel[hidden]{display:none!important}
