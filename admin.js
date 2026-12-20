@@ -789,7 +789,8 @@
       created:"已建立管理員帳戶", communicationError:"通訊錯誤", processFailed:"操作失敗，請稍後再試。",
       createButton:"建立管理員帳戶", copied:"已複製", selectedCopy:"已選取代碼，請手動複製。",
       statusConfirmEnable:"：確定要啟用此帳戶嗎？", statusConfirmStop:"：確定要停用此帳戶嗎？", statusChangeFailed:"無法變更帳戶狀態。", statusCouldNot:"無法變更狀態。",
-      roleDenied:"您沒有管理聯盟營運的權限。", leagueLoadError:"無法載入聯盟列表。"
+      roleDenied:"您沒有管理聯盟營運的權限。", leagueLoadError:"無法載入聯盟列表。",
+      heroSlidesTitle:"首頁輪播管理",heroSlidesDesc:"新增、編輯首頁輪播內容並調整顯示順序。",heroSlidesLoading:"正在載入輪播內容...",heroSlidesEmpty:"目前沒有輪播內容。",heroSlidesAdd:"新增投影片",heroSlidesEdit:"編輯",heroSlidesDelete:"刪除",heroSlidesDeleteConfirm:"確定要刪除此投影片嗎？",heroSlidesSaved:"已儲存投影片。",heroSlidesSaveError:"無法儲存投影片：",heroSlidesDeleteError:"無法刪除：",heroSlidesUpload:"上傳圖片（最多 8MB）",heroSlidesImageUrl:"圖片網址（選填）",heroSlidesImageHelp:"若未設定圖片，將顯示所選設計的圖形。",heroSlidesOrder:"顯示順序",heroSlidesVariant:"設計",heroSlidesEyebrow:"小標題",heroSlidesHeadline:"標題",heroSlidesDescription:"說明文字",heroSlidesLinkLabel:"按鈕文字",heroSlidesLinkUrl:"連結網址",heroSlidesActive:"顯示於首頁",heroSlidesSave:"儲存投影片",heroSlidesCancel:"取消編輯",heroSlidesReload:"重新載入",heroSlidesClose:"關閉",heroSlidesInvalidImage:"請使用 8MB 以下的 JPEG、PNG、WebP 或 GIF 圖片。",heroSlidesInvalidUrl:"請使用頁面內 # 連結、相對網址或 https:// 網址。",heroSlidesNoPermission:"您沒有管理輪播的權限。",heroSlidesMoveUp:"上移",heroSlidesMoveDown:"下移",heroSlidesStatus:"顯示狀態",heroSlidesPublished:"顯示中",heroSlidesHidden:"隱藏",heroSlidesNew:"新增投影片"
     }
   };
   function art(key, vars = {}) {
@@ -4271,7 +4272,7 @@ async function openCommunication() {
   }
 
   function hideAdminPanels() {
-    ["accountPanel","overviewPanel","newsManagementPanel","leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id => {
+    ["accountPanel","overviewPanel","newsManagementPanel","heroSlidesPanel","leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id => {
       if ($(id)) $(id).hidden = true;
     });
   }
@@ -4523,8 +4524,8 @@ async function openCommunication() {
     $("moduleNotice").hidden = true;
     hideAdminPanels();
     $("heroSlidesPanel").hidden = false;
-    resetHeroSlideForm();
     await loadHeroSlides();
+    resetHeroSlideForm();
     $("heroSlidesPanel").scrollIntoView({behavior:"smooth",block:"start"});
   }
 
