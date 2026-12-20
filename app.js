@@ -27,6 +27,7 @@
   let currentGameView = "current";
   let gamesPage = 1;
   const gamesPageSize = 6;
+  let publicHeroSlides = null;
 
   /* ---------------------------------------------------------
      STATE
@@ -1370,6 +1371,7 @@ playerProfileClose: "關閉",
     refreshPlayerRankingSeasonLabels();
     populatePlayerRankingCategories($("#playerRankingsCategory")?.value || "");
     renderPlayerRankings();
+    updatePublicHeroSlideText();
   }
 
 
@@ -1653,6 +1655,80 @@ playerProfileClose: "關閉",
     return true;
   }
 
+
+  function heroSlideText(value) {
+    if (value && typeof value === "object") return value[currentLang] || value.ja || value.en || value.ko || value.zh || "";
+    return value || "";
+  }
+  function escapeHeroText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[character]));
+  }
+  function heroSlideArtMarkup(variant, eyebrow) {
+    const kicker = escapeHeroText(eyebrow || "ASIA HCBB");
+    if (variant === "match") return '<div class="hero-slide-art hero-slide-art--match" aria-hidden="true"><span class="hero-art-kicker">' + kicker + '</span><strong>GAME<br><em>ON.</em></strong><div class="hero-art-score"><span>HOME</span><b>VS</b><span>AWAY</span></div></div>';
+    if (variant === "league") return '<div class="hero-slide-art hero-slide-art--league" aria-hidden="true"><span class="hero-art-kicker">' + kicker + '</span><strong>ONE<br><em>ALLIANCE.</em></strong><div class="hero-art-map"><span>JP</span><span>KR</span><span>TW</span><span>ASIA</span></div></div>';
+    if (variant === "custom") return '<div class="hero-slide-art hero-slide-art--custom" aria-hidden="true"><span class="hero-art-kicker">' + kicker + '</span><strong>AHBA<br><em>FEATURE.</em></strong><span class="hero-art-sub">COMMUNITY / COMPETITION / CONNECTION</span></div>';
+    return '<div class="hero-slide-art hero-slide-art--identity" aria-hidden="true"><span class="hero-art-kicker">' + kicker + '</span><strong>AHBA</strong><span class="hero-art-sub">ASIA HCBB<br>BASEBALL ALLIANCE</span><span class="hero-art-orbit"></span></div>';
+  }
+  function updatePublicHeroSlideText() {
+    if (!Array.isArray(publicHeroSlides)) return;
+    const carousel = $(".hero-carousel");
+    if (!carousel) return;
+    publicHeroSlides.forEach((row,index) => {
+      const slide = carousel.querySelector('[data-hero-slide="' + index + '"]');
+      if (!slide) return;
+      const eyebrow=slide.querySelector("[data-hero-eyebrow]"), title=slide.querySelector("[data-hero-title]"), description=slide.querySelector("[data-hero-description]"), link=slide.querySelector("[data-hero-link]");
+      if (eyebrow) eyebrow.textContent=heroSlideText(row.eyebrow);
+      if (title) title.textContent=heroSlideText(row.title);
+      if (description) description.textContent=heroSlideText(row.description);
+      if (link) link.textContent=heroSlideText(row.link_label);
+    });
+  }
+  function renderPublicHeroSlides() {
+    const carousel=$(".hero-carousel");
+    if(!carousel||!Array.isArray(publicHeroSlides))return;
+    if(!publicHeroSlides.length){carousel.hidden=true;return;}
+    carousel.hidden=false;
+    const track=carousel.querySelector(".hero-carousel-track"), dots=carousel.querySelector(".hero-carousel-dots");
+    if(!track||!dots)return;
+    if(carousel.dataset.heroDynamicReady!=="true"){
+      track.innerHTML=publicHeroSlides.map((row,index)=>{
+        const variant=["identity","match","league","custom"].includes(row.variant)?row.variant:"identity";
+        const heading=index===0?"h1":"h2";
+        return '<article class="hero-slide hero-slide--'+variant+'" data-hero-slide="'+index+'" aria-hidden="'+(index===0?"false":"true")+'"><div class="hero-slide-copy"><div class="eyebrow" data-hero-eyebrow></div><'+heading+' data-hero-title></'+heading+'><p data-hero-description></p><a class="btn primary" data-hero-link href="'+escapeHeroText(row.link_url||"#")+'"></a></div>'+heroSlideArtMarkup(variant,heroSlideText(row.eyebrow))+'<span class="hero-slide-index" aria-hidden="true">'+String(index+1).padStart(2,"0")+' <i>/ '+String(publicHeroSlides.length).padStart(2,"0")+'</i></span></article>';
+      }).join("");
+      dots.replaceChildren();
+      publicHeroSlides.forEach((row,index)=>{
+        const button=document.createElement("button");
+        button.type="button";button.dataset.heroDot=String(index);button.setAttribute("aria-label","スライド "+(index+1)+" を表示");button.setAttribute("aria-pressed",index===0?"true":"false");
+        if(index===0)button.classList.add("is-active");
+        dots.appendChild(button);
+      });
+      const controls=carousel.querySelector(".hero-carousel-controls");
+      if(controls)controls.hidden=publicHeroSlides.length<2;
+      publicHeroSlides.forEach((row,index)=>{
+        if(!row.image_url)return;
+        let imageUrl="";
+        try{const parsed=new URL(String(row.image_url),location.origin);if(parsed.protocol==="https:")imageUrl=parsed.href;}catch(_){}
+        if(!imageUrl)return;
+        const slide=track.querySelector('[data-hero-slide="'+index+'"]');
+        if(slide){slide.classList.add("has-background-image");slide.style.backgroundImage='url("'+imageUrl.replace(/["\\]/g,"\\  function setupHeroCarousel() {")+'")';}
+      });
+      carousel.dataset.heroDynamicReady="true";
+    }
+    updatePublicHeroSlideText();
+  }
+  async function loadPublicHeroSlides() {
+    try{
+      const params=new URLSearchParams({select:"id,sort_order,variant,eyebrow,title,description,link_label,link_url,image_url,is_active",is_active:"eq.true",order:"sort_order.asc,created_at.asc"});
+      const response=await fetch(SUPABASE_URL+"/rest/v1/hero_slides?"+params.toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
+      if(!response.ok)throw new Error("Hero slide request failed: "+response.status);
+      const rows=await response.json();
+      publicHeroSlides=Array.isArray(rows)?rows:[];
+      renderPublicHeroSlides();
+    }catch(error){publicHeroSlides=null;console.warn("Public hero slides could not be loaded; using built-in slides:",error);}
+  }
+
   function setupHeroCarousel() {
     const carousel = $(".hero-carousel");
     if (!carousel || carousel.dataset.carouselReady === "true") return;
@@ -1660,7 +1736,15 @@ playerProfileClose: "關閉",
     const dots = Array.from(carousel.querySelectorAll("[data-hero-dot]"));
     const previous = carousel.querySelector("[data-hero-prev]");
     const next = carousel.querySelector("[data-hero-next]");
-    if (slides.length < 2) return;
+    if (!slides.length) return;
+    if (slides.length === 1) {
+      slides[0].classList.add("is-active");
+      slides[0].setAttribute("aria-hidden","false");
+      const controls = carousel.querySelector(".hero-carousel-controls");
+      if (controls) controls.hidden = true;
+      carousel.dataset.carouselReady = "true";
+      return;
+    }
 
     let activeIndex = 0;
     let timer = null;
@@ -3554,7 +3638,7 @@ function createNoticeCard(notice) {
      * 各種セットアップ
      */
     setupLanguageButtons();
-    setupHeroCarousel();
+    loadPublicHeroSlides().finally(setupHeroCarousel);
 
     setupFilters();
 
