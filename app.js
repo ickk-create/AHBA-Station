@@ -1649,6 +1649,67 @@ playerProfileClose: "關閉",
     return true;
   }
 
+  function setupHeroCarousel() {
+    const carousel = $(".hero-carousel");
+    if (!carousel || carousel.dataset.carouselReady === "true") return;
+    const slides = Array.from(carousel.querySelectorAll("[data-hero-slide]"));
+    const dots = Array.from(carousel.querySelectorAll("[data-hero-dot]"));
+    const previous = carousel.querySelector("[data-hero-prev]");
+    const next = carousel.querySelector("[data-hero-next]");
+    if (slides.length < 2) return;
+
+    let activeIndex = 0;
+    let timer = null;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+    const showSlide = (index) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const active = i === activeIndex;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+      dots.forEach((dot, i) => {
+        const active = i === activeIndex;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    };
+    const stopAuto = () => {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    };
+    const startAuto = () => {
+      stopAuto();
+      if (reducedMotion || document.hidden) return;
+      timer = window.setInterval(() => showSlide(activeIndex + 1), 6500);
+    };
+
+    dots.forEach((dot, i) => dot.addEventListener("click", () => {
+      showSlide(i);
+      startAuto();
+    }));
+    previous?.addEventListener("click", () => {
+      showSlide(activeIndex - 1);
+      startAuto();
+    });
+    next?.addEventListener("click", () => {
+      showSlide(activeIndex + 1);
+      startAuto();
+    });
+    carousel.addEventListener("mouseenter", stopAuto);
+    carousel.addEventListener("mouseleave", startAuto);
+    carousel.addEventListener("focusin", stopAuto);
+    carousel.addEventListener("focusout", event => {
+      if (!carousel.contains(event.relatedTarget)) startAuto();
+    });
+    document.addEventListener("visibilitychange", startAuto);
+
+    carousel.dataset.carouselReady = "true";
+    showSlide(0);
+    startAuto();
+  }
+
   function renderNextGame() {
     const container=$("#nextGame"); if(!container)return;
     const games=Array.isArray(D.games)?D.games:[], todayKey=getDateKeyInZone(new Date());
@@ -1656,7 +1717,7 @@ playerProfileClose: "關閉",
     const todayGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))===todayKey);
     let displayGames=todayGames, isToday=true;
     if(!displayGames.length){const futureGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))>todayKey);if(futureGames.length){const nextDate=getDateKeyInZone(getGameTime(futureGames[0]));displayGames=futureGames.filter(game=>getDateKeyInZone(getGameTime(game))===nextDate);isToday=false;}}
-    const heading=document.querySelector(".hero-panel > .section-mini");if(heading)heading.textContent=t(isToday?"next.title":"next.upcomingTitle");
+    const heading=document.querySelector(".home-next-games-head > .section-mini");if(heading)heading.textContent=t(isToday?"next.title":"next.upcomingTitle");
     if(!displayGames.length){container.innerHTML=`<div class="next-game-empty">${escapeHTML(t("nextGame.noGame"))}</div>`;updateTicker([]);return;}
     container.innerHTML=displayGames.map(game=>{const showScore=isFinished(game)||isLive(game);const score=showScore?`<div class="next-game-score"><span>${escapeHTML(getHomeScore(game))}</span><b>:</b><span>${escapeHTML(getAwayScore(game))}</span></div>`:`<span class="next-game-vs">VS</span>`;return `
       <div class="next-game-card">
@@ -3488,6 +3549,7 @@ function createNoticeCard(notice) {
      * 各種セットアップ
      */
     setupLanguageButtons();
+    setupHeroCarousel();
 
     setupFilters();
 
