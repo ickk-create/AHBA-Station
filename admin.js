@@ -4319,8 +4319,10 @@ async function openCommunication() {
 
   function heroSlideLocalizedInput(prefix) {
     const value = {};
+    const fieldPrefix = heroSlidePrefixLabels[prefix];
+    if (!fieldPrefix) throw new Error("スライド項目の指定が正しくありません。");
     heroSlideLanguages.forEach(language => {
-      const id = prefix + language.charAt(0).toUpperCase() + language.slice(1);
+      const id = fieldPrefix + language.charAt(0).toUpperCase() + language.slice(1);
       value[language] = $(id).value.trim();
     });
     return value;
@@ -4357,8 +4359,9 @@ async function openCommunication() {
     $("heroSlideVariant").value = row.variant || "identity";
     ["eyebrow","title","description","linkLabel"].forEach(prefix => {
       const value = row[prefix === "linkLabel" ? "link_label" : prefix] || {};
+      const fieldPrefix = heroSlidePrefixLabels[prefix];
       heroSlideLanguages.forEach(language => {
-        const id = prefix + language.charAt(0).toUpperCase() + language.slice(1);
+        const id = fieldPrefix + language.charAt(0).toUpperCase() + language.slice(1);
         $(id).value = value[language] || "";
       });
     });
