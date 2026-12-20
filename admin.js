@@ -403,10 +403,10 @@
   };
   Object.keys(gameDetailEditorTranslations).forEach(language => Object.assign(extendedTranslations[language], gameDetailEditorTranslations[language]));
   const gameStructuredInputTranslations = {
-    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"選手名とポジションをそれぞれ入力してください。ポジションは省略できます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。",gameDetailBattery:"バッテリー",gameBatteryOverride:"バッテリーを個別に指定する",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"個別指定を有効にすると、スタメンの守備位置からの自動表示より優先されます。"},
-    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Enter player name and position in separate fields. Position is optional.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately.",gameDetailBattery:"Battery",gameBatteryOverride:"Set battery manually",gameBatteryPitcher:"Pitcher",gameBatteryCatcher:"Catcher",gameBatteryHelp:"When enabled, this takes priority over the battery inferred from starting lineup positions."},
-    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선수 이름과 포지션을 각각 입력하세요. 포지션은 선택 사항입니다.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요.",gameDetailBattery:"배터리",gameBatteryOverride:"배터리 직접 지정",gameBatteryPitcher:"투수",gameBatteryCatcher:"포수",gameBatteryHelp:"직접 지정을 사용하면 선발 라인업의 수비 위치에서 자동으로 표시되는 정보보다 우선합니다."},
-    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"請分別輸入球員姓名與守備位置。守備位置可留空。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。",gameDetailBattery:"投捕搭檔",gameBatteryOverride:"手動指定投捕搭檔",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"啟用手動指定後，將優先於依先發陣容守備位置自動顯示的資料。"}
+    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"選手名とポジションをそれぞれ入力してください。ポジションは省略できます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。",gameDetailBattery:"バッテリー",gameBatteryOverride:"バッテリーを個別に指定する",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"各チームの登録選手から選び、上下ボタンで順番を調整できます。",gamePitcherHistory:"投手（登板順）",gameCatcherHistory:"捕手（出場順）"},
+    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Enter player name and position in separate fields. Position is optional.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately.",gameDetailBattery:"Battery",gameBatteryOverride:"Set battery manually",gameBatteryPitcher:"Pitcher",gameBatteryCatcher:"Catcher",gameBatteryHelp:"Choose registered players for each team and use the up/down buttons to set their order.",gamePitcherHistory:"Pitchers (appearance order)",gameCatcherHistory:"Catchers (appearance order)"},
+    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선수 이름과 포지션을 각각 입력하세요. 포지션은 선택 사항입니다.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요.",gameDetailBattery:"배터리",gameBatteryOverride:"배터리 직접 지정",gameBatteryPitcher:"투수",gameBatteryCatcher:"포수",gameBatteryHelp:"각 팀에 등록된 선수 중에서 선택하고 위/아래 버튼으로 순서를 조정하세요.",gamePitcherHistory:"투수 (등판 순서)",gameCatcherHistory:"포수 (출전 순서)"},
+    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"請分別輸入球員姓名與守備位置。守備位置可留空。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。",gameDetailBattery:"投捕搭檔",gameBatteryOverride:"手動指定投捕搭檔",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"請從各隊已登錄球員中選擇，並使用上下按鈕調整順序。",gamePitcherHistory:"投手（登板順序）",gameCatcherHistory:"捕手（出場順序）"}
   };
   Object.keys(gameStructuredInputTranslations).forEach(language => Object.assign(extendedTranslations[language], gameStructuredInputTranslations[language]));
   const gameTournamentTranslations = {
@@ -4761,10 +4761,11 @@ async function openCommunication() {
     for (const side of ["home", "away"]) {
       const prefix = side === "home" ? "gameHome" : "gameAway";
       document.querySelectorAll("#" + prefix + "StartersRows [data-player-name], #" + prefix + "BenchRows [data-player-name]").forEach(select => populatePlayerSelect(select, gameRosterBySide[side], select.value));
-      for (const suffix of ["BatteryPitcher", "BatteryCatcher", "Probable"]) {
-        const select = $(prefix + suffix);
-        if (select) populatePlayerSelect(select, gameRosterBySide[side], select.value);
-      }
+      const probableSelect = $(prefix + "Probable");
+      if (probableSelect) populatePlayerSelect(probableSelect, gameRosterBySide[side], probableSelect.value);
+      document.querySelectorAll("#" + prefix + "PitcherHistoryRows [data-battery-player], #" + prefix + "CatcherHistoryRows [data-battery-player]").forEach(select => {
+        populatePlayerSelect(select, gameRosterBySide[side], select.value);
+      });
     }
     const combined = getCombinedGameRoster();
     ["gamePitchWin", "gamePitchLoss", "gamePitchSave"].forEach(id => {
@@ -4835,6 +4836,35 @@ async function openCommunication() {
     (Array.isArray(players) && players.length ? players : [{}]).forEach(player => addLineupRow(containerId, player?.player || "", player?.position || ""));
   }
 
+  function addBatteryHistoryRow(side, kind, player = "") {
+    const prefix = side === "home" ? "gameHome" : "gameAway";
+    const containerId = prefix + (kind === "pitchers" ? "PitcherHistoryRows" : "CatcherHistoryRows");
+    const row = document.createElement("div");
+    row.className = "game-repeat-row game-battery-row";
+    row.innerHTML = '<select data-battery-player aria-label="Player"></select><button type="button" class="outline-button" data-battery-move="up" aria-label="Move up">↑</button><button type="button" class="outline-button" data-battery-move="down" aria-label="Move down">↓</button><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    populatePlayerSelect(row.querySelector("[data-battery-player]"), gameRosterBySide[side], player);
+    $(containerId).appendChild(row);
+  }
+
+  function setBatteryHistoryRows(side, kind, players) {
+    const prefix = side === "home" ? "gameHome" : "gameAway";
+    const containerId = prefix + (kind === "pitchers" ? "PitcherHistoryRows" : "CatcherHistoryRows");
+    const host = $(containerId);
+    host.replaceChildren();
+    (Array.isArray(players) ? players : []).forEach(player => addBatteryHistoryRow(side, kind, player));
+  }
+
+  function moveBatteryHistoryRow(button) {
+    const row = button.closest(".game-battery-row");
+    const host = row?.parentElement;
+    if (!row || !host) return;
+    if (button.dataset.batteryMove === "up" && row.previousElementSibling) {
+      host.insertBefore(row, row.previousElementSibling);
+    } else if (button.dataset.batteryMove === "down" && row.nextElementSibling) {
+      host.insertBefore(row.nextElementSibling, row);
+    }
+  }
+
   function populateGameDetailInputs(detail) {
     const data = detail && typeof detail === "object" ? detail : {};
     $("gameRoundTitle").value = data.round || data.roundTitle || "";
@@ -4865,13 +4895,22 @@ async function openCommunication() {
     populatePlayerSelect($("gamePitchSave"), getCombinedGameRoster(), pitching.save || "", true);
     setPitchHoldRows(pitching.holds);
 
-    const battery = data.battery || {};
+    const legacyBattery = data.battery || {};
     for (const side of ["home", "away"]) {
-      const prefix = side === "home" ? "gameHome" : "gameAway";
-      const teamBattery = battery[side] || {};
-      $(prefix + "BatteryEnabled").checked = teamBattery.enabled === true;
-      $(prefix + "BatteryPitcher").value = teamBattery.pitcher || "";
-      $(prefix + "BatteryCatcher").value = teamBattery.catcher || "";
+      const starters = data.lineups?.[side]?.starters || [];
+      const legacy = legacyBattery[side] || {};
+      const pitcherNames = Array.isArray(data.batteryHistory?.[side]?.pitchers)
+        ? data.batteryHistory[side].pitchers
+        : legacy.enabled
+          ? (legacy.pitcher ? [legacy.pitcher] : [])
+          : starters.filter(player => String(player?.position || "").trim().toUpperCase() === "P").map(player => player.player).filter(Boolean);
+      const catcherNames = Array.isArray(data.batteryHistory?.[side]?.catchers)
+        ? data.batteryHistory[side].catchers
+        : legacy.enabled
+          ? (legacy.catcher ? [legacy.catcher] : [])
+          : starters.filter(player => String(player?.position || "").trim().toUpperCase() === "C").map(player => player.player).filter(Boolean);
+      setBatteryHistoryRows(side, "pitchers", pitcherNames);
+      setBatteryHistoryRows(side, "catchers", catcherNames);
     }
 
     $("gameHomeRunsRows").replaceChildren();
@@ -4968,18 +5007,25 @@ async function openCommunication() {
     };
     if (pitching.win || pitching.loss || pitching.save || pitching.holds.length) detail.pitching = pitching;
 
-    const battery = {};
+    const batteryHistory = {};
     for (const side of ["home", "away"]) {
       const prefix = side === "home" ? "gameHome" : "gameAway";
-      if ($(prefix + "BatteryEnabled").checked) {
-        battery[side] = {
-          enabled: true,
-          pitcher: $(prefix + "BatteryPitcher").value.trim(),
-          catcher: $(prefix + "BatteryCatcher").value.trim()
-        };
+      const starters = side === "home" ? homeLineup.starters : awayLineup.starters;
+      const readHistory = kind => [...$(prefix + (kind === "pitchers" ? "PitcherHistoryRows" : "CatcherHistoryRows").replace(prefix, prefix).querySelectorAll("[data-battery-player]")]
+        .map(select => select.value.trim()).filter(Boolean);
+      const pitchers = readHistory("pitchers");
+      const catchers = readHistory("catchers");
+      if (!pitchers.length) {
+        const starter = starters.find(player => String(player.position || "").trim().toUpperCase() === "P");
+        if (starter?.player) pitchers.push(starter.player);
       }
+      if (!catchers.length) {
+        const starter = starters.find(player => String(player.position || "").trim().toUpperCase() === "C");
+        if (starter?.player) catchers.push(starter.player);
+      }
+      batteryHistory[side] = { pitchers, catchers };
     }
-    if (Object.keys(battery).length) detail.battery = battery;
+    detail.batteryHistory = batteryHistory;
 
     const homeRuns = [...$("gameHomeRunsRows").querySelectorAll(".game-home-run-row")].map((row, index) => {
       const team = row.querySelector("[data-home-run-team]").value;
@@ -6301,10 +6347,14 @@ $("messageForm").addEventListener(
       const addLineup = event.target.closest("[data-add-lineup]");
       const addHomeRun = event.target.closest("[data-add-home-run]");
       const addPitchHold = event.target.closest("[data-add-pitch-hold]");
+      const addBatteryHistory = event.target.closest("[data-add-battery-history]");
+      const moveBattery = event.target.closest("[data-battery-move]");
       const remove = event.target.closest("[data-remove-row]");
       if (addLineup) addLineupRow(addLineup.dataset.addLineup);
       if (addHomeRun) addHomeRunRow();
       if (addPitchHold) addPitchHoldRow();
+      if (addBatteryHistory) addBatteryHistoryRow(addBatteryHistory.dataset.side, addBatteryHistory.dataset.kind);
+      if (moveBattery) moveBatteryHistoryRow(moveBattery);
       if (remove) {
         const row = remove.closest(".game-repeat-row");
         const list = remove.closest(".game-repeat-list, #gameHomeRunsRows");
@@ -6312,6 +6362,8 @@ $("messageForm").addEventListener(
         if (list && !list.querySelector(".game-repeat-row")) {
           if (list.id === "gameHomeRunsRows") addHomeRunRow();
           else if (list.id === "gamePitchHoldsRows") addPitchHoldRow();
+          else if (list.id.endsWith("PitcherHistoryRows")) addBatteryHistoryRow(list.id.startsWith("gameHome") ? "home" : "away", "pitchers");
+          else if (list.id.endsWith("CatcherHistoryRows")) addBatteryHistoryRow(list.id.startsWith("gameHome") ? "home" : "away", "catchers");
           else addLineupRow(list.id);
         }
       }
