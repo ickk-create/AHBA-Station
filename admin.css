@@ -1251,3 +1251,17 @@ main { max-width: 1360px; }
  .admin-table th,.admin-table td { padding: 11px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .module-card,.outline-button,.primary-button { transition: none !important; } }
+
+
+/* AHBA Station admin layout refresh */
+main { width: min(100% - 40px, 1480px); max-width: 1480px; padding: clamp(26px,3.2vw,46px) clamp(18px,2.5vw,36px); }
+body { overflow-x: hidden; }
+.module-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,285px),1fr)); gap: 14px; }
+.module-card { min-width: 0; min-height: 100px; padding: clamp(15px,1.5vw,21px); }
+.module-text { min-width: 0; }
+.admin-create-panel,.admin-edit-panel,.admin-list-panel { padding: clamp(18px,2.2vw,30px); margin-top: 22px; }
+.admin-create-form,.league-form { width: 100%; max-width: 980px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 18px; }
+.admin-table-wrap { max-width: 100%; }
+:where(button,a,input,select,textarea,[tabindex]):focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+@media(max-width:850px) { main { width: min(100% - 28px,1480px); padding: 26px 14px; } .admin-create-form,.league-form { grid-template-columns: 1fr; } }
+@media(max-width:600px) { main { width: 100%; padding: 22px 13px; } .admin-create-panel,.admin-edit-panel,.admin-list-panel { padding: 15px; } .module-grid { grid-template-columns: 1fr; } .module-card { min-height: 78px; } .admin-table { min-width: 620px; } }
