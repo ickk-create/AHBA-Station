@@ -3232,12 +3232,12 @@ async function openCommunication() {
     };
     if (!payload.display_name) return;
     const normalize = normalizedPlayerName;
-    const duplicateMatches = globalPlayers.filter(p => !p.merged_into_player_id && p.id !== editingGlobalPlayerId &&
+    const duplicateMatches = globalPlayers.filter(p => !p.merged_into_player_id && p.id !== editingGlobalPlayerId && (
       [p.display_name, ...(p.former_names || [])].some(n => normalize(n) === normalize(payload.display_name)) ||
-      (p.id !== editingGlobalPlayerId && payload.former_names.some(n =>
+      payload.former_names.some(n =>
         [p.display_name, ...(p.former_names || [])].some(old => normalize(old) === normalize(n))
-      ))
-    );
+      )
+    ));
     if (duplicateMatches.length) {
       const labels = duplicateMatches.map(p => p.display_name + " (" + p.id + ")").join("\\n");
       if (!window.confirm("同じ名前・旧姓・別名に一致する可能性のある選手がいます。自動統合は行いません。\n" + labels + "\nそれでも登録・保存しますか？")) return;
