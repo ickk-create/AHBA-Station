@@ -3297,17 +3297,22 @@ async function openCommunication() {
     setPlayerCenterView("detail");
     $("playerDetailContent").textContent = "詳細情報を読み込んでいます...";
     try {
-      const [positions, affiliations, contracts, rankings, logs] = await Promise.all([
+      const [positions, affiliations, contracts, rankings, logs, movements, teams, seasons] = await Promise.all([
         client.from("player_positions").select("position_option_id,player_position_options(label,position_key)").eq("player_id", playerId),
-        client.from("team_players").select("id,name,jersey_number,position,nationality,is_active,created_at,team:teams(name),season:seasons(name,start_date,end_date)").eq("player_id", playerId).order("created_at", { ascending: false }),
+        client.from("team_players").select("id,team_id,season_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,sort_order,is_active,created_at,team:teams(name,league_id),season:seasons(name,start_date,end_date,league_id)").eq("player_id", playerId).order("created_at", { ascending: false }),
         client.from("player_contracts").select("id,team_id,league_id,start_date,end_date,contract_status,notes,created_at,team:teams(name),league:leagues(name)").eq("player_id", playerId).order("start_date", { ascending: false }),
         client.from("player_rankings").select("id,player_name,team_id,value,rank_order,category:ranking_categories(label)").eq("player_id", playerId).order("rank_order"),
-        client.from("player_audit_logs").select("id,action,reason,details,created_at,actor_user_id").eq("player_id", playerId).order("created_at", { ascending: false }).limit(100)
+        client.from("player_audit_logs").select("id,action,reason,details,created_at,actor_user_id").eq("player_id", playerId).order("created_at", { ascending: false }).limit(100),
+        client.from("player_movement_history").select("id,from_team_id,to_team_id,from_season_id,to_season_id,reason,counterpart_team_id,effective_date,notes,created_at,from_team:teams!player_movement_history_from_team_id_fkey(name),to_team:teams!player_movement_history_to_team_id_fkey(name),counterpart_team:teams!player_movement_history_counterpart_team_id_fkey(name)").eq("player_id", playerId).order("effective_date", { ascending: false }),
+        client.from("teams").select("id,name,league_id,is_active").eq("is_active", true).order("name"),
+        client.from("seasons").select("id,name,league_id,start_date,end_date,is_current").order("start_date", { ascending: false })
       ]);
-      if (positions.error) throw positions.error;
+      const dataError = [positions, affiliations, contracts, rankings, logs, movements, teams, seasons].find(result => result.error);
+      if (dataError) throw dataError.error;
       playerDetailCache = {
         positions: positions.data || [], affiliations: affiliations.data || [], contracts: contracts.data || [],
-        rankings: rankings.data || [], logs: logs.data || []
+        rankings: rankings.data || [], logs: logs.data || [], movements: movements.data || [],
+        teams: teams.data || [], seasons: seasons.data || []
       };
       renderPlayerDetailTab();
     } catch (error) {
@@ -3346,6 +3351,93 @@ async function openCommunication() {
     await loadGlobalPlayers();
     await openGlobalPlayerDetail(source.id);
     globalPlayersMessage("選手の統合を解除しました。");
+  }
+  function renderPlayerTransferForm(section, player) {
+    const activeRows = playerDetailCache.affiliations.filter(row => row.is_active && row.season_id && row.team_id);
+    const heading = document.createElement("h4"); heading.textContent = "所属変更・移籍";
+    const help = document.createElement("p"); help.className = "muted";
+    help.textContent = "移籍すると旧チームの所属は履歴として残り、移籍先に新しい所属が登録されます。退団・引退の場合は移籍先を指定しません。";
+    section.append(heading, help);
+    if (!activeRows.length) {
+      const note = document.createElement("p"); note.className = "muted"; note.textContent = "移籍可能な現役所属（シーズン名簿）がありません。";
+      section.appendChild(note); return;
+    }
+    const form = document.createElement("form"); form.className = "admin-create-form league-form";
+    const makeLabel = (text, control) => { const label = document.createElement("label"); label.textContent = text; form.append(label, control); };
+    const source = document.createElement("select");
+    for (const row of activeRows) {
+      const option = document.createElement("option"); option.value = row.id;
+      option.textContent = (row.team?.name || "チーム") + " / " + (row.season?.name || "シーズン") + "（背番号 " + (row.jersey_number || "—") + "）";
+      source.appendChild(option);
+    }
+    makeLabel("移籍元の所属", source);
+    const reason = document.createElement("select");
+    const reasonOptions = [["trade","トレード"],["free_agency","FA移籍"],["release","自由契約"],["contract_expired","契約満了"],["retirement","引退"],["other","その他"]];
+    for (const [value,label] of reasonOptions) { const option=document.createElement("option");option.value=value;option.textContent=label;reason.appendChild(option); }
+    makeLabel("移籍・退団理由", reason);
+    const destinationWrap = document.createElement("div");
+    const team = document.createElement("select");
+    const teamPlaceholder=document.createElement("option");teamPlaceholder.value="";teamPlaceholder.textContent="移籍先チームを選択";team.appendChild(teamPlaceholder);
+    for (const item of playerDetailCache.teams) { const option=document.createElement("option");option.value=item.id;option.textContent=item.name;team.appendChild(option); }
+    const season = document.createElement("select");
+    const seasonPlaceholder=document.createElement("option");seasonPlaceholder.value="";seasonPlaceholder.textContent="移籍先シーズンを選択";season.appendChild(seasonPlaceholder);
+    const teamLabel=document.createElement("label");teamLabel.textContent="移籍先チーム";destinationWrap.append(teamLabel,team);
+    const seasonLabel=document.createElement("label");seasonLabel.textContent="移籍先シーズン";destinationWrap.append(seasonLabel,season);
+    const counterpart = document.createElement("select");
+    const noCounterpart=document.createElement("option");noCounterpart.value="";noCounterpart.textContent="相手チームを選択";counterpart.appendChild(noCounterpart);
+    for (const item of playerDetailCache.teams) { const option=document.createElement("option");option.value=item.id;option.textContent=item.name;counterpart.appendChild(option); }
+    const counterpartWrap=document.createElement("div");
+    const counterpartLabel=document.createElement("label");counterpartLabel.textContent="トレード相手チーム";
+    counterpartWrap.append(counterpartLabel,counterpart);
+    const date=document.createElement("input");date.type="date";date.value=new Date().toISOString().slice(0,10);makeLabel("移籍日・退団日",date);
+    const notes=document.createElement("textarea");notes.rows=2;notes.maxLength=1000;notes.placeholder="補足（任意）";makeLabel("備考",notes);
+    const message=document.createElement("p");message.className="muted";message.setAttribute("role","status");
+    const submit=document.createElement("button");submit.type="submit";submit.className="primary-button";submit.textContent="所属変更を確定";
+    const refreshSeasons=()=> {
+      const selectedTeam=playerDetailCache.teams.find(item=>item.id===team.value);
+      season.replaceChildren();
+      const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="移籍先シーズンを選択";season.appendChild(placeholder);
+      const options=playerDetailCache.seasons.filter(item=>selectedTeam&&item.league_id===selectedTeam.league_id);
+      for(const item of options){const option=document.createElement("option");option.value=item.id;option.textContent=item.name+(item.is_current?"（現行）":"");season.appendChild(option);}
+      const current=options.find(item=>item.is_current);if(current)season.value=current.id;
+    };
+    const syncReason=()=> {
+      const requiresDestination=["trade","free_agency","other"].includes(reason.value);
+      destinationWrap.hidden=!requiresDestination;
+      counterpartWrap.hidden=reason.value!=="trade";
+      team.required=requiresDestination;season.required=requiresDestination;
+      counterpart.required=reason.value==="trade";
+      submit.textContent=requiresDestination?"移籍を確定":"退団・引退を確定";
+    };
+    team.addEventListener("change",refreshSeasons);
+    reason.addEventListener("change",syncReason);
+    refreshSeasons();syncReason();
+    form.append(destinationWrap,counterpartWrap);
+    makeLabel(" ",document.createElement("span"));
+    form.append(message,submit);
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const selectedSource=activeRows.find(row=>row.id===source.value);
+      if(!selectedSource)return;
+      if(!window.confirm(player.display_name+" の所属変更を実行します。\n旧所属は履歴として残ります。よろしいですか？"))return;
+      submit.disabled=true;message.textContent="処理しています...";
+      try{
+        const {data,error}=await client.rpc("transfer_player_affiliation",{
+          p_source_affiliation_id:source.value,
+          p_target_team_id:team.value||null,
+          p_target_season_id:season.value||null,
+          p_reason:reason.value,
+          p_counterpart_team_id:counterpart.value||null,
+          p_effective_date:date.value,
+          p_notes:notes.value.trim()||null
+        });
+        if(error)throw error;
+        await openGlobalPlayerDetail(player.id);
+        globalPlayersMessage("所属変更を記録しました。操作ID："+data);
+      }catch(error){message.textContent="所属変更に失敗しました："+error.message;message.dataset.state="error";}
+      finally{submit.disabled=false;}
+    });
+    section.appendChild(form);
   }
   function renderPlayerDetailTab() {
     const player = globalPlayers.find(p => p.id === selectedGlobalPlayerId);
@@ -3403,8 +3495,18 @@ async function openCommunication() {
       for (const row of playerDetailCache.affiliations) {
         const period = row.season ? ((row.season.start_date || "開始日未設定") + " ～ " + (row.season.end_date || "終了日未設定")) : "期間情報なし";
         addLine((row.team?.name || "チーム未設定") + " / " + (row.season?.name || "シーズン未設定"),
-          period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録解除"));
+          period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録終了"));
       }
+      if (playerDetailCache.movements.length) {
+        const reasonLabels = {trade:"トレード",free_agency:"FA移籍",release:"自由契約",contract_expired:"契約満了",retirement:"引退",other:"その他"};
+        for (const movement of playerDetailCache.movements) {
+          addLine("移籍履歴：" + (reasonLabels[movement.reason] || movement.reason),
+            (movement.from_team?.name || "所属なし") + " → " + (movement.to_team?.name || "退団") +
+            " / " + movement.effective_date + (movement.counterpart_team?.name ? " / 相手：" + movement.counterpart_team.name : "") +
+            (movement.notes ? " / " + movement.notes : ""));
+        }
+      }
+      if (canManageGlobalPlayers()) renderPlayerTransferForm(section, player);
     } else if (currentPlayerDetailTab === "contracts") {
       if (!playerDetailCache.contracts.length) addLine("契約履歴", "登録された契約履歴はありません。契約情報はリーグ側の選手名簿から登録できます。");
       for (const contract of playerDetailCache.contracts) {
