@@ -3660,7 +3660,7 @@ async function openCommunication() {
     const counterpart=document.createElement("select");
     const noCounterpart=document.createElement("option");noCounterpart.value="";noCounterpart.textContent="相手チームを選択";counterpart.appendChild(noCounterpart);
     for(const item of teams){const option=document.createElement("option");option.value=item.id;option.textContent=item.name;counterpart.appendChild(option);}
-    const counterpartWrap=document.createElement("div"); makeLabel("トレード相手チーム",counterpart); counterpartWrap.hidden=true;
+    const counterpartWrap=document.createElement("div"); const counterpartLabel=document.createElement("label"); counterpartLabel.append(document.createTextNode("トレード相手チーム"),counterpart); counterpartWrap.appendChild(counterpartLabel); counterpartWrap.hidden=true;
     const date=document.createElement("input");date.type="date";const now=new Date();date.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
     makeLabel("移籍日・退団日",date);
     const notes=document.createElement("textarea");notes.rows=2;notes.maxLength=1000;notes.placeholder="補足（任意）";makeLabel("備考",notes);
