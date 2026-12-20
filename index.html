@@ -14,7 +14,7 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="./style.css?v=20261220-6">
+  <link rel="stylesheet" href="./style.css?v=20261220-7">
 
   <style>
 
@@ -221,39 +221,74 @@
 
 <!-- HERO -->
 
-<section class="hero">
+<section class="hero-carousel" aria-label="AHBAメインビジュアル">
+  <div class="hero-carousel-track">
+    <article class="hero-slide hero-slide--identity is-active" data-hero-slide="0" aria-hidden="false">
+      <div class="hero-slide-copy">
+        <div class="eyebrow" data-i18n="hero.eyebrow">ASIA HCBB BASEBALL ALLIANCE</div>
+        <h1 data-i18n-html="hero.title">アジアのHCBBを、<br><span>ひとつにつなぐ。</span></h1>
+        <p data-i18n="hero.description">アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有します。</p>
+        <a class="btn primary" href="#leagues" data-i18n="hero.button">リーグ・試合情報を見る →</a>
+      </div>
+      <div class="hero-slide-art hero-slide-art--identity" aria-hidden="true">
+        <span class="hero-art-kicker">COMMUNITY / COMPETITION / CONNECTION</span>
+        <strong>AHBA</strong>
+        <span class="hero-art-sub">ASIA HCBB<br>BASEBALL ALLIANCE</span>
+        <span class="hero-art-orbit"></span>
+      </div>
+      <span class="hero-slide-index" aria-hidden="true">01 <i>/ 03</i></span>
+    </article>
 
-  <div class="hero-copy">
+    <article class="hero-slide hero-slide--match" data-hero-slide="1" aria-hidden="true">
+      <div class="hero-slide-copy">
+        <div class="eyebrow" data-i18n="games.eyebrow">MATCH CENTER</div>
+        <h2 data-i18n="games.title">試合結果・予定</h2>
+        <p data-i18n="hero.description">アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有します。</p>
+        <a class="btn primary" href="#games" data-i18n="hero.games">試合を見る</a>
+      </div>
+      <div class="hero-slide-art hero-slide-art--match" aria-hidden="true">
+        <span class="hero-art-kicker">MATCH CENTER / LIVE DATA</span>
+        <strong>GAME<br><em>ON.</em></strong>
+        <div class="hero-art-score"><span>HOME</span><b>VS</b><span>AWAY</span></div>
+      </div>
+      <span class="hero-slide-index" aria-hidden="true">02 <i>/ 03</i></span>
+    </article>
 
-    <div class="eyebrow" data-i18n="hero.eyebrow">
-      ASIA HCBB BASEBALL ALLIANCE
-    </div>
-
-    <h1 data-i18n-html="hero.title">
-      アジアのHCBBを、<br>
-      <span>ひとつのスコアボードへ。</span>
-    </h1>
-
-    <p data-i18n="hero.description">
-      試合結果、順位、各リーグの試合時間をひとつのサイトで確認できる
-      Asia HCBB Baseball Alliance 公式ポータル。
-    </p>
-
-    <div class="hero-actions">
-      <a class="btn primary" href="#games" data-i18n="hero.games">
-        試合を見る
-      </a>
-    </div>
-
+    <article class="hero-slide hero-slide--league" data-hero-slide="2" aria-hidden="true">
+      <div class="hero-slide-copy">
+        <div class="eyebrow" data-i18n="leagues.eyebrow">LEAGUE INTRODUCTION</div>
+        <h2 data-i18n="leagues.title">リーグ紹介</h2>
+        <p data-i18n="about.description">Asia HCBB Baseball Allianceは、アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有するためのAllianceです。</p>
+        <a class="btn primary" href="#leagues" data-i18n="hero.button">リーグ・試合情報を見る →</a>
+      </div>
+      <div class="hero-slide-art hero-slide-art--league" aria-hidden="true">
+        <span class="hero-art-kicker">ACROSS ASIA / ONE ALLIANCE</span>
+        <strong>ONE<br><em>ALLIANCE.</em></strong>
+        <div class="hero-art-map"><span>JP</span><span>KR</span><span>TW</span><span>ASIA</span></div>
+      </div>
+      <span class="hero-slide-index" aria-hidden="true">03 <i>/ 03</i></span>
+    </article>
   </div>
 
-  <aside class="hero-panel" aria-label="今日の試合">
-    <div class="section-mini" data-i18n="next.title">
-      TODAY'S GAMES
+  <div class="hero-carousel-controls">
+    <div class="hero-carousel-dots" role="group" aria-label="スライド選択">
+      <button type="button" class="is-active" data-hero-dot="0" aria-label="1枚目を表示" aria-pressed="true"></button>
+      <button type="button" data-hero-dot="1" aria-label="2枚目を表示" aria-pressed="false"></button>
+      <button type="button" data-hero-dot="2" aria-label="3枚目を表示" aria-pressed="false"></button>
     </div>
-    <div id="nextGame"></div>
-  </aside>
+    <div class="hero-carousel-arrows">
+      <button type="button" data-hero-prev aria-label="前のスライド">←</button>
+      <button type="button" data-hero-next aria-label="次のスライド">→</button>
+    </div>
+  </div>
+</section>
 
+<section class="home-next-games" aria-label="今日・次回の試合">
+  <div class="home-next-games-head">
+    <div class="section-mini" data-i18n="next.title">TODAY'S GAMES</div>
+    <a href="#games" data-i18n="hero.games">試合を見る</a>
+  </div>
+  <div id="nextGame"></div>
 </section>
 
 
@@ -630,7 +665,7 @@
 
 <script src="./data.js"></script>
 <script src="./header.js?v=20261212-2"></script>
-<script src="./app.js?v=20261213-1"></script>
+<script src="./app.js?v=20261220-2"></script>
   
 </body>
 </html>
