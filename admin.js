@@ -4714,7 +4714,7 @@ async function openCommunication() {
     select.replaceChildren();
     const placeholder = document.createElement("option");
     placeholder.value = "";
-    placeholder.textContent = "選手を選択";
+    placeholder.textContent = t("gameSelectPlayer") || "選手を選択";
     select.appendChild(placeholder);
     for (const player of players || []) {
       const option = document.createElement("option");
