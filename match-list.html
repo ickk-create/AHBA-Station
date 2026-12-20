@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>試合一覧 | Asia HCBB Baseball Alliance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=20261220-11">
+  <link rel="stylesheet" href="./match-list.css?v=20261220-1">
+</head>
+<body class="match-list-page">
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="site-brand">
+      <img src="E54D2CD1-606D-43CA-8438-216137170723.png" class="site-logo" alt="Asia HCBB Baseball Alliance">
+      <div class="site-brand-text"><div class="site-brand-main">ASIA HCBB</div><div class="site-brand-sub">BASEBALL ALLIANCE</div></div>
+    </a>
+    <nav class="main-nav">
+      <a href="calendar.html" data-list-label="calendar">日程カレンダー</a>
+      <a href="match-list.html" class="is-current" data-list-label="matches">試合一覧</a>
+      <a href="index.html#standings" data-list-label="standings">順位表</a>
+      <a href="index.html#player-rankings" data-list-label="rankings">個人順位</a>
+      <a href="index.html#leagues" data-list-label="leagues">リーグ</a>
+      <a href="ahba.html" data-list-label="about">AHBA紹介</a>
+    </nav>
+    <div class="header-right">
+      <div class="header-clock"><span id="clock">--:--:--</span><small id="tz">JST</small></div>
+      <div class="header-language">
+        <button data-lang="ja" title="日本語">JP</button>
+        <button data-lang="ko" title="한국어">KR</button>
+        <button data-lang="zh" title="中文">中文</button>
+        <button data-lang="en" title="English">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="match-list-main">
+  <section class="match-list-hero">
+    <div class="eyebrow">MATCH ARCHIVE / ALL FIXTURES</div>
+    <h1 data-list-label="title">試合一覧</h1>
+    <p data-list-label="description">開催予定の試合から過去の試合結果まで、一覧で確認できます。</p>
+    <div class="match-list-total"><strong id="matchListTotal">—</strong><span data-list-label="total">試合</span></div>
+  </section>
+  <section class="match-list-panel" aria-label="試合一覧">
+    <div class="match-list-toolbar">
+      <div class="match-list-tabs" role="group" aria-label="試合期間">
+        <button type="button" class="active" data-view="current" aria-pressed="true" data-list-label="current">現行シーズン</button>
+        <button type="button" data-view="archive" aria-pressed="false" data-list-label="archive">過去シーズン</button>
+      </div>
+      <label class="match-list-search"><span data-list-label="search">検索</span><input id="matchListSearch" type="search" autocomplete="off" placeholder="チーム・リーグ・試合を検索"></label>
+    </div>
+    <div class="match-list-filters">
+      <label><span data-list-label="league">リーグ・大会</span><select id="matchListLeague"><option value="">すべて</option></select></label>
+      <label><span data-list-label="season">シーズン</span><select id="matchListSeason"><option value="">すべて</option></select></label>
+      <label><span data-list-label="status">試合状況</span><select id="matchListStatus">
+        <option value="" data-list-label="allStatus">すべての試合</option>
+        <option value="upcoming" data-list-label="upcoming">予定</option>
+        <option value="finished" data-list-label="finished">終了</option>
+        <option value="live" data-list-label="live">試合中</option>
+      </select></label>
+    </div>
+    <div class="match-list-columns" aria-hidden="true"><span data-list-label="date">日時</span><span data-list-label="match">対戦カード</span><span data-list-label="result">結果</span><span data-list-label="leagueCol">リーグ・大会</span><span data-list-label="state">状況</span></div>
+    <div id="matchListRows" class="match-list-rows" aria-live="polite"><div class="match-list-loading">Loading matches…</div></div>
+    <div id="matchListPagination" class="match-list-pagination"></div>
+  </section>
+  <div class="match-list-back"><a class="btn" href="index.html" data-list-label="home">← ホームへ戻る</a></div>
+</main>
+<footer>
+  <div><b>ASIA HCBB BASEBALL ALLIANCE</b><br><span>Community・Competition・Connection</span></div>
+  <div class="footer-right"><a class="btn primary footer-admin-link" href="./admin.html">管理者ログイン</a><a class="btn footer-guide-link" href="./guide.html">GUIDE / ご利用案内</a><span>© 2026 Asia HCBB Baseball Alliance</span></div>
+</footer>
+<script src="./data.js"></script>
+<script src="./header.js?v=20261212-2"></script>
+<script src="./match-list.js?v=20261220-1"></script>
+</body>
+</html>
