@@ -3784,3 +3784,9 @@ select option { background: #101a29; color: #f5f8fc; }
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+
+
+/* Match list entry point on homepage */
+.match-list-more{display:flex;justify-content:center;margin-top:22px}
+.match-list-more .btn{display:inline-flex;align-items:center;justify-content:center;border-color:rgba(100,215,255,.3);color:var(--accent)}
+.match-list-more .btn:hover{background:rgba(100,215,255,.08);border-color:var(--accent)}
