@@ -1265,3 +1265,68 @@ body { overflow-x: hidden; }
 :where(button,a,input,select,textarea,[tabindex]):focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
 @media(max-width:850px) { main { width: min(100% - 28px,1480px); padding: 26px 14px; } .admin-create-form,.league-form { grid-template-columns: 1fr; } }
 @media(max-width:600px) { main { width: 100%; padding: 22px 13px; } .admin-create-panel,.admin-edit-panel,.admin-list-panel { padding: 15px; } .module-grid { grid-template-columns: 1fr; } .module-card { min-height: 78px; } .admin-table { min-width: 620px; } }
+
+
+/* Visual polish: reduce dead space and improve contrast across admin tools */
+:root {
+  --bg: #07111f;
+  --panel: #102036;
+  --line: rgba(190,210,232,.24);
+  --text: #f6f8fc;
+  --muted: #b4c1d0;
+  --gold: #e0c17d;
+  --gold2: #f2dda7;
+}
+main { padding-block: clamp(22px,2.6vw,36px); }
+.dashboard-heading { margin-bottom: 4px; }
+.welcome-strip { margin: 20px 0 26px; padding: 12px 16px; }
+.section-label { margin: 0 0 12px; color: #e5c985; }
+.module-grid { gap: 11px; }
+.module-card {
+  min-height: 88px;
+  border-color: rgba(190,210,232,.24);
+  background: linear-gradient(145deg,#142840,#0d1a2b);
+}
+.module-card:hover {
+  border-color: rgba(242,221,167,.72);
+  background: linear-gradient(145deg,#1a304a,#102239);
+}
+.admin-create-panel,.admin-edit-panel,.admin-list-panel {
+  margin-top: 16px;
+  border-color: rgba(190,210,232,.24);
+  background: #0e1b2c;
+}
+.panel-heading { margin-bottom: 14px; }
+.admin-create-form,.league-form { gap: 9px 14px; }
+.admin-create-form label,.league-form label,.player-center-form label {
+  color: #e1e8f0;
+  font-weight: 650;
+}
+.admin-create-form input:not([type="checkbox"]):not([type="radio"]),
+.admin-create-form select,.admin-create-form textarea,
+.league-form input:not([type="checkbox"]):not([type="radio"]),
+.league-form select,.league-form textarea,
+.player-center-form input,.player-center-form select,.player-center-form textarea,
+.player-contract-fieldset input,.player-contract-fieldset select,.player-contract-fieldset textarea {
+  border-color: #526780;
+  background: #091626;
+  color: #f6f8fc;
+}
+input::placeholder,textarea::placeholder { color: #9cabbc; opacity: 1; }
+.admin-table-wrap { border-color: rgba(190,210,232,.25); }
+.admin-table th { color: #d0dae5; background: #17283d; }
+.admin-table td { color: #edf2f8; }
+.admin-table tbody tr:nth-child(even) { background: rgba(255,255,255,.018); }
+.admin-table tbody tr:hover { background: rgba(224,193,125,.09); }
+.outline-button { border-color: #697b90; color: #e6edf5; }
+.outline-button:hover { color: #fff; border-color: var(--gold2); background: rgba(224,193,125,.12); }
+.muted,.site-link,.login-foot { color: #b4c1d0; }
+.login-layout { gap: clamp(28px,5vw,64px); }
+.intro-rule { margin-top: 28px; }
+@media (max-width: 850px) {
+  .welcome-strip { margin: 16px 0 22px; }
+}
+@media (max-width: 600px) {
+  .welcome-strip { margin: 14px 0 20px; }
+  .admin-create-panel,.admin-edit-panel,.admin-list-panel { margin-top: 14px; }
+}
