@@ -3604,7 +3604,7 @@ async function openCommunication() {
     const typeLabel=document.createElement("label");typeLabel.textContent="登録区分";
     const type=document.createElement("select");type.id="playerRegistrationType";
     for(const [value,label] of [["pre_sign","Pre-sign"],["draft","Draft(R○)"],["sign","sign"],["waiver","waiver"],["receive","receive"]]){const option=document.createElement("option");option.value=value;option.textContent=label;type.appendChild(option);}
-    typeLabel.appendChild(type);wrap.appendChild(typeLabel);
+    type.value="sign"; typeLabel.appendChild(type);wrap.appendChild(typeLabel);
     const sourceLabel=document.createElement("label");sourceLabel.id="playerReceiveSourceLabel";sourceLabel.textContent="獲得元チーム・所属";
     const source=document.createElement("select");source.id="playerReceiveSource";source.required=true;
     const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="獲得元を選択";source.appendChild(placeholder);
@@ -3638,7 +3638,7 @@ async function openCommunication() {
     $("playerContractStatus").value = "";
     $("playerContractNotes").value = "";
     populateGlobalPlayerSelect($("playerGlobalSelect"));
-    $("playerRegistrationType").value="sign"; $("playerReceiveSource").replaceChildren(); loadReceiveSources();
+    $("playerRegistrationType").value="sign"; $("playerRegistrationType").dispatchEvent(new Event("change")); $("playerReceiveSource").replaceChildren(); loadReceiveSources();
     $("playerRegistrationControls").hidden=false;
     $("playerName").readOnly = false;
     renderRosterPositionOptions();
@@ -5981,6 +5981,7 @@ $("messageForm").addEventListener(
       fillRosterSelect($("rosterTeamSelect"), eligible, team => team.name);
       loadRosterRecords();
     });
+    ensurePlayerRegistrationControls();
     $("playerForm").addEventListener("submit", savePlayerRecord);
     $("playerGlobalSelect").addEventListener("change",()=>{
       syncGlobalPlayerName("playerGlobalSelect","playerName");
