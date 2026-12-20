@@ -81,8 +81,8 @@
       const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,role_title.asc.nullslast,name.asc"});
       const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
       showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
-        const meta=[p.position,p.nationality].filter(Boolean).map(esc).join(" · ");
-        const hands=[p.batting_hand?"打席 "+p.batting_hand:"",p.throwing_hand?"投球 "+p.throwing_hand:""].filter(Boolean).join(" / ");
+        const meta=[displayPosition(p.position),p.nationality].filter(Boolean).map(esc).join(" · ");
+        const hands=[p.batting_hand?text[lang].bats+" "+displayHand(p.batting_hand):"",p.throwing_hand?text[lang].throws+" "+displayHand(p.throwing_hand):""].filter(Boolean).join(" / ");
         return '<article class="team-detail-card"><div class="team-detail-number">'+esc(p.jersey_number||"—")+'</div><h3>'+esc(p.name)+'</h3>'+(meta?'<div class="team-detail-role">'+meta+'</div>':"")+(hands?'<small>'+esc(hands)+'</small>':"")+(p.profile?'<p>'+esc(p.profile)+'</p>':"")+'</article>';
       });
       showCards($("teamStaffList"),staff,text[lang].emptyStaff,p=>{
