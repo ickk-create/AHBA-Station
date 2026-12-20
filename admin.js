@@ -4708,37 +4708,78 @@ async function openCommunication() {
     });
   }
 
+  function populatePlayerSelect(select, players, selectedValue = "", includeTeam = false) {
+    if (!select) return;
+    select.replaceChildren();
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "選手を選択";
+    select.appendChild(placeholder);
+    for (const player of players || []) {
+      const option = document.createElement("option");
+      option.value = player.name;
+      const meta = [includeTeam ? player.teamLabel : "", player.jersey_number ? "#" + player.jersey_number : "", player.position || ""].filter(Boolean).join(" · ");
+      option.textContent = player.name + (meta ? "（" + meta + "）" : "");
+      select.appendChild(option);
+    }
+    if (selectedValue && ![...select.options].some(option => option.value === selectedValue)) {
+      const legacy = document.createElement("option");
+      legacy.value = selectedValue;
+      legacy.textContent = selectedValue + "（既存記録・登録外）";
+      select.appendChild(legacy);
+    }
+    select.value = selectedValue || "";
+  }
+
+  function getCombinedGameRoster() {
+    const teamIds = { home: $("gameHomeTeam").value, away: $("gameAwayTeam").value };
+    return ["home", "away"].flatMap(side => {
+      const team = gameTeams.find(row => row.id === teamIds[side]);
+      return (gameRosterBySide[side] || []).map(player => ({ ...player, teamLabel: team?.name || (side === "home" ? "Home" : "Away") }));
+    });
+  }
+
+  function updateHomeRunPlayerOptions(row, selectedValue = null) {
+    if (!row) return;
+    const side = row.querySelector("[data-home-run-team]")?.value === "away" ? "away" : "home";
+    const select = row.querySelector("[data-home-run-player]");
+    populatePlayerSelect(select, gameRosterBySide[side] || [], selectedValue === null ? select.value : selectedValue);
+  }
+
   function addLineupRow(containerId, player = "", position = "") {
     const row = document.createElement("div");
     const side = containerId.startsWith("gameHome") ? "home" : "away";
-    const listId = side === "home" ? "gameHomeRosterOptions" : "gameAwayRosterOptions";
     row.className = "game-repeat-row";
-    row.innerHTML = '<input type="text" data-player-name list="' + listId + '" maxlength="100" placeholder="Player name / 選手名 / 선수명 / 球員姓名" aria-label="Player name"><input type="text" data-player-position maxlength="30" placeholder="Position / ポジション / 포지션 / 守備位置" aria-label="Position"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
-    row.querySelector("[data-player-name]").value = player;
+    row.innerHTML = '<select data-player-name aria-label="Player name"></select><input type="text" data-player-position maxlength="30" placeholder="Position / ポジション / 포지션 / 守備位置" aria-label="Position"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    populatePlayerSelect(row.querySelector("[data-player-name]"), gameRosterBySide[side], player);
     row.querySelector("[data-player-position]").value = position;
     $(containerId).appendChild(row);
   }
 
   function updateGameRosterOptions() {
     for (const side of ["home", "away"]) {
-      const list = $("game" + (side === "home" ? "Home" : "Away") + "RosterOptions");
-      if (!list) continue;
-      list.replaceChildren();
-      for (const player of gameRosterBySide[side] || []) {
-        const option = document.createElement("option");
-        option.value = player.name;
-        option.label = [player.jersey_number ? "#" + player.jersey_number : "", player.position || ""].filter(Boolean).join(" · ");
-        list.appendChild(option);
+      const prefix = side === "home" ? "gameHome" : "gameAway";
+      document.querySelectorAll("#" + prefix + "StartersRows [data-player-name], #" + prefix + "BenchRows [data-player-name]").forEach(select => populatePlayerSelect(select, gameRosterBySide[side], select.value));
+      for (const suffix of ["BatteryPitcher", "BatteryCatcher", "Probable"]) {
+        const select = $(prefix + suffix);
+        if (select) populatePlayerSelect(select, gameRosterBySide[side], select.value);
       }
     }
+    const combined = getCombinedGameRoster();
+    ["gamePitchWin", "gamePitchLoss", "gamePitchSave"].forEach(id => {
+      const select = $(id);
+      if (select) populatePlayerSelect(select, combined, select.value, true);
+    });
+    document.querySelectorAll("#gamePitchHoldsRows [data-pitch-hold-player]").forEach(select => populatePlayerSelect(select, combined, select.value, true));
+    document.querySelectorAll("#gameHomeRunsRows .game-home-run-row").forEach(row => updateHomeRunPlayerOptions(row));
   }
 
-  function syncLineupPlayerPosition(input) {
-    const container = input.closest(".game-repeat-list");
+  function syncLineupPlayerPosition(select) {
+    const container = select.closest(".game-repeat-list");
     if (!container) return;
     const side = container.id.startsWith("gameHome") ? "home" : "away";
-    const selected = (gameRosterBySide[side] || []).find(player => player.name.toLocaleLowerCase() === input.value.trim().toLocaleLowerCase());
-    if (selected && selected.position) input.closest(".game-repeat-row").querySelector("[data-player-position]").value = selected.position;
+    const selected = (gameRosterBySide[side] || []).find(player => player.name === select.value);
+    if (selected?.position) select.closest(".game-repeat-row").querySelector("[data-player-position]").value = selected.position;
   }
 
   async function refreshGameLineupRosters() {
@@ -4747,23 +4788,39 @@ async function openCommunication() {
     const scopeId = tournamentMode ? $("gameTournamentSelect").value : $("gameSeasonSelect").value;
     gameRosterBySide = { home: [], away: [] };
     if (scopeId && Object.values(teamIds).some(Boolean)) {
-      let query = client.from("team_players").select("team_id,name,jersey_number,position,is_active")
+      let query = client.from("team_players").select("id,team_id,name,jersey_number,position,is_active")
         .in("team_id", [...new Set(Object.values(teamIds).filter(Boolean))]).eq("is_active", true);
       query = tournamentMode ? query.eq("tournament_id", scopeId) : query.eq("season_id", scopeId);
       const { data, error } = await query.order("sort_order").order("name");
       if (!error) for (const side of ["home", "away"]) gameRosterBySide[side] = (data || []).filter(player => player.team_id === teamIds[side]);
+      else gamesMessage("登録選手を読み込めませんでした: " + error.message, true);
     }
     updateGameRosterOptions();
   }
+
   function addHomeRunRow(item = {}) {
     const row = document.createElement("div");
     row.className = "game-repeat-row game-home-run-row";
-    row.innerHTML = '<select data-home-run-team aria-label="Team"><option value="home">Home / ホーム</option><option value="away">Away / ビジター</option></select><input type="number" data-home-run-inning min="1" max="99" placeholder="Inning / 回" aria-label="Inning"><input type="text" data-home-run-player maxlength="100" placeholder="Player name / 選手名" aria-label="Player name"><input type="number" data-home-run-rbi min="1" max="4" placeholder="RBI / 打点" aria-label="RBI"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    row.innerHTML = '<select data-home-run-team aria-label="Team"><option value="home">Home / ホーム</option><option value="away">Away / ビジター</option></select><input type="number" data-home-run-inning min="1" max="99" placeholder="Inning / 回" aria-label="Inning"><select data-home-run-player aria-label="Player name"></select><input type="number" data-home-run-rbi min="1" max="4" placeholder="RBI / 打点" aria-label="RBI"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
     row.querySelector("[data-home-run-team]").value = item.team === "away" ? "away" : "home";
     row.querySelector("[data-home-run-inning]").value = item.inning ?? "";
-    row.querySelector("[data-home-run-player]").value = item.player || "";
     row.querySelector("[data-home-run-rbi]").value = item.runs ?? ((item.player || item.inning) ? 1 : "");
     $("gameHomeRunsRows").appendChild(row);
+    updateHomeRunPlayerOptions(row, item.player || "");
+  }
+
+  function addPitchHoldRow(player = "") {
+    const row = document.createElement("div");
+    row.className = "game-repeat-row";
+    row.innerHTML = '<select data-pitch-hold-player aria-label="Hold pitcher"></select><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    populatePlayerSelect(row.querySelector("[data-pitch-hold-player]"), getCombinedGameRoster(), player, true);
+    $("gamePitchHoldsRows").appendChild(row);
+  }
+
+  function setPitchHoldRows(players) {
+    const host = $("gamePitchHoldsRows");
+    host.replaceChildren();
+    (Array.isArray(players) && players.length ? players : [""]).forEach(player => addPitchHoldRow(player));
   }
   function collectLineupRows(containerId) {
     return [...$(containerId).querySelectorAll(".game-repeat-row")].map(row => {
@@ -4802,10 +4859,10 @@ async function openCommunication() {
     }
 
     const pitching = data.pitching || {};
-    $("gamePitchWin").value = pitching.win || "";
-    $("gamePitchLoss").value = pitching.loss || "";
-    $("gamePitchSave").value = pitching.save || "";
-    $("gamePitchHolds").value = Array.isArray(pitching.holds) ? pitching.holds.join("\n") : "";
+    populatePlayerSelect($("gamePitchWin"), getCombinedGameRoster(), pitching.win || "", true);
+    populatePlayerSelect($("gamePitchLoss"), getCombinedGameRoster(), pitching.loss || "", true);
+    populatePlayerSelect($("gamePitchSave"), getCombinedGameRoster(), pitching.save || "", true);
+    setPitchHoldRows(pitching.holds);
 
     const battery = data.battery || {};
     for (const side of ["home", "away"]) {
@@ -4906,7 +4963,7 @@ async function openCommunication() {
       win: $("gamePitchWin").value.trim() || null,
       loss: $("gamePitchLoss").value.trim() || null,
       save: $("gamePitchSave").value.trim() || null,
-      holds: readLineValues("gamePitchHolds")
+      holds: [...$("gamePitchHoldsRows").querySelectorAll("[data-pitch-hold-player]")].map(select => select.value.trim()).filter(Boolean)
     };
     if (pitching.win || pitching.loss || pitching.save || pitching.holds.length) detail.pitching = pitching;
 
@@ -5611,7 +5668,7 @@ async function openCommunication() {
       const actionCell = document.createElement("td");
       const editButton = document.createElement("button");
       editButton.type = "button"; editButton.className = "outline-button"; editButton.textContent = t("edit");
-      editButton.addEventListener("click", () => {
+      editButton.addEventListener("click", async () => {
         if (game.tournament_id) {
           $("gameCompetitionType").value = "tournament";
           $("gameLeagueSelect").value = game.home?.league_id || game.tournament?.owner_league_id || leagueId;
@@ -5631,6 +5688,7 @@ async function openCommunication() {
         $("gameHomeScore").value = game.home_score ?? "";
         $("gameAwayScore").value = game.away_score ?? "";
         $("gameCountsForStandings").checked = !!game.counts_for_standings;
+        await refreshGameLineupRosters();
         populateGameDetailInputs(game.detail);
         $("gameFormHeading").textContent = t("gameEdit");
         $("saveGameButton").textContent = t("gameSave");
@@ -6232,22 +6290,27 @@ $("messageForm").addEventListener(
     $("gameAwayTeam").addEventListener("change", refreshGameLineupRosters);
     $("gameForfeitType").addEventListener("change", () => syncForfeitScoreInputs(true));
     $("gameForm").addEventListener("submit", saveGameRecord);
-    $("gameForm").addEventListener("input", event => {
+    $("gameForm").addEventListener("change", event => {
       const playerInput = event.target.closest("[data-player-name]");
       if (playerInput) syncLineupPlayerPosition(playerInput);
+      const homeRunTeam = event.target.closest("[data-home-run-team]");
+      if (homeRunTeam) updateHomeRunPlayerOptions(homeRunTeam.closest(".game-home-run-row"), "");
     });
     $("gameForm").addEventListener("click", event => {
       const addLineup = event.target.closest("[data-add-lineup]");
       const addHomeRun = event.target.closest("[data-add-home-run]");
+      const addPitchHold = event.target.closest("[data-add-pitch-hold]");
       const remove = event.target.closest("[data-remove-row]");
       if (addLineup) addLineupRow(addLineup.dataset.addLineup);
       if (addHomeRun) addHomeRunRow();
+      if (addPitchHold) addPitchHoldRow();
       if (remove) {
         const row = remove.closest(".game-repeat-row");
         const list = remove.closest(".game-repeat-list, #gameHomeRunsRows");
         if (row) row.remove();
         if (list && !list.querySelector(".game-repeat-row")) {
           if (list.id === "gameHomeRunsRows") addHomeRunRow();
+          else if (list.id === "gamePitchHoldsRows") addPitchHoldRow();
           else addLineupRow(list.id);
         }
       }
