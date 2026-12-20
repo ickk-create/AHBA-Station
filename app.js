@@ -1719,7 +1719,8 @@ playerProfileClose: "關閉",
     if(!displayGames.length){const futureGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))>todayKey);if(futureGames.length){const nextDate=getDateKeyInZone(getGameTime(futureGames[0]));displayGames=futureGames.filter(game=>getDateKeyInZone(getGameTime(game))===nextDate);isToday=false;}}
     const heading=document.querySelector(".home-next-games-head > .section-mini");if(heading)heading.textContent=t(isToday?"next.title":"next.upcomingTitle");
     if(!displayGames.length){container.innerHTML=`<div class="next-game-empty">${escapeHTML(t("nextGame.noGame"))}</div>`;updateTicker([]);return;}
-    container.innerHTML=displayGames.map(game=>{const showScore=isFinished(game)||isLive(game);const score=showScore?`<div class="next-game-score"><span>${escapeHTML(getHomeScore(game))}</span><b>:</b><span>${escapeHTML(getAwayScore(game))}</span></div>`:`<span class="next-game-vs">VS</span>`;return `
+    const homeGames=displayGames.slice(0,3);
+    container.innerHTML=homeGames.map(game=>{const showScore=isFinished(game)||isLive(game);const score=showScore?`<div class="next-game-score"><span>${escapeHTML(getHomeScore(game))}</span><b>:</b><span>${escapeHTML(getAwayScore(game))}</span></div>`:`<span class="next-game-vs">VS</span>`;return `
       <div class="next-game-card">
         <div class="next-game-card-meta"><div class="next-game-league">${escapeHTML(getEventName(getGameEventId(game)))}</div><span class="next-game-status ${isFinished(game)?"finished":isLive(game)?"live":"upcoming"}">${escapeHTML(getGameStatusLabel(game))}</span></div>
         <div class="next-game-teams"><strong>${escapeHTML(getGameHome(game))}</strong>${score}<strong>${escapeHTML(getGameAway(game))}</strong></div>
