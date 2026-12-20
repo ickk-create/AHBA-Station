@@ -3389,7 +3389,7 @@ async function openCommunication() {
     const counterpartWrap=document.createElement("div");
     const counterpartLabel=document.createElement("label");counterpartLabel.textContent="トレード相手チーム";
     counterpartWrap.append(counterpartLabel,counterpart);
-    const date=document.createElement("input");date.type="date";date.value=new Date().toISOString().slice(0,10);makeLabel("移籍日・退団日",date);
+    const date=document.createElement("input");date.type="date";date.value=[new Date().getFullYear(),String(new Date().getMonth()+1).padStart(2,"0"),String(new Date().getDate()).padStart(2,"0")].join("-");makeLabel("移籍日・退団日",date);
     const notes=document.createElement("textarea");notes.rows=2;notes.maxLength=1000;notes.placeholder="補足（任意）";makeLabel("備考",notes);
     const message=document.createElement("p");message.className="muted";message.setAttribute("role","status");
     const submit=document.createElement("button");submit.type="submit";submit.className="primary-button";submit.textContent="所属変更を確定";
