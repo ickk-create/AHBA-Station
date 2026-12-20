@@ -809,7 +809,7 @@
       name:"氏名", role:"役職", assignment:"担当", number:"背番号", player:"選手名", position:"ポジション",
       teamHeaders:["チーム名","略称","状態","操作"], seasonHeaders:["シーズン名","期間","現行","公開","状態","操作"],
       playerHeaders:["背番号","選手名","ポジション","備考","状態","操作"], staffHeaders:["氏名","役職","担当","状態","操作"],
-      rolePlaceholder:"役職名を自由に入力", assignmentPlaceholder:"例：投手、打撃、守備・走塁", teamOverviewLabel:"チーム紹介・概要", teamDiscordLabel:"チームDiscord招待URL", seasonTeamsTitle:"シーズン参加チーム", seasonTeamsDesc:"各シーズンに参加するチームを登録します。既存の選手・スタッフ名簿の紐付けは保持されます。", participationSeason:"対象シーズン", saveSeasonTeams:"参加チームを保存", leagueStaffTitle:"リーグスタッフ管理", leagueStaffDesc:"League staff are managed across the league and do not need to be reassigned each season.", leagueStaffAdd:"リーグスタッフを追加", leagueStaffEdit:"リーグスタッフを編集", leagueStaffName:"氏名", leagueStaffRole:"役職名（自由記述）", leagueStaffAssignment:"担当", leagueStaffSeason:"所属シーズン", leagueStaffProfile:"プロフィール・紹介", leagueStaffActive:"在任中", leagueStaffSave:"スタッフを登録", leagueStaffCancel:"キャンセル", leagueStaffCommon:"リーグ共通", leagueStaffHeaders:["氏名","役職名","担当","状態","操作"], leagueStaffRolePlaceholder:"役職名を自由に入力"
+      rolePlaceholder:"役職名を自由に入力", assignmentPlaceholder:"例：投手、打撃、守備・走塁", teamOverviewLabel:"チーム紹介（4言語）", teamDiscordLabel:"チームDiscord招待URL", seasonTeamsTitle:"シーズン参加チーム", seasonTeamsDesc:"各シーズンに参加するチームを登録します。既存の選手・スタッフ名簿の紐付けは保持されます。", participationSeason:"対象シーズン", saveSeasonTeams:"参加チームを保存", leagueStaffTitle:"リーグスタッフ管理", leagueStaffDesc:"League staff are managed across the league and do not need to be reassigned each season.", leagueStaffAdd:"リーグスタッフを追加", leagueStaffEdit:"リーグスタッフを編集", leagueStaffName:"氏名", leagueStaffRole:"役職名（自由記述）", leagueStaffAssignment:"担当", leagueStaffSeason:"所属シーズン", leagueStaffProfile:"プロフィール・紹介", leagueStaffActive:"在任中", leagueStaffSave:"スタッフを登録", leagueStaffCancel:"キャンセル", leagueStaffCommon:"リーグ共通", leagueStaffHeaders:["氏名","役職名","担当","状態","操作"], leagueStaffRolePlaceholder:"役職名を自由に入力"
     },
     en: {
       leagueLoading:"Loading leagues...", leagueCreate:"Create League", regionExample:"e.g. East Asia / North America",
@@ -821,7 +821,7 @@
       name:"Name", role:"Role", assignment:"Assignment", number:"No.", player:"Player", position:"Position",
       teamHeaders:["Team Name","Short Name","Status","Actions"], seasonHeaders:["Season","Period","Current","Published","Status","Actions"],
       playerHeaders:["No.","Player","Position","Notes","Status","Actions"], staffHeaders:["Name","Role","Assignment","Status","Actions"],
-      rolePlaceholder:"Enter any role title", assignmentPlaceholder:"e.g. Pitching, Hitting, Fielding / Baserunning", teamOverviewLabel:"Team Overview", teamDiscordLabel:"Team Discord Invite URL", seasonTeamsTitle:"Season Participants", seasonTeamsDesc:"Select the teams participating in each season. Existing roster links are preserved.", participationSeason:"Season", saveSeasonTeams:"Save Participating Teams", leagueStaffTitle:"League Staff Management", leagueStaffDesc:"리그 스태프는 리그 공통으로 관리되며 시즌마다 다시 지정할 필요가 없습니다.", leagueStaffAdd:"Add League Staff", leagueStaffEdit:"Edit League Staff", leagueStaffName:"Name", leagueStaffRole:"Role Title (Free Text)", leagueStaffAssignment:"Assignment", leagueStaffSeason:"Season", leagueStaffProfile:"Profile", leagueStaffActive:"Active", leagueStaffSave:"Save Staff", leagueStaffCancel:"Cancel", leagueStaffCommon:"League-wide", leagueStaffHeaders:["Name","Role Title","Assignment","Status","Actions"], leagueStaffRolePlaceholder:"Enter any role title"
+      rolePlaceholder:"Enter any role title", assignmentPlaceholder:"e.g. Pitching, Hitting, Fielding / Baserunning", teamOverviewLabel:"Team Overview (4 languages)", teamDiscordLabel:"Team Discord Invite URL", seasonTeamsTitle:"Season Participants", seasonTeamsDesc:"Select the teams participating in each season. Existing roster links are preserved.", participationSeason:"Season", saveSeasonTeams:"Save Participating Teams", leagueStaffTitle:"League Staff Management", leagueStaffDesc:"리그 스태프는 리그 공통으로 관리되며 시즌마다 다시 지정할 필요가 없습니다.", leagueStaffAdd:"Add League Staff", leagueStaffEdit:"Edit League Staff", leagueStaffName:"Name", leagueStaffRole:"Role Title (Free Text)", leagueStaffAssignment:"Assignment", leagueStaffSeason:"Season", leagueStaffProfile:"Profile", leagueStaffActive:"Active", leagueStaffSave:"Save Staff", leagueStaffCancel:"Cancel", leagueStaffCommon:"League-wide", leagueStaffHeaders:["Name","Role Title","Assignment","Status","Actions"], leagueStaffRolePlaceholder:"Enter any role title"
     },
     ko: {
       leagueLoading:"리그 목록을 불러오는 중...", leagueCreate:"리그 신규 등록", regionExample:"예: 동아시아 / 북미",
@@ -833,7 +833,7 @@
       name:"이름", role:"직책", assignment:"담당", number:"등번호", player:"선수명", position:"포지션",
       teamHeaders:["팀명","약칭","상태","작업"], seasonHeaders:["시즌명","기간","현재","공개","상태","작업"],
       playerHeaders:["등번호","선수명","포지션","비고","상태","작업"], staffHeaders:["이름","직책","담당","상태","작업"],
-      rolePlaceholder:"직책명을 자유롭게 입력", assignmentPlaceholder:"예: 투수, 타격, 수비·주루", teamOverviewLabel:"팀 소개 및 개요", teamDiscordLabel:"팀 Discord 초대 URL", seasonTeamsTitle:"시즌 참가 팀", seasonTeamsDesc:"각 시즌에 참가하는 팀을 등록합니다. 기존 선수 및 스태프 명단 연결은 유지됩니다.", participationSeason:"대상 시즌", saveSeasonTeams:"참가 팀 저장", leagueStaffTitle:"리그 스태프 관리", leagueStaffDesc:"聯賽工作人員由整個聯賽統一管理，無須每個賽季重新指派。", leagueStaffAdd:"리그 스태프 추가", leagueStaffEdit:"리그 스태프 수정", leagueStaffName:"이름", leagueStaffRole:"직책명 (자유 입력)", leagueStaffAssignment:"담당", leagueStaffSeason:"소속 시즌", leagueStaffProfile:"프로필 및 소개", leagueStaffActive:"재직 중", leagueStaffSave:"스태프 등록", leagueStaffCancel:"취소", leagueStaffCommon:"리그 공통", leagueStaffHeaders:["이름","직책명","담당","상태","작업"], leagueStaffRolePlaceholder:"직책명을 자유롭게 입력"
+      rolePlaceholder:"직책명을 자유롭게 입력", assignmentPlaceholder:"예: 투수, 타격, 수비·주루", teamOverviewLabel:"팀 소개 (4개 언어)", teamDiscordLabel:"팀 Discord 초대 URL", seasonTeamsTitle:"시즌 참가 팀", seasonTeamsDesc:"각 시즌에 참가하는 팀을 등록합니다. 기존 선수 및 스태프 명단 연결은 유지됩니다.", participationSeason:"대상 시즌", saveSeasonTeams:"참가 팀 저장", leagueStaffTitle:"리그 스태프 관리", leagueStaffDesc:"聯賽工作人員由整個聯賽統一管理，無須每個賽季重新指派。", leagueStaffAdd:"리그 스태프 추가", leagueStaffEdit:"리그 스태프 수정", leagueStaffName:"이름", leagueStaffRole:"직책명 (자유 입력)", leagueStaffAssignment:"담당", leagueStaffSeason:"소속 시즌", leagueStaffProfile:"프로필 및 소개", leagueStaffActive:"재직 중", leagueStaffSave:"스태프 등록", leagueStaffCancel:"취소", leagueStaffCommon:"리그 공통", leagueStaffHeaders:["이름","직책명","담당","상태","작업"], leagueStaffRolePlaceholder:"직책명을 자유롭게 입력"
     },
     zh: {
       leagueLoading:"正在載入聯盟列表...", leagueCreate:"新增聯盟", regionExample:"例如：東亞／北美",
@@ -845,7 +845,7 @@
       name:"姓名", role:"職務", assignment:"負責項目", number:"背號", player:"球員姓名", position:"守備位置",
       teamHeaders:["球隊名稱","簡稱","狀態","操作"], seasonHeaders:["賽季名稱","期間","目前","公開","狀態","操作"],
       playerHeaders:["背號","球員姓名","守備位置","備註","狀態","操作"], staffHeaders:["姓名","職務","負責項目","狀態","操作"],
-      rolePlaceholder:"可自由輸入職稱", assignmentPlaceholder:"例如：投手、打擊、守備／跑壘", teamOverviewLabel:"球隊介紹與概要", teamDiscordLabel:"球隊 Discord 邀請網址", seasonTeamsTitle:"賽季參賽隊伍", seasonTeamsDesc:"設定各賽季的參賽隊伍，既有球員與工作人員名單關聯會保留。", participationSeason:"目標賽季", saveSeasonTeams:"儲存參賽隊伍", leagueStaffTitle:"聯賽工作人員管理", leagueStaffDesc:"リーグ運営スタッフはシーズン共通で管理されます。", leagueStaffAdd:"新增聯賽工作人員", leagueStaffEdit:"編輯聯賽工作人員", leagueStaffName:"姓名", leagueStaffRole:"職稱（自由填寫）", leagueStaffAssignment:"負責項目", leagueStaffSeason:"所屬賽季", leagueStaffProfile:"個人資料與介紹", leagueStaffActive:"在任中", leagueStaffSave:"儲存工作人員", leagueStaffCancel:"取消", leagueStaffCommon:"聯賽共通", leagueStaffHeaders:["姓名","職稱","負責項目","狀態","操作"], leagueStaffRolePlaceholder:"可自由輸入職稱"
+      rolePlaceholder:"可自由輸入職稱", assignmentPlaceholder:"例如：投手、打擊、守備／跑壘", teamOverviewLabel:"球隊介紹（4種語言）", teamDiscordLabel:"球隊 Discord 邀請網址", seasonTeamsTitle:"賽季參賽隊伍", seasonTeamsDesc:"設定各賽季的參賽隊伍，既有球員與工作人員名單關聯會保留。", participationSeason:"目標賽季", saveSeasonTeams:"儲存參賽隊伍", leagueStaffTitle:"聯賽工作人員管理", leagueStaffDesc:"リーグ運営スタッフはシーズン共通で管理されます。", leagueStaffAdd:"新增聯賽工作人員", leagueStaffEdit:"編輯聯賽工作人員", leagueStaffName:"姓名", leagueStaffRole:"職稱（自由填寫）", leagueStaffAssignment:"負責項目", leagueStaffSeason:"所屬賽季", leagueStaffProfile:"個人資料與介紹", leagueStaffActive:"在任中", leagueStaffSave:"儲存工作人員", leagueStaffCancel:"取消", leagueStaffCommon:"聯賽共通", leagueStaffHeaders:["姓名","職稱","負責項目","狀態","操作"], leagueStaffRolePlaceholder:"可自由輸入職稱"
     }
   };
 
@@ -2832,7 +2832,7 @@ async function openCommunication() {
     const leagueId = $("operationLeagueSelect").value; if (!leagueId) return;
     operationMessage(t("loadingRecords"));
     const [tr, sr, lr] = await Promise.all([
-      client.from("teams").select("id,league_id,name,short_name,overview,discord_url,is_active").eq("league_id", leagueId).order("name"),
+      client.from("teams").select("id,league_id,name,short_name,overview,overview_translations,discord_url,is_active").eq("league_id", leagueId).order("name"),
       client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published,is_archived,standings_mode,manual_standings").eq("league_id", leagueId).order("start_date", {ascending:false}),
       client.from("leagues").select("id,ranking_method,win_points,draw_points,loss_points,tie_breaker_order").eq("id", leagueId).single()
     ]);
@@ -2859,7 +2859,7 @@ async function openCommunication() {
       [team.name, team.short_name || "—", team.is_active ? t("active") : t("inactive")].forEach(v => { const td=document.createElement("td"); td.textContent=v; row.appendChild(td); });
       const td=document.createElement("td"), btn=document.createElement("button"); btn.type="button"; btn.className="outline-button"; btn.textContent=t("edit");
       btn.addEventListener("click",()=>{
-        editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; $("teamOverview").value=team.overview||""; $("teamDiscordUrl").value=team.discord_url||""; $("teamActive").checked=!!team.is_active;
+        editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; const overviewTranslations=team.overview_translations||{}; $("teamOverviewJa").value=overviewTranslations.ja||team.overview||""; $("teamOverviewKo").value=overviewTranslations.ko||""; $("teamOverviewZh").value=overviewTranslations.zh||""; $("teamOverviewEn").value=overviewTranslations.en||""; $("teamDiscordUrl").value=team.discord_url||""; $("teamActive").checked=!!team.is_active;
         const assignedSeason=operationTeamSeasonMap.get(team.id); $("teamSeasonSelect").value=assignedSeason||$("teamSeasonSelect").value; $("teamSeasonSelect").disabled=!!assignedSeason;
         $("teamFormHeading").textContent=t("teamEdit"); $("saveTeamButton").textContent=t("saveChanges"); $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"});
       });
@@ -2948,11 +2948,11 @@ async function openCommunication() {
     event.preventDefault(); const leagueId=$("operationLeagueSelect").value;
     if(!leagueId||!canManageLeagueOperations()) return;
     const seasonId=$("teamSeasonSelect").value;
-    const payload={league_id:leagueId,name:$("teamName").value.trim(),short_name:$("teamShortName").value.trim()||null,overview:$("teamOverview").value.trim()||null,discord_url:$("teamDiscordUrl").value.trim()||null,is_active:$("teamActive").checked};
+    const overviewTranslations={ja:$("teamOverviewJa").value.trim(),ko:$("teamOverviewKo").value.trim(),zh:$("teamOverviewZh").value.trim(),en:$("teamOverviewEn").value.trim()}; const payload={league_id:leagueId,name:$("teamName").value.trim(),short_name:$("teamShortName").value.trim()||null,overview:overviewTranslations.ja||null,overview_translations:overviewTranslations,discord_url:$("teamDiscordUrl").value.trim()||null,is_active:$("teamActive").checked};
     if(!payload.name||!seasonId){operationMessage("チーム名と所属シーズンを指定してください。",true);return;} const button=$("saveTeamButton");button.disabled=true;
     try {
       if(editingTeamId) {
-        const result=await client.from("teams").update({name:payload.name,short_name:payload.short_name,overview:payload.overview,discord_url:payload.discord_url,is_active:payload.is_active}).eq("id",editingTeamId).eq("league_id",leagueId);
+        const result=await client.from("teams").update({name:payload.name,short_name:payload.short_name,overview:payload.overview,overview_translations:payload.overview_translations,discord_url:payload.discord_url,is_active:payload.is_active}).eq("id",editingTeamId).eq("league_id",leagueId);
         if(result.error)throw result.error;
         if(!operationTeamSeasonMap.has(editingTeamId)) { const linked=await client.from("season_teams").insert({team_id:editingTeamId,season_id:seasonId}); if(linked.error)throw linked.error; }
       } else {
