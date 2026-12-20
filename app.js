@@ -1663,6 +1663,13 @@ playerProfileClose: "關閉",
   function escapeHeroText(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[character]));
   }
+  function safeHeroSlideLink(value) {
+    const link = String(value || "#").trim();
+    if (link.startsWith("#")) return link;
+    if (link.startsWith("/") && !link.startsWith("//")) return link;
+    try { const parsed = new URL(link, location.origin); if (parsed.protocol === "https:") return parsed.href; } catch (_) {}
+    return "#";
+  }
   function heroSlideArtMarkup(variant, eyebrow) {
     const kicker = escapeHeroText(eyebrow || "ASIA HCBB");
     if (variant === "match") return '<div class="hero-slide-art hero-slide-art--match" aria-hidden="true"><span class="hero-art-kicker">' + kicker + '</span><strong>GAME<br><em>ON.</em></strong><div class="hero-art-score"><span>HOME</span><b>VS</b><span>AWAY</span></div></div>';
@@ -1695,7 +1702,7 @@ playerProfileClose: "關閉",
       track.innerHTML=publicHeroSlides.map((row,index)=>{
         const variant=["identity","match","league","custom"].includes(row.variant)?row.variant:"identity";
         const heading=index===0?"h1":"h2";
-        return '<article class="hero-slide hero-slide--'+variant+'" data-hero-slide="'+index+'" aria-hidden="'+(index===0?"false":"true")+'"><div class="hero-slide-copy"><div class="eyebrow" data-hero-eyebrow></div><'+heading+' data-hero-title></'+heading+'><p data-hero-description></p><a class="btn primary" data-hero-link href="'+escapeHeroText(row.link_url||"#")+'"></a></div>'+heroSlideArtMarkup(variant,heroSlideText(row.eyebrow))+'<span class="hero-slide-index" aria-hidden="true">'+String(index+1).padStart(2,"0")+' <i>/ '+String(publicHeroSlides.length).padStart(2,"0")+'</i></span></article>';
+        return '<article class="hero-slide hero-slide--'+variant+'" data-hero-slide="'+index+'" aria-hidden="'+(index===0?"false":"true")+'"><div class="hero-slide-copy"><div class="eyebrow" data-hero-eyebrow></div><'+heading+' data-hero-title></'+heading+'><p data-hero-description></p><a class="btn primary" data-hero-link href="'+escapeHeroText(safeHeroSlideLink(row.link_url))+'"></a></div>'+heroSlideArtMarkup(variant,heroSlideText(row.eyebrow))+'<span class="hero-slide-index" aria-hidden="true">'+String(index+1).padStart(2,"0")+' <i>/ '+String(publicHeroSlides.length).padStart(2,"0")+'</i></span></article>';
       }).join("");
       dots.replaceChildren();
       publicHeroSlides.forEach((row,index)=>{
