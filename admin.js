@@ -3363,7 +3363,7 @@ async function openCommunication() {
       section.appendChild(note); return;
     }
     const form = document.createElement("form"); form.className = "admin-create-form league-form";
-    const makeLabel = (text, control) => { const label = document.createElement("label"); label.textContent = text; form.append(label, control); };
+    const makeLabel = (text, control) => { const label = document.createElement("label"); label.append(document.createTextNode(text), control); form.appendChild(label); };
     const source = document.createElement("select");
     for (const row of activeRows) {
       const option = document.createElement("option"); option.value = row.id;
@@ -3381,8 +3381,8 @@ async function openCommunication() {
     for (const item of playerDetailCache.teams) { const option=document.createElement("option");option.value=item.id;option.textContent=item.name;team.appendChild(option); }
     const season = document.createElement("select");
     const seasonPlaceholder=document.createElement("option");seasonPlaceholder.value="";seasonPlaceholder.textContent="移籍先シーズンを選択";season.appendChild(seasonPlaceholder);
-    const teamLabel=document.createElement("label");teamLabel.textContent="移籍先チーム";destinationWrap.append(teamLabel,team);
-    const seasonLabel=document.createElement("label");seasonLabel.textContent="移籍先シーズン";destinationWrap.append(seasonLabel,season);
+    const teamLabel=document.createElement("label");teamLabel.append(document.createTextNode("移籍先チーム"),team);destinationWrap.appendChild(teamLabel);
+    const seasonLabel=document.createElement("label");seasonLabel.append(document.createTextNode("移籍先シーズン"),season);destinationWrap.appendChild(seasonLabel);
     const counterpart = document.createElement("select");
     const noCounterpart=document.createElement("option");noCounterpart.value="";noCounterpart.textContent="相手チームを選択";counterpart.appendChild(noCounterpart);
     for (const item of playerDetailCache.teams) { const option=document.createElement("option");option.value=item.id;option.textContent=item.name;counterpart.appendChild(option); }
@@ -3413,7 +3413,6 @@ async function openCommunication() {
     reason.addEventListener("change",syncReason);
     refreshSeasons();syncReason();
     form.append(destinationWrap,counterpartWrap);
-    makeLabel(" ",document.createElement("span"));
     form.append(message,submit);
     form.addEventListener("submit",async event=>{
       event.preventDefault();
