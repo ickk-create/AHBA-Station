@@ -696,7 +696,11 @@
               <label id="teamNameLabel" for="teamName">チーム名</label><input id="teamName" maxlength="100" required>
               <label id="teamSeasonLabel" for="teamSeasonSelect">所属シーズン</label><select id="teamSeasonSelect" required></select>
               <label id="teamShortNameLabel" for="teamShortName">略称</label><input id="teamShortName" maxlength="30">
-              <label id="teamOverviewLabel" for="teamOverview">チーム紹介・概要</label><textarea id="teamOverview" rows="3" maxlength="3000" placeholder="チームの特徴、方針、沿革など"></textarea>
+              <label id="teamOverviewLabel" for="teamOverviewJa">チーム紹介（4言語）</label>
+              <label for="teamOverviewJa">日本語</label><textarea id="teamOverviewJa" rows="3" maxlength="3000" placeholder="チームの特徴、方針、沿革など"></textarea>
+              <label for="teamOverviewKo">한국어</label><textarea id="teamOverviewKo" rows="3" maxlength="3000"></textarea>
+              <label for="teamOverviewZh">繁體中文</label><textarea id="teamOverviewZh" rows="3" maxlength="3000"></textarea>
+              <label for="teamOverviewEn">English</label><textarea id="teamOverviewEn" rows="3" maxlength="3000"></textarea>
               <label id="teamDiscordUrlLabel" for="teamDiscordUrl">チームDiscord招待URL</label><input id="teamDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
               <label class="league-publish-toggle"><input id="teamActive" type="checkbox" checked> <span id="teamActiveLabel">有効なチーム</span></label>
               <div class="league-panel-actions"><button type="submit" id="saveTeamButton" class="primary-button">チームを登録</button><button type="button" id="cancelTeamEdit" class="outline-button" hidden>キャンセル</button></div>
