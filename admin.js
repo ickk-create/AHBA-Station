@@ -3411,7 +3411,7 @@ async function openCommunication() {
           period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録終了"));
       }
       if (playerDetailCache.movements.length) {
-        const reasonLabels = {trade:"トレード",free_agency:"FA移籍",release:"自由契約",contract_expired:"契約満了",retirement:"引退",other:"その他"};
+        const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft(R○)",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
         for (const movement of playerDetailCache.movements) {
           addLine("移籍履歴：" + (reasonLabels[movement.reason] || movement.reason),
             (movement.from_team?.name || "所属なし") + " → " + (movement.to_team?.name || "退団") +
@@ -3641,7 +3641,7 @@ async function openCommunication() {
     const form = document.createElement("form"); form.className = "admin-create-form league-form";
     const heading = document.createElement("h4"); heading.textContent = player.name + " の移籍・退団";
     const help = document.createElement("p"); help.className = "muted";
-    help.textContent = "このリーグ内でのみ所属を変更します。他リーグでの所属情報は変更されません。";
+    help.textContent = "このリーグ内でのみ所属を変更します。他リーグでの所属情報は変更されません。releaseは非ドラフト選手（Pre-signを含む）、removeはドラフト選手の放出に使用します。";
     form.append(heading, help);
     const makeLabel = (labelText, control) => { const label=document.createElement("label"); label.append(document.createTextNode(labelText),control); form.appendChild(label); };
     const reason = document.createElement("select");
@@ -3678,7 +3678,7 @@ async function openCommunication() {
       const needsDestination=["pre_sign","draft","sign","waiver","receive","trade"].includes(reason.value);
       destinationWrap.hidden=!needsDestination;counterpartWrap.hidden=reason.value!=="trade";
       team.required=needsDestination;season.required=needsDestination;counterpart.required=reason.value==="trade";
-      submit.textContent=needsDestination?"取引を確定":"選手をremove/release";
+      submit.textContent="処理を確定";
     };
     reason.addEventListener("change",syncReason);refreshSeasons();syncReason();
     form.append(destinationWrap,counterpartWrap,message,actions);
