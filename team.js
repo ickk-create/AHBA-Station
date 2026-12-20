@@ -3,10 +3,10 @@
   const SUPABASE_URL = "https://lirtzfvxyejztnqtojor.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_hAu9Emc4Zh-YX0CPf7PwTQ_RW_tK9oe";
   const text = {
-    ja:{navGames:"試合",navStandings:"順位表",navLeagues:"リーグ",navAbout:"AHBA紹介",roster:"選手名簿",staff:"チームスタッフ",season:"シーズン",notFound:"チームが見つかりません",notFoundDesc:"指定されたチームは存在しないか、公開されていません。",emptyPlayers:"このシーズンの選手情報はありません。",emptyStaff:"このシーズンのスタッフ情報はありません。",loading:"読み込み中...",loadError:"情報を読み込めませんでした。",back:"← リーグへ戻る",tournamentBack:"← 大会・試合一覧へ戻る",tournament:"大会",discord:"Discord"},
-    ko:{navGames:"경기",navStandings:"순위표",navLeagues:"리그",navAbout:"AHBA 소개",roster:"선수 명단",staff:"팀 스태프",season:"시즌",notFound:"팀을 찾을 수 없습니다",notFoundDesc:"지정된 팀이 존재하지 않거나 공개되지 않았습니다.",emptyPlayers:"이 시즌의 선수 정보가 없습니다.",emptyStaff:"이 시즌의 스태프 정보가 없습니다.",loading:"불러오는 중...",loadError:"정보를 불러오지 못했습니다.",back:"← 리그로 돌아가기",tournamentBack:"← 대회·경기 목록으로 돌아가기",tournament:"대회",discord:"Discord"},
-    zh:{navGames:"賽事",navStandings:"排名",navLeagues:"聯賽",navAbout:"AHBA介紹",roster:"球員名單",staff:"球隊工作人員",season:"賽季",notFound:"找不到球隊",notFoundDesc:"指定的球隊不存在或尚未公開。",emptyPlayers:"此賽季沒有球員資訊。",emptyStaff:"此賽季沒有工作人員資訊。",loading:"載入中...",loadError:"無法載入資訊。",back:"← 返回聯賽",tournamentBack:"← 返回大賽與賽事列表",tournament:"大賽",discord:"Discord"},
-    en:{navGames:"Games",navStandings:"Standings",navLeagues:"Leagues",navAbout:"About AHBA",roster:"Player Roster",staff:"Team Staff",season:"Season",notFound:"Team Not Found",notFoundDesc:"The specified team does not exist or is not public.",emptyPlayers:"No player information is available for this season.",emptyStaff:"No staff information is available for this season.",loading:"Loading...",loadError:"Could not load the information.",back:"← Back to League",tournamentBack:"← Back to Tournaments & Games",tournament:"Tournament",discord:"Discord"}
+    ja:{navGames:"試合",navStandings:"順位表",navLeagues:"リーグ",navAbout:"AHBA紹介",bats:"打席",throws:"投球",right:"右",left:"左",switch:"両",roster:"選手名簿",staff:"チームスタッフ",season:"シーズン",notFound:"チームが見つかりません",notFoundDesc:"指定されたチームは存在しないか、公開されていません。",emptyPlayers:"このシーズンの選手情報はありません。",emptyStaff:"このシーズンのスタッフ情報はありません。",loading:"読み込み中...",loadError:"情報を読み込めませんでした。",back:"← リーグへ戻る",tournamentBack:"← 大会・試合一覧へ戻る",tournament:"大会",discord:"Discord"},
+    ko:{navGames:"경기",navStandings:"순위표",navLeagues:"리그",navAbout:"AHBA 소개",bats:"타격",throws:"투구",right:"우",left:"좌",switch:"양",roster:"선수 명단",staff:"팀 스태프",season:"시즌",notFound:"팀을 찾을 수 없습니다",notFoundDesc:"지정된 팀이 존재하지 않거나 공개되지 않았습니다.",emptyPlayers:"이 시즌의 선수 정보가 없습니다.",emptyStaff:"이 시즌의 스태프 정보가 없습니다.",loading:"불러오는 중...",loadError:"정보를 불러오지 못했습니다.",back:"← 리그로 돌아가기",tournamentBack:"← 대회·경기 목록으로 돌아가기",tournament:"대회",discord:"Discord"},
+    zh:{navGames:"賽事",navStandings:"排名",navLeagues:"聯賽",navAbout:"AHBA介紹",bats:"打擊",throws:"投球",right:"右",left:"左",switch:"左右",roster:"球員名單",staff:"球隊工作人員",season:"賽季",notFound:"找不到球隊",notFoundDesc:"指定的球隊不存在或尚未公開。",emptyPlayers:"此賽季沒有球員資訊。",emptyStaff:"此賽季沒有工作人員資訊。",loading:"載入中...",loadError:"無法載入資訊。",back:"← 返回聯賽",tournamentBack:"← 返回大賽與賽事列表",tournament:"大賽",discord:"Discord"},
+    en:{navGames:"Games",navStandings:"Standings",navLeagues:"Leagues",navAbout:"About AHBA",bats:"Bats",throws:"Throws",right:"Right",left:"Left",switch:"Switch",roster:"Player Roster",staff:"Team Staff",season:"Season",notFound:"Team Not Found",notFoundDesc:"The specified team does not exist or is not public.",emptyPlayers:"No player information is available for this season.",emptyStaff:"No staff information is available for this season.",loading:"Loading...",loadError:"Could not load the information.",back:"← Back to League",tournamentBack:"← Back to Tournaments & Games",tournament:"Tournament",discord:"Discord"}
   };
   let lang = localStorage.getItem("asiaHCBBLanguage") || "ja";
   if (!text[lang]) lang = "ja";
@@ -34,6 +34,21 @@
     $("teamSeasonName").textContent=teamSeasonName ? (teamTournamentId ? teamSeasonName : text[lang].season + ": " + teamSeasonName) : "";
     document.documentElement.lang=lang==="zh"?"zh-TW":lang;
   }
+  function displayPosition(value){
+    const positions={
+      "投手":{ja:"投手",ko:"투수",zh:"投手",en:"Pitcher"},"捕手":{ja:"捕手",ko:"포수",zh:"捕手",en:"Catcher"},
+      "一塁手":{ja:"一塁手",ko:"1루수",zh:"一壘手",en:"First Baseman"},"二塁手":{ja:"二塁手",ko:"2루수",zh:"二壘手",en:"Second Baseman"},
+      "三塁手":{ja:"三塁手",ko:"3루수",zh:"三壘手",en:"Third Baseman"},"遊撃手":{ja:"遊撃手",ko:"유격수",zh:"游擊手",en:"Shortstop"},
+      "外野手":{ja:"外野手",ko:"외야수",zh:"外野手",en:"Outfielder"},"左翼手":{ja:"左翼手",ko:"좌익수",zh:"左外野手",en:"Left Fielder"},
+      "中堅手":{ja:"中堅手",ko:"중견수",zh:"中外野手",en:"Center Fielder"},"右翼手":{ja:"右翼手",ko:"우익수",zh:"右外野手",en:"Right Fielder"},
+      "内野手":{ja:"内野手",ko:"내야수",zh:"內野手",en:"Infielder"},"指名打者":{ja:"指名打者",ko:"지명타자",zh:"指定打擊",en:"Designated Hitter"}
+    };
+    return positions[value]?.[lang]||value||"";
+  }
+  function displayHand(value){
+    const map={"右":text[lang].right,"左":text[lang].left,"両":text[lang].switch,"両打":text[lang].switch};
+    return map[value]||value||"";
+  }
   function showCards(target, rows, emptyText, renderer){
     target.innerHTML = rows.length ? rows.map(renderer).join("") : '<div class="team-empty">'+esc(emptyText)+'</div>';
   }
@@ -47,8 +62,8 @@
       const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"sort_order.asc,role_title.asc.nullslast,name.asc"});
       const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
       showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
-        const meta=[p.position,p.nationality].filter(Boolean).map(esc).join(" · ");
-        const hands=[p.batting_hand?"打席 "+p.batting_hand:"",p.throwing_hand?"投球 "+p.throwing_hand:""].filter(Boolean).join(" / ");
+        const meta=[displayPosition(p.position),p.nationality].filter(Boolean).map(esc).join(" · ");
+        const hands=[p.batting_hand?text[lang].bats+" "+displayHand(p.batting_hand):"",p.throwing_hand?text[lang].throws+" "+displayHand(p.throwing_hand):""].filter(Boolean).join(" / ");
         return '<article class="team-detail-card"><div class="team-detail-number">'+esc(p.jersey_number||"—")+'</div><h3>'+esc(p.name)+'</h3>'+(meta?'<div class="team-detail-role">'+meta+'</div>':"")+(hands?'<small>'+esc(hands)+'</small>':"")+(p.profile?'<p>'+esc(p.profile)+'</p>':"")+'</article>';
       });
       showCards($("teamStaffList"),staff,text[lang].emptyStaff,p=>{
