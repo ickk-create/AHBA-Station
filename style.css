@@ -3710,7 +3710,7 @@ select option { background: #101a29; color: #f5f8fc; }
   .hero-slide-index { right: 22px; bottom: 20px; }
 }
 @media (max-width: 600px) {
-  .home-page .hero-carousel { margin: 18px 14px 18px; }
+  .home-page .hero-carousel { margin: 18px 5vw; }
   .hero-carousel-track { min-height: 0; border-radius: 16px; }
   .hero-slide { padding: 28px 22px 58px; gap: 22px; }
   .hero-slide-copy h1,.hero-slide-copy h2 { font-size: clamp(30px,8vw,42px); }
@@ -3722,7 +3722,7 @@ select option { background: #101a29; color: #f5f8fc; }
   .hero-art-map span { width: 36px; height: 36px; font-size: 8px; }
   .hero-art-map span:last-child { width: 48px; height: 48px; }
   .hero-slide-index { right: 18px; bottom: 17px; font-size: 11px; }
-  .home-next-games { margin: 0 14px 20px; padding: 17px 14px; }
+  .home-next-games { margin: 0 5vw 20px; padding: 17px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
