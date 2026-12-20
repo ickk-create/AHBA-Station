@@ -3411,9 +3411,9 @@ async function openCommunication() {
           period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録終了"));
       }
       if (playerDetailCache.movements.length) {
-        const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft(R○)",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
+        const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
         for (const movement of playerDetailCache.movements) {
-          addLine("移籍履歴：" + (movement.reason==="draft"&&movement.draft_round ? "Draft(R"+movement.draft_round+")" : (reasonLabels[movement.reason] || movement.reason)),
+          addLine("移籍履歴：" + (movement.reason==="draft"&&movement.draft_round ? "Draft（"+movement.draft_round+"巡目）" : (reasonLabels[movement.reason] || movement.reason)),
             (movement.from_team?.name || "所属なし") + " → " + (movement.to_team?.name || "退団") +
             " / " + movement.effective_date + (movement.counterpart_team?.name ? " / 相手：" + movement.counterpart_team.name : "") +
             (movement.notes ? " / " + movement.notes : ""));
@@ -3603,7 +3603,7 @@ async function openCommunication() {
     const wrap=document.createElement("div");wrap.id="playerRegistrationControls";
     const typeLabel=document.createElement("label");typeLabel.textContent="登録区分";
     const type=document.createElement("select");type.id="playerRegistrationType";
-    for(const [value,label] of [["pre_sign","Pre-sign"],["draft","Draft(R○)"],["sign","sign"],["waiver","waiver"],["receive","receive"]]){const option=document.createElement("option");option.value=value;option.textContent=label;type.appendChild(option);}
+    for(const [value,label] of [["pre_sign","Pre-sign"],["draft","Draft"],["sign","sign"],["waiver","waiver"],["receive","receive"]]){const option=document.createElement("option");option.value=value;option.textContent=label;type.appendChild(option);}
     type.value="sign"; typeLabel.appendChild(type);wrap.appendChild(typeLabel);
     const draftRoundLabel=document.createElement("label");draftRoundLabel.id="playerDraftRoundLabel";draftRoundLabel.textContent="ドラフト巡目";
     const draftRound=document.createElement("input");draftRound.id="playerDraftRound";draftRound.type="number";draftRound.min="1";draftRound.step="1";draftRound.placeholder="例：1";
