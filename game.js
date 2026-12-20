@@ -944,33 +944,37 @@
     if (!section || !container) return;
 
     const lineups = game?.detail?.lineups || {};
-    const manualBattery = game?.detail?.battery || {};
+    const history = game?.detail?.batteryHistory || {};
+    const legacyBattery = game?.detail?.battery || {};
     const teams = [
-      { side: "home", name: game.home, data: lineups.home || {}, battery: manualBattery.home || {} },
-      { side: "away", name: game.away, data: lineups.away || {}, battery: manualBattery.away || {} }
+      { side: "home", name: game.home, data: lineups.home || {} },
+      { side: "away", name: game.away, data: lineups.away || {} }
     ];
 
     const cards = teams.map(team => {
       const starters = Array.isArray(team.data.starters) ? team.data.starters : [];
-      const manuallySet = team.battery.enabled === true;
-      const pitcher = manuallySet
-        ? (team.battery.pitcher ? { player: team.battery.pitcher } : null)
-        : starters.find(player => String(player?.position || "").trim().toUpperCase() === "P" && player?.player);
-      const catcher = manuallySet
-        ? (team.battery.catcher ? { player: team.battery.catcher } : null)
-        : starters.find(player => String(player?.position || "").trim().toUpperCase() === "C" && player?.player);
-      if (!pitcher && !catcher && !manuallySet) return "";
+      const legacy = legacyBattery[team.side] || {};
+      const pitcherList = Array.isArray(history[team.side]?.pitchers)
+        ? history[team.side].pitchers
+        : legacy.enabled
+          ? (legacy.pitcher ? [legacy.pitcher] : [])
+          : starters.filter(player => String(player?.position || "").trim().toUpperCase() === "P").map(player => player.player).filter(Boolean);
+      const catcherList = Array.isArray(history[team.side]?.catchers)
+        ? history[team.side].catchers
+        : legacy.enabled
+          ? (legacy.catcher ? [legacy.catcher] : [])
+          : starters.filter(player => String(player?.position || "").trim().toUpperCase() === "C").map(player => player.player).filter(Boolean);
+      if (!pitcherList.length && !catcherList.length) return "";
+      const row = (label, players) => players.length ? `
+        <div class="result-row">
+          <span class="result-label">${escapeHTML(label)}</span>
+          <strong class="result-value battery-history-value">${players.map(player => escapeHTML(player)).join(" - ")}</strong>
+        </div>` : "";
       return `
         <article class="battery-card">
           <h3>${escapeHTML(team.name || "--")}</h3>
-          <div class="result-row">
-            <span class="result-label">${escapeHTML(t("game.pitcher"))}</span>
-            <strong class="result-value">${escapeHTML(pitcher?.player || t("game.noData"))}</strong>
-          </div>
-          <div class="result-row">
-            <span class="result-label">${escapeHTML(t("game.catcher"))}</span>
-            <strong class="result-value">${escapeHTML(catcher?.player || t("game.noData"))}</strong>
-          </div>
+          ${row(t("game.pitcher"), pitcherList)}
+          ${row(t("game.catcher"), catcherList)}
         </article>
       `;
     }).filter(Boolean);
