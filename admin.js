@@ -403,10 +403,10 @@
   };
   Object.keys(gameDetailEditorTranslations).forEach(language => Object.assign(extendedTranslations[language], gameDetailEditorTranslations[language]));
   const gameStructuredInputTranslations = {
-    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"選手名とポジションをそれぞれ入力してください。ポジションは省略できます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。",gameDetailBattery:"投手・捕手の交代履歴",gameBatteryOverride:"バッテリーを個別に指定する",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"各チームの登録選手から選び、上下ボタンで順番を調整できます。",gamePitcherHistory:"投手（登板順）",gameCatcherHistory:"捕手（出場順）"},
-    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Enter player name and position in separate fields. Position is optional.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately.",gameDetailBattery:"Pitcher & Catcher Changes",gameBatteryOverride:"Set battery manually",gameBatteryPitcher:"Pitcher",gameBatteryCatcher:"Catcher",gameBatteryHelp:"Choose registered players for each team and use the up/down buttons to set their order.",gamePitcherHistory:"Pitchers (appearance order)",gameCatcherHistory:"Catchers (appearance order)"},
-    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선수 이름과 포지션을 각각 입력하세요. 포지션은 선택 사항입니다.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요.",gameDetailBattery:"투수·포수 교체 기록",gameBatteryOverride:"배터리 직접 지정",gameBatteryPitcher:"투수",gameBatteryCatcher:"포수",gameBatteryHelp:"각 팀에 등록된 선수 중에서 선택하고 위/아래 버튼으로 순서를 조정하세요.",gamePitcherHistory:"투수 (등판 순서)",gameCatcherHistory:"포수 (출전 순서)"},
-    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"請分別輸入球員姓名與守備位置。守備位置可留空。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。",gameDetailBattery:"投手與捕手交替紀錄",gameBatteryOverride:"手動指定投捕搭檔",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"請從各隊已登錄球員中選擇，並使用上下按鈕調整順序。",gamePitcherHistory:"投手（登板順序）",gameCatcherHistory:"捕手（出場順序）"}
+    ja:{gameAddPlayer:"選手を追加",gameAddHomeRun:"本塁打を追加",gameLineupHelp:"スタメンは守備位置、控えは区分を選択してください。控えの区分はP・C・IF・OFで表示されます。",gameCompetitionType:"登録する試合の種類",gameLeagueSectionTitle:"リーグ戦の登録",gameTournamentSectionTitle:"大会・親善試合の登録",gameTeamSourceLeague:"対象リーグ（チーム選択用）",gameHomeRunsHelp:"チーム・イニング・選手名・打点をそれぞれ選択／入力してください。",gameDetailBattery:"投手・捕手の交代履歴",gameBatteryOverride:"バッテリーを個別に指定する",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"各チームの登録選手から選び、上下ボタンで順番を調整できます。",gamePitcherHistory:"投手（登板順）",gameCatcherHistory:"捕手（出場順）"},
+    en:{gameAddPlayer:"Add player",gameAddHomeRun:"Add home run",gameLineupHelp:"Select a defensive position for starters and P, C, IF, or OF for bench players.",gameCompetitionType:"Game category",gameLeagueSectionTitle:"League game setup",gameTournamentSectionTitle:"Tournament / Friendly setup",gameTeamSourceLeague:"League for team selection",gameHomeRunsHelp:"Select the team and enter inning, player name, and RBI separately.",gameDetailBattery:"Pitcher & Catcher Changes",gameBatteryOverride:"Set battery manually",gameBatteryPitcher:"Pitcher",gameBatteryCatcher:"Catcher",gameBatteryHelp:"Choose registered players for each team and use the up/down buttons to set their order.",gamePitcherHistory:"Pitchers (appearance order)",gameCatcherHistory:"Catchers (appearance order)"},
+    ko:{gameAddPlayer:"선수 추가",gameAddHomeRun:"홈런 추가",gameLineupHelp:"선발 선수는 수비 위치를, 벤치 선수는 P, C, IF 또는 OF를 선택하세요.",gameCompetitionType:"경기 종류",gameLeagueSectionTitle:"리그 경기 등록",gameTournamentSectionTitle:"대회 / 친선 경기 등록",gameTeamSourceLeague:"팀 선택용 리그",gameHomeRunsHelp:"팀을 선택하고 이닝, 선수명, 타점을 각각 입력하세요.",gameDetailBattery:"투수·포수 교체 기록",gameBatteryOverride:"배터리 직접 지정",gameBatteryPitcher:"투수",gameBatteryCatcher:"포수",gameBatteryHelp:"각 팀에 등록된 선수 중에서 선택하고 위/아래 버튼으로 순서를 조정하세요.",gamePitcherHistory:"투수 (등판 순서)",gameCatcherHistory:"포수 (출전 순서)"},
+    zh:{gameAddPlayer:"新增球員",gameAddHomeRun:"新增全壘打",gameLineupHelp:"先發球員請選擇守備位置；替補球員請選擇 P、C、IF 或 OF。",gameCompetitionType:"賽事類別",gameLeagueSectionTitle:"聯盟賽設定",gameTournamentSectionTitle:"盃賽／友誼賽設定",gameTeamSourceLeague:"用於選擇球隊的聯盟",gameHomeRunsHelp:"請選擇球隊，並分別輸入局數、球員姓名及打點。",gameDetailBattery:"投手與捕手交替紀錄",gameBatteryOverride:"手動指定投捕搭檔",gameBatteryPitcher:"投手",gameBatteryCatcher:"捕手",gameBatteryHelp:"請從各隊已登錄球員中選擇，並使用上下按鈕調整順序。",gamePitcherHistory:"投手（登板順序）",gameCatcherHistory:"捕手（出場順序）"}
   };
   Object.keys(gameStructuredInputTranslations).forEach(language => Object.assign(extendedTranslations[language], gameStructuredInputTranslations[language]));
   const gameTournamentTranslations = {
@@ -4750,10 +4750,37 @@ async function openCommunication() {
   function addLineupRow(containerId, player = "", position = "") {
     const row = document.createElement("div");
     const side = containerId.startsWith("gameHome") ? "home" : "away";
+    const isBench = containerId.endsWith("BenchRows");
+    const positions = isBench
+      ? [["P", "P"], ["C", "C"], ["IF", "IF"], ["OF", "OF"]]
+      : [
+          ["P", "P - 投手"], ["C", "C - 捕手"],
+          ["1B", "1B - 一塁手"], ["2B", "2B - 二塁手"],
+          ["3B", "3B - 三塁手"], ["SS", "SS - 遊撃手"],
+          ["LF", "LF - 左翼手"], ["CF", "CF - 中堅手"],
+          ["RF", "RF - 右翼手"], ["DH", "DH - 指名打者"]
+        ];
     row.className = "game-repeat-row";
-    row.innerHTML = '<select data-player-name aria-label="Player name"></select><input type="text" data-player-position maxlength="30" placeholder="Position / ポジション / 포지션 / 守備位置" aria-label="Position"><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
+    row.innerHTML = '<select data-player-name aria-label="Player name"></select><select data-player-position aria-label="Position"></select><button type="button" class="outline-button game-remove-row" data-remove-row aria-label="Remove">×</button>';
     populatePlayerSelect(row.querySelector("[data-player-name]"), gameRosterBySide[side], player);
-    row.querySelector("[data-player-position]").value = position;
+    const positionSelect = row.querySelector("[data-player-position]");
+    const blank = document.createElement("option");
+    blank.value = "";
+    blank.textContent = "—";
+    positionSelect.appendChild(blank);
+    positions.forEach(([value, label]) => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = label;
+      positionSelect.appendChild(option);
+    });
+    if (position && !positions.some(([value]) => value === position)) {
+      const legacy = document.createElement("option");
+      legacy.value = position;
+      legacy.textContent = position + "（既存記録）";
+      positionSelect.appendChild(legacy);
+    }
+    positionSelect.value = position || "";
     $(containerId).appendChild(row);
   }
 
