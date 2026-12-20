@@ -3597,7 +3597,35 @@ async function openCommunication() {
       host.appendChild(label);
     }
   }
+
+  function ensurePlayerRegistrationControls() {
+    const form=$("playerForm"); if(!form||$("playerRegistrationType"))return;
+    const wrap=document.createElement("div");wrap.id="playerRegistrationControls";
+    const typeLabel=document.createElement("label");typeLabel.textContent="登録区分";
+    const type=document.createElement("select");type.id="playerRegistrationType";
+    for(const [value,label] of [["pre_sign","Pre-sign"],["draft","Draft(R○)"],["sign","sign"],["waiver","waiver"],["receive","receive"]]){const option=document.createElement("option");option.value=value;option.textContent=label;type.appendChild(option);}
+    typeLabel.appendChild(type);wrap.appendChild(typeLabel);
+    const sourceLabel=document.createElement("label");sourceLabel.id="playerReceiveSourceLabel";sourceLabel.textContent="獲得元チーム・所属";
+    const source=document.createElement("select");source.id="playerReceiveSource";source.required=true;
+    const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="獲得元を選択";source.appendChild(placeholder);
+    sourceLabel.appendChild(source);wrap.appendChild(sourceLabel);
+    const anchor=$("playerGlobalSelect")?.parentElement;if(anchor)anchor.before(wrap);else form.prepend(wrap);
+    const sync=()=>{sourceLabel.hidden=type.value!=="receive";source.required=type.value==="receive";};
+    type.addEventListener("change",sync);$("playerGlobalSelect")?.addEventListener("change",loadReceiveSources);sync();
+  }
+  async function loadReceiveSources(){
+    const source=$("playerReceiveSource");if(!source)return;
+    source.replaceChildren();const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="獲得元を選択";source.appendChild(placeholder);
+    const playerId=$("playerGlobalSelect")?.value,teamId=$("rosterTeamSelect")?.value;
+    const leagueId=operationTeams.find(item=>item.id===teamId)?.league_id;if(!playerId||!leagueId)return;
+    const result=await client.from("team_players").select("id,team_id,season_id,name").eq("player_id",playerId).eq("is_active",true).not("season_id","is",null).is("tournament_id",null);
+    if(result.error){rosterMessage("獲得元の所属を読み込めませんでした："+result.error.message,true);return;}
+    const candidates=(result.data||[]).filter(item=>item.team_id!==teamId&&operationTeams.some(team=>team.id===item.team_id&&team.league_id===leagueId));
+    for(const item of candidates){const team=operationTeams.find(team=>team.id===item.team_id),season=operationSeasons.find(season=>season.id===item.season_id);const option=document.createElement("option");option.value=item.id;option.textContent=(team?.name||"チーム")+" / "+(season?.name||"シーズン");source.appendChild(option);}
+  }
+
   function resetPlayerForm() {
+    ensurePlayerRegistrationControls();
     editingPlayerId = null;
     editingPlayerContractId = null;
     $("playerForm").reset();
@@ -3610,6 +3638,8 @@ async function openCommunication() {
     $("playerContractStatus").value = "";
     $("playerContractNotes").value = "";
     populateGlobalPlayerSelect($("playerGlobalSelect"));
+    $("playerRegistrationType").value="sign"; $("playerReceiveSource").replaceChildren(); loadReceiveSources();
+    $("playerRegistrationControls").hidden=false;
     $("playerName").readOnly = false;
     renderRosterPositionOptions();
     $("playerFormHeading").textContent = t("playerAdd");
@@ -3739,6 +3769,7 @@ async function openCommunication() {
       edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent=t("edit");del.textContent=t("delete");del.style.marginLeft="6px";
       edit.addEventListener("click",async()=>{
         editingPlayerId=p.id; editingPlayerContractId=null;
+        $("playerRegistrationControls").hidden=true;
         populateGlobalPlayerSelect($("playerGlobalSelect"),p.player_id||"");
         $("playerName").value=p.name||""; $("playerName").readOnly=!!p.player_id;
         $("playerNumber").value=p.jersey_number||"";
@@ -3798,6 +3829,7 @@ async function openCommunication() {
     const selectedLabels=selectedPositionIds.map(id=>globalPlayerPositionOptions.find(o=>o.id===id)?.label).filter(Boolean);
     const legacyPosition=$("playerPositionLegacy").value.trim();
     const positionText=[...selectedLabels,...(legacyPosition?[legacyPosition]:[])].join("、");
+    const registrationType=$("playerRegistrationType")?.value||"sign";
     const payload={
       team_id:teamId,season_id:seasonId,player_id:linkedPlayer?.id||null,
       name:linkedPlayer?.display_name||$("playerName").value.trim(),
@@ -3808,13 +3840,24 @@ async function openCommunication() {
       is_active:$("playerActive").checked
     };
     if(!payload.name)return;
+    if(registrationType==="receive"&&(!linkedPlayer?.id||!$("playerReceiveSource").value)){rosterMessage("receiveにはAHBA共通選手との紐付けと獲得元所属の選択が必要です。",true);return;}
     const button=$("savePlayerButton");button.disabled=true;
     try{
+      if(!editingPlayerId&&registrationType==="receive"){
+        const {error}=await client.rpc("transfer_player_affiliation",{p_source_affiliation_id:$("playerReceiveSource").value,p_target_team_id:teamId,p_target_season_id:seasonId,p_reason:"receive",p_counterpart_team_id:null,p_effective_date:new Date().toISOString().slice(0,10),p_notes:$("playerNotes").value.trim()||"新規登録フォームからreceive"});
+        if(error)throw error;
+        await loadGlobalPlayers();resetPlayerForm();await loadRosterRecords();rosterMessage("receiveとして獲得元の所属を終了し、このチームへ移籍しました。");return;
+      }
       const result=editingPlayerId
         ? await client.from("team_players").update({...payload,team_id:undefined,season_id:undefined}).eq("id",editingPlayerId).eq("team_id",teamId).eq("season_id",seasonId).select("id").single()
         : await client.from("team_players").insert(payload).select("id").single();
       if(result.error)throw result.error;
       const teamPlayerId=result.data.id;
+      if(!editingPlayerId&&linkedPlayer?.id){
+        const user=await client.auth.getUser();
+        const history=await client.from("player_movement_history").insert({player_id:linkedPlayer.id,from_team_id:null,to_team_id:teamId,from_season_id:null,to_season_id:seasonId,reason:registrationType,effective_date:new Date().toISOString().slice(0,10),notes:$("playerNotes").value.trim()||null,created_by:user.data.user?.id});
+        if(history.error)throw history.error;
+      }
       const clearPositions=await client.from("team_player_positions").delete().eq("team_player_id",teamPlayerId);
       if(clearPositions.error)throw clearPositions.error;
       if(selectedPositionIds.length){
