@@ -4,7 +4,7 @@
   const SUPABASE_KEY = "sb_publishable_4fInVLqV-Su8ZidTUchQ7A_9xKQaxW6";
   const PAGE_SIZE = 15;
   const $ = selector => document.querySelector(selector);
-  const state = { games: [], events: [], view: "current", page: 1, lang: localStorage.getItem("asiaHCBBLanguage") || "en" };
+  const state = { games: [], events: Array.isArray(window.ALLIANCE_DATA?.events) ? window.ALLIANCE_DATA.events : [], view: "current", page: 1, lang: localStorage.getItem("asiaHCBBLanguage") || "en" };
   const copy = {
     ja:{calendar:"日程カレンダー",matches:"試合一覧",standings:"順位表",rankings:"個人順位",leagues:"リーグ",about:"AHBA紹介",title:"試合一覧",description:"開催予定の試合から過去の試合結果まで、一覧で確認できます。",total:"試合",current:"現行シーズン",archive:"過去シーズン",search:"検索",searchPlaceholder:"チーム・リーグ・試合を検索",league:"リーグ・大会",season:"シーズン",status:"試合状況",all:"すべて",allStatus:"すべての試合",upcoming:"予定",finished:"終了",live:"試合中",date:"日時",match:"対戦カード",result:"結果",leagueCol:"リーグ・大会",state:"状況",cancelled:"中止",noGames:"該当する試合がありません",previous:"前へ",next:"次へ",home:"← ホームへ戻る"},
     en:{calendar:"Schedule",matches:"Match List",standings:"Standings",rankings:"Player Rankings",leagues:"Leagues",about:"About AHBA",title:"Match List",description:"Browse upcoming fixtures and results from previous games.",total:"MATCHES",current:"Current Season",archive:"Past Seasons",search:"Search",searchPlaceholder:"Search teams, leagues or matches",league:"League / Tournament",season:"Season",status:"Status",all:"All",allStatus:"All Matches",upcoming:"Upcoming",finished:"Finished",live:"Live",date:"DATE",match:"MATCHUP",result:"RESULT",leagueCol:"LEAGUE / EVENT",state:"STATUS",cancelled:"Cancelled",noGames:"No matches found.",previous:"Previous",next:"Next",home:"← Back to Home"},
@@ -36,7 +36,8 @@
     return true;
   };
   const eventId = game => String(game.eventId || game.tournamentId || game.leagueId || "");
-  const eventName = game => game.eventName || state.events.find(event => String(event.id) === eventId(game))?.name || eventId(game) || "—";
+  const localized = value => value && typeof value === "object" ? (value[state.lang] || value.en || value.ja || Object.values(value)[0] || "") : value;
+  const eventName = game => localized(game.eventName) || localized(state.events.find(event => String(event.id) === eventId(game))?.name) || eventId(game) || "—";
   function statusLabel(game) {
     const status = statusOf(game);
     if (status === "live") return t("live");
