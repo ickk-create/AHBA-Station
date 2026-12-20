@@ -3079,7 +3079,7 @@ async function openCommunication() {
     select.replaceChildren();
     const none = document.createElement("option");
     none.value = ""; none.textContent = t("noGlobalPlayerLink"); select.appendChild(none);
-    for (const p of globalPlayers) {
+    for (const p of globalPlayers.filter(player => !player.merged_into_player_id)) {
       const o = document.createElement("option");
       o.value = p.id; o.textContent = p.display_name + (p.is_active ? "" : " · " + t("globalPlayerInactive")) + " · " + p.id.slice(-6);
       select.appendChild(o);
@@ -3155,7 +3155,8 @@ async function openCommunication() {
       const matchesQuery = !query || names.some(value => normalizedPlayerName(value).includes(query));
       const matchesStatus = !status || (status === "unset" ? !p.player_status : p.player_status === status);
       const matchesActive = active === "all" || (active === "active" ? p.is_active : !p.is_active);
-      return matchesQuery && matchesStatus && matchesActive;
+      const isVisibleIdentity = !p.merged_into_player_id || !!query;
+      return isVisibleIdentity && matchesQuery && matchesStatus && matchesActive;
     });
   }
   function renderGlobalPlayers() {
@@ -3231,7 +3232,7 @@ async function openCommunication() {
     };
     if (!payload.display_name) return;
     const normalize = normalizedPlayerName;
-    const duplicateMatches = globalPlayers.filter(p => p.id !== editingGlobalPlayerId &&
+    const duplicateMatches = globalPlayers.filter(p => !p.merged_into_player_id && p.id !== editingGlobalPlayerId &&
       [p.display_name, ...(p.former_names || [])].some(n => normalize(n) === normalize(payload.display_name)) ||
       (p.id !== editingGlobalPlayerId && payload.former_names.some(n =>
         [p.display_name, ...(p.former_names || [])].some(old => normalize(old) === normalize(n))
