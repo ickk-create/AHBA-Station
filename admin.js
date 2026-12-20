@@ -4455,7 +4455,8 @@ async function openCommunication() {
     let imagePath = oldPath;
     const file = $("heroSlideImageFile").files[0];
     try {
-      if (!heroSlideLocalizedInput("title").ja) throw new Error(art("heroSlidesHeadline") + "（日本語）を入力してください。");
+      const localizedTitle = heroSlideLocalizedInput("title");
+      if (!Object.values(localizedTitle).some(value => value)) throw new Error(art("heroSlidesHeadline") + "を少なくとも1言語で入力してください。");
       const linkUrl = $("heroSlideLinkUrl").value.trim() || "#";
       if (linkUrl.startsWith("//") || (!linkUrl.startsWith("#") && !linkUrl.startsWith("/") && !/^https:\/\//i.test(linkUrl))) throw new Error(art("heroSlidesInvalidUrl"));
       if (imageUrl) {
