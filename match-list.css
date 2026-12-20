@@ -9,7 +9,7 @@
 .match-list-panel{padding:24px;background:linear-gradient(145deg,#101a29,#0b111b);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 55px #0003}
 .match-list-toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
 .match-list-tabs{display:flex;gap:7px}
-.match-list-tabs button{padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:#0a111c;color:var(--muted);font:700 12px inherit;cursor:pointer}
+.match-list-tabs button{padding:10px 16px;border:1px solid var(--line);border-radius:8px;background:#0a111c;color:var(--muted);font:700 12px/1.2 inherit;cursor:pointer}
 .match-list-tabs button.active{color:var(--accent);border-color:var(--accent);background:#64d7ff10}
 .match-list-search{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px}
 .match-list-search input,.match-list-filters select{min-height:39px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#080f19;color:var(--text);font:inherit}
