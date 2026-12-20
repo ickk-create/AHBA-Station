@@ -103,6 +103,7 @@
       const responses = await Promise.all([fetch(SUPABASE_URL+"/rest/v1/games?"+seasonParams,{headers}),fetch(SUPABASE_URL+"/rest/v1/games?"+tournamentParams,{headers})]);
       if (responses.some(response=>!response.ok)) throw new Error("Published match data request failed");
       const [seasonRows,tournamentRows] = await Promise.all(responses.map(response=>response.json()));
+      const allRowsCount = (seasonRows || []).length + (tournamentRows || []).length;
       const rows = [...(seasonRows||[]),...(tournamentRows||[])].filter(row=>row.detail?._ahba_hidden!==true).sort((a,b)=>new Date(a.scheduled_at||0)-new Date(b.scheduled_at||0));
       state.events = [];
       const eventMap = new Map();
@@ -113,7 +114,7 @@
         return {id:row.id,eventId:id,eventName:name,leagueId:row.league_id,tournamentId:row.tournament_id,seasonId:row.season_id,seasonName:row.season?.name||"",seasonIsCurrent:row.season?.is_current,seasonIsArchived:row.season?.is_archived,tournamentEndDate:row.tournament?.end_date||"",time:row.scheduled_at,home:row.home?.name||"—",away:row.away?.name||"—",homeScore:row.home_score,awayScore:row.away_score,status:String(row.status||"scheduled").toLowerCase(),round:row.detail?.round||row.detail?.roundTitle||"",detail:row.detail||null};
       });
       state.events = [...eventMap.values()];
-      if (!rows.length && Array.isArray(window.ALLIANCE_DATA?.games)) state.games = window.ALLIANCE_DATA.games;
+      if (!allRowsCount && Array.isArray(window.ALLIANCE_DATA?.games)) state.games = window.ALLIANCE_DATA.games;
     } catch(error) {
       console.warn("Match list could not load published database games:",error);
       state.games = Array.isArray(window.ALLIANCE_DATA?.games) ? window.ALLIANCE_DATA.games : [];
