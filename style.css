@@ -3249,3 +3249,13 @@ html { scroll-padding-top: 92px; }
  footer { flex-direction: column; gap: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .btn,.game,.league-card { transition: none !important; } }
+
+
+/* AHBA Station layout refresh */
+main { width: min(100% - 40px, 1480px); max-width: 1480px; }
+.section { padding: clamp(34px, 4vw, 58px) clamp(18px, 2.4vw, 36px); }
+.games-grid,.league-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.league-info-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.team-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+@media(max-width:760px) { main { width: 100%; } .section { padding: 34px 16px; } .games-grid,.league-cards,.league-info-grid,.team-list { grid-template-columns: 1fr; } }
