@@ -3472,7 +3472,7 @@ select option { background: #101a29; color: #f5f8fc; }
 /* Homepage poster carousel */
 .home-page .hero-carousel {
   position: relative;
-  margin: 30px 5vw 24px;
+  margin: 30px clamp(18px, 2.4vw, 36px) 24px;
 }
 .hero-carousel-track {
   position: relative;
@@ -3675,7 +3675,7 @@ select option { background: #101a29; color: #f5f8fc; }
 }
 .hero-carousel-arrows button:hover { border-color: var(--accent); background: #152b3d; }
 .home-next-games {
-  margin: 0 5vw 26px;
+  margin: 0 clamp(18px, 2.4vw, 36px) 26px;
   padding: 22px 24px;
   border: 1px solid rgba(111,220,255,.14);
   border-radius: 16px;
@@ -3710,7 +3710,7 @@ select option { background: #101a29; color: #f5f8fc; }
   .hero-slide-index { right: 22px; bottom: 20px; }
 }
 @media (max-width: 600px) {
-  .home-page .hero-carousel { margin: 18px 5vw; }
+  .home-page .hero-carousel { margin: 18px 16px; }
   .hero-carousel-track { min-height: 0; border-radius: 16px; }
   .hero-slide { padding: 28px 22px 58px; gap: 22px; }
   .hero-slide-copy h1,.hero-slide-copy h2 { font-size: clamp(30px,8vw,42px); }
@@ -3722,7 +3722,7 @@ select option { background: #101a29; color: #f5f8fc; }
   .hero-art-map span { width: 36px; height: 36px; font-size: 8px; }
   .hero-art-map span:last-child { width: 48px; height: 48px; }
   .hero-slide-index { right: 18px; bottom: 17px; font-size: 11px; }
-  .home-next-games { margin: 0 5vw 20px; padding: 17px 14px; }
+  .home-next-games { margin: 0 16px 20px; padding: 17px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
