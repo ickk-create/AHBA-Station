@@ -1344,3 +1344,9 @@ input::placeholder,textarea::placeholder { color: #9cabbc; opacity: 1; }
 .hero-slide-image-preview{display:block;max-width:100%;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#07111d}
 .hero-slide-image-preview[hidden]{display:none}
 @media(max-width:650px){.hero-slide-admin-item{grid-template-columns:38px minmax(0,1fr)}.hero-slide-admin-actions{grid-column:1/-1;justify-content:flex-start}.hero-slide-image-fields{grid-template-columns:1fr}}
+
+
+/* Ordered pitcher/catcher substitution histories */
+.game-battery-row{grid-template-columns:minmax(0,1fr) repeat(3,40px)}
+.game-battery-row button{min-width:38px;min-height:38px;padding:6px}
+@media(max-width:700px){.game-battery-row{grid-template-columns:minmax(0,1fr) repeat(3,38px)}.game-battery-row .game-remove-row{grid-column:auto;justify-self:stretch}}
