@@ -3609,7 +3609,7 @@ async function openCommunication() {
     const source=document.createElement("select");source.id="playerReceiveSource";source.required=true;
     const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="獲得元を選択";source.appendChild(placeholder);
     sourceLabel.appendChild(source);wrap.appendChild(sourceLabel);
-    const anchor=$("playerGlobalSelect")?.parentElement;if(anchor)anchor.before(wrap);else form.prepend(wrap);
+    const heading=form.querySelector("h4");if(heading)heading.after(wrap);else form.prepend(wrap);
     const sync=()=>{sourceLabel.hidden=type.value!=="receive";source.required=type.value==="receive";};
     type.addEventListener("change",sync);$("playerGlobalSelect")?.addEventListener("change",loadReceiveSources);sync();
   }
@@ -3840,6 +3840,7 @@ async function openCommunication() {
       is_active:$("playerActive").checked
     };
     if(!payload.name)return;
+    if(!editingPlayerId&&!linkedPlayer?.id){rosterMessage("先にAHBA共通選手へ登録し、選手を紐付けてください。",true);return;}
     if(registrationType==="receive"&&(!linkedPlayer?.id||!$("playerReceiveSource").value)){rosterMessage("receiveにはAHBA共通選手との紐付けと獲得元所属の選択が必要です。",true);return;}
     const button=$("savePlayerButton");button.disabled=true;
     try{
