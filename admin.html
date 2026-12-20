@@ -1398,26 +1398,28 @@
             </details>
 
             <details class="game-detail-group">
-              <summary data-i18n="gameDetailBattery">バッテリー</summary>
+              <summary data-i18n="gameDetailBattery">投手・捕手の交代履歴</summary>
               <div class="league-ops-grid">
                 <div>
                   <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
-                  <label class="league-publish-toggle"><input id="gameHomeBatteryEnabled" type="checkbox"><span data-i18n="gameBatteryOverride">バッテリーを個別に指定する</span></label>
-                  <label for="gameHomeBatteryPitcher" data-i18n="gameBatteryPitcher">投手</label>
-                  <select id="gameHomeBatteryPitcher" aria-label="Home pitcher"></select>
-                  <label for="gameHomeBatteryCatcher" data-i18n="gameBatteryCatcher">捕手</label>
-                  <select id="gameHomeBatteryCatcher" aria-label="Home catcher"></select>
+                  <label data-i18n="gamePitcherHistory">投手（登板順）</label>
+                  <div id="gameHomePitcherHistoryRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-battery-history data-side="home" data-kind="pitchers" data-i18n="gameAddPlayer">投手を追加</button>
+                  <label data-i18n="gameCatcherHistory">捕手（出場順）</label>
+                  <div id="gameHomeCatcherHistoryRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-battery-history data-side="home" data-kind="catchers" data-i18n="gameAddPlayer">捕手を追加</button>
                 </div>
                 <div>
                   <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
-                  <label class="league-publish-toggle"><input id="gameAwayBatteryEnabled" type="checkbox"><span data-i18n="gameBatteryOverride">バッテリーを個別に指定する</span></label>
-                  <label for="gameAwayBatteryPitcher" data-i18n="gameBatteryPitcher">投手</label>
-                  <select id="gameAwayBatteryPitcher" aria-label="Away pitcher"></select>
-                  <label for="gameAwayBatteryCatcher" data-i18n="gameBatteryCatcher">捕手</label>
-                  <select id="gameAwayBatteryCatcher" aria-label="Away catcher"></select>
+                  <label data-i18n="gamePitcherHistory">投手（登板順）</label>
+                  <div id="gameAwayPitcherHistoryRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-battery-history data-side="away" data-kind="pitchers" data-i18n="gameAddPlayer">投手を追加</button>
+                  <label data-i18n="gameCatcherHistory">捕手（出場順）</label>
+                  <div id="gameAwayCatcherHistoryRows" class="game-repeat-list"></div>
+                  <button type="button" class="outline-button game-add-row" data-add-battery-history data-side="away" data-kind="catchers" data-i18n="gameAddPlayer">捕手を追加</button>
                 </div>
               </div>
-              <p class="muted" data-i18n="gameBatteryHelp">個別指定を有効にすると、スタメンの守備位置からの自動表示より優先されます。</p>
+              <p class="muted" data-i18n="gameBatteryHelp">各チームの登録選手から選び、上下ボタンで順番を調整できます。</p>
             </details>
 
             <details class="game-detail-group">
@@ -1739,7 +1741,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261220-16"></script>
+<script src="./admin.js?v=20261220-17"></script>
 
 </body>
 </html>
