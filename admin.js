@@ -3303,7 +3303,7 @@ async function openCommunication() {
         client.from("player_contracts").select("id,team_id,league_id,start_date,end_date,contract_status,notes,created_at,team:teams(name),league:leagues(name)").eq("player_id", playerId).order("start_date", { ascending: false }),
         client.from("player_rankings").select("id,player_name,team_id,value,rank_order,category:ranking_categories(label)").eq("player_id", playerId).order("rank_order"),
         client.from("player_audit_logs").select("id,action,reason,details,created_at,actor_user_id").eq("player_id", playerId).order("created_at", { ascending: false }).limit(100),
-        client.from("player_movement_history").select("id,from_team_id,to_team_id,from_season_id,to_season_id,reason,counterpart_team_id,effective_date,notes,created_at,from_team:teams!player_movement_history_from_team_id_fkey(name),to_team:teams!player_movement_history_to_team_id_fkey(name),counterpart_team:teams!player_movement_history_counterpart_team_id_fkey(name)").eq("player_id", playerId).order("effective_date", { ascending: false }),
+        client.from("player_movement_history").select("id,from_team_id,to_team_id,from_season_id,to_season_id,reason,draft_round,counterpart_team_id,effective_date,notes,created_at,from_team:teams!player_movement_history_from_team_id_fkey(name),to_team:teams!player_movement_history_to_team_id_fkey(name),counterpart_team:teams!player_movement_history_counterpart_team_id_fkey(name)").eq("player_id", playerId).order("effective_date", { ascending: false }),
         client.from("teams").select("id,name,league_id,is_active").eq("is_active", true).order("name"),
         client.from("seasons").select("id,name,league_id,start_date,end_date,is_current").order("start_date", { ascending: false })
       ]);
@@ -3413,7 +3413,7 @@ async function openCommunication() {
       if (playerDetailCache.movements.length) {
         const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft(R○)",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
         for (const movement of playerDetailCache.movements) {
-          addLine("移籍履歴：" + (reasonLabels[movement.reason] || movement.reason),
+          addLine("移籍履歴：" + (movement.reason==="draft"&&movement.draft_round ? "Draft(R"+movement.draft_round+")" : (reasonLabels[movement.reason] || movement.reason)),
             (movement.from_team?.name || "所属なし") + " → " + (movement.to_team?.name || "退団") +
             " / " + movement.effective_date + (movement.counterpart_team?.name ? " / 相手：" + movement.counterpart_team.name : "") +
             (movement.notes ? " / " + movement.notes : ""));
@@ -3605,12 +3605,15 @@ async function openCommunication() {
     const type=document.createElement("select");type.id="playerRegistrationType";
     for(const [value,label] of [["pre_sign","Pre-sign"],["draft","Draft(R○)"],["sign","sign"],["waiver","waiver"],["receive","receive"]]){const option=document.createElement("option");option.value=value;option.textContent=label;type.appendChild(option);}
     type.value="sign"; typeLabel.appendChild(type);wrap.appendChild(typeLabel);
+    const draftRoundLabel=document.createElement("label");draftRoundLabel.id="playerDraftRoundLabel";draftRoundLabel.textContent="ドラフト巡目";
+    const draftRound=document.createElement("input");draftRound.id="playerDraftRound";draftRound.type="number";draftRound.min="1";draftRound.step="1";draftRound.placeholder="例：1";
+    draftRoundLabel.appendChild(draftRound);wrap.appendChild(draftRoundLabel);
     const sourceLabel=document.createElement("label");sourceLabel.id="playerReceiveSourceLabel";sourceLabel.textContent="獲得元チーム・所属";
     const source=document.createElement("select");source.id="playerReceiveSource";source.required=true;
     const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="獲得元を選択";source.appendChild(placeholder);
     sourceLabel.appendChild(source);wrap.appendChild(sourceLabel);
     const heading=form.querySelector("h4");if(heading)heading.after(wrap);else form.prepend(wrap);
-    const sync=()=>{sourceLabel.hidden=type.value!=="receive";source.required=type.value==="receive";};
+    const sync=()=>{sourceLabel.hidden=type.value!=="receive";source.required=type.value==="receive";draftRoundLabel.hidden=type.value!=="draft";draftRound.required=type.value==="draft";if(type.value!=="draft")draftRound.value="";};
     type.addEventListener("change",sync);$("playerGlobalSelect")?.addEventListener("change",loadReceiveSources);sync();
   }
   async function loadReceiveSources(){
@@ -3638,7 +3641,7 @@ async function openCommunication() {
     $("playerContractStatus").value = "";
     $("playerContractNotes").value = "";
     populateGlobalPlayerSelect($("playerGlobalSelect"));
-    $("playerRegistrationType").value="sign"; $("playerRegistrationType").dispatchEvent(new Event("change")); $("playerReceiveSource").replaceChildren(); loadReceiveSources();
+    $("playerRegistrationType").value="sign"; $("playerDraftRound").value=""; $("playerRegistrationType").dispatchEvent(new Event("change")); $("playerReceiveSource").replaceChildren(); loadReceiveSources();
     $("playerRegistrationControls").hidden=false;
     $("playerName").readOnly = false;
     renderRosterPositionOptions();
@@ -3746,7 +3749,7 @@ async function openCommunication() {
     if (!teamId || !seasonId) { rosterMessage(t("selectTeamSeason")); return; }
     rosterMessage(t("loadingRoster"));
     const [players, staff] = await Promise.all([
-      client.from("team_players").select("id,player_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name"),
+      client.from("team_players").select("id,player_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,is_active").eq("team_id",teamId).eq("season_id",seasonId).eq("is_active",true).order("sort_order").order("name"),
       client.from("team_staff").select("id,name,role_title,assignment,profile,is_active,sort_order").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name")
     ]);
     if (players.error || staff.error) { rosterMessage(art("dataFetchError") + (players.error || staff.error).message, true); return; }
@@ -3830,6 +3833,8 @@ async function openCommunication() {
     const legacyPosition=$("playerPositionLegacy").value.trim();
     const positionText=[...selectedLabels,...(legacyPosition?[legacyPosition]:[])].join("、");
     const registrationType=$("playerRegistrationType")?.value||"sign";
+    const draftRound=registrationType==="draft"?Number($("playerDraftRound")?.value):null;
+    if(registrationType==="draft"&&(!Number.isInteger(draftRound)||draftRound<1)){rosterMessage("ドラフトの巡目を1以上の整数で入力してください。",true);return;}
     const payload={
       team_id:teamId,season_id:seasonId,player_id:linkedPlayer?.id||null,
       name:linkedPlayer?.display_name||$("playerName").value.trim(),
@@ -3856,7 +3861,7 @@ async function openCommunication() {
       const teamPlayerId=result.data.id;
       if(!editingPlayerId&&linkedPlayer?.id){
         const user=await client.auth.getUser();
-        const history=await client.from("player_movement_history").insert({player_id:linkedPlayer.id,from_team_id:null,to_team_id:teamId,from_season_id:null,to_season_id:seasonId,reason:registrationType,effective_date:new Date().toISOString().slice(0,10),notes:$("playerNotes").value.trim()||null,created_by:user.data.user?.id});
+        const history=await client.from("player_movement_history").insert({player_id:linkedPlayer.id,from_team_id:null,to_team_id:teamId,from_season_id:null,to_season_id:seasonId,reason:registrationType,draft_round:draftRound,effective_date:new Date().toISOString().slice(0,10),notes:$("playerNotes").value.trim()||null,created_by:user.data.user?.id});
         if(history.error)throw history.error;
       }
       const clearPositions=await client.from("team_player_positions").delete().eq("team_player_id",teamPlayerId);
