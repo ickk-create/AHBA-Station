@@ -1380,7 +1380,7 @@
                 <div>
                   <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
                   <label class="league-publish-toggle"><input id="gameHomeDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
-                  <label data-i18n="gameStarters">スタメン</label><datalist id="gameHomeRosterOptions"></datalist><div id="gameHomeStartersRows" class="game-repeat-list"></div>
+                  <label data-i18n="gameStarters">スタメン</label><div id="gameHomeStartersRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
                   <label data-i18n="gameBench">控え選手</label><div id="gameHomeBenchRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameHomeBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
@@ -1388,7 +1388,7 @@
                 <div>
                   <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
                   <label class="league-publish-toggle"><input id="gameAwayDh" type="checkbox" checked><span data-i18n="gameDhEnabled">DH制を使用</span></label>
-                  <label data-i18n="gameStarters">スタメン</label><datalist id="gameAwayRosterOptions"></datalist><div id="gameAwayStartersRows" class="game-repeat-list"></div>
+                  <label data-i18n="gameStarters">スタメン</label><div id="gameAwayStartersRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayStartersRows" data-i18n="gameAddPlayer">選手を追加</button>
                   <label data-i18n="gameBench">控え選手</label><div id="gameAwayBenchRows" class="game-repeat-list"></div>
                   <button type="button" class="outline-button game-add-row" data-add-lineup="gameAwayBenchRows" data-i18n="gameAddPlayer">選手を追加</button>
@@ -1404,17 +1404,17 @@
                   <h4 data-i18n="gameHomeTeam">ホームチーム</h4>
                   <label class="league-publish-toggle"><input id="gameHomeBatteryEnabled" type="checkbox"><span data-i18n="gameBatteryOverride">バッテリーを個別に指定する</span></label>
                   <label for="gameHomeBatteryPitcher" data-i18n="gameBatteryPitcher">投手</label>
-                  <input id="gameHomeBatteryPitcher" maxlength="100">
+                  <select id="gameHomeBatteryPitcher" aria-label="Home pitcher"></select>
                   <label for="gameHomeBatteryCatcher" data-i18n="gameBatteryCatcher">捕手</label>
-                  <input id="gameHomeBatteryCatcher" maxlength="100">
+                  <select id="gameHomeBatteryCatcher" aria-label="Home catcher"></select>
                 </div>
                 <div>
                   <h4 data-i18n="gameAwayTeam">ビジターチーム</h4>
                   <label class="league-publish-toggle"><input id="gameAwayBatteryEnabled" type="checkbox"><span data-i18n="gameBatteryOverride">バッテリーを個別に指定する</span></label>
                   <label for="gameAwayBatteryPitcher" data-i18n="gameBatteryPitcher">投手</label>
-                  <input id="gameAwayBatteryPitcher" maxlength="100">
+                  <select id="gameAwayBatteryPitcher" aria-label="Away pitcher"></select>
                   <label for="gameAwayBatteryCatcher" data-i18n="gameBatteryCatcher">捕手</label>
-                  <input id="gameAwayBatteryCatcher" maxlength="100">
+                  <select id="gameAwayBatteryCatcher" aria-label="Away catcher"></select>
                 </div>
               </div>
               <p class="muted" data-i18n="gameBatteryHelp">個別指定を有効にすると、スタメンの守備位置からの自動表示より優先されます。</p>
@@ -1423,10 +1423,10 @@
             <details class="game-detail-group">
               <summary data-i18n="gameDetailPitching">投手記録</summary>
               <div class="league-ops-grid">
-                <div><label for="gamePitchWin" data-i18n="gamePitchWin">勝利投手</label><input id="gamePitchWin"></div>
-                <div><label for="gamePitchLoss" data-i18n="gamePitchLoss">敗戦投手</label><input id="gamePitchLoss"></div>
-                <div><label for="gamePitchSave" data-i18n="gamePitchSave">セーブ</label><input id="gamePitchSave"></div>
-                <div><label for="gamePitchHolds" data-i18n="gamePitchHolds">ホールド（1行に1人）</label><textarea id="gamePitchHolds" rows="3"></textarea></div>
+                <div><label for="gamePitchWin" data-i18n="gamePitchWin">勝利投手</label><select id="gamePitchWin"></select></div>
+                <div><label for="gamePitchLoss" data-i18n="gamePitchLoss">敗戦投手</label><select id="gamePitchLoss"></select></div>
+                <div><label for="gamePitchSave" data-i18n="gamePitchSave">セーブ</label><select id="gamePitchSave"></select></div>
+                <div><label data-i18n="gamePitchHolds">ホールド</label><div id="gamePitchHoldsRows" class="game-repeat-list"></div><button type="button" class="outline-button game-add-row" data-add-pitch-hold>ホールド投手を追加</button></div>
               </div>
             </details>
 
@@ -1440,8 +1440,8 @@
             <details class="game-detail-group">
               <summary data-i18n="gameDetailProbable">予告先発</summary>
               <div class="league-ops-grid">
-                <div><h4 data-i18n="gameHomeTeam">ホームチーム</h4><label for="gameHomeProbable" data-i18n="gamePitcherName">投手名</label><input id="gameHomeProbable"><label for="gameHomeProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameHomeProbableHand" placeholder="e.g. RHP / LHP"></div>
-                <div><h4 data-i18n="gameAwayTeam">ビジターチーム</h4><label for="gameAwayProbable" data-i18n="gamePitcherName">投手名</label><input id="gameAwayProbable"><label for="gameAwayProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameAwayProbableHand" placeholder="e.g. RHP / LHP"></div>
+                <div><h4 data-i18n="gameHomeTeam">ホームチーム</h4><label for="gameHomeProbable" data-i18n="gamePitcherName">投手名</label><select id="gameHomeProbable" aria-label="Home probable starter"></select><label for="gameHomeProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameHomeProbableHand" placeholder="e.g. RHP / LHP"></div>
+                <div><h4 data-i18n="gameAwayTeam">ビジターチーム</h4><label for="gameAwayProbable" data-i18n="gamePitcherName">投手名</label><select id="gameAwayProbable" aria-label="Away probable starter"></select><label for="gameAwayProbableHand" data-i18n="gamePitcherHand">投球腕（例：RHP / LHP）</label><input id="gameAwayProbableHand" placeholder="e.g. RHP / LHP"></div>
               </div>
             </details>
 
@@ -1739,7 +1739,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261220-13"></script>
+<script src="./admin.js?v=20261220-14"></script>
 
 </body>
 </html>
