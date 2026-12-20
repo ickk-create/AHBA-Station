@@ -3296,3 +3296,46 @@ select option { background: #101a29; color: #f5f8fc; }
   .hero { padding-block: 42px 30px; }
   .table-wrap th,.table-wrap td { padding: 10px; }
 }
+
+
+/* Content-sized public grids: keep cards compact even with only one record.
+   auto-fill preserves the intended column width; auto-fit would stretch a
+   lone card across the entire row when the data set is small. */
+.games-grid,
+.league-cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  justify-content: start;
+  align-content: start;
+  align-items: start;
+  gap: 14px;
+}
+.games-grid > .game,
+.league-cards > .league-card,
+.league-cards > .league-link {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.game {
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,.2);
+}
+.game-top { margin-bottom: 12px; }
+.game-foot { margin-top: 12px; padding-top: 10px; }
+.league-card {
+  padding: 17px;
+  border-radius: 12px;
+}
+.league-code { margin-bottom: 7px; }
+.league-card p { margin-block: 7px; line-height: 1.55; }
+.games-pagination { margin-top: 16px; }
+@media (max-width: 760px) {
+  .games-grid,
+  .league-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 11px;
+  }
+  .game { padding: 14px; }
+  .league-card { padding: 15px; }
+}
