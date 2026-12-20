@@ -692,7 +692,8 @@
       created:"管理者アカウントを作成しました", communicationError:"通信エラー", processFailed:"処理に失敗しました。時間をおいて再度お試しください。",
       createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"コードを選択しました。手動でコピーしてください。",
       statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
-      roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。"
+      roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。",
+      heroSlidesTitle:"スライダー管理",heroSlidesDesc:"トップページのスライドを追加・編集・並べ替えできます。",heroSlidesLoading:"スライドを読み込んでいます...",heroSlidesEmpty:"登録されているスライドはありません。",heroSlidesAdd:"スライドを追加",heroSlidesEdit:"編集",heroSlidesDelete:"削除",heroSlidesDeleteConfirm:"このスライドを削除しますか？",heroSlidesSaved:"スライドを保存しました。",heroSlidesSaveError:"スライドを保存できませんでした: ",heroSlidesDeleteError:"削除できませんでした: ",heroSlidesUpload:"画像をアップロード（8MBまで）",heroSlidesImageUrl:"画像URL（任意）",heroSlidesImageHelp:"画像を設定しない場合は、選択したデザインのグラフィックが表示されます。",heroSlidesOrder:"表示順",heroSlidesVariant:"デザイン",heroSlidesEyebrow:"小見出し",heroSlidesHeadline:"タイトル",heroSlidesDescription:"説明文",heroSlidesLinkLabel:"リンクボタンの文言",heroSlidesLinkUrl:"リンク先URL",heroSlidesActive:"トップページに表示する",heroSlidesSave:"スライドを保存",heroSlidesCancel:"編集をキャンセル",heroSlidesReload:"再読み込み",heroSlidesClose:"閉じる",heroSlidesInvalidImage:"画像はJPEG・PNG・WebP・GIF形式、8MB以下にしてください。",heroSlidesInvalidUrl:"リンク先は#から始まるページ内リンク、相対URL、またはhttps://のURLを指定してください。",heroSlidesNoPermission:"スライダーを管理する権限がありません。",heroSlidesMoveUp:"上へ",heroSlidesMoveDown:"下へ",heroSlidesStatus:"公開状態",heroSlidesPublished:"公開中",heroSlidesHidden:"非表示",heroSlidesNew:"スライドを新規作成"
     },
     en: {
       adminLoading:"Loading administrator list...", adminLoadError:"Could not load administrators.", noAdmins:"No administrators are registered.", unavailable:"Unavailable", adminLabel:"Administrator",
@@ -723,7 +724,8 @@
       created:"Administrator account created", communicationError:"Communication error", processFailed:"The operation failed. Please try again later.",
       createButton:"Create Administrator Account", copied:"Copied", selectedCopy:"Code selected. Please copy it manually.",
       statusConfirmEnable:" — enable this account?", statusConfirmStop:" — disable this account?", statusChangeFailed:"Could not change the account status.", statusCouldNot:"Unable to change the status.",
-      roleDenied:"You do not have permission to manage league operations.", leagueLoadError:"Could not load the league list."
+      roleDenied:"You do not have permission to manage league operations.", leagueLoadError:"Could not load the league list.",
+      heroSlidesTitle:"Hero Slider Management",heroSlidesDesc:"Add, edit and reorder the slides shown on the homepage.",heroSlidesLoading:"Loading slides...",heroSlidesEmpty:"No slides have been added.",heroSlidesAdd:"Add Slide",heroSlidesEdit:"Edit",heroSlidesDelete:"Delete",heroSlidesDeleteConfirm:"Delete this slide?",heroSlidesSaved:"Slide saved.",heroSlidesSaveError:"Could not save the slide: ",heroSlidesDeleteError:"Could not delete the slide: ",heroSlidesUpload:"Upload image (up to 8 MB)",heroSlidesImageUrl:"Image URL (optional)",heroSlidesImageHelp:"If no image is set, the selected graphic design will be used.",heroSlidesOrder:"Display order",heroSlidesVariant:"Design",heroSlidesEyebrow:"Eyebrow",heroSlidesHeadline:"Title",heroSlidesDescription:"Description",heroSlidesLinkLabel:"Button label",heroSlidesLinkUrl:"Destination URL",heroSlidesActive:"Show on homepage",heroSlidesSave:"Save Slide",heroSlidesCancel:"Cancel Editing",heroSlidesReload:"Reload",heroSlidesClose:"Close",heroSlidesInvalidImage:"Use a JPEG, PNG, WebP or GIF image up to 8 MB.",heroSlidesInvalidUrl:"Use an in-page # link, relative URL, or https:// URL.",heroSlidesNoPermission:"You do not have permission to manage hero slides.",heroSlidesMoveUp:"Move up",heroSlidesMoveDown:"Move down",heroSlidesStatus:"Visibility",heroSlidesPublished:"Visible",heroSlidesHidden:"Hidden",heroSlidesNew:"Create a new slide"
     },
     ko: {
       adminLoading:"관리자 목록을 불러오는 중...", adminLoadError:"관리자 목록을 불러오지 못했습니다.", noAdmins:"등록된 관리자가 없습니다.", unavailable:"확인할 수 없음", adminLabel:"관리자",
@@ -736,7 +738,8 @@
       saveResultMissing:"저장 결과를 확인할 수 없습니다.", seasonSaved:"시즌 정보를 저장했습니다.",
       dataFetchError:"정보를 가져오지 못했습니다: ", adminFetchError:"관리자 정보 오류: ",
       inputCheck:"입력 내용을 확인하세요.", chooseTeamAgain:"팀을 다시 선택하세요.", scoreRange:"0~999 사이의 정수를 입력하세요.",
-      conversationUpdated:"대화가 업데이트되었습니다.", newMessage:"새 메시지가 있습니다.", newMessageTitle:"새 메시지: {title}"
+      conversationUpdated:"대화가 업데이트되었습니다.", newMessage:"새 메시지가 있습니다.", newMessageTitle:"새 메시지: {title}",
+      heroSlidesTitle:"메인 슬라이더 관리",heroSlidesDesc:"홈페이지 슬라이드를 추가·수정하고 순서를 변경할 수 있습니다.",heroSlidesLoading:"슬라이드를 불러오는 중...",heroSlidesEmpty:"등록된 슬라이드가 없습니다.",heroSlidesAdd:"슬라이드 추가",heroSlidesEdit:"편집",heroSlidesDelete:"삭제",heroSlidesDeleteConfirm:"이 슬라이드를 삭제하시겠습니까?",heroSlidesSaved:"슬라이드를 저장했습니다.",heroSlidesSaveError:"슬라이드를 저장하지 못했습니다: ",heroSlidesDeleteError:"삭제하지 못했습니다: ",heroSlidesUpload:"이미지 업로드 (최대 8MB)",heroSlidesImageUrl:"이미지 URL (선택)",heroSlidesImageHelp:"이미지를 설정하지 않으면 선택한 디자인 그래픽이 표시됩니다.",heroSlidesOrder:"표시 순서",heroSlidesVariant:"디자인",heroSlidesEyebrow:"상단 문구",heroSlidesHeadline:"제목",heroSlidesDescription:"설명",heroSlidesLinkLabel:"버튼 문구",heroSlidesLinkUrl:"링크 URL",heroSlidesActive:"홈페이지에 표시",heroSlidesSave:"슬라이드 저장",heroSlidesCancel:"편집 취소",heroSlidesReload:"새로고침",heroSlidesClose:"닫기",heroSlidesInvalidImage:"JPEG·PNG·WebP·GIF 형식, 8MB 이하의 이미지를 사용하세요.",heroSlidesInvalidUrl:"페이지 내 # 링크, 상대 URL 또는 https:// URL을 입력하세요.",heroSlidesNoPermission:"슬라이더를 관리할 권한이 없습니다.",heroSlidesMoveUp:"위로",heroSlidesMoveDown:"아래로",heroSlidesStatus:"공개 상태",heroSlidesPublished:"공개 중",heroSlidesHidden:"숨김",heroSlidesNew:"새 슬라이드 만들기"
     },
     ko: {
       stop:"정지", enable:"활성화", processing:"처리 중...", accountCount:"관리자 계정 {count}개",
@@ -767,7 +770,8 @@
       saveResultMissing:"無法確認儲存結果。", seasonSaved:"已儲存賽季資訊。",
       dataFetchError:"無法取得資訊：", adminFetchError:"管理員資訊錯誤：",
       inputCheck:"請檢查輸入內容。", chooseTeamAgain:"請重新選擇球隊。", scoreRange:"請輸入 0 至 999 的整數。",
-      conversationUpdated:"對話已更新。", newMessage:"您有一則新訊息。", newMessageTitle:"新訊息：{title}"
+      conversationUpdated:"對話已更新。", newMessage:"您有一則新訊息。", newMessageTitle:"新訊息：{title}",
+      heroSlidesTitle:"首頁輪播管理",heroSlidesDesc:"新增、編輯首頁輪播內容並調整顯示順序。",heroSlidesLoading:"正在載入輪播內容...",heroSlidesEmpty:"目前沒有輪播內容。",heroSlidesAdd:"新增投影片",heroSlidesEdit:"編輯",heroSlidesDelete:"刪除",heroSlidesDeleteConfirm:"確定要刪除此投影片嗎？",heroSlidesSaved:"已儲存投影片。",heroSlidesSaveError:"無法儲存投影片：",heroSlidesDeleteError:"無法刪除：",heroSlidesUpload:"上傳圖片（最多 8MB）",heroSlidesImageUrl:"圖片網址（選填）",heroSlidesImageHelp:"若未設定圖片，將顯示所選設計的圖形。",heroSlidesOrder:"顯示順序",heroSlidesVariant:"設計",heroSlidesEyebrow:"小標題",heroSlidesHeadline:"標題",heroSlidesDescription:"說明文字",heroSlidesLinkLabel:"按鈕文字",heroSlidesLinkUrl:"連結網址",heroSlidesActive:"顯示於首頁",heroSlidesSave:"儲存投影片",heroSlidesCancel:"取消編輯",heroSlidesReload:"重新載入",heroSlidesClose:"關閉",heroSlidesInvalidImage:"請使用 8MB 以下的 JPEG、PNG、WebP 或 GIF 圖片。",heroSlidesInvalidUrl:"請使用頁面內 # 連結、相對網址或 https:// 網址。",heroSlidesNoPermission:"您沒有管理輪播的權限。",heroSlidesMoveUp:"上移",heroSlidesMoveDown:"下移",heroSlidesStatus:"顯示狀態",heroSlidesPublished:"顯示中",heroSlidesHidden:"隱藏",heroSlidesNew:"新增投影片"
     },
     zh: {
       stop:"停用", enable:"啟用", processing:"處理中...", accountCount:"{count} 個管理員帳戶",
@@ -1151,6 +1155,7 @@
     applyLeagueOperationsLanguage();
     applyCommunicationLanguage();
     applySupplementalAdminTranslations();
+    applyHeroSlideLanguage();
     applyRankingCategoryLanguage();
     if ($("newsManagementPanel") && !$("newsManagementPanel").hidden) {
       renderNewsTable();
@@ -1299,6 +1304,7 @@
     $("globalPlayersCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     $("overviewCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     $("newsManagementCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
+    $("heroSlidesCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     loadGlobalPlayers();
     loadGlobalPlayerPositionOptions().catch(error=>console.warn("Player position options unavailable:",error));
   }
@@ -4281,6 +4287,247 @@ async function openCommunication() {
     $("newsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+
+  // ======================================
+  // HOMEPAGE HERO SLIDE MANAGEMENT
+  // ======================================
+  let heroSlideRows = [];
+  let editingHeroSlideId = null;
+  const heroSlideLanguages = ["ja","en","ko","zh"];
+  const heroSlidePrefixLabels = { eyebrow:"heroSlideEyebrow", title:"heroSlideTitle", description:"heroSlideDescription", linkLabel:"heroSlideLinkLabel" };
+
+  function heroSlidesMessage(message, error) {
+    const node = $("heroSlidesMessage");
+    if (!node) return;
+    node.textContent = message || "";
+    node.dataset.state = error ? "error" : "normal";
+  }
+
+  function applyHeroSlideLanguage() {
+    document.querySelectorAll("[data-hero-label]").forEach(node => {
+      node.textContent = art(node.dataset.heroLabel);
+    });
+    if ($("refreshHeroSlides")) $("refreshHeroSlides").textContent = art("heroSlidesReload");
+    if ($("closeHeroSlides")) $("closeHeroSlides").textContent = art("heroSlidesClose");
+    if ($("saveHeroSlideButton") && !editingHeroSlideId) $("saveHeroSlideButton").textContent = art("heroSlidesSave");
+    if ($("cancelHeroSlideEdit")) $("cancelHeroSlideEdit").textContent = art("heroSlidesCancel");
+    if ($("heroSlideFormHeading") && !editingHeroSlideId) $("heroSlideFormHeading").textContent = art("heroSlidesNew");
+    renderHeroSlides();
+  }
+
+  function heroSlideLocalizedInput(prefix) {
+    const value = {};
+    heroSlideLanguages.forEach(language => {
+      const id = prefix + language.charAt(0).toUpperCase() + language.slice(1);
+      value[language] = $(id).value.trim();
+    });
+    return value;
+  }
+
+  function heroSlideLocalizedValue(value) {
+    if (!value || typeof value !== "object") return "";
+    return value[lang] || value.ja || value.en || value.ko || value.zh || "";
+  }
+
+  function resetHeroSlideForm() {
+    editingHeroSlideId = null;
+    $("heroSlideForm").reset();
+    $("heroSlideId").value = "";
+    $("heroSlideImagePath").value = "";
+    $("heroSlideOriginalImageUrl").value = "";
+    $("heroSlideOrder").value = String(heroSlideRows.reduce((max, row) => Math.max(max, Number(row.sort_order) || 0), -1) + 1);
+    $("heroSlideVariant").value = "identity";
+    $("heroSlideActive").checked = true;
+    $("heroSlideImagePreview").hidden = true;
+    $("heroSlideImagePreview").removeAttribute("src");
+    $("heroSlideFormHeading").textContent = art("heroSlidesNew");
+    $("saveHeroSlideButton").textContent = art("heroSlidesSave");
+    $("cancelHeroSlideEdit").hidden = true;
+    heroSlidesMessage("");
+  }
+
+  function editHeroSlide(row) {
+    editingHeroSlideId = row.id;
+    $("heroSlideId").value = row.id;
+    $("heroSlideImagePath").value = row.image_path || "";
+    $("heroSlideOriginalImageUrl").value = row.image_url || "";
+    $("heroSlideOrder").value = String(row.sort_order ?? 0);
+    $("heroSlideVariant").value = row.variant || "identity";
+    ["eyebrow","title","description","linkLabel"].forEach(prefix => {
+      const value = row[prefix === "linkLabel" ? "link_label" : prefix] || {};
+      heroSlideLanguages.forEach(language => {
+        const id = prefix + language.charAt(0).toUpperCase() + language.slice(1);
+        $(id).value = value[language] || "";
+      });
+    });
+    $("heroSlideLinkUrl").value = row.link_url || "";
+    $("heroSlideImageUrl").value = row.image_url || "";
+    $("heroSlideImageFile").value = "";
+    $("heroSlideActive").checked = !!row.is_active;
+    const preview = $("heroSlideImagePreview");
+    if (row.image_url) { preview.src = row.image_url; preview.hidden = false; }
+    else { preview.removeAttribute("src"); preview.hidden = true; }
+    $("heroSlideFormHeading").textContent = art("heroSlidesEdit") + " — " + heroSlideLocalizedValue(row.title);
+    $("saveHeroSlideButton").textContent = art("heroSlidesSave");
+    $("cancelHeroSlideEdit").hidden = false;
+    $("heroSlideForm").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
+  function renderHeroSlides() {
+    const list = $("heroSlidesList");
+    if (!list) return;
+    list.replaceChildren();
+    if (!heroSlideRows.length) {
+      const empty = document.createElement("p");
+      empty.className = "muted";
+      empty.textContent = art("heroSlidesEmpty");
+      list.appendChild(empty);
+      return;
+    }
+    heroSlideRows.forEach((row, index) => {
+      const item = document.createElement("article");
+      item.className = "hero-slide-admin-item";
+      const order = document.createElement("div");
+      order.className = "hero-slide-admin-order";
+      order.textContent = String(index + 1).padStart(2,"0");
+      const copy = document.createElement("div");
+      copy.className = "hero-slide-admin-copy";
+      const title = document.createElement("strong");
+      title.textContent = heroSlideLocalizedValue(row.title) || row.id;
+      const meta = document.createElement("small");
+      meta.textContent = (row.variant || "identity").toUpperCase() + " · " + art("heroSlidesStatus") + ": " + (row.is_active ? art("heroSlidesPublished") : art("heroSlidesHidden"));
+      copy.append(title,meta);
+      const actions = document.createElement("div");
+      actions.className = "hero-slide-admin-actions";
+      const makeButton = (label, callback, disabled) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "outline-button";
+        button.textContent = label;
+        button.disabled = !!disabled;
+        button.addEventListener("click", callback);
+        actions.appendChild(button);
+      };
+      makeButton(art("heroSlidesMoveUp"), () => moveHeroSlide(index,-1), index === 0);
+      makeButton(art("heroSlidesMoveDown"), () => moveHeroSlide(index,1), index === heroSlideRows.length - 1);
+      makeButton(art("heroSlidesEdit"), () => editHeroSlide(row), false);
+      makeButton(art("heroSlidesDelete"), () => deleteHeroSlide(row), false);
+      item.append(order,copy,actions);
+      list.appendChild(item);
+    });
+  }
+
+  async function loadHeroSlides() {
+    if (!client || !canManageNews()) return;
+    heroSlidesMessage(art("heroSlidesLoading"));
+    const {data,error} = await client.from("hero_slides").select("*").order("sort_order",{ascending:true}).order("created_at",{ascending:true});
+    if (error) { heroSlidesMessage(art("heroSlidesSaveError") + error.message,true); return; }
+    heroSlideRows = data || [];
+    renderHeroSlides();
+    heroSlidesMessage("");
+  }
+
+  async function moveHeroSlide(index, direction) {
+    const target = index + direction;
+    if (target < 0 || target >= heroSlideRows.length) return;
+    const current = heroSlideRows[index], other = heroSlideRows[target];
+    const firstOrder = Number(current.sort_order) || 0;
+    const secondOrder = Number(other.sort_order) || 0;
+    const results = await Promise.all([
+      client.from("hero_slides").update({sort_order:secondOrder,updated_at:new Date().toISOString()}).eq("id",current.id),
+      client.from("hero_slides").update({sort_order:firstOrder,updated_at:new Date().toISOString()}).eq("id",other.id)
+    ]);
+    const failure = results.find(result => result.error);
+    if (failure) { heroSlidesMessage(art("heroSlidesSaveError") + failure.error.message,true); return; }
+    await loadHeroSlides();
+  }
+
+  async function saveHeroSlide(event) {
+    event.preventDefault();
+    if (!canManageNews()) { heroSlidesMessage(art("heroSlidesNoPermission"),true); return; }
+    const button = $("saveHeroSlideButton");
+    button.disabled = true;
+    const oldPath = $("heroSlideImagePath").value || null;
+    const oldUrl = $("heroSlideOriginalImageUrl").value || "";
+    let imageUrl = $("heroSlideImageUrl").value.trim();
+    let imagePath = oldPath;
+    const file = $("heroSlideImageFile").files[0];
+    try {
+      if (!heroSlideLocalizedInput("title").ja) throw new Error(art("heroSlidesHeadline") + "（日本語）を入力してください。");
+      const linkUrl = $("heroSlideLinkUrl").value.trim() || "#";
+      if (linkUrl.startsWith("//") || (!linkUrl.startsWith("#") && !linkUrl.startsWith("/") && !/^https:\/\//i.test(linkUrl))) throw new Error(art("heroSlidesInvalidUrl"));
+      if (imageUrl) {
+        let parsedImage;
+        try { parsedImage = new URL(imageUrl,location.origin); } catch (_) { throw new Error(art("heroSlidesInvalidUrl")); }
+        if (parsedImage.protocol !== "https:") throw new Error(art("heroSlidesInvalidUrl"));
+      }
+      if (file) {
+        const allowed = ["image/jpeg","image/png","image/webp","image/gif"];
+        if (!allowed.includes(file.type) || file.size > 8 * 1024 * 1024) throw new Error(art("heroSlidesInvalidImage"));
+        const extension = ({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif" })[file.type];
+        const id = editingHeroSlideId || crypto.randomUUID();
+        imagePath = "slides/" + id + "/" + crypto.randomUUID() + "." + extension;
+        const upload = await client.storage.from("hero-slides").upload(imagePath,file,{cacheControl:"31536000",upsert:false,contentType:file.type});
+        if (upload.error) throw upload.error;
+        imageUrl = client.storage.from("hero-slides").getPublicUrl(imagePath).data.publicUrl;
+      } else if (imageUrl !== oldUrl) {
+        imagePath = null;
+      }
+      const payload = {
+        id: editingHeroSlideId || crypto.randomUUID(),
+        sort_order: Math.max(0,Math.floor(Number($("heroSlideOrder").value) || 0)),
+        variant: $("heroSlideVariant").value,
+        eyebrow: heroSlideLocalizedInput("eyebrow"),
+        title: heroSlideLocalizedInput("title"),
+        description: heroSlideLocalizedInput("description"),
+        link_label: heroSlideLocalizedInput("linkLabel"),
+        link_url: linkUrl,
+        image_url: imageUrl || null,
+        image_path: imagePath,
+        is_active: $("heroSlideActive").checked,
+        updated_at: new Date().toISOString()
+      };
+      if (!editingHeroSlideId) payload.created_by = currentProfile.id;
+      const result = editingHeroSlideId
+        ? await client.from("hero_slides").update(payload).eq("id",editingHeroSlideId)
+        : await client.from("hero_slides").insert(payload);
+      if (result.error) throw result.error;
+      if (oldPath && oldPath !== imagePath) {
+        const cleanup = await client.storage.from("hero-slides").remove([oldPath]);
+        if (cleanup.error) console.warn("Old hero slide image cleanup failed:",cleanup.error);
+      }
+      await loadHeroSlides();
+      resetHeroSlideForm();
+      heroSlidesMessage(art("heroSlidesSaved"));
+    } catch (error) {
+      heroSlidesMessage(art("heroSlidesSaveError") + (error.message || String(error)),true);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  async function deleteHeroSlide(row) {
+    if (!canManageNews() || !window.confirm(art("heroSlidesDeleteConfirm"))) return;
+    const {error} = await client.from("hero_slides").delete().eq("id",row.id);
+    if (error) { heroSlidesMessage(art("heroSlidesDeleteError") + error.message,true); return; }
+    if (row.image_path) {
+      const cleanup = await client.storage.from("hero-slides").remove([row.image_path]);
+      if (cleanup.error) console.warn("Hero slide image cleanup failed:",cleanup.error);
+    }
+    if (editingHeroSlideId === row.id) resetHeroSlideForm();
+    await loadHeroSlides();
+  }
+
+  async function openHeroSlidesManagement() {
+    if (!canManageNews()) { $("moduleNotice").textContent = art("heroSlidesNoPermission"); $("moduleNotice").hidden = false; return; }
+    $("moduleNotice").hidden = true;
+    hideAdminPanels();
+    $("heroSlidesPanel").hidden = false;
+    resetHeroSlideForm();
+    await loadHeroSlides();
+    $("heroSlidesPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+
   // ======================================
   // OPERATIONS OVERVIEW
   // ======================================
@@ -5534,7 +5781,7 @@ async function openCommunication() {
     }
   }
 
-  const ADMIN_MODULE_PANELS=["leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","newsManagementPanel","overviewPanel","accountPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"];
+  const ADMIN_MODULE_PANELS=["leagueManagementPanel","leagueOperationsPanel","tournamentManagementPanel","gamesManagementPanel","rankingsManagementPanel","globalPlayersPanel","communicationPanel","newsManagementPanel","heroSlidesPanel","overviewPanel","accountPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"];
   function hideAllAdminModulePanels(){ADMIN_MODULE_PANELS.forEach(id=>{const n=$(id);if(n)n.hidden=true;});const gamesList=$("gamesListPanel");if(gamesList)gamesList.hidden=true;const gameForm=$("gameForm");if(gameForm)gameForm.hidden=true;["directChatDialog","groupChatDialog","addMemberDialog"].forEach(id=>{const n=$(id);if(n)n.hidden=true;});}
   function closeAdminPanel(panelId){if(ADMIN_MODULE_PANELS.includes(panelId))hideAllAdminModulePanels();else{const n=$(panelId);if(n)n.hidden=true;}}
   async function init() {
@@ -5664,6 +5911,7 @@ async function openCommunication() {
         if (card.dataset.module !== "tournaments") { $("tournamentManagementPanel").hidden = true; }
         if (card.dataset.module !== "games") { $("gamesManagementPanel").hidden = true; }
         if (card.dataset.module !== "news") { $("newsManagementPanel").hidden = true; }
+        if (card.dataset.module !== "heroSlides") { $("heroSlidesPanel").hidden = true; }
         if (card.dataset.module !== "overview") { $("overviewPanel").hidden = true; }
         if (card.dataset.module !== "rankings") { $("rankingsManagementPanel").hidden = true; }
         if (card.dataset.module !== "globalPlayers") { $("globalPlayersPanel").hidden = true; }
@@ -5760,6 +6008,7 @@ async function openCommunication() {
 
         if (card.dataset.module === "overview") { openOperationsOverview(); return; }
         if (card.dataset.module === "news") { openNewsManagement(); return; }
+        if (card.dataset.module === "heroSlides") { openHeroSlidesManagement(); return; }
 
         if (card.dataset.module === "games") {
           if (!canManageLeagueOperations()) {
@@ -5940,6 +6189,29 @@ $("messageForm").addEventListener(
     $("refreshOverview").addEventListener("click", loadOperationsOverview);
     $("closeOverview").addEventListener("click",()=>closeAdminPanel("overviewPanel"));
     $("refreshNews").addEventListener("click", loadNewsArticles);
+    $("refreshHeroSlides").addEventListener("click", loadHeroSlides);
+    $("closeHeroSlides").addEventListener("click",()=>closeAdminPanel("heroSlidesPanel"));
+    $("heroSlideForm").addEventListener("submit",saveHeroSlide);
+    $("cancelHeroSlideEdit").addEventListener("click",resetHeroSlideForm);
+    $("heroSlideImageFile").addEventListener("change",() => {
+      const file = $("heroSlideImageFile").files[0];
+      const preview = $("heroSlideImagePreview");
+      if (!file) return;
+      if (!["image/jpeg","image/png","image/webp","image/gif"].includes(file.type) || file.size > 8 * 1024 * 1024) {
+        $("heroSlideImageFile").value = "";
+        heroSlidesMessage(art("heroSlidesInvalidImage"),true);
+        return;
+      }
+      preview.src = URL.createObjectURL(file);
+      preview.hidden = false;
+      $("heroSlideImageUrl").value = "";
+    });
+    $("heroSlideImageUrl").addEventListener("change",() => {
+      const value = $("heroSlideImageUrl").value.trim();
+      const preview = $("heroSlideImagePreview");
+      if (value) { preview.src = value; preview.hidden = false; }
+      else { preview.removeAttribute("src"); preview.hidden = true; }
+    });
     $("closeNews").addEventListener("click",()=>closeAdminPanel("newsManagementPanel"));
     $("newsForm").addEventListener("submit", saveNewsArticle);
     $("cancelNewsEdit").addEventListener("click", resetNewsForm);
