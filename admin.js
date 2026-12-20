@@ -757,7 +757,8 @@
       created:"관리자 계정을 생성했습니다", communicationError:"통신 오류", processFailed:"작업에 실패했습니다. 잠시 후 다시 시도하세요.",
       createButton:"관리자 계정 만들기", copied:"복사 완료", selectedCopy:"코드를 선택했습니다. 직접 복사해 주세요.",
       statusConfirmEnable:" 계정을 활성화하시겠습니까?", statusConfirmStop:" 계정을 정지하시겠습니까?", statusChangeFailed:"계정 상태를 변경하지 못했습니다.", statusCouldNot:"상태를 변경할 수 없습니다.",
-      roleDenied:"리그 운영 관리 권한이 없습니다.", leagueLoadError:"리그 목록을 불러오지 못했습니다."
+      roleDenied:"리그 운영 관리 권한이 없습니다.", leagueLoadError:"리그 목록을 불러오지 못했습니다.",
+      heroSlidesTitle:"메인 슬라이더 관리",heroSlidesDesc:"홈페이지 슬라이드를 추가·수정하고 순서를 변경할 수 있습니다.",heroSlidesLoading:"슬라이드를 불러오는 중...",heroSlidesEmpty:"등록된 슬라이드가 없습니다.",heroSlidesAdd:"슬라이드 추가",heroSlidesEdit:"편집",heroSlidesDelete:"삭제",heroSlidesDeleteConfirm:"이 슬라이드를 삭제하시겠습니까?",heroSlidesSaved:"슬라이드를 저장했습니다.",heroSlidesSaveError:"슬라이드를 저장하지 못했습니다: ",heroSlidesDeleteError:"삭제하지 못했습니다: ",heroSlidesUpload:"이미지 업로드 (최대 8MB)",heroSlidesImageUrl:"이미지 URL (선택)",heroSlidesImageHelp:"이미지를 설정하지 않으면 선택한 디자인 그래픽이 표시됩니다.",heroSlidesOrder:"표시 순서",heroSlidesVariant:"디자인",heroSlidesEyebrow:"상단 문구",heroSlidesHeadline:"제목",heroSlidesDescription:"설명",heroSlidesLinkLabel:"버튼 문구",heroSlidesLinkUrl:"링크 URL",heroSlidesActive:"홈페이지에 표시",heroSlidesSave:"슬라이드 저장",heroSlidesCancel:"편집 취소",heroSlidesReload:"새로고침",heroSlidesClose:"닫기",heroSlidesInvalidImage:"JPEG·PNG·WebP·GIF 형식, 8MB 이하의 이미지를 사용하세요.",heroSlidesInvalidUrl:"페이지 내 # 링크, 상대 URL 또는 https:// URL을 입력하세요.",heroSlidesNoPermission:"슬라이더를 관리할 권한이 없습니다.",heroSlidesMoveUp:"위로",heroSlidesMoveDown:"아래로",heroSlidesStatus:"공개 상태",heroSlidesPublished:"공개 중",heroSlidesHidden:"숨김",heroSlidesNew:"새 슬라이드 만들기"
     },
     zh: {
       adminLoading:"正在載入管理員列表...", adminLoadError:"無法載入管理員列表。", noAdmins:"目前沒有已註冊的管理員。", unavailable:"無法取得", adminLabel:"管理員",
