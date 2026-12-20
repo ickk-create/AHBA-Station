@@ -14,7 +14,7 @@
     rel="stylesheet"
   >
 
-  <link rel="stylesheet" href="./style.css?v=20261220-5">
+  <link rel="stylesheet" href="./style.css?v=20261220-6">
 
   <style>
 
@@ -223,48 +223,36 @@
 
 <section class="hero">
 
-  <div class="eyebrow">
-    ASIA HCBB BASEBALL ALLIANCE
-  </div>
+  <div class="hero-copy">
 
-  <h1 data-i18n-html="hero.title">
-    アジアのHCBBを、<br>
-    <span>ひとつのスコアボードへ。</span>
-  </h1>
+    <div class="eyebrow" data-i18n="hero.eyebrow">
+      ASIA HCBB BASEBALL ALLIANCE
+    </div>
 
-  <p data-i18n="hero.description">
-    試合結果、順位、各リーグの試合時間をひとつのサイトで確認できる
-    Asia HCBB Baseball Alliance 公式ポータル。
-  </p>
+    <h1 data-i18n-html="hero.title">
+      アジアのHCBBを、<br>
+      <span>ひとつのスコアボードへ。</span>
+    </h1>
 
-  <div class="hero-actions">
+    <p data-i18n="hero.description">
+      試合結果、順位、各リーグの試合時間をひとつのサイトで確認できる
+      Asia HCBB Baseball Alliance 公式ポータル。
+    </p>
 
-    <a
-      class="btn primary"
-      href="#games"
-      data-i18n="hero.games"
-    >
-      試合を見る
-    </a>
+    <div class="hero-actions">
+      <a class="btn primary" href="#games" data-i18n="hero.games">
+        試合を見る
+      </a>
+    </div>
 
   </div>
 
-</section>
-
-
-<!-- TODAY'S GAMES -->
-
-<section class="next-card">
-
-  <div
-    class="section-mini"
-    data-i18n="next.title"
-  >
-    TODAY'S GAMES
-  </div>
-
-  <div id="nextGame">
-  </div>
+  <aside class="hero-panel" aria-label="今日の試合">
+    <div class="section-mini" data-i18n="next.title">
+      TODAY'S GAMES
+    </div>
+    <div id="nextGame"></div>
+  </aside>
 
 </section>
 
