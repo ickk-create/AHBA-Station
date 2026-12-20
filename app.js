@@ -50,6 +50,7 @@
 
       nav: {
         games: "試合情報",
+        matchList: "試合一覧",
         standings: "順位表",
         playerRankings: "個人順位",
         schedule: "日程",
@@ -231,6 +232,7 @@ playerProfileClose: "閉じる",
 
       nav: {
         games: "경기 정보",
+        matchList: "경기 목록",
         standings: "순위표",
         playerRankings: "개인 순위",
         schedule: "일정",
@@ -412,6 +414,7 @@ playerProfileClose: "닫기",
 
       nav: {
         games: "GAMES",
+        matchList: "MATCH LIST",
         standings: "STANDINGS",
         playerRankings: "PLAYER RANKINGS",
         schedule: "SCHEDULE",
@@ -593,6 +596,7 @@ playerProfileClose: "Close",
 
       nav: {
         games: "比賽資訊",
+        matchList: "比賽列表",
         standings: "積分榜",
         playerRankings: "個人排名",
         schedule: "賽程",
