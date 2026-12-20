@@ -5011,7 +5011,7 @@ async function openCommunication() {
     for (const side of ["home", "away"]) {
       const prefix = side === "home" ? "gameHome" : "gameAway";
       const starters = side === "home" ? homeLineup.starters : awayLineup.starters;
-      const readHistory = kind => [...$(prefix + (kind === "pitchers" ? "PitcherHistoryRows" : "CatcherHistoryRows").replace(prefix, prefix).querySelectorAll("[data-battery-player]")]
+      const readHistory = kind => [...$(prefix + (kind === "pitchers" ? "PitcherHistoryRows" : "CatcherHistoryRows")).querySelectorAll("[data-battery-player]")]
         .map(select => select.value.trim()).filter(Boolean);
       const pitchers = readHistory("pitchers");
       const catchers = readHistory("catchers");
