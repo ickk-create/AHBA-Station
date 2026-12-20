@@ -1194,3 +1194,60 @@ main {
 .player-contract-fieldset input,.player-contract-fieldset select,.player-contract-fieldset textarea{width:100%;min-height:40px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text);box-sizing:border-box}
 .player-position-fieldset{display:grid;gap:10px}
 .player-position-fieldset legend{color:var(--gold2);font-weight:700;padding:0 8px}
+
+
+/* UX refinement: clearer spacing, controls, tables and mobile layout */
+html { scroll-padding-top: 88px; }
+.topbar { position: sticky; top: 0; z-index: 1000; min-height: 68px; height: auto; }
+.topbar-right { gap: clamp(8px,1.5vw,18px); }
+main { max-width: 1360px; }
+.dashboard-heading { align-items: flex-start; }
+.dashboard-heading h1 { line-height: 1.25; }
+.module-grid { gap: 16px; }
+.module-card { min-height: 116px; padding: 20px; transition: transform .18s ease,border-color .18s ease,background .18s ease; }
+.module-card:focus-visible,.outline-button:focus-visible,.primary-button:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; }
+.admin-create-panel,.admin-edit-panel { scroll-margin-top: 88px; }
+.panel-heading { align-items: flex-start; }
+.admin-create-form { gap: 12px 18px; }
+.admin-create-form label,.league-ops-card label { line-height: 1.55; }
+.admin-create-form input:not([type="checkbox"]):not([type="radio"]),.admin-create-form select,.admin-create-form textarea,.league-form input:not([type="checkbox"]):not([type="radio"]),.league-form select,.league-form textarea,.league-ops-card input:not([type="checkbox"]),.league-ops-card select,.league-ops-card textarea { min-height: 44px; font: inherit; font-size: 14px; }
+.admin-create-form textarea,.league-form textarea,.league-ops-card textarea { min-height: 96px; }
+.admin-create-form input:focus,.admin-create-form select:focus,.admin-create-form textarea:focus,.league-form input:focus,.league-form select:focus,.league-form textarea:focus,.league-ops-card input:focus,.league-ops-card select:focus,.league-ops-card textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(215,181,109,.12); outline: none; }
+.primary-button,.outline-button,.league-panel-actions button { min-height: 42px; padding: 10px 14px; font-size: 12px; font-weight: 700; transition: background .18s ease,border-color .18s ease,transform .18s ease; }
+.outline-button:hover { border-color: var(--gold); background: rgba(215,181,109,.08); }
+.primary-button:hover:not(:disabled) { filter: brightness(1.06); }
+.admin-table-wrap { border: 1px solid var(--line); border-radius: 10px; scrollbar-width: thin; }
+.admin-table { font-size: 13px; }
+.admin-table th { position: sticky; top: 0; z-index: 1; padding: 14px; }
+.admin-table td { padding: 13px 14px; line-height: 1.55; }
+.admin-table tbody tr:hover { background: rgba(215,181,109,.045); }
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+#playerDraftRoundLabel { display: grid; gap: 7px; }
+#playerDraftRound { width: 100%; }
+@media (max-width: 850px) {
+ .topbar { padding: 10px 18px; }
+ .topbar-right { flex-wrap: wrap; justify-content: flex-end; }
+ .module-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .dashboard-heading { flex-direction: column; }
+ .user-panel { width: 100%; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+ .topbar { align-items: flex-start; gap: 10px; }
+ .brand-mark { width: 36px; height: 36px; }
+ .brand-copy strong { font-size: 11px; }
+ .brand-copy small { font-size: 8px; }
+ .topbar-right { gap: 7px; }
+ .topbar-right .site-link { font-size: 11px; }
+ .topbar-right #languageSelect { padding: 7px 8px; }
+ main { padding: 26px 14px; }
+ .module-grid { grid-template-columns: 1fr; }
+ .module-card { min-height: 82px; padding: 15px; }
+ .welcome-strip { margin: 22px 0 28px; align-items: flex-start; gap: 12px; }
+ .panel-heading { flex-direction: column; }
+ .league-panel-actions { width: 100%; }
+ .league-panel-actions button { flex: 1; }
+ .admin-create-panel,.admin-edit-panel { padding: 16px; }
+ .admin-table { min-width: 620px; }
+ .admin-table th,.admin-table td { padding: 11px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .module-card,.outline-button,.primary-button { transition: none !important; } }
