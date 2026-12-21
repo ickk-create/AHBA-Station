@@ -77,6 +77,7 @@ function checkpoint(){state.undo.push(clone());if(state.undo.length>50)state.und
 function log(s){state.history.unshift(new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' '+s);state.history=state.history.slice(0,100);autosave();render()}
 function autosave(){localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='自動保存済み · '+new Date().toLocaleTimeString('ja-JP')}
 function formatElapsed(ms){const sec=Math.max(0,Math.floor(ms/1000));return String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function recordPitch(delta){const side=state.offense==='away'?'home':'away',t=state.teams[side],name=t.pitcher||t.lineup.find(p=>p.position==='P'&&p.name)?.name||'未設定';t.pitcherPitchCounts=t.pitcherPitchCounts||{};t.pitcherPitchCounts[name]=Math.max(0,(t.pitcherPitchCounts[name]||0)+delta);t.pitchCount=t.pitcherPitchCounts[name]}
 function activeTeam(){return state.teams[$('editTeam').value]}
 function render(){
  $('awayName').value=state.teams.away.name;$('homeName').value=state.teams.home.name;
@@ -119,7 +120,7 @@ $('bench').addEventListener('click',e=>{let i=e.target.dataset.benchRemove;if(i=
 $('addBench').onclick=()=>{let name=$('benchName').value.trim();if(!name)return;checkpoint();activeTeam().bench.push({name,number:$('benchNumber').value.trim()});$('benchName').value='';$('benchNumber').value='';log('控え選手 '+name+' を登録')};
 $('addSlot').onclick=()=>{checkpoint();activeTeam().lineup.push({name:'',number:'',position:'欠員',active:true});log('打順枠を追加')};
 $('sortOrder').onclick=()=>{checkpoint();activeTeam().lineup.sort((a,b)=>positions.indexOf(a.position)-positions.indexOf(b.position));log('打順枠を守備位置順に並べ替え')};
-$('pitcherName').oninput=()=>{activeTeam().pitcher=$('pitcherName').value;autosave();renderScreenOnly()};
+$('pitcherName').oninput=()=>{const t=activeTeam();t.pitcher=$('pitcherName').value;t.pitcherPitchCounts=t.pitcherPitchCounts||{};t.pitchCount=t.pitcherPitchCounts[t.pitcher]||0;autosave();renderScreenOnly()};
 function renderScreenOnly(){const pitching=state.teams[state.offense==='away'?'home':'away'];$('screenPitcher').textContent='PITCHER '+(pitching.pitcher||pitching.lineup.find(p=>p.position==='P'&&p.name)?.name||'—');$('screenPitchCount').textContent='PITCHES '+(pitching.pitchCount||0);$('screenGameClock').textContent='TIME '+formatElapsed(state.clockStartedAt?((state.clockEndedAt||Date.now())-state.clockStartedAt):0);$('screenLineups').innerHTML=['away','home'].map(side=>{const t=state.teams[side],current=side===state.offense?(state.battingIndex?.[side]||0):-1,pitcher=t.pitcher||t.lineup.find(p=>p.position==='P'&&p.name)?.name||'—';return '<div class="screen-lineup"><h3>'+esc(t.name)+'　'+(side===state.offense?'NOW BATTING':'LINEUP')+'</h3>'+t.lineup.slice(0,9).map((p,i)=>'<div class="screen-lineup-row '+(i===current?'current':'')+'"><span>'+(i+1)+'</span><span>'+esc(p.name||'—')+'　'+esc(p.position||'')+'</span><span>'+esc(p.number||'')+'</span></div>').join('')+(t.dh?'<div class="screen-lineup-row pitcher-row"><span>P</span><span>'+esc(pitcher)+'　投手（DH）</span><span>—</span></div>':'')+'</div>'}).join('');}
 $('dh').onchange=()=>{checkpoint();const t=activeTeam();t.dh=$('dh').value==='on';log('DH制を'+(t.dh?'設定':'解除'))};
 $('dhToggle').onclick=()=>{checkpoint();const t=activeTeam();t.dh=!t.dh;t.lineup.forEach(p=>{if(!t.dh&&p.position==='DH')p.position='P';else if(t.dh&&p.position==='P')p.position='DH'});log('DHを'+(t.dh?'再設定':'解除'))};
@@ -195,10 +196,10 @@ function completeAtBat(result){
 }
 document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{
  if(state.ended)return;let k=b.dataset.count,delta=Number(b.dataset.delta),next=Math.max(0,state.count[k]+delta);
- if(k==='b'&&delta>0&&next>=4){checkpoint();const ps=state.offense==='away'?'home':'away';state.teams[ps].pitchCount=(state.teams[ps].pitchCount||0)+1;advanceBatter();awardWalk();return}
+ if(k==='b'&&delta>0&&next>=4){checkpoint();recordPitch(1);advanceBatter();awardWalk();return}
  if(k==='s'&&delta>0&&next>=3){checkpoint();const ps=state.offense==='away'?'home':'away';state.teams[ps].pitchCount=(state.teams[ps].pitchCount||0)+1;completeAtBat('三振');return}
  if(k==='o'&&delta>0&&next>=3){checkpoint();state.count.o=2;addOut('アウト');return}
- checkpoint();if(k==='b'||k==='s'){const pitchingSide=state.offense==='away'?'home':'away';state.teams[pitchingSide].pitchCount=Math.max(0,(state.teams[pitchingSide].pitchCount||0)+delta)}state.count[k]=Math.min(k==='b'?3:k==='s'?2:2,next);log(({b:'ボール',s:'ストライク',o:'アウト'})[k]+'カウントを更新')
+ checkpoint();if(k==='b'||k==='s'){recordPitch(delta)}state.count[k]=Math.min(k==='b'?3:k==='s'?2:2,next);log(({b:'ボール',s:'ストライク',o:'アウト'})[k]+'カウントを更新')
 });
 $('inningInput').onchange=()=>{checkpoint();state.inning=Math.max(1,+$('inningInput').value||1);log('イニングを変更')};$('half').onchange=()=>{checkpoint();state.half=$('half').value;log('表裏を変更')};$('offense').onchange=()=>{checkpoint();state.offense=$('offense').value;log('攻撃側を変更')};
 document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{let n=+b.dataset.base,old=state.bases[n];checkpoint();if(old){state.bases[n]=null;log(n+'塁走者を解除');return}let name=prompt(n+'塁に置く走者の名前');if(name){state.bases[n]=name;log(n+'塁に'+name+'を配置')}else state.undo.pop();render()});
@@ -211,7 +212,7 @@ $('undo').onclick=()=>{if(!state.undo.length)return;let previous=state.undo.pop(
 $('save').onclick=()=>{autosave();alert('このブラウザに保存しました')};
 $('restore').onclick=()=>{let raw=localStorage.getItem(KEY);if(!raw)return alert('保存データがありません');state=JSON.parse(raw);render();$('saveStatus').textContent='保存データを復元しました'};
 $('reset').onclick=()=>{if(!confirm('この試合の入力を初期化しますか？'))return;localStorage.removeItem(KEY);location.reload()};
-const saved=localStorage.getItem(KEY);if(saved){try{state=JSON.parse(saved);state.started=!!state.started;state.ended=!!state.ended;state.scoreByInning=state.scoreByInning||{away:[],home:[]};state.battingIndex=state.battingIndex||{away:0,home:0};state.clockStartedAt=state.clockStartedAt||null;state.clockEndedAt=state.clockEndedAt||null;for(const side of ['away','home']){state.teams[side].pitcher=state.teams[side].pitcher||'';state.teams[side].pitchCount=state.teams[side].pitchCount||0}}catch(e){}}render();
+const saved=localStorage.getItem(KEY);if(saved){try{state=JSON.parse(saved);state.started=!!state.started;state.ended=!!state.ended;state.scoreByInning=state.scoreByInning||{away:[],home:[]};state.battingIndex=state.battingIndex||{away:0,home:0};state.clockStartedAt=state.clockStartedAt||null;state.clockEndedAt=state.clockEndedAt||null;for(const side of ['away','home']){state.teams[side].pitcher=state.teams[side].pitcher||'';state.teams[side].pitchCount=state.teams[side].pitchCount||0;state.teams[side].pitcherPitchCounts=state.teams[side].pitcherPitchCounts||{}}}catch(e){}}render();
 })();
 </script>
 </body></html>
