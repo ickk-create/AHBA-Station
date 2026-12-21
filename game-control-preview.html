@@ -124,12 +124,12 @@ function advanceHalf(){
 }
 function addOut(reason){
  state.count.o=Math.min(3,state.count.o+1);
- if(state.count.o>=3){log(reason+'・3アウト、攻守交代');advanceHalf();return true}
+ if(state.count.o>=3){advanceHalf();log(reason+'・3アウト、攻守交代');return true}
  return false;
 }
 function awardWalk(){
  const first=state.bases[1],second=state.bases[2],third=state.bases[3];
- if(first){if(second){if(third)state.score[state.offense]++;state.bases[3]=third||second;state.bases[2]=first}else state.bases[2]=first}
+ if(first){if(second){if(third)state.score[state.offense]++;state.bases[3]=second;state.bases[2]=first}else state.bases[2]=first}
  state.bases[1]='打者';
  state.count={b:0,s:0,o:state.count.o};
  log('四球・走者をフォース進塁');
