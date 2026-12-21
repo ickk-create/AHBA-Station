@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AHBA Game Display Preview</title>
+<style>
+:root{color-scheme:dark;--cyan:#65dfff;--gold:#e7c477;--muted:#9eb2c6}
+*{box-sizing:border-box}body{margin:0;background:#050b13;color:#f4f8fc;font-family:Arial,"Noto Sans JP",sans-serif;min-height:100vh}
+.toolbar{position:fixed;z-index:5;top:12px;left:12px;display:flex;gap:8px;align-items:center}.toolbar button{background:#17283b;color:#fff;border:1px solid #45617c;border-radius:8px;padding:9px 13px;cursor:pointer}.toolbar button.active{border-color:var(--cyan);color:var(--cyan)}
+#stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5vw}
+.broadcast{width:min(1500px,100%);align-self:flex-end;margin-bottom:7vh}
+.broadcast .brand{font-size:12px;letter-spacing:.28em;color:var(--cyan);font-weight:800;margin:0 0 10px 8px}
+.broadcast .lower{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;background:linear-gradient(100deg,rgba(4,17,31,.97),rgba(10,37,59,.96));border:1px solid #3a6987;box-shadow:0 16px 60px #0009;border-radius:14px;overflow:hidden}
+.broadcast .side{padding:24px 30px;display:flex;align-items:center;gap:20px;min-width:0}.broadcast .side:last-child{justify-content:flex-end;text-align:right}
+.broadcast .tag{font-size:11px;letter-spacing:.2em;color:var(--cyan)}.broadcast .team{font-size:clamp(20px,3vw,42px);font-weight:900;overflow-wrap:anywhere}.broadcast .runs{font:900 clamp(44px,6vw,82px)/1 ui-monospace,monospace;white-space:nowrap}
+.broadcast .center{padding:20px 26px;background:#0d2235;text-align:center;display:flex;flex-direction:column;justify-content:center;min-width:190px}.broadcast .inning{font-size:24px;font-weight:900}.broadcast .outs{font-size:12px;color:var(--gold);letter-spacing:.12em;margin-top:5px}
+.broadcast .info{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:10px;padding:12px 18px;background:#081523eF;border:1px solid #24445d;border-radius:10px;color:#c6d7e5}
+.broadcast .count{font:700 18px ui-monospace,monospace;color:#fff}.broadcast .bases{display:flex;gap:15px;align-items:center}.diamond{width:15px;height:15px;transform:rotate(45deg);border:1px solid #7893a8;background:#13283a}.diamond.on{background:var(--gold);border-color:#ffe7a9}
+.stadium{width:min(1500px,100%);padding:clamp(20px,4vw,64px);background:linear-gradient(145deg,#0b1a2a,#122b42 55%,#07111d);border:2px solid #34536d;box-shadow:0 0 90px #12344c66;text-align:center}
+.stadium .heading{display:flex;justify-content:space-between;gap:15px;color:var(--cyan);font-size:clamp(12px,1.5vw,18px);letter-spacing:.24em;font-weight:800}
+.stadium .scoreboard{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;margin:6vh 0}
+.stadium .team{font-size:clamp(24px,4vw,58px);font-weight:900;overflow-wrap:anywhere}
+.stadium .score{font:900 clamp(64px,12vw,150px)/1 ui-monospace,monospace;white-space:nowrap;color:#fff;text-shadow:0 0 25px #57caff44}
+.stadium .details{display:flex;justify-content:center;gap:clamp(18px,5vw,80px);flex-wrap:wrap;border-top:1px solid #36536c;border-bottom:1px solid #36536c;padding:22px 8px;font-size:clamp(16px,2vw,26px)}
+.stadium .details b{color:var(--gold);margin-left:8px}.stadium .diamond{width:24px;height:24px;display:inline-block;margin:0 8px}
+.stadium .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;color:#a9c0d2;font-size:clamp(11px,1.2vw,15px)}
+.status{color:var(--gold);font-weight:800}
+.empty{color:#9eb2c6;text-align:center;padding:30px}
+@media(max-width:700px){.broadcast .lower{grid-template-columns:1fr auto 1fr}.broadcast .side{padding:14px 10px;gap:8px;display:block}.broadcast .center{min-width:95px;padding:12px 8px}.broadcast .team{font-size:16px}.broadcast .runs{font-size:34px}.broadcast .info{flex-wrap:wrap}.stadium .scoreboard{gap:8px}.stadium .team{font-size:20px}.stadium .score{font-size:52px}}
+body.transparent{background:transparent}body.transparent #stage{background:transparent}
+</style></head><body>
+<div class="toolbar"><button id="broadcastBtn" class="active">AHBA BROADCAST</button><button id="stadiumBtn">AHBA STADIUM VISION</button><button id="fullBtn">全画面</button></div>
+<div id="stage"><div class="empty">試合データを読み込んでいます…</div></div>
+<script>
+(()=>{'use strict';
+const KEY='ahbaGameControlPreviewV1';let mode=new URLSearchParams(location.search).get('mode')||'broadcast';const $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
+function inning(s){return (s.inning||1)+'回'+(s.half==='bottom'?'裏':'表')}
+function render(){
+ const s=load();$('broadcastBtn').classList.toggle('active',mode==='broadcast');$('stadiumBtn').classList.toggle('active',mode==='stadium');
+ document.body.classList.toggle('transparent',mode==='broadcast'&&new URLSearchParams(location.search).get('transparent')==='1');
+ if(!s||!s.teams){$('stage').innerHTML='<div class="empty">試合操作画面でチーム名やスコアを入力すると、ここに表示されます。<br>操作画面とこの画面を別タブで開いてください。</div>';return}
+ const away=s.teams.away?.name||'VISITOR',home=s.teams.home?.name||'HOME',a=s.score?.away??0,h=s.score?.home??0;
+ const status=s.ended?'FINAL':s.started?'LIVE':'PRE-GAME',outs=s.count?.o??0,b=s.count?.b??0,st=s.count?.s??0;
+ const bases=[3,2,1].map(n=>'<i class="diamond '+(s.bases?.[n]?'on':'')+'"></i>').join('');
+ const pitching=s.teams[s.offense==='away'?'home':'away']||{},pitcher=pitching.pitcher||pitching.lineup?.find(p=>p.position==='P'&&p.name)?.name||'—';
+ const history=(s.history||[])[0]||'試合開始';
+ if(mode==='broadcast')$('stage').innerHTML='<div class="broadcast"><div class="brand">AHBA  /  ASIA HCBB BASEBALL ALLIANCE <span class="status">　'+status+'</span></div><div class="lower"><div class="side"><div><div class="tag">VISITOR</div><div class="team">'+safe(away)+'</div></div><div class="runs">'+a+'</div></div><div class="center"><div class="inning">'+inning(s)+'</div><div class="outs">'+outs+' OUT</div></div><div class="side"><div class="runs">'+h+'</div><div><div class="tag">HOME</div><div class="team">'+safe(home)+'</div></div></div></div><div class="info"><div class="bases"><span>BASE</span>'+bases+'</div><div class="count">B '+b+'　S '+st+'　O '+outs+'</div><div>PITCHER　<strong>'+safe(pitcher)+'</strong></div><div>'+safe(history)+'</div></div></div>';
+ else $('stage').innerHTML='<div class="stadium"><div class="heading"><span>AHBA STADIUM VISION</span><span class="status">'+status+'</span></div><div class="scoreboard"><div class="team">'+safe(away)+'</div><div class="score">'+a+' : '+h+'</div><div class="team">'+safe(home)+'</div></div><div class="details"><span>INNING <b>'+inning(s)+'</b></span><span>OUT <b>'+outs+'</b></span><span>COUNT <b>B '+b+'　S '+st+'</b></span><span>BASE <b>'+bases+'</b></span></div><div class="footer"><span>PITCHER　'+safe(pitcher)+'</span><span>'+safe(history)+'</span><span>ASIA HCBB BASEBALL ALLIANCE</span></div></div>';
+}
+$('broadcastBtn').onclick=()=>{mode='broadcast';render()};$('stadiumBtn').onclick=()=>{mode='stadium';render()};$('fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+window.addEventListener('storage',e=>{if(e.key===KEY)render()});setInterval(render,1000);render();
+})();
+</script></body></html>
