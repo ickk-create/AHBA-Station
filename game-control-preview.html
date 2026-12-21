@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHBA Game Control Preview</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#142235;--line:#2b4058;--muted:#91a4b9;--accent:#55d8ff;--gold:#e4bd72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf5ff;font:14px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b3048;color:#edf5ff;border-radius:9px;padding:9px 12px}button:hover{border-color:var(--accent)}button.primary{background:#075879;border-color:#168ab2}button.danger{border-color:#874d55;color:#ffb8bd}input,select{min-width:0;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#0c1928;color:#fff}header{position:sticky;top:0;z-index:3;background:#0b1420ee;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{letter-spacing:.12em;color:var(--accent)}main{max-width:1400px;margin:auto;padding:18px}.notice{padding:10px 14px;border:1px solid #735f35;background:#302817;border-radius:10px;color:#f3d99e;margin-bottom:14px}.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:linear-gradient(120deg,#142a40,#101d2e);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.team{text-align:center}.team input{font-size:18px;font-weight:700;text-align:center}.runs{font:800 34px ui-monospace,monospace;text-align:center;white-space:nowrap}.meta{text-align:center;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{border-color:var(--accent);color:var(--accent);background:#12354a}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}.count{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.count strong{font:700 24px ui-monospace,monospace;min-width:32px;text-align:center}.count button{min-width:44px}.bases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:12px auto}.base{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#0e1b2b}.base.occupied{border-color:var(--gold);background:#342d1b}.base button{padding:5px 8px;font-size:11px}.bases .spacer{visibility:hidden}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.actions button{padding:12px 5px}.lineup{display:grid;grid-template-columns:38px minmax(80px,1fr) 88px 110px auto;gap:6px;align-items:center;margin:7px 0}.lineup .order{color:var(--accent);font-weight:800;text-align:center}.lineup button{padding:6px}.lineup-head{display:grid;grid-template-columns:38px minmax(80px,1fr) 88px 110px auto;gap:6px;color:var(--muted);font-size:11px}.badge{font-size:11px;color:var(--gold)}.history{max-height:220px;overflow:auto;padding-left:20px}.history li{margin:5px 0;color:#c5d3e1}.hidden{display:none!important}@media(max-width:850px){.grid{grid-template-columns:1fr}.score{padding:12px}.runs{font-size:26px}.lineup,.lineup-head{grid-template-columns:28px minmax(65px,1fr) 70px 85px auto}.panel{padding:12px}}@media(max-width:480px){main{padding:10px}.team input{font-size:14px}.runs{font-size:21px}.actions{grid-template-columns:repeat(2,1fr)}.lineup,.lineup-head{grid-template-columns:22px minmax(55px,1fr) 62px 70px auto;gap:4px}.lineup input,.lineup select{padding:6px 4px;font-size:12px}.lineup button{padding:5px}}
+</style>
+</head>
+<body>
+<header><div><strong>AHBA GAME CONTROL</strong><div class="small">PREVIEW / 共通試合操作画面</div></div><div class="row" style="flex:0 1 auto"><button id="undo">↶ 戻す</button><button id="save" class="primary">保存</button><button id="reset">リセット</button></div></header>
+<main>
+<div class="notice">プレビュー試作版：入力内容はこのブラウザ内に保存されます。AHBA公式記録・選手センター・配信画面とはまだ連携していません。</div>
+<section class="score">
+ <div class="team"><input id="awayName" value="VISITOR"><div class="small">ビジター</div></div>
+ <div><div class="runs"><span id="awayScore">0</span> - <span id="homeScore">0</span></div><div class="meta"><span id="inning">1回表</span>　｜　<span id="outs">0 OUT</span></div></div>
+ <div class="team"><input id="homeName" value="HOME"><div class="small">ホーム</div></div>
+</section>
+<div class="grid">
+<div>
+ <section class="panel"><h2>試合操作</h2>
+  <div class="row"><label>攻撃側<select id="offense"><option value="away">ビジター</option><option value="home">ホーム</option></select></label><label>イニング<input id="inningInput" type="number" min="1" value="1"></label><label>表・裏<select id="half"><option value="top">表</option><option value="bottom">裏</option></select></label></div>
+  <div class="count"><span>ボール</span><button data-count="b" data-delta="-1">−</button><strong id="balls">0</strong><button data-count="b" data-delta="1">＋</button></div>
+  <div class="count"><span>ストライク</span><button data-count="s" data-delta="-1">−</button><strong id="strikes">0</strong><button data-count="s" data-delta="1">＋</button></div>
+  <div class="count"><span>アウト</span><button data-count="o" data-delta="-1">−</button><strong id="outCount">0</strong><button data-count="o" data-delta="1">＋</button></div>
+  <div class="small">カウント操作は手動管理。四球・三振・攻守交代は下のプレー結果から記録してください。</div>
+ </section>
+ <section class="panel"><h2>走者・塁状況</h2><div class="bases">
+  <div class="spacer">.</div><div class="base" id="base2">二塁<br><span>空</span><button data-base="2">走者を配置</button></div><div class="spacer">.</div>
+  <div class="base" id="base3">三塁<br><span>空</span><button data-base="3">走者を配置</button></div><div class="spacer">.</div><div class="base" id="base1">一塁<br><span>空</span><button data-base="1">走者を配置</button></div>
+ </div><div class="row"><button id="scoreRunner">得点を記録</button><button id="clearBases">全走者を解除</button></div></section>
+ <section class="panel"><h2>打席結果</h2><div class="actions" id="results">
+  <button data-result="単打">単打</button><button data-result="二塁打">二塁打</button><button data-result="三塁打">三塁打</button><button data-result="本塁打">本塁打</button><button data-result="四球">四球</button><button data-result="死球">死球</button><button data-result="三振">三振</button><button data-result="犠打">犠打</button><button data-result="犠飛">犠飛</button><button data-result="凡打">凡打</button><button data-result="失策">失策</button><button data-result="その他">その他</button>
+ </div><p class="small">打席結果は履歴に記録されます。走者の進塁は塁状況から別途操作する方式です。</p></section>
+ <section class="panel"><h2>プレー履歴</h2><ol id="history" class="history"><li>試合開始</li></ol></section>
+</div>
+<div>
+ <section class="panel"><h2>出場選手・打順管理</h2>
+  <div class="row"><label>編集するチーム<select id="editTeam"><option value="away">ビジター</option><option value="home">ホーム</option></select></label><label>DH制<select id="dh"><option value="on">DHあり</option><option value="off">DHなし</option></select></label></div>
+  <p class="small">打順・守備位置は試合中も変更できます。欠員は「欠員」にして打順枠を残せます。DH解除後は投手を打順に登録してください。</p>
+  <div class="lineup-head"><span>#</span><span>選手名</span><span>背番号</span><span>守備</span><span>操作</span></div><div id="lineup"></div>
+  <div class="row"><button id="addSlot">打順枠を追加</button><button id="sortOrder">打順を初期化</button></div>
+  <h3 style="font-size:14px;margin:18px 0 8px">ベンチ・控え選手</h3><div id="bench"></div>
+  <div class="row"><input id="benchName" placeholder="選手名"><input id="benchNumber" placeholder="背番号" style="max-width:85px"><button id="addBench">控えを追加</button></div>
+ </section>
+ <section class="panel"><h2>選手交代・登録変更</h2>
+  <label>交代前の選手<select id="outPlayer"></select></label><label style="display:block;margin-top:8px">交代で入る選手<select id="inPlayer"></select></label>
+  <div class="row" style="margin-top:10px"><label>新しい守備位置<select id="newPosition"><option>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option><option>欠員</option></select></label><button id="substitute" class="primary">交代を確定</button></div>
+  <p class="small">退いた選手は履歴に残り、再出場候補には表示しません（試作版の標準設定）。</p>
+  <div class="row"><button id="dhToggle">DH解除 / 再設定</button><button id="reorder">打順を編集</button></div>
+ </section>
+ <section class="panel"><h2>保存状態</h2><div id="saveStatus" class="small">未保存</div><p class="small">自動保存・手動保存・直前状態への復元に対応。ページを再読み込みしても、この端末の保存内容を読み込みます。</p><button id="restore">保存データを復元</button></section>
+</div>
+</div>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='ahbaGameControlPreviewV1';
+const positions=['P','C','1B','2B','3B','SS','LF','CF','RF','DH'];
+const makeTeam=()=>({name:'',dh:true,lineup:Array.from({length:9},(_,i)=>({name:'',number:'',position:positions[i],active:true})),bench:[],retired:[]});
+let state={teams:{away:makeTeam(),home:makeTeam()},offense:'away',inning:1,half:'top',count:{b:0,s:0,o:0},bases:{1:null,2:null,3:null},score:{away:0,home:0},history:['試合開始'],undo:[]};
+state.teams.away.name='VISITOR';state.teams.home.name='HOME';
+const $=id=>document.getElementById(id);
+const clone=()=>JSON.parse(JSON.stringify(state));
+function checkpoint(){state.undo.push(clone());if(state.undo.length>50)state.undo.shift()}
+function log(s){state.history.unshift(new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' '+s);state.history=state.history.slice(0,100);autosave();render()}
+function autosave(){localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='自動保存済み · '+new Date().toLocaleTimeString('ja-JP')}
+function activeTeam(){return state.teams[$('editTeam').value]}
+function render(){
+ $('awayName').value=state.teams.away.name;$('homeName').value=state.teams.home.name;
+ $('awayScore').textContent=state.score.away;$('homeScore').textContent=state.score.home;
+ $('inning').textContent=state.inning+'回'+(state.half==='top'?'表':'裏');$('inningInput').value=state.inning;$('half').value=state.half;$('offense').value=state.offense;
+ $('balls').textContent=state.count.b;$('strikes').textContent=state.count.s;$('outCount').textContent=state.count.o;$('outs').textContent=state.count.o+' OUT';
+ $('dh').value=activeTeam().dh?'on':'off';
+ [1,2,3].forEach(n=>{let el=$('base'+n),p=state.bases[n];el.classList.toggle('occupied',!!p);el.querySelector('span').textContent=p||'空';el.querySelector('button').textContent=p?'走者を解除':'走者を配置'});
+ $('history').innerHTML=state.history.map(x=>'<li>'+esc(x)+'</li>').join('');
+ const team=activeTeam();$('lineup').innerHTML=team.lineup.map((p,i)=>'<div class="lineup"><span class="order">'+(i+1)+'</span><input data-i="'+i+'" data-k="name" placeholder="選手名" value="'+esc(p.name)+'"><input data-i="'+i+'" data-k="number" placeholder="#" value="'+esc(p.number)+'"><select data-i="'+i+'" data-k="position">'+positions.concat(['欠員']).map(v=>'<option '+(p.position===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button data-remove="'+i+'" class="danger">欠員</button></div>').join('');
+ $('bench').innerHTML=team.bench.map((p,i)=>'<div class="row" style="margin:6px 0"><span>'+esc(p.name)+' #'+esc(p.number)+'</span><button data-bench-remove="'+i+'" class="danger">削除</button></div>').join('')||'<span class="small">控え選手なし</span>';
+ const eligible=team.lineup.map((p,i)=>({...p,index:i})).filter(p=>p.name&&p.position!=='欠員');
+ $('outPlayer').innerHTML=eligible.map(p=>'<option value="'+p.index+'">'+(p.index+1)+'番 '+esc(p.name)+' ('+p.position+')</option>').join('');
+ $('inPlayer').innerHTML=team.bench.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+' #'+esc(p.number)+'</option>').join('');
+ $('substitute').disabled=!eligible.length||!team.bench.length;
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.addEventListener('input',e=>{let t=e.target;if(t.id==='awayName'||t.id==='homeName'){state.teams[t.id==='awayName'?'away':'home'].name=t.value;autosave()}if(t.dataset.i!==undefined){let p=activeTeam().lineup[+t.dataset.i];p[t.dataset.k]=t.value;autosave()}});
+document.addEventListener('change',e=>{let t=e.target;if(t.id==='editTeam'){render();return}if(t.dataset.i!==undefined){activeTeam().lineup[+t.dataset.i][t.dataset.k]=t.value;autosave();render()}});
+$('lineup').addEventListener('click',e=>{let i=e.target.dataset.remove;if(i===undefined)return;checkpoint();let p=activeTeam().lineup[+i];p.name='';p.position='欠員';log('打順'+(+i+1)+'番を欠員に変更')});
+$('bench').addEventListener('click',e=>{let i=e.target.dataset.benchRemove;if(i===undefined)return;checkpoint();activeTeam().bench.splice(+i,1);log('控え選手を削除')});
+$('addBench').onclick=()=>{let name=$('benchName').value.trim();if(!name)return;checkpoint();activeTeam().bench.push({name,number:$('benchNumber').value.trim()});$('benchName').value='';$('benchNumber').value='';log('控え選手 '+name+' を登録')};
+$('addSlot').onclick=()=>{checkpoint();activeTeam().lineup.push({name:'',number:'',position:'欠員',active:true});log('打順枠を追加')};
+$('sortOrder').onclick=()=>{checkpoint();activeTeam().lineup.sort((a,b)=>positions.indexOf(a.position)-positions.indexOf(b.position));log('打順枠を守備位置順に並べ替え')};
+$('dh').onchange=()=>{checkpoint();activeTeam().dh=$('dh').value==='on';log('DH制を'+(activeTeam().dh?'設定':'解除'))};
+$('dhToggle').onclick=()=>{checkpoint();activeTeam().dh=!activeTeam().dh;log('DHを'+(activeTeam().dh?'再設定':'解除'))};
+$('substitute').onclick=()=>{let t=activeTeam(),oi=+$('outPlayer').value,ii=+$('inPlayer').value;if(!t.lineup[oi]||!t.bench[ii])return;checkpoint();let old=t.lineup[oi],incoming=t.bench.splice(ii,1)[0];t.retired.push({...old,retiredAt:Date.now()});t.lineup[oi]={...incoming,position:$('newPosition').value,active:true};log(old.name+' → '+incoming.name+' に交代（'+$('newPosition').value+'）')};
+$('reorder').onclick=()=>{let t=activeTeam();let order=prompt('現在の打順を番号で入力（例：3,1,2,4,5,6,7,8,9）');if(!order)return;let nums=order.split(',').map(x=>Number(x.trim())-1);if(nums.length!==t.lineup.length||new Set(nums).size!==nums.length||nums.some(n=>n<0||n>=t.lineup.length)){alert('打順の指定が正しくありません');return}checkpoint();t.lineup=nums.map(n=>t.lineup[n]);log('打順を変更')};
+document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{let k=b.dataset.count;checkpoint();state.count[k]=Math.max(0,Math.min(k==='b'?3:k==='s'?2:3,state.count[k]+Number(b.dataset.delta)));log(({b:'ボール',s:'ストライク',o:'アウト'})[k]+'カウントを更新')});
+$('inningInput').onchange=()=>{checkpoint();state.inning=Math.max(1,+$('inningInput').value||1);log('イニングを変更')};$('half').onchange=()=>{checkpoint();state.half=$('half').value;log('表裏を変更')};$('offense').onchange=()=>{checkpoint();state.offense=$('offense').value;log('攻撃側を変更')};
+document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{let n=+b.dataset.base,old=state.bases[n];checkpoint();if(old){state.bases[n]=null;log(n+'塁走者を解除');return}let name=prompt(n+'塁に置く走者の名前');if(name){state.bases[n]=name;log(n+'塁に'+name+'を配置')}else state.undo.pop();render()});
+$('scoreRunner').onclick=()=>{let names=Object.values(state.bases).filter(Boolean);if(!names.length)return alert('塁上に走者がいません');let n=prompt('得点した走者名を入力',names[0]);if(!n)return;checkpoint();state.score[state.offense]++;for(let b=1;b<=3;b++)if(state.bases[b]===n)state.bases[b]=null;log(n+'が生還・得点')};
+$('clearBases').onclick=()=>{checkpoint();state.bases={1:null,2:null,3:null};log('塁上の走者を解除')};
+$('results').onclick=e=>{let r=e.target.dataset.result;if(!r)return;checkpoint();log('打席結果：'+r);if(r==='三振'||r==='凡打'||r==='犠飛')state.count.o=Math.min(3,state.count.o+1);state.count.b=0;state.count.s=0;render()};
+$('undo').onclick=()=>{if(!state.undo.length)return;let previous=state.undo.pop();let undo=state.undo;state=previous;state.undo=undo;autosave();render()};
+$('save').onclick=()=>{autosave();alert('このブラウザに保存しました')};
+$('restore').onclick=()=>{let raw=localStorage.getItem(KEY);if(!raw)return alert('保存データがありません');state=JSON.parse(raw);render();$('saveStatus').textContent='保存データを復元しました'};
+$('reset').onclick=()=>{if(!confirm('この試合の入力を初期化しますか？'))return;localStorage.removeItem(KEY);location.reload()};
+const saved=localStorage.getItem(KEY);if(saved){try{state=JSON.parse(saved)}catch(e){}}render();
+})();
+</script>
+</body></html>
