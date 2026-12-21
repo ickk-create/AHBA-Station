@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header><div><strong>AHBA GAME CONTROL</strong><div class="small">PREVIEW / 共通試合操作画面</div></div><div class="row" style="flex:0 1 auto"><button id="undo">↶ 戻す</button><button id="save" class="primary">保存</button><button id="reset">リセット</button></div></header>
+<header><div><strong>AHBA GAME CONTROL</strong><div class="small">PREVIEW / 共通試合操作画面</div></div><div class="row" style="flex:0 1 auto"><button onclick="window.open('./game-display-preview.html?mode=broadcast','_blank')">BROADCAST表示</button><button onclick="window.open('./game-display-preview.html?mode=stadium','_blank')">STADIUM表示</button><button id="undo">↶ 戻す</button><button id="save" class="primary">保存</button><button id="reset">リセット</button></div></header>
 <main>
 <div class="notice">プレビュー試作版：入力内容はこのブラウザ内に保存されます。AHBA公式記録・選手センター・配信画面とはまだ連携していません。</div>
 <div class="game-state"><span id="gameStatus" class="state-pill">試合前</span><button id="startGame" class="primary">▶ 試合開始</button><button id="endGame" class="danger">■ 試合終了</button></div>
