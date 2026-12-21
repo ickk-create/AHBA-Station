@@ -58,7 +58,7 @@
 (()=>{'use strict';
 const KEY='ahbaGameControlPreviewV1';
 const positions=['P','C','1B','2B','3B','SS','LF','CF','RF','DH'];
-const makeTeam=()=>({name:'',dh:true,lineup:Array.from({length:9},(_,i)=>({name:'',number:'',position:positions[i],active:true})),bench:[],retired:[]});
+const makeTeam=()=>({name:'',dh:true,lineup:Array.from({length:9},(_,i)=>({name:'',number:'',position:['DH','C','1B','2B','3B','SS','LF','CF','RF'][i],active:true})),bench:[],retired:[]});
 let state={teams:{away:makeTeam(),home:makeTeam()},offense:'away',inning:1,half:'top',count:{b:0,s:0,o:0},bases:{1:null,2:null,3:null},score:{away:0,home:0},history:['試合開始'],undo:[]};
 state.teams.away.name='VISITOR';state.teams.home.name='HOME';
 const $=id=>document.getElementById(id);
@@ -90,11 +90,11 @@ $('bench').addEventListener('click',e=>{let i=e.target.dataset.benchRemove;if(i=
 $('addBench').onclick=()=>{let name=$('benchName').value.trim();if(!name)return;checkpoint();activeTeam().bench.push({name,number:$('benchNumber').value.trim()});$('benchName').value='';$('benchNumber').value='';log('控え選手 '+name+' を登録')};
 $('addSlot').onclick=()=>{checkpoint();activeTeam().lineup.push({name:'',number:'',position:'欠員',active:true});log('打順枠を追加')};
 $('sortOrder').onclick=()=>{checkpoint();activeTeam().lineup.sort((a,b)=>positions.indexOf(a.position)-positions.indexOf(b.position));log('打順枠を守備位置順に並べ替え')};
-$('dh').onchange=()=>{checkpoint();activeTeam().dh=$('dh').value==='on';log('DH制を'+(activeTeam().dh?'設定':'解除'))};
-$('dhToggle').onclick=()=>{checkpoint();activeTeam().dh=!activeTeam().dh;log('DHを'+(activeTeam().dh?'再設定':'解除'))};
+$('dh').onchange=()=>{checkpoint();const t=activeTeam();const next=$('dh').value==='on';if(t.dh!==next){t.lineup.forEach(p=>{if(!next&&p.position==='DH')p.position='P';else if(next&&p.position==='P')p.position='DH'});t.dh=next}log('DH制を'+(t.dh?'設定':'解除'))};
+$('dhToggle').onclick=()=>{checkpoint();const t=activeTeam();t.dh=!t.dh;t.lineup.forEach(p=>{if(!t.dh&&p.position==='DH')p.position='P';else if(t.dh&&p.position==='P')p.position='DH'});log('DHを'+(t.dh?'再設定':'解除'))};
 $('substitute').onclick=()=>{let t=activeTeam(),oi=+$('outPlayer').value,ii=+$('inPlayer').value;if(!t.lineup[oi]||!t.bench[ii])return;checkpoint();let old=t.lineup[oi],incoming=t.bench.splice(ii,1)[0];t.retired.push({...old,retiredAt:Date.now()});t.lineup[oi]={...incoming,position:$('newPosition').value,active:true};log(old.name+' → '+incoming.name+' に交代（'+$('newPosition').value+'）')};
 $('reorder').onclick=()=>{let t=activeTeam();let order=prompt('現在の打順を番号で入力（例：3,1,2,4,5,6,7,8,9）');if(!order)return;let nums=order.split(',').map(x=>Number(x.trim())-1);if(nums.length!==t.lineup.length||new Set(nums).size!==nums.length||nums.some(n=>n<0||n>=t.lineup.length)){alert('打順の指定が正しくありません');return}checkpoint();t.lineup=nums.map(n=>t.lineup[n]);log('打順を変更')};
-document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{let k=b.dataset.count;checkpoint();state.count[k]=Math.max(0,Math.min(k==='b'?3:k==='s'?2:3,state.count[k]+Number(b.dataset.delta)));log(({b:'ボール',s:'ストライク',o:'アウト'})[k]+'カウントを更新')});
+document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{let k=b.dataset.count;checkpoint();state.count[k]=Math.max(0,Math.min(k==='b'?4:k==='s'?3:3,state.count[k]+Number(b.dataset.delta)));log(({b:'ボール',s:'ストライク',o:'アウト'})[k]+'カウントを更新')});
 $('inningInput').onchange=()=>{checkpoint();state.inning=Math.max(1,+$('inningInput').value||1);log('イニングを変更')};$('half').onchange=()=>{checkpoint();state.half=$('half').value;log('表裏を変更')};$('offense').onchange=()=>{checkpoint();state.offense=$('offense').value;log('攻撃側を変更')};
 document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{let n=+b.dataset.base,old=state.bases[n];checkpoint();if(old){state.bases[n]=null;log(n+'塁走者を解除');return}let name=prompt(n+'塁に置く走者の名前');if(name){state.bases[n]=name;log(n+'塁に'+name+'を配置')}else state.undo.pop();render()});
 $('scoreRunner').onclick=()=>{let names=Object.values(state.bases).filter(Boolean);if(!names.length)return alert('塁上に走者がいません');let n=prompt('得点した走者名を入力',names[0]);if(!n)return;checkpoint();state.score[state.offense]++;for(let b=1;b<=3;b++)if(state.bases[b]===n)state.bases[b]=null;log(n+'が生還・得点')};
