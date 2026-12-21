@@ -153,9 +153,13 @@ function advanceBatter(){
 }
 function advanceOnHit(bases){
  const old=state.bases||{1:null,2:null,3:null},next={1:null,2:null,3:null};let runs=0;
- for(let n=3;n>=1;n--){const runner=old[n];if(!runner)continue;const dest=n+bases;if(dest>3)runs++;else next[dest]=runner}
- if(bases===4)runs++;
- else next[bases]='打者';
+ if(bases===1){
+  if(old[2])runs++;if(old[3])runs++;
+  if(old[1])next[2]=old[1];next[1]='打者';
+ }else{
+  for(let n=3;n>=1;n--){const runner=old[n];if(!runner)continue;const dest=n+bases;if(dest>3)runs++;else next[dest]=runner}
+  if(bases===4)runs++;else next[bases]='打者';
+ }
  state.bases=next;addRuns(state.offense,runs);
 }
 function advanceOneBase(){
