@@ -62,7 +62,7 @@ const makeTeam=()=>({name:'',dh:true,lineup:Array.from({length:9},(_,i)=>({name:
 let state={teams:{away:makeTeam(),home:makeTeam()},offense:'away',inning:1,half:'top',count:{b:0,s:0,o:0},bases:{1:null,2:null,3:null},score:{away:0,home:0},history:['試合開始'],undo:[]};
 state.teams.away.name='VISITOR';state.teams.home.name='HOME';
 const $=id=>document.getElementById(id);
-const clone=()=>JSON.parse(JSON.stringify(state));
+const clone=()=>{const snapshot=JSON.parse(JSON.stringify(state));snapshot.undo=[];return snapshot};
 function checkpoint(){state.undo.push(clone());if(state.undo.length>50)state.undo.shift()}
 function log(s){state.history.unshift(new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' '+s);state.history=state.history.slice(0,100);autosave();render()}
 function autosave(){localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='自動保存済み · '+new Date().toLocaleTimeString('ja-JP')}
