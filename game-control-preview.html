@@ -69,7 +69,7 @@
 const KEY='ahbaGameControlPreviewV1';
 const positions=['P','C','1B','2B','3B','SS','LF','CF','RF','DH'];
 const makeTeam=()=>({name:'',dh:true,lineup:Array.from({length:9},(_,i)=>({name:'',number:'',position:['DH','C','1B','2B','3B','SS','LF','CF','RF'][i],active:true})),bench:[],retired:[]});
-let state={teams:{away:makeTeam(),home:makeTeam()},offense:'away',inning:1,half:'top',count:{b:0,s:0,o:0},bases:{1:null,2:null,3:null},score:{away:0,home:0},history:['試合開始'],undo:[],started:false,ended:false};
+let state={teams:{away:makeTeam(),home:makeTeam()},offense:'away',inning:1,half:'top',count:{b:0,s:0,o:0},bases:{1:null,2:null,3:null},score:{away:0,home:0},scoreByInning:{away:[],home:[]},battingIndex:{away:0,home:0},history:['試合開始'],undo:[],started:false,ended:false};
 state.teams.away.name='VISITOR';state.teams.home.name='HOME';
 const $=id=>document.getElementById(id);
 const clone=()=>{const snapshot=JSON.parse(JSON.stringify(state));snapshot.undo=[];return snapshot};
@@ -133,18 +133,57 @@ function addOut(reason){
 }
 function awardWalk(){
  const first=state.bases[1],second=state.bases[2],third=state.bases[3];
- if(first){if(second){if(third)state.score[state.offense]++;state.bases[3]=second;state.bases[2]=first}else state.bases[2]=first}
+ if(first){if(second){if(third)addRuns(state.offense,1);state.bases[3]=second;state.bases[2]=first}else state.bases[2]=first}
  state.bases[1]='打者';
  state.count={b:0,s:0,o:state.count.o};
  log('四球・走者をフォース進塁');
 }
+function addRuns(side,n){
+ if(n<=0)return;
+ state.score[side]=(state.score[side]||0)+n;
+ state.scoreByInning=state.scoreByInning||{away:[],home:[]};
+ const i=Math.max(0,(state.inning||1)-1);
+ state.scoreByInning[side][i]=(state.scoreByInning[side][i]||0)+n;
+}
+function resetCount(){state.count.b=0;state.count.s=0}
+function advanceBatter(){
+ state.battingIndex=state.battingIndex||{away:0,home:0};
+ const slots=state.teams[state.offense].lineup||[];
+ if(slots.length)state.battingIndex[state.offense]=((state.battingIndex[state.offense]||0)+1)%slots.length;
+}
+function advanceOnHit(bases){
+ const old=state.bases||{1:null,2:null,3:null},next={1:null,2:null,3:null};let runs=0;
+ for(let n=3;n>=1;n--){const runner=old[n];if(!runner)continue;const dest=n+bases;if(dest>3)runs++;else next[dest]=runner}
+ if(bases===4)runs++;
+ else next[bases]='打者';
+ state.bases=next;addRuns(state.offense,runs);
+}
+function advanceOneBase(){
+ const old=state.bases||{},next={1:null,2:null,3:null};let runs=0;
+ for(let n=3;n>=1;n--){if(!old[n])continue;const dest=n+1;if(dest>3)runs++;else next[dest]=old[n]}
+ next[1]='打者';state.bases=next;addRuns(state.offense,runs);
+}
 function completeAtBat(result){
- if(result==='四球'||result==='死球'){awardWalk();return}
- if(result==='三振'){state.count={b:0,s:0,o:state.count.o};addOut('三振');if(state.count.o<3)log('三振');return}
- log('打席結果：'+result);
- if(['凡打','犠飛'].includes(result))addOut(result);
- state.count.b=0;state.count.s=0;
- render();autosave();
+ if(result==='四球'||result==='死球'){advanceBatter();awardWalk();return}
+ if(result==='三振'){advanceBatter();resetCount();addOut('三振');return}
+ if(['単打','二塁打','三塁打','本塁打'].includes(result)){
+  advanceOnHit({'単打':1,'二塁打':2,'三塁打':3,'本塁打':4}[result]);
+  advanceBatter();resetCount();log('打席結果：'+result+'・走者進塁');return;
+ }
+ if(result==='失策'){
+  advanceOneBase();advanceBatter();resetCount();log('失策で打者が出塁・走者進塁');return;
+ }
+ if(result==='犠打'){
+  const canAdvance=state.count.o<2;if(canAdvance)advanceOneBase();
+  advanceBatter();resetCount();addOut(canAdvance?'犠打成功・走者進塁':'犠打失敗');return;
+ }
+ if(result==='犠飛'){
+  const canScore=state.count.o<2&&!!state.bases[3];
+  if(canScore){state.bases[3]=null;addRuns(state.offense,1)}
+  advanceBatter();resetCount();addOut(canScore?'犠飛・三塁走者生還':'犠飛打球・アウト');return;
+ }
+ if(result==='凡打'){advanceBatter();resetCount();addOut('凡打');return}
+ advanceBatter();resetCount();log('打席結果：'+result);
 }
 document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{
  if(state.ended)return;let k=b.dataset.count,delta=Number(b.dataset.delta),next=Math.max(0,state.count[k]+delta);
@@ -155,7 +194,7 @@ document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{
 });
 $('inningInput').onchange=()=>{checkpoint();state.inning=Math.max(1,+$('inningInput').value||1);log('イニングを変更')};$('half').onchange=()=>{checkpoint();state.half=$('half').value;log('表裏を変更')};$('offense').onchange=()=>{checkpoint();state.offense=$('offense').value;log('攻撃側を変更')};
 document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{let n=+b.dataset.base,old=state.bases[n];checkpoint();if(old){state.bases[n]=null;log(n+'塁走者を解除');return}let name=prompt(n+'塁に置く走者の名前');if(name){state.bases[n]=name;log(n+'塁に'+name+'を配置')}else state.undo.pop();render()});
-$('scoreRunner').onclick=()=>{let names=Object.values(state.bases).filter(Boolean);if(!names.length)return alert('塁上に走者がいません');let n=prompt('得点した走者名を入力',names[0]);if(!n)return;checkpoint();state.score[state.offense]++;for(let b=1;b<=3;b++)if(state.bases[b]===n)state.bases[b]=null;log(n+'が生還・得点')};
+$('scoreRunner').onclick=()=>{let names=Object.values(state.bases).filter(Boolean);if(!names.length)return alert('塁上に走者がいません');let n=prompt('得点した走者名を入力',names[0]);if(!n)return;checkpoint();addRuns(state.offense,1);for(let b=1;b<=3;b++)if(state.bases[b]===n)state.bases[b]=null;log(n+'が生還・得点')};
 $('clearBases').onclick=()=>{checkpoint();state.bases={1:null,2:null,3:null};log('塁上の走者を解除')};
 $('results').onclick=e=>{let r=e.target.dataset.result;if(!r||state.ended)return;checkpoint();completeAtBat(r)};
 $('startGame').onclick=()=>{if(state.ended){if(!confirm('終了した試合を再開しますか？'))return;state.ended=false}checkpoint();state.started=true;log('試合開始')};
@@ -164,7 +203,7 @@ $('undo').onclick=()=>{if(!state.undo.length)return;let previous=state.undo.pop(
 $('save').onclick=()=>{autosave();alert('このブラウザに保存しました')};
 $('restore').onclick=()=>{let raw=localStorage.getItem(KEY);if(!raw)return alert('保存データがありません');state=JSON.parse(raw);render();$('saveStatus').textContent='保存データを復元しました'};
 $('reset').onclick=()=>{if(!confirm('この試合の入力を初期化しますか？'))return;localStorage.removeItem(KEY);location.reload()};
-const saved=localStorage.getItem(KEY);if(saved){try{state=JSON.parse(saved);state.started=!!state.started;state.ended=!!state.ended;for(const side of ['away','home']){state.teams[side].pitcher=state.teams[side].pitcher||''}}catch(e){}}render();
+const saved=localStorage.getItem(KEY);if(saved){try{state=JSON.parse(saved);state.started=!!state.started;state.ended=!!state.ended;state.scoreByInning=state.scoreByInning||{away:[],home:[]};state.battingIndex=state.battingIndex||{away:0,home:0};for(const side of ['away','home']){state.teams[side].pitcher=state.teams[side].pitcher||''}}catch(e){}}render();
 })();
 </script>
 </body></html>
