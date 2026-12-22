@@ -3613,11 +3613,11 @@ async function openCommunication() {
     const form = document.createElement("form"); form.className = "admin-create-form league-form";
     const heading = document.createElement("h4"); heading.textContent = player.name + " の移籍・退団";
     const help = document.createElement("p"); help.className = "muted";
-    help.textContent = "このリーグ内でのみ処理します。Tradeはトレード放出、releaseは非ドラフト選手（Pre-signを含む）の放出、removeはドラフト選手の放出に使用します。獲得側は「選手を追加」からreceiveで登録してください。";
+    help.textContent = "このリーグ内でのみ処理します。Tradeはトレード、receiveは他チームからの獲得、releaseは非ドラフト選手（Pre-signを含む）の放出、removeはドラフト選手の放出に使用します。";
     form.append(heading, help);
     const makeLabel = (labelText, control) => { const label=document.createElement("label"); label.append(document.createTextNode(labelText),control); form.appendChild(label); };
     const reason = document.createElement("select");
-    for (const [value,label] of [["trade","Trade"],["release","release"],["remove","remove"]]) {
+    for (const [value,label] of [["trade","Trade"],["receive","receive（獲得）"],["release","release"],["remove","remove"]]) {
       const option=document.createElement("option"); option.value=value; option.textContent=label; reason.appendChild(option);
     }
     makeLabel("移籍・退団理由",reason);
@@ -3647,7 +3647,7 @@ async function openCommunication() {
       const current=seasons.find(item=>item.is_current);if(current)season.value=current.id;
     };
     const syncReason=()=>{
-      const needsDestination=reason.value==="trade";
+      const needsDestination=reason.value==="trade"||reason.value==="receive";
       destinationWrap.hidden=!needsDestination;counterpartWrap.hidden=reason.value!=="trade";
       team.required=needsDestination;season.required=needsDestination;counterpart.required=reason.value==="trade";
       submit.textContent="処理を確定";
@@ -3657,7 +3657,7 @@ async function openCommunication() {
     form.addEventListener("submit",async event=>{
       event.preventDefault();
       if(!canManageLeagueOperations())return;
-      if(reason.value==="trade" && (!team.value||!season.value)){message.textContent="移籍先チームとシーズンを選択してください。";return;}
+      if((reason.value==="trade"||reason.value==="receive") && (!team.value||!season.value)){message.textContent="移籍先チームとシーズンを選択してください。";return;}
       if(reason.value==="trade"&&!counterpart.value){message.textContent="トレード相手チームを選択してください。";return;}
       if(!window.confirm(player.name+" の所属変更を実行します。\nこのリーグ内の所属のみが変更されます。よろしいですか？"))return;
       submit.disabled=true;message.textContent="処理しています...";
