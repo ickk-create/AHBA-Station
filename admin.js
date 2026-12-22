@@ -4107,6 +4107,7 @@ async function openCommunication() {
   // HOMEPAGE HERO SLIDE MANAGEMENT
   // ======================================
   let heroSlideRows = [];
+  let heroSlideNewsRows = [];
   let editingHeroSlideId = null;
   const heroSlideLanguages = ["ja","en","ko","zh"];
   const heroSlidePrefixLabels = { eyebrow:"heroSlideEyebrow", title:"heroSlideTitle", description:"heroSlideDescription", linkLabel:"heroSlideLinkLabel" };
@@ -4146,12 +4147,37 @@ async function openCommunication() {
     return value[lang] || value.ja || value.en || value.ko || value.zh || "";
   }
 
+  async function loadHeroSlideNewsOptions(selectedId = "") {
+    const select = $("heroSlideNewsSelect");
+    if (!select) return;
+    const { data, error } = await client.from("news_articles")
+      .select("id,date,title,published")
+      .order("date", { ascending: false })
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+    select.replaceChildren();
+    const empty = document.createElement("option");
+    empty.value = "";
+    empty.textContent = "ニュースと連携しない";
+    select.appendChild(empty);
+    (data || []).forEach(article => {
+      const option = document.createElement("option");
+      option.value = article.id;
+      const title = heroSlideLocalizedValue(article.title) || article.id;
+      option.textContent = (article.date || "日付なし") + "｜" + title + (article.published ? "" : "（非公開）");
+      option.disabled = !article.published;
+      select.appendChild(option);
+    });
+    select.value = selectedId || "";
+  }
+
   function resetHeroSlideForm() {
     editingHeroSlideId = null;
     $("heroSlideForm").reset();
     $("heroSlideId").value = "";
     $("heroSlideImagePath").value = "";
     $("heroSlideOriginalImageUrl").value = "";
+    if ($("heroSlideNewsSelect")) $("heroSlideNewsSelect").value = "";
     $("heroSlideOrder").value = String(heroSlideRows.reduce((max, row) => Math.max(max, Number(row.sort_order) || 0), -1) + 1);
     $("heroSlideVariant").value = "identity";
     $("heroSlideActive").checked = true;
@@ -4179,6 +4205,7 @@ async function openCommunication() {
       });
     });
     $("heroSlideLinkUrl").value = row.link_url || "";
+    if ($("heroSlideNewsSelect")) $("heroSlideNewsSelect").value = row.linked_news_id || "";
     $("heroSlideImageUrl").value = row.image_url || "";
     $("heroSlideImageFile").value = "";
     $("heroSlideActive").checked = !!row.is_active;
@@ -4273,6 +4300,11 @@ async function openCommunication() {
     try {
       const localizedTitle = heroSlideLocalizedInput("title");
       if (!Object.values(localizedTitle).some(value => value)) throw new Error(art("heroSlidesHeadline") + "を少なくとも1言語で入力してください。");
+      const linkedNewsId = $("heroSlideNewsSelect")?.value || "";
+      if (linkedNewsId) {
+        const selectedNews = heroSlideNewsRows.find(article => article.id === linkedNewsId);
+        if (!selectedNews || !selectedNews.published) throw new Error("公開中のニュース記事を選択してください。");
+      }
       const linkUrl = $("heroSlideLinkUrl").value.trim() || "#";
       if (linkUrl.startsWith("//") || (!linkUrl.startsWith("#") && !linkUrl.startsWith("/") && !/^https:\/\//i.test(linkUrl))) throw new Error(art("heroSlidesInvalidUrl"));
       if (imageUrl) {
@@ -4301,6 +4333,7 @@ async function openCommunication() {
         description: heroSlideLocalizedInput("description"),
         link_label: heroSlideLocalizedInput("linkLabel"),
         link_url: linkUrl,
+        linked_news_id: $("heroSlideNewsSelect")?.value || null,
         image_url: imageUrl || null,
         image_path: imagePath,
         is_active: $("heroSlideActive").checked,
@@ -4342,6 +4375,8 @@ async function openCommunication() {
     $("moduleNotice").hidden = true;
     hideAllAdminModulePanels();
     $("heroSlidesPanel").hidden = false;
+    try { await loadHeroSlideNewsOptions(); }
+    catch (error) { heroSlidesMessage("ニュース一覧を読み込めませんでした: " + error.message, true); return; }
     await loadHeroSlides();
     resetHeroSlideForm();
     $("heroSlidesPanel").scrollIntoView({behavior:"smooth",block:"start"});
