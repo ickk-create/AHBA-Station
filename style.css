@@ -3406,7 +3406,7 @@ footer {
   transition: border-color .2s ease,background .2s ease;
 }
 .hero-carousel-arrows button:hover { border-color: var(--accent); background: #152b3d; }
-.home-next-games {
+.next-card {
   margin: 0 clamp(18px, 2.4vw, 36px) 26px;
   padding: 22px 24px;
   border: 1px solid rgba(111,220,255,.14);
@@ -3426,9 +3426,9 @@ footer {
   letter-spacing: .14em;
 }
 .home-next-games-head a { color: #a9dff1; font-size: 12px; font-weight: 700; }
-.home-next-games .next-game-card { margin-top: 0; }
-.home-next-games .next-game-card + .next-game-card { margin-top: 10px; }
-.home-next-games .next-game-empty {
+.next-card .next-game-card { margin-top: 0; }
+.next-card .next-game-card + .next-game-card { margin-top: 10px; }
+.next-card .next-game-empty {
   padding: 18px;
   border: 1px dashed rgba(111,220,255,.2);
   border-radius: 12px;
@@ -3454,7 +3454,7 @@ footer {
   .hero-art-map span { width: 36px; height: 36px; font-size: 8px; }
   .hero-art-map span:last-child { width: 48px; height: 48px; }
   .hero-slide-index { right: 18px; bottom: 17px; font-size: 11px; }
-  .home-next-games { margin: 0 16px 20px; padding: 17px 14px; }
+  .next-card { margin: 0 16px 20px; padding: 17px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
@@ -3462,57 +3462,84 @@ footer {
 }
 
 
+
+/* Today's Games frame and heading: match the current index.html structure. */
+.next-card {
+  margin: 0 clamp(18px, 2.4vw, 36px) 26px;
+  padding: 22px 24px;
+  border: 1px solid rgba(111, 220, 255, .14);
+  border-radius: 16px;
+  background: linear-gradient(130deg, rgba(16, 29, 46, .92), rgba(8, 15, 25, .96));
+}
+.next-card > .section-mini {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font: 800 11px Orbitron, sans-serif;
+  letter-spacing: .14em;
+}
+.next-card .next-game-card { margin-top: 8px; }
+.next-card .next-game-empty {
+  padding: 18px;
+  border: 1px dashed rgba(111, 220, 255, .2);
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .next-card { margin: 0 16px 20px; padding: 17px 14px; }
+}
+
 /* Home Today's Games: compact cards, while keeping every game for the day visible. */
-.home-next-games .next-game-card {
+.next-card .next-game-card {
   margin-top: 8px;
   padding: 14px 18px;
   border-radius: 12px;
   box-shadow: none;
 }
-.home-next-games .next-game-card::before { height: 2px; }
-.home-next-games .next-game-card-meta { gap: 7px; margin-bottom: 9px; }
-.home-next-games .next-game-league { padding: 4px 9px; font-size: 9px; }
-.home-next-games .next-game-status { padding: 3px 7px; font-size: 9px; }
-.home-next-games .next-game-teams { gap: 10px; }
-.home-next-games .next-game-teams strong {
+.next-card .next-game-card::before { height: 2px; }
+.next-card .next-game-card-meta { gap: 7px; margin-bottom: 9px; }
+.next-card .next-game-league { padding: 4px 9px; font-size: 9px; }
+.next-card .next-game-status { padding: 3px 7px; font-size: 9px; }
+.next-card .next-game-teams { gap: 10px; }
+.next-card .next-game-teams strong {
   min-height: 42px;
   padding: 7px 9px;
   border-radius: 8px;
   font-size: clamp(13px, 1.6vw, 17px);
 }
-.home-next-games .next-game-vs { font-size: 10px; }
-.home-next-games .next-game-score { gap: 5px; font-size: 17px; }
-.home-next-games .next-game-score span { min-width: 18px; }
-.home-next-games .next-game-time {
+.next-card .next-game-vs { font-size: 10px; }
+.next-card .next-game-score { gap: 5px; font-size: 17px; }
+.next-card .next-game-score span { min-width: 18px; }
+.next-card .next-game-time {
   margin-top: 8px;
   padding: 6px 9px;
   border-radius: 7px;
   font-size: 11px;
 }
-.home-next-games .next-game-server { margin-top: 6px; }
-.home-next-games .next-game-server .game-server { font-size: 10px; }
-.home-next-games .next-game-card + .next-game-card { margin-top: 8px; }
+.next-card .next-game-server { margin-top: 6px; }
+.next-card .next-game-server .game-server { font-size: 10px; }
+.next-card .next-game-card + .next-game-card { margin-top: 8px; }
 @media (max-width: 520px) {
-  .home-next-games .next-game-card { padding: 12px 10px; }
-  .home-next-games .next-game-teams { gap: 5px; }
-  .home-next-games .next-game-teams strong { min-height: 38px; padding: 6px 4px; font-size: 12px; }
-  .home-next-games .next-game-time { font-size: 10px; }
+  .next-card .next-game-card { padding: 12px 10px; }
+  .next-card .next-game-teams { gap: 5px; }
+  .next-card .next-game-teams strong { min-height: 38px; padding: 6px 4px; font-size: 12px; }
+  .next-card .next-game-time { font-size: 10px; }
 }
 
 /* Today's Games cards are links to their individual game pages. */
-.home-next-games a.next-game-card {
+.next-card a.next-game-card {
   display: block;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
   transition: border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
-.home-next-games a.next-game-card:hover {
+.next-card a.next-game-card:hover {
   border-color: rgba(85,216,255,.62);
   transform: translateY(-2px);
   box-shadow: 0 10px 26px rgba(0,0,0,.22);
 }
-.home-next-games a.next-game-card:focus-visible {
+.next-card a.next-game-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
