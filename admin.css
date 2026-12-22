@@ -1217,3 +1217,74 @@ main {
 .player-position-fieldset legend{color:var(--gold2);font-weight:700;padding:0 8px}
 
 
+
+
+/* Wider, tighter homepage hero slide editor */
+#heroSlidesPanel {
+  padding: clamp(14px, 2vw, 22px);
+}
+#heroSlidesPanel .panel-heading {
+  margin-bottom: 12px;
+}
+#heroSlidesPanel #heroSlidesMessage {
+  margin: 6px 0 10px;
+}
+#heroSlidesPanel .hero-slide-admin-list {
+  margin: 10px 0 18px;
+  gap: 8px;
+}
+#heroSlidesPanel #heroSlideForm {
+  width: 100%;
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+}
+#heroSlidesPanel #heroSlideForm > h3,
+#heroSlidesPanel #heroSlideForm > h4,
+#heroSlidesPanel #heroSlideForm > .league-ops-grid,
+#heroSlidesPanel #heroSlideForm > .hero-slide-image-fields,
+#heroSlidesPanel #heroSlideForm > .muted,
+#heroSlidesPanel #heroSlideForm > img,
+#heroSlidesPanel #heroSlideForm > label,
+#heroSlidesPanel #heroSlideForm > input,
+#heroSlidesPanel #heroSlideForm > select,
+#heroSlidesPanel #heroSlideForm > .league-panel-actions {
+  grid-column: 1 / -1;
+}
+#heroSlidesPanel #heroSlideForm > h4 {
+  margin: 7px 0 0;
+}
+#heroSlidesPanel #heroSlideForm .league-ops-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 6px;
+}
+#heroSlidesPanel #heroSlideForm .league-ops-grid > div,
+#heroSlidesPanel #heroSlideForm .hero-slide-image-fields > div {
+  min-width: 0;
+}
+#heroSlidesPanel #heroSlideForm input:not([type="checkbox"]),
+#heroSlidesPanel #heroSlideForm select,
+#heroSlidesPanel #heroSlideForm textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#heroSlidesPanel #heroSlideForm textarea {
+  min-height: 76px;
+}
+#heroSlidesPanel #heroSlideForm > .muted {
+  margin: 2px 0 4px;
+}
+#heroSlidesPanel #heroSlideForm .hero-slide-image-fields {
+  gap: 12px;
+}
+@media (max-width: 700px) {
+  #heroSlidesPanel { padding: 14px; }
+  #heroSlidesPanel #heroSlideForm .league-ops-grid,
+  #heroSlidesPanel #heroSlideForm .hero-slide-image-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
