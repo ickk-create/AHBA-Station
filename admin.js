@@ -3040,22 +3040,545 @@ async function openCommunication() {
   }
 
   let editingPlayerId = null;
+  let editingPlayerContractId = null;
   let editingStaffId = null;
   let editingLeagueStaffId = null;
   let operationTeams = [];
   let operationTeamSeasonMap = new Map();
   let operationSeasons = [];
   let globalPlayers = [];
+  let globalPlayerPositionOptions = [];
   let editingGlobalPlayerId = null;
-  const canManageGlobalPlayers = () => { const roles=getAdminRoles(currentProfile); return roles.includes("super_admin") || roles.includes("ahba_admin"); };
-  function globalPlayersMessage(message,error=false){const node=$("globalPlayersMessage");node.textContent=message||"";node.dataset.state=error?"error":"normal";}
-  function populateGlobalPlayerSelect(select,selectedId=""){if(!select)return;select.replaceChildren();const none=document.createElement("option");none.value="";none.textContent=t("noGlobalPlayerLink");select.appendChild(none);for(const p of globalPlayers){const o=document.createElement("option");o.value=p.id;o.textContent=p.display_name+(p.is_active?"":" · "+t("globalPlayerInactive"))+" · "+p.id.slice(-6);select.appendChild(o);}if(selectedId&&globalPlayers.some(p=>p.id===selectedId))select.value=selectedId;}
-  function syncGlobalPlayerName(selectId,inputId){const select=$(selectId),input=$(inputId);if(!select||!input)return;const p=globalPlayers.find(x=>x.id===select.value);if(p){input.value=p.display_name;input.readOnly=true;}else input.readOnly=false;}
-  async function loadGlobalPlayers(){if(!client)return;const {data,error}=await client.from("players").select("id,display_name,former_names,nationality,profile,is_active").order("display_name");if(error){globalPlayersMessage(t("globalPlayerLoadError")+error.message,true);return;}globalPlayers=data||[];const a=$("playerGlobalSelect")?.value||"",b=$("rankingGlobalPlayerSelect")?.value||"";populateGlobalPlayerSelect($("playerGlobalSelect"),a);populateGlobalPlayerSelect($("rankingGlobalPlayerSelect"),b);if(a)syncGlobalPlayerName("playerGlobalSelect","playerName");if(b)syncGlobalPlayerName("rankingGlobalPlayerSelect","rankingPlayerName");renderGlobalPlayers();}
-  function renderGlobalPlayers(){const body=$("globalPlayersBody");if(!body)return;body.replaceChildren();if(!globalPlayers.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=5;td.textContent=t("globalPlayerNone");tr.appendChild(td);body.appendChild(tr);return;}for(const p of globalPlayers){const tr=document.createElement("tr");[p.display_name,p.id,p.nationality||"—",p.is_active?t("globalPlayerActiveStatus"):t("globalPlayerInactive")].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.appendChild(td);});const td=document.createElement("td"),edit=document.createElement("button"),toggle=document.createElement("button");edit.type=toggle.type="button";edit.className=toggle.className="outline-button";edit.textContent=t("edit");toggle.textContent=p.is_active?t("globalPlayerInactive"):t("globalPlayerActiveStatus");edit.addEventListener("click",()=>{editingGlobalPlayerId=p.id;$("globalPlayerName").value=p.display_name||"";$("globalPlayerFormerNames").value=(p.former_names||[]).join("\n");$("globalPlayerNationality").value=p.nationality||"";$("globalPlayerProfile").value=p.profile||"";$("globalPlayerActive").checked=!!p.is_active;$("globalPlayerFormHeading").textContent=t("globalPlayerEdit");$("saveGlobalPlayer").textContent=t("saveChanges");$("cancelGlobalPlayerEdit").hidden=false;$("globalPlayerForm").scrollIntoView({behavior:"smooth",block:"start"});});toggle.addEventListener("click",async()=>{const {error}=await client.from("players").update({is_active:!p.is_active}).eq("id",p.id);if(error)globalPlayersMessage(t("globalPlayerSaveError")+error.message,true);else await loadGlobalPlayers();});td.append(edit,document.createTextNode(" "),toggle);tr.appendChild(td);body.appendChild(tr);}}
-  function resetGlobalPlayerForm(){editingGlobalPlayerId=null;$("globalPlayerForm").reset();$("globalPlayerActive").checked=true;$("globalPlayerFormHeading").textContent=t("globalPlayerNew");$("saveGlobalPlayer").textContent=t("globalPlayerSave");$("cancelGlobalPlayerEdit").hidden=true;}
-  async function saveGlobalPlayer(event){event.preventDefault();if(!canManageGlobalPlayers()){globalPlayersMessage(t("globalPlayerPermission"),true);return;}const payload={display_name:$("globalPlayerName").value.trim(),former_names:$("globalPlayerFormerNames").value.split(/[,\n、]/).map(v=>v.trim()).filter(Boolean),nationality:$("globalPlayerNationality").value.trim()||null,profile:$("globalPlayerProfile").value.trim()||null,is_active:$("globalPlayerActive").checked};if(!payload.display_name)return;const button=$("saveGlobalPlayer");button.disabled=true;try{const result=editingGlobalPlayerId?await client.from("players").update(payload).eq("id",editingGlobalPlayerId):await client.from("players").insert(payload);if(result.error)throw result.error;resetGlobalPlayerForm();await loadGlobalPlayers();globalPlayersMessage(t("globalPlayerSaved"));}catch(error){globalPlayersMessage(t("globalPlayerSaveError")+error.message,true);}finally{button.disabled=false;}}
-  function openGlobalPlayersManagement(){if(!canManageGlobalPlayers()){globalPlayersMessage(t("globalPlayerPermission"),true);return;}$("globalPlayersPanel").hidden=false;["rankingsManagementPanel","leagueManagementPanel","leagueOperationsPanel","gamesManagementPanel","communicationPanel","adminCreatePanel","adminListPanel","adminAuditPanel","adminAuthAuditPanel","adminEditPanel"].forEach(id=>{if($(id))$(id).hidden=true;});resetGlobalPlayerForm();loadGlobalPlayers();$("globalPlayersPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+  let selectedGlobalPlayerId = null;
+  let currentPlayerDetailTab = "basic";
+  let playerDetailCache = { affiliations: [], contracts: [], rankings: [], logs: [], positions: [] };
+  let playerAuditRows = [];
+  const canManageGlobalPlayers = () => {
+    const roles = getAdminRoles(currentProfile);
+    return roles.includes("super_admin") || roles.includes("ahba_admin");
+  };
+  const isSuperAdmin = () => getAdminRoles(currentProfile).includes("super_admin");
+  const playerStatusLabels = {
+    active: "現役", retired: "引退", departed: "退団",
+    contract_ended: "契約終了", other: "その他"
+  };
+  function globalPlayersMessage(message, error = false) {
+    const node = $("globalPlayersMessage");
+    if (node) { node.textContent = message || ""; node.dataset.state = error ? "error" : "normal"; }
+  }
+  function populateGlobalPlayerSelect(select, selectedId = "") {
+    if (!select) return;
+    select.replaceChildren();
+    const none = document.createElement("option");
+    none.value = ""; none.textContent = t("noGlobalPlayerLink"); select.appendChild(none);
+    for (const p of globalPlayers.filter(player => !player.merged_into_player_id)) {
+      const o = document.createElement("option");
+      o.value = p.id; o.textContent = p.display_name + (p.is_active ? "" : " · " + t("globalPlayerInactive")) + " · " + p.id.slice(-6);
+      select.appendChild(o);
+    }
+    if (selectedId && globalPlayers.some(p => p.id === selectedId)) select.value = selectedId;
+  }
+  function syncGlobalPlayerName(selectId, inputId) {
+    const select = $(selectId), input = $(inputId);
+    if (!select || !input) return;
+    const p = globalPlayers.find(x => x.id === select.value);
+    if (p) { input.value = p.display_name; input.readOnly = true; }
+    else input.readOnly = false;
+  }
+  function normalizedPlayerName(value) {
+    return String(value || "").normalize("NFKC").trim().toLocaleLowerCase().replace(/[\s　]+/g, "");
+  }
+  async function loadGlobalPlayerPositionOptions() {
+    const { data, error } = await client.from("player_position_options")
+      .select("id,position_key,label,sort_order,is_active")
+      .order("sort_order").order("label");
+    if (error) throw error;
+    globalPlayerPositionOptions = data || [];
+    renderPlayerPositionOptions();
+    if ($("playerPositionOptions")) {
+      const selected = [...$("playerPositionOptions").querySelectorAll('input[type="checkbox"]:checked')].map(input=>input.value);
+      renderRosterPositionOptions(selected);
+    }
+  }
+  function renderPlayerPositionOptions(selectedIds = []) {
+    const host = $("globalPlayerPositionOptions");
+    if (!host) return;
+    host.replaceChildren();
+    const active = globalPlayerPositionOptions.filter(x => x.is_active);
+    if (!active.length) { host.textContent = "利用できる守備位置がありません。"; return; }
+    for (const option of active) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox"; input.value = option.id; input.checked = selectedIds.includes(option.id);
+      label.append(input, document.createTextNode(" " + option.label));
+      host.appendChild(label);
+    }
+  }
+  async function loadGlobalPlayers() {
+    if (!client) return;
+    globalPlayersMessage("選手情報を読み込んでいます...");
+    try {
+      const [playersResult] = await Promise.all([
+        client.from("players")
+          .select("id,display_name,former_names,nationality,profile,is_active,player_status,merged_into_player_id,created_at,updated_at")
+          .order("created_at", { ascending: false })
+      ]);
+      if (playersResult.error) throw playersResult.error;
+      globalPlayers = playersResult.data || [];
+      const a = $("playerGlobalSelect")?.value || "";
+      const b = $("rankingGlobalPlayerSelect")?.value || "";
+      populateGlobalPlayerSelect($("playerGlobalSelect"), a);
+      populateGlobalPlayerSelect($("rankingGlobalPlayerSelect"), b);
+      if (a) syncGlobalPlayerName("playerGlobalSelect", "playerName");
+      if (b) syncGlobalPlayerName("rankingGlobalPlayerSelect", "rankingPlayerName");
+      await loadGlobalPlayerPositionOptions();
+      renderGlobalPlayers();
+      globalPlayersMessage(globalPlayers.length + "人の選手を読み込みました。");
+    } catch (error) {
+      globalPlayersMessage("選手マスターを読み込めませんでした: " + error.message, true);
+    }
+  }
+  function getFilteredGlobalPlayers() {
+    const query = normalizedPlayerName($("playerCenterSearch")?.value);
+    const status = $("playerCenterStatus")?.value || "";
+    const active = $("playerCenterActive")?.value || "all";
+    return globalPlayers.filter(p => {
+      const names = [p.display_name, p.id, p.nationality, ...(p.former_names || [])];
+      const matchesQuery = !query || names.some(value => normalizedPlayerName(value).includes(query));
+      const matchesStatus = !status || (status === "unset" ? !p.player_status : p.player_status === status);
+      const matchesActive = active === "all" || (active === "active" ? p.is_active : !p.is_active);
+      const isVisibleIdentity = !p.merged_into_player_id || !!query;
+      return isVisibleIdentity && matchesQuery && matchesStatus && matchesActive;
+    });
+  }
+  function renderGlobalPlayers() {
+    const body = $("globalPlayersBody");
+    if (!body) return;
+    body.replaceChildren();
+    const rows = getFilteredGlobalPlayers();
+    const count = $("playerCenterCount");
+    if (count) count.textContent = rows.length + " / " + globalPlayers.length + "人を表示";
+    if (!rows.length) {
+      const tr = document.createElement("tr"), td = document.createElement("td");
+      td.colSpan = 6; td.textContent = globalPlayers.length ? "条件に一致する選手はいません。" : t("globalPlayerNone");
+      tr.appendChild(td); body.appendChild(tr); return;
+    }
+    for (const p of rows) {
+      const tr = document.createElement("tr");
+      const values = [p.id, p.display_name, p.nationality || "—", p.merged_into_player_id ? "統合済み" : (playerStatusLabels[p.player_status] || "未設定"), p.is_active ? "有効" : "無効"];
+      for (const value of values) { const td = document.createElement("td"); td.textContent = value; tr.appendChild(td); }
+      const action = document.createElement("td");
+      const detail = document.createElement("button");
+      detail.type = "button"; detail.className = "outline-button"; detail.textContent = "詳細";
+      detail.dataset.playerAction = "detail"; detail.dataset.playerId = p.id;
+      const edit = document.createElement("button");
+      edit.type = "button"; edit.className = "outline-button"; edit.textContent = "編集";
+      edit.dataset.playerAction = "edit"; edit.dataset.playerId = p.id;
+      edit.disabled = !!p.merged_into_player_id;
+      const toggle = document.createElement("button");
+      toggle.type = "button"; toggle.className = "outline-button";
+      toggle.textContent = p.is_active ? "無効化" : "有効化";
+      toggle.disabled = !!p.merged_into_player_id;
+      toggle.dataset.playerAction = "toggle"; toggle.dataset.playerId = p.id;
+      action.append(detail, document.createTextNode(" "), edit, document.createTextNode(" "), toggle);
+      tr.appendChild(action); body.appendChild(tr);
+    }
+  }
+  function resetGlobalPlayerForm() {
+    editingGlobalPlayerId = null;
+    $("globalPlayerForm").reset();
+    $("globalPlayerActive").checked = true;
+    $("globalPlayerStatus").value = "";
+    $("globalPlayerFormHeading").textContent = "選手を新規登録";
+    $("saveGlobalPlayer").textContent = "選手情報を保存";
+    $("globalPlayerForm").hidden = true;
+    renderPlayerPositionOptions();
+  }
+  function openGlobalPlayerEditor(player = null) {
+    if (!canManageGlobalPlayers()) return;
+    resetGlobalPlayerForm();
+    editingGlobalPlayerId = player?.id || null;
+    $("globalPlayerFormHeading").textContent = player ? "選手情報を編集" : "選手を新規登録";
+    $("globalPlayerName").value = player?.display_name || "";
+    $("globalPlayerFormerNames").value = (player?.former_names || []).join("\\n");
+    $("globalPlayerNationality").value = player?.nationality || "";
+    $("globalPlayerProfile").value = player?.profile || "";
+    $("globalPlayerStatus").value = player?.player_status || "";
+    $("globalPlayerActive").checked = player ? !!player.is_active : true;
+    $("globalPlayerReason").value = "";
+    const selected = playerDetailCache.positions.map(x => x.position_option_id);
+    renderPlayerPositionOptions(player ? selected : []);
+    $("globalPlayerForm").hidden = false;
+    $("globalPlayerForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  async function saveGlobalPlayer(event) {
+    event.preventDefault();
+    if (!canManageGlobalPlayers()) { globalPlayersMessage(t("globalPlayerPermission"), true); return; }
+    const payload = {
+      display_name: $("globalPlayerName").value.trim(),
+      former_names: $("globalPlayerFormerNames").value.split(/[,\\n、]/).map(v => v.trim()).filter(Boolean),
+      nationality: $("globalPlayerNationality").value.trim() || null,
+      profile: $("globalPlayerProfile").value.trim() || null,
+      player_status: $("globalPlayerStatus").value || null,
+      is_active: $("globalPlayerActive").checked
+    };
+    if (!payload.display_name) return;
+    const normalize = normalizedPlayerName;
+    const duplicateMatches = globalPlayers.filter(p => !p.merged_into_player_id && p.id !== editingGlobalPlayerId && (
+      [p.display_name, ...(p.former_names || [])].some(n => normalize(n) === normalize(payload.display_name)) ||
+      payload.former_names.some(n =>
+        [p.display_name, ...(p.former_names || [])].some(old => normalize(old) === normalize(n))
+      )
+    ));
+    if (duplicateMatches.length) {
+      const labels = duplicateMatches.map(p => p.display_name + " (" + p.id + ")").join("\\n");
+      if (!window.confirm("同じ名前・旧姓・別名に一致する可能性のある選手がいます。自動統合は行いません。\n" + labels + "\nそれでも登録・保存しますか？")) return;
+    }
+    const button = $("saveGlobalPlayer");
+    button.disabled = true;
+    try {
+      let result;
+      if (editingGlobalPlayerId) {
+        result = await client.from("players").update(payload).eq("id", editingGlobalPlayerId).select("id").single();
+      } else {
+        result = await client.from("players").insert(payload).select("id").single();
+      }
+      if (result.error) throw result.error;
+      const playerId = result.data.id;
+      const selectedPositions = [...$("globalPlayerPositionOptions").querySelectorAll('input[type="checkbox"]:checked')].map(x => x.value);
+      const deleteResult = await client.from("player_positions").delete().eq("player_id", playerId);
+      if (deleteResult.error) throw deleteResult.error;
+      if (selectedPositions.length) {
+        const insertResult = await client.from("player_positions").insert(selectedPositions.map(position_option_id => ({ player_id: playerId, position_option_id })));
+        if (insertResult.error) throw insertResult.error;
+      }
+      const reason = $("globalPlayerReason").value.trim();
+      if (reason) {
+        const noteResult = await client.from("player_audit_logs").insert({
+          player_id: playerId, actor_user_id: (await client.auth.getUser()).data.user?.id,
+          action: "operation_reason", reason, details: { source: "player_center" }
+        });
+        if (noteResult.error) throw noteResult.error;
+      }
+      resetGlobalPlayerForm();
+      await loadGlobalPlayers();
+      if (selectedGlobalPlayerId === playerId) await openGlobalPlayerDetail(playerId);
+      globalPlayersMessage("選手情報を保存しました。");
+    } catch (error) {
+      globalPlayersMessage("選手情報を保存できませんでした: " + error.message, true);
+    } finally { button.disabled = false; }
+  }
+  function setPlayerCenterView(view) {
+    const views = { list: "playerListView", audit: "playerAuditView", csv: "playerCsvView", master: "playerMasterView", detail: "playerDetailView" };
+    Object.entries(views).forEach(([key, id]) => { $(id).hidden = key !== view; });
+    document.querySelectorAll("[data-player-view]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.playerView === view));
+    if (view === "audit") loadPlayerAuditLogs();
+    if (view === "master") loadPlayerPositionMaster();
+    if (view === "csv") updatePlayerCsvPermission();
+  }
+  async function openGlobalPlayersManagement() {
+    if (!canManageGlobalPlayers()) { globalPlayersMessage(t("globalPlayerPermission"), true); return; }
+    hideAllAdminModulePanels();
+    $("globalPlayersPanel").hidden = false;
+    $("playerCsvNav").hidden = !isSuperAdmin();
+    $("playerMasterNav").hidden = !isSuperAdmin();
+    setPlayerCenterView("list");
+    resetGlobalPlayerForm();
+    await loadGlobalPlayers();
+    $("globalPlayersPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  async function openGlobalPlayerDetail(playerId) {
+    const player = globalPlayers.find(p => p.id === playerId);
+    if (!player) return;
+    selectedGlobalPlayerId = playerId;
+    currentPlayerDetailTab = "basic";
+    $("playerDetailTitle").textContent = player.display_name;
+    $("playerDetailId").textContent = "選手ID：" + player.id;
+    $("playerDetailEditButton").hidden = !!player.merged_into_player_id;
+    setPlayerCenterView("detail");
+    $("playerDetailContent").textContent = "詳細情報を読み込んでいます...";
+    try {
+      const [positions, affiliations, contracts, rankings, logs, movements, teams, seasons] = await Promise.all([
+        client.from("player_positions").select("position_option_id,player_position_options(label,position_key)").eq("player_id", playerId),
+        client.from("team_players").select("id,team_id,season_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,sort_order,is_active,created_at,team:teams(name,league_id),season:seasons(name,start_date,end_date,league_id)").eq("player_id", playerId).order("created_at", { ascending: false }),
+        client.from("player_contracts").select("id,team_id,league_id,start_date,end_date,contract_status,notes,created_at,team:teams(name),league:leagues(name)").eq("player_id", playerId).order("start_date", { ascending: false }),
+        client.from("player_rankings").select("id,player_name,team_id,value,rank_order,category:ranking_categories(label)").eq("player_id", playerId).order("rank_order"),
+        client.from("player_audit_logs").select("id,action,reason,details,created_at,actor_user_id").eq("player_id", playerId).order("created_at", { ascending: false }).limit(100),
+        client.from("player_movement_history").select("id,from_team_id,to_team_id,from_season_id,to_season_id,reason,draft_round,counterpart_team_id,effective_date,notes,created_at,from_team:teams!player_movement_history_from_team_id_fkey(name),to_team:teams!player_movement_history_to_team_id_fkey(name),counterpart_team:teams!player_movement_history_counterpart_team_id_fkey(name)").eq("player_id", playerId).order("effective_date", { ascending: false }),
+        client.from("teams").select("id,name,league_id,is_active").eq("is_active", true).order("name"),
+        client.from("seasons").select("id,name,league_id,start_date,end_date,is_current").order("start_date", { ascending: false })
+      ]);
+      const dataError = [positions, affiliations, contracts, rankings, logs, movements, teams, seasons].find(result => result.error);
+      if (dataError) throw dataError.error;
+      playerDetailCache = {
+        positions: positions.data || [], affiliations: affiliations.data || [], contracts: contracts.data || [],
+        rankings: rankings.data || [], logs: logs.data || [], movements: movements.data || [],
+        teams: teams.data || [], seasons: seasons.data || []
+      };
+      renderPlayerDetailTab();
+    } catch (error) {
+      $("playerDetailContent").textContent = "詳細情報を読み込めませんでした: " + error.message;
+    }
+  }
+  async function mergeGlobalPlayerIdentity(targetPlayerId, reason) {
+    if (!canManageGlobalPlayers() || !selectedGlobalPlayerId || !targetPlayerId) return;
+    const source=globalPlayers.find(p=>p.id===selectedGlobalPlayerId);
+    const target=globalPlayers.find(p=>p.id===targetPlayerId);
+    if(!source||!target)return;
+    if(!window.confirm("「"+source.display_name+"」を「"+target.display_name+"」へ統合します。\n選手IDは削除せず、所属・成績・契約の紐付けを移します。\nこの操作を実行しますか？"))return;
+    const {data,error}=await client.rpc("merge_player_identities",{
+      source_player_id:source.id,target_player_id:target.id,operation_reason:reason||null
+    });
+    if(error){globalPlayersMessage("選手を統合できませんでした: "+error.message,true);return;}
+    await loadGlobalPlayers();
+    await openGlobalPlayerDetail(source.id);
+    globalPlayersMessage("選手を統合しました。操作ID: "+data);
+  }
+  async function splitGlobalPlayerIdentity() {
+    if(!canManageGlobalPlayers()||!selectedGlobalPlayerId)return;
+    const source=globalPlayers.find(p=>p.id===selectedGlobalPlayerId);
+    if(!source?.merged_into_player_id)return;
+    const {data:operation,error:findError}=await client.from("player_identity_merge_operations")
+      .select("id,target_player_id").eq("source_player_id",source.id).is("reversed_at",null)
+      .order("created_at",{ascending:false}).limit(1).maybeSingle();
+    if(findError){globalPlayersMessage("統合履歴を読み込めませんでした: "+findError.message,true);return;}
+    if(!operation){globalPlayersMessage("有効な統合履歴が見つかりません。",true);return;}
+    const reason=$("playerMergeReason")?.value.trim()||"";
+    if(!window.confirm("「"+source.display_name+"」の統合を解除します。\n統合時に移した所属・成績・契約などの紐付けを復元します。\n実行しますか？"))return;
+    const {error}=await client.rpc("split_player_identity_merge",{
+      operation_id:operation.id,operation_reason:reason||null
+    });
+    if(error){globalPlayersMessage("統合を解除できませんでした: "+error.message,true);return;}
+    await loadGlobalPlayers();
+    await openGlobalPlayerDetail(source.id);
+    globalPlayersMessage("選手の統合を解除しました。");
+  }
+  function renderPlayerDetailTab() {
+    const player = globalPlayers.find(p => p.id === selectedGlobalPlayerId);
+    const host = $("playerDetailContent");
+    if (!player || !host) return;
+    host.replaceChildren();
+    document.querySelectorAll("[data-player-detail-tab]").forEach(btn => btn.classList.toggle("is-active", btn.dataset.playerDetailTab === currentPlayerDetailTab));
+    const section = document.createElement("div"); section.className = "player-detail-section";
+    const addLine = (label, value) => {
+      const row = document.createElement("div"); row.className = "player-detail-row";
+      const strong = document.createElement("strong"); strong.textContent = label;
+      const span = document.createElement("span"); span.textContent = value || "—";
+      row.append(strong, span); section.appendChild(row);
+    };
+    if (currentPlayerDetailTab === "basic") {
+      addLine("選手名", player.display_name);
+      addLine("選手ID", player.id);
+      addLine("国籍", player.nationality);
+      addLine("選手状態", playerStatusLabels[player.player_status] || "未設定");
+      addLine("システム上の状態", player.is_active ? "有効" : "無効");
+      addLine("旧姓・別名", (player.former_names || []).join("、"));
+      addLine("守備位置", playerDetailCache.positions.map(x => x.player_position_options?.label).filter(Boolean).join("、"));
+      addLine("プロフィール", player.profile);
+      if(player.merged_into_player_id){
+        const target=globalPlayers.find(p=>p.id===player.merged_into_player_id);
+        addLine("統合状態","統合済み："+(target?.display_name||player.merged_into_player_id));
+        const reasonLabel=document.createElement("label");reasonLabel.textContent="統合解除の理由（任意）";
+        const reasonInput=document.createElement("textarea");reasonInput.id="playerMergeReason";reasonInput.rows=2;reasonInput.maxLength=1000;
+        const split=document.createElement("button");split.type="button";split.className="outline-button";split.textContent="統合を解除";
+        split.addEventListener("click",()=>splitGlobalPlayerIdentity());
+        section.append(reasonLabel,reasonInput,split);
+      }else{
+        const mergeHeading=document.createElement("h4");mergeHeading.textContent="別の選手情報と統合";
+        const mergeHelp=document.createElement("p");mergeHelp.className="muted";mergeHelp.textContent="統合先を選択してください。別人の可能性がある場合は実行しないでください。";
+        const targetSelect=document.createElement("select");targetSelect.id="playerMergeTarget";
+        const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="統合先の選手を選択";targetSelect.appendChild(placeholder);
+        for(const candidate of globalPlayers){
+          if(candidate.id===player.id||candidate.merged_into_player_id)continue;
+          const option=document.createElement("option");option.value=candidate.id;option.textContent=candidate.display_name+" · "+candidate.id;
+          targetSelect.appendChild(option);
+        }
+        const reasonLabel=document.createElement("label");reasonLabel.textContent="統合理由（任意）";
+        const reasonInput=document.createElement("textarea");reasonInput.id="playerMergeReason";reasonInput.rows=2;reasonInput.maxLength=1000;
+        const mergeButton=document.createElement("button");mergeButton.type="button";mergeButton.className="outline-button";mergeButton.textContent="選択した選手へ統合";
+        mergeButton.addEventListener("click",()=>mergeGlobalPlayerIdentity(targetSelect.value,reasonInput.value.trim()));
+        section.append(mergeHeading,mergeHelp,targetSelect,reasonLabel,reasonInput,mergeButton);
+      }
+      if(!player.merged_into_player_id){
+        const edit = document.createElement("button"); edit.type = "button"; edit.className = "primary-button"; edit.textContent = "選手情報を編集";
+        edit.addEventListener("click", () => openGlobalPlayerEditor(player));
+        section.appendChild(edit);
+      }
+    } else if (currentPlayerDetailTab === "affiliations") {
+      if (!playerDetailCache.affiliations.length) addLine("所属履歴", "紐付いた所属記録はありません。");
+      for (const row of playerDetailCache.affiliations) {
+        const period = row.season ? ((row.season.start_date || "開始日未設定") + " ～ " + (row.season.end_date || "終了日未設定")) : "期間情報なし";
+        addLine((row.team?.name || "チーム未設定") + " / " + (row.season?.name || "シーズン未設定"),
+          period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録終了"));
+      }
+      if (playerDetailCache.movements.length) {
+        const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
+        for (const movement of playerDetailCache.movements) {
+          addLine("移籍履歴：" + (movement.reason==="draft"&&movement.draft_round ? "Draft（"+movement.draft_round+"巡目）" : (reasonLabels[movement.reason] || movement.reason)),
+            (movement.from_team?.name || "所属なし") + " → " + (movement.to_team?.name || "退団") +
+            " / " + movement.effective_date + (movement.counterpart_team?.name ? " / 相手：" + movement.counterpart_team.name : "") +
+            (movement.notes ? " / " + movement.notes : ""));
+        }
+      }
+    } else if (currentPlayerDetailTab === "contracts") {
+      if (!playerDetailCache.contracts.length) addLine("契約履歴", "登録された契約履歴はありません。契約情報はリーグ側の選手名簿から登録できます。");
+      for (const contract of playerDetailCache.contracts) {
+        const statusLabel = {active:"契約中",ended:"契約終了",terminated:"途中終了",other:"その他"}[contract.contract_status] || contract.contract_status;
+        addLine((contract.team?.name || "チーム未設定") + " / " + (contract.league?.name || "リーグ未設定"),
+          (contract.start_date || "開始日未設定") + " ～ " + (contract.end_date || "終了日未設定") + " / " + statusLabel + (contract.notes ? " / " + contract.notes : ""));
+      }
+    } else if (currentPlayerDetailTab === "stats") {
+      if (!playerDetailCache.rankings.length) addLine("成績", "この選手IDに紐付いたランキング記録はありません。");
+      for (const row of playerDetailCache.rankings) addLine(row.category?.label || "成績", String(row.value) + "（順位 " + row.rank_order + "）");
+    } else if (currentPlayerDetailTab === "logs") {
+      if (!playerDetailCache.logs.length) addLine("操作履歴", "この選手の操作履歴はありません。");
+      for (const row of playerDetailCache.logs) addLine(new Date(row.created_at).toLocaleString("ja-JP") + " / " + row.action, row.reason || JSON.stringify(row.details || {}));
+    }
+    host.appendChild(section);
+  }
+  async function loadPlayerAuditLogs() {
+    if (!canManageGlobalPlayers()) return;
+    const body = $("playerAuditBody"); body.replaceChildren();
+    $("playerAuditMessage").textContent = "履歴を読み込んでいます...";
+    let query = client.from("player_audit_logs").select("id,player_id,actor_user_id,action,reason,details,created_at").order("created_at", { ascending: false }).limit(500);
+    const playerId = $("playerAuditIdFilter").value.trim();
+    const actorId = $("playerAuditActorFilter").value.trim();
+    const action = $("playerAuditActionFilter").value;
+    const from = $("playerAuditFrom").value, to = $("playerAuditTo").value;
+    if (playerId) query = query.eq("player_id", playerId);
+    if (actorId) query = query.eq("actor_user_id", actorId);
+    if (action) query = query.eq("action", action);
+    if (from) query = query.gte("created_at", from + "T00:00:00+09:00");
+    if (to) query = query.lte("created_at", to + "T23:59:59+09:00");
+    const { data, error } = await query;
+    if (error) { $("playerAuditMessage").textContent = "履歴を読み込めませんでした: " + error.message; return; }
+    playerAuditRows = data || [];
+    for (const row of playerAuditRows) {
+      const tr = document.createElement("tr");
+      const vals = [new Date(row.created_at).toLocaleString("ja-JP"), row.actor_user_id || "—", row.player_id || "—", row.action, row.reason || JSON.stringify(row.details || {})];
+      vals.forEach(v => { const td = document.createElement("td"); td.textContent = String(v); tr.appendChild(td); });
+      body.appendChild(tr);
+    }
+    $("playerAuditMessage").textContent = playerAuditRows.length + "件を表示（最新500件まで）";
+  }
+  async function loadPlayerPositionMaster() {
+    await loadGlobalPlayerPositionOptions();
+    const body = $("playerPositionOptionsBody"); body.replaceChildren();
+    for (const option of globalPlayerPositionOptions) {
+      const tr = document.createElement("tr");
+      [option.label, option.position_key, option.is_active ? "有効" : "無効"].forEach(v => { const td = document.createElement("td"); td.textContent = v; tr.appendChild(td); });
+      const td = document.createElement("td");
+      const edit = document.createElement("button"); edit.type = "button"; edit.className = "outline-button"; edit.textContent = "名称変更";
+      edit.disabled = !isSuperAdmin();
+      edit.addEventListener("click", async () => {
+        if (!isSuperAdmin()) return;
+        const nextLabel = window.prompt("守備位置の表示名を入力してください。", option.label);
+        if (nextLabel === null) return;
+        const label = nextLabel.trim();
+        if (!label || label === option.label) return;
+        const duplicate = globalPlayerPositionOptions.some(item => item.id !== option.id && item.label.trim().toLocaleLowerCase() === label.toLocaleLowerCase());
+        if (duplicate) { globalPlayersMessage("同じ表示名が既に登録されています。", true); return; }
+        const { error } = await client.from("player_position_options").update({ label, updated_at: new Date().toISOString() }).eq("id", option.id);
+        if (error) globalPlayersMessage(error.message, true); else { await loadPlayerPositionMaster(); globalPlayersMessage("守備位置名を変更しました。"); }
+      });
+      const toggle = document.createElement("button"); toggle.type = "button"; toggle.className = "outline-button";
+      toggle.textContent = option.is_active ? "無効化" : "有効化";
+      toggle.disabled = !isSuperAdmin();
+      toggle.addEventListener("click", async () => {
+        if (!isSuperAdmin() || !window.confirm(option.label + "を" + (option.is_active ? "無効化" : "有効化") + "しますか？")) return;
+        const { error } = await client.from("player_position_options").update({ is_active: !option.is_active, updated_at: new Date().toISOString() }).eq("id", option.id);
+        if (error) globalPlayersMessage(error.message, true); else await loadPlayerPositionMaster();
+      });
+      td.append(edit, document.createTextNode(" "), toggle); tr.appendChild(td); body.appendChild(tr);
+    }
+    $("playerMasterDenied").hidden = isSuperAdmin();
+    $("playerPositionOptionForm").hidden = !isSuperAdmin();
+    const issueBody=$("playerPositionMigrationIssuesBody");
+    issueBody.replaceChildren();
+    const issues=await client.from("player_position_migration_issues").select("id,team_player_id,original_value,created_at,resolved_at").is("resolved_at",null).order("created_at");
+    if(issues.error){
+      $("playerPositionMigrationIssuesMessage").textContent="未変換データを読み込めませんでした: "+issues.error.message;
+    }else{
+      for(const issue of issues.data||[]){
+        const row=document.createElement("tr");
+        [issue.original_value,issue.team_player_id,"未変換"].forEach(value=>{const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);});
+        issueBody.appendChild(row);
+      }
+      $("playerPositionMigrationIssuesMessage").textContent=(issues.data||[]).length+"件の未変換データ";
+    }
+  }
+  function updatePlayerCsvPermission() {
+    const allowed = isSuperAdmin();
+    $("playerCsvDenied").hidden = allowed;
+    $("playerCsvControls").hidden = !allowed;
+  }
+  function csvCell(value) {
+    const textValue = value === null || value === undefined ? "" : Array.isArray(value) ? value.join(" | ") : typeof value === "object" ? JSON.stringify(value) : String(value);
+    return '"' + textValue.replace(/"/g, '""') + '"';
+  }
+  async function exportPlayerCsv() {
+    if (!isSuperAdmin()) { $("playerCsvMessage").textContent = "CSV出力はSUPER ADMIN限定です。"; return; }
+    const dataset = $("playerCsvDataset").value;
+    const fields = [...$("playerCsvFields").querySelectorAll('input[type="checkbox"]:checked')].map(x => x.dataset.csvField);
+    if (!fields.length) { $("playerCsvMessage").textContent = "出力項目を1つ以上選択してください。"; return; }
+    let rows = [], source = [];
+    if (dataset === "players") {
+      source = getFilteredGlobalPlayers();
+      const playerIds = source.map(p => p.id);
+      const positionResult = playerIds.length
+        ? await client.from("player_positions").select("player_id,player_position_options(label)").in("player_id", playerIds)
+        : { data: [], error: null };
+      if (positionResult.error) throw positionResult.error;
+      const positionLabels = new Map();
+      for (const item of positionResult.data || []) {
+        if (!positionLabels.has(item.player_id)) positionLabels.set(item.player_id, []);
+        if (item.player_position_options?.label) positionLabels.get(item.player_id).push(item.player_position_options.label);
+      }
+      rows = source.map(p => fields.map(field =>
+        field === "player_status" ? (playerStatusLabels[p[field]] || "未設定") :
+        field === "is_active" ? (p[field] ? "有効" : "無効") :
+        field === "positions" ? (positionLabels.get(p.id) || []).join("、") : p[field]
+      ));
+    } else if (dataset === "affiliations") {
+      const ids = getFilteredGlobalPlayers().map(p => p.id);
+      let query = client.from("team_players").select("player_id,name,jersey_number,position,nationality,is_active,created_at,team:teams(name),season:seasons(name,start_date,end_date)");
+      if (ids.length) query = query.in("player_id", ids); else query = query.eq("player_id", "00000000-0000-0000-0000-000000000000");
+      const result = await query.order("created_at", { ascending: false });
+      if (result.error) throw result.error;
+      source = result.data || [];
+      rows = source.map(r => fields.map(field => field === "team" ? r.team?.name : field === "season" ? r.season?.name : field === "player_name" ? r.name : r[field]));
+    } else if (dataset === "contracts") {
+      const ids = getFilteredGlobalPlayers().map(p => p.id);
+      let query = client.from("player_contracts").select("player_id,team_id,league_id,start_date,end_date,contract_status,notes,created_at,team:teams(name),league:leagues(name)");
+      if (ids.length) query = query.in("player_id", ids); else query = query.eq("player_id", "00000000-0000-0000-0000-000000000000");
+      const result = await query.order("start_date", { ascending: false });
+      if (result.error) throw result.error;
+      source = result.data || [];
+      rows = source.map(r => fields.map(field => field === "team" ? r.team?.name : field === "league" ? r.league?.name : r[field]));
+    } else {
+      let auditQuery = client.from("player_audit_logs").select("player_id,actor_user_id,action,reason,details,created_at").order("created_at", { ascending: false }).limit(5000);
+      const filteredIds = getFilteredGlobalPlayers().map(p => p.id);
+      if (filteredIds.length) auditQuery = auditQuery.in("player_id", filteredIds);
+      else if ($("playerCenterSearch").value || $("playerCenterStatus").value || $("playerCenterActive").value !== "all") auditQuery = auditQuery.eq("player_id", "00000000-0000-0000-0000-000000000000");
+      const result = await auditQuery;
+      if (result.error) throw result.error;
+      source = result.data || [];
+      rows = source.map(r => fields.map(field => r[field]));
+    }
+    const csv = "\uFEFF" + [fields.join(","), ...rows.map(row => row.map(csvCell).join(","))].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url;
+    a.download = "ahba-player-" + dataset + "-" + new Date().toISOString().slice(0,10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    const user = await client.auth.getUser();
+    const log = await client.from("player_audit_logs").insert({
+      actor_user_id: user.data.user?.id, action: "csv_export",
+      details: { dataset, record_count: source.length, fields, filters: { search: $("playerCenterSearch").value, player_status: $("playerCenterStatus").value, is_active: $("playerCenterActive").value } }
+    });
+    if (log.error) throw log.error;
+    $("playerCsvMessage").textContent = source.length + "件をCSV出力しました。";
+  }
   function rosterMessage(message, error = false) {
     const node = $("rosterMessage");
     node.textContent = message;
@@ -5533,6 +6056,73 @@ $("messageForm").addEventListener(
     $("refreshGlobalPlayers").addEventListener("click",loadGlobalPlayers);
     $("closeGlobalPlayers").addEventListener("click",()=>closeAdminPanel("globalPlayersPanel"));
     $("cancelGlobalPlayerEdit").addEventListener("click",resetGlobalPlayerForm);
+    $("newGlobalPlayerButton").addEventListener("click",()=>openGlobalPlayerEditor());
+    $("playerDetailEditButton").addEventListener("click",async()=>{
+      const player=globalPlayers.find(p=>p.id===selectedGlobalPlayerId);
+      if(!player)return;
+      const {data,error}=await client.from("player_positions").select("position_option_id").eq("player_id",player.id);
+      if(error){globalPlayersMessage("守備位置を読み込めませんでした: "+error.message,true);return;}
+      playerDetailCache.positions=data||[];
+      setPlayerCenterView("list");
+      openGlobalPlayerEditor(player);
+    });
+    $("playerCenterSearch").addEventListener("input",renderGlobalPlayers);
+    $("playerCenterStatus").addEventListener("change",renderGlobalPlayers);
+    $("playerCenterActive").addEventListener("change",renderGlobalPlayers);
+    $("filterPlayerAudit").addEventListener("click",loadPlayerAuditLogs);
+    $("exportPlayerCsv").addEventListener("click",()=>exportPlayerCsv().catch(error=>$("playerCsvMessage").textContent="CSV出力に失敗しました: "+error.message));
+    $("playerPositionOptionForm").addEventListener("submit",async event=>{
+      event.preventDefault();
+      if(!isSuperAdmin())return;
+      const label=$("newPlayerPositionLabel").value.trim();
+      if(!label)return;
+      const key="custom_"+label.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"")+"_"+Date.now().toString(36);
+      const {error}=await client.from("player_position_options").insert({position_key:key,label});
+      if(error)globalPlayersMessage("追加できませんでした: "+error.message,true);
+      else{$("newPlayerPositionLabel").value="";await loadPlayerPositionMaster();globalPlayersMessage("守備位置を追加しました。");}
+    });
+    $("playerCsvDataset").addEventListener("change",()=>{
+      const fields=$("playerCsvFields");
+      const playerFields={
+        players:[["id","選手ID"],["display_name","選手名"],["former_names","旧姓・別名"],["nationality","国籍"],["positions","守備位置"],["profile","プロフィール"],["player_status","選手状態"],["is_active","有効・無効"],["merged_into_player_id","統合先選手ID"],["created_at","登録日時"]],
+        affiliations:[["player_id","選手ID"],["player_name","選手名"],["team","チーム"],["season","シーズン"],["jersey_number","背番号"],["position","守備位置"],["nationality","国籍"],["is_active","登録状態"],["created_at","登録日時"]],
+        contracts:[["player_id","選手ID"],["team","チーム"],["league","リーグ"],["start_date","契約開始日"],["end_date","契約終了日"],["contract_status","契約状態"],["notes","備考"],["created_at","登録日時"]],
+        audit:[["player_id","選手ID"],["actor_user_id","管理者ID"],["action","操作"],["reason","理由"],["details","詳細"],["created_at","日時"]]
+      }[$("playerCsvDataset").value];
+      fields.replaceChildren();
+      playerFields.forEach(([field,label],index)=>{
+        const l=document.createElement("label"),c=document.createElement("input");
+        c.type="checkbox";c.dataset.csvField=field;c.checked=index<Math.min(4,playerFields.length);
+        l.append(c,document.createTextNode(" "+label));fields.appendChild(l);
+      });
+    });
+    $("globalPlayersPanel").addEventListener("click",async event=>{
+      const viewButton=event.target.closest("[data-player-view]");
+      if(viewButton){setPlayerCenterView(viewButton.dataset.playerView);return;}
+      const detailTab=event.target.closest("[data-player-detail-tab]");
+      if(detailTab){currentPlayerDetailTab=detailTab.dataset.playerDetailTab;renderPlayerDetailTab();return;}
+      const action=event.target.closest("[data-player-action]");
+      if(!action)return;
+      if(action.dataset.playerAction==="back-list"){setPlayerCenterView("list");return;}
+      const id=action.dataset.playerId;
+      const player=globalPlayers.find(p=>p.id===id);
+      if(action.dataset.playerAction==="detail"){await openGlobalPlayerDetail(id);return;}
+      if(action.dataset.playerAction==="edit"){
+        if(player){
+          const {data}=await client.from("player_positions").select("position_option_id").eq("player_id",id);
+          playerDetailCache.positions=data||[];
+          openGlobalPlayerEditor(player);
+        }
+        return;
+      }
+      if(action.dataset.playerAction==="toggle" && player){
+        const next=!player.is_active;
+        if(!window.confirm(player.display_name+"を"+(next?"有効化":"無効化")+"しますか？"))return;
+        const {error}=await client.from("players").update({is_active:next}).eq("id",id);
+        if(error)globalPlayersMessage("状態を変更できませんでした: "+error.message,true);
+        else{await loadGlobalPlayers();if(selectedGlobalPlayerId===id)await openGlobalPlayerDetail(id);}
+      }
+    });
     $("staffForm").addEventListener("submit", saveStaffRecord);
     $("leagueStaffForm").addEventListener("submit", saveLeagueStaffRecord);
     $("cancelLeagueStaffEdit").addEventListener("click", resetLeagueStaffForm);
