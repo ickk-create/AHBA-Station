@@ -1180,3 +1180,40 @@ main {
 .game-battery-row{grid-template-columns:minmax(0,1fr) repeat(3,40px)}
 .game-battery-row button{min-width:38px;min-height:38px;padding:6px}
 @media(max-width:700px){.game-battery-row{grid-template-columns:minmax(0,1fr) repeat(3,38px)}.game-battery-row .game-remove-row{grid-column:auto;justify-self:stretch}}
+
+
+/* Player Center */
+.player-center-nav,.player-detail-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.player-center-nav-button,.player-detail-tabs button{border:1px solid var(--line);border-radius:8px;background:rgba(8,21,35,.55);color:var(--text);padding:10px 14px;cursor:pointer}
+.player-center-nav-button.is-active,.player-detail-tabs button.is-active{border-color:var(--gold2);color:var(--gold2);background:rgba(193,164,105,.1)}
+.player-center-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.player-center-toolbar input,.player-center-toolbar select,.player-center-form input,.player-center-form select,.player-center-form textarea{min-height:42px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text);box-sizing:border-box}
+.player-center-toolbar input[type=search]{flex:1;min-width:220px}
+.player-center-toolbar select{min-width:160px}
+.player-center-table{min-width:760px}
+.player-center-form{margin-top:22px;padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(8,21,35,.38)}
+.player-center-form[hidden]{display:none!important}
+.player-center-form-heading,.player-detail-heading,.player-view-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.player-center-form-heading h3,.player-view-heading h3{margin:0}
+.player-center-form{display:grid;gap:10px;max-width:900px}
+.player-position-fieldset{border:1px solid var(--line);border-radius:9px;padding:14px}
+.player-position-options,.player-csv-fields{display:flex;gap:12px 20px;flex-wrap:wrap}
+.player-position-options label,.player-csv-fields label{display:flex;align-items:center;gap:6px}
+.player-detail-heading{margin:12px 0}
+.player-detail-heading h3{margin:0}
+.player-detail-content{padding:16px;border:1px solid var(--line);border-radius:10px;background:rgba(8,21,35,.32)}
+.player-detail-section{display:grid;gap:12px}
+.player-detail-row{display:grid;grid-template-columns:minmax(130px,220px) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);white-space:pre-wrap;overflow-wrap:anywhere}
+.player-detail-row strong{color:var(--gold2)}
+.player-csv-fields{margin:14px 0 20px;padding:14px;border:1px solid var(--line);border-radius:9px}
+#playerCsvDataset{min-height:42px;min-width:240px;margin:8px 0;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text)}
+#playerMasterDenied{margin:14px 0}
+@media(max-width:700px){.player-center-toolbar{align-items:stretch}.player-center-toolbar>*{width:100%;min-width:0!important}.player-detail-row{grid-template-columns:1fr;gap:5px}.player-center-nav-button,.player-detail-tabs button{flex:1 1 auto}}
+
+.player-contract-fieldset{display:grid;gap:9px;border:1px solid var(--line);border-radius:9px;padding:14px;margin:8px 0}
+.player-contract-fieldset legend{color:var(--gold2);font-weight:700;padding:0 8px}
+.player-contract-fieldset input,.player-contract-fieldset select,.player-contract-fieldset textarea{width:100%;min-height:40px;padding:9px 11px;border:1px solid #31445a;border-radius:7px;background:#081523;color:var(--text);box-sizing:border-box}
+.player-position-fieldset{display:grid;gap:10px}
+.player-position-fieldset legend{color:var(--gold2);font-weight:700;padding:0 8px}
+
+
