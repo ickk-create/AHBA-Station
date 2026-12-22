@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AHBA Game Control</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1420;--panel:#142235;--line:#2b4058;--muted:#91a4b9;--accent:#55d8ff;--gold:#e4bd72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf5ff;font:14px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b3048;color:#edf5ff;border-radius:9px;padding:9px 12px}button:hover{border-color:var(--accent)}button.primary{background:#075879;border-color:#168ab2}button.danger{border-color:#874d55;color:#ffb8bd}input,select{min-width:0;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#0c1928;color:#fff}header{position:sticky;top:0;z-index:3;background:#0b1420ee;border-bottom:1px solid var(--line);padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{letter-spacing:.12em;color:var(--accent)}main{max-width:1400px;margin:auto;padding:18px}.notice{padding:10px 14px;border:1px solid #735f35;background:#302817;border-radius:10px;color:#f3d99e;margin-bottom:14px}.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:linear-gradient(120deg,#142a40,#101d2e);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.team{text-align:center}.team input{font-size:18px;font-weight:700;text-align:center}.runs{font:800 34px ui-monospace,monospace;text-align:center;white-space:nowrap}.meta{text-align:center;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}.panel h2{font-size:16px;margin:0 0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button.active{border-color:var(--accent);color:var(--accent);background:#12354a}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.small{font-size:12px;color:var(--muted)}.count{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0}.count strong{font:700 24px ui-monospace,monospace;min-width:32px;text-align:center}.count button{min-width:44px}.bases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:12px auto}.base{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:#0e1b2b}.base.occupied{border-color:var(--gold);background:#342d1b}.base button{padding:5px 8px;font-size:11px}.bases .spacer{visibility:hidden}.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.actions button{padding:12px 5px}.lineup{display:grid;grid-template-columns:38px minmax(80px,1fr) 88px 110px auto;gap:6px;align-items:center;margin:7px 0}.lineup .order{color:var(--accent);font-weight:800;text-align:center}.lineup button{padding:6px}.lineup-head{display:grid;grid-template-columns:38px minmax(80px,1fr) 88px 110px auto;gap:6px;color:var(--muted);font-size:11px}.badge{font-size:11px;color:var(--gold)}.history{max-height:220px;overflow:auto;padding-left:20px}.history li{margin:5px 0;color:#c5d3e1}.hidden{display:none!important}
+.game-state{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.state-pill{padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-weight:700}.game-screen{background:linear-gradient(145deg,#06101d,#102b43);border:1px solid #31516d;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:inset 0 0 35px #0b2940}.screen-top{display:flex;justify-content:space-between;color:#8fc9e8;font-size:11px;letter-spacing:.16em}.screen-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;text-align:center;margin:12px 0}.screen-team{font-size:clamp(14px,2vw,22px);font-weight:800;overflow-wrap:anywhere}.screen-runs{font:900 clamp(30px,5vw,52px) ui-monospace,monospace;color:#fff;white-space:nowrap}.screen-meta{text-align:center;color:#b7d8ec;font-size:14px}.screen-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #31516d;padding-top:12px;margin-top:12px}.screen-line-score{overflow-x:auto;margin-top:14px}.screen-line-score table{width:100%;border-collapse:collapse;text-align:center;font:12px ui-monospace,monospace}.screen-line-score th,.screen-line-score td{padding:6px 8px;border-bottom:1px solid #29445b;white-space:nowrap}.screen-line-score th:first-child,.screen-line-score td:first-child{text-align:left;color:#9bcde5}.screen-line-score .total{color:var(--gold);font-weight:800}.screen-lineups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.screen-lineup{background:#081827;border:1px solid #29445b;border-radius:9px;padding:10px;min-width:0}.screen-lineup h3{font-size:12px;color:#8fc9e8;margin:0 0 6px}.screen-lineup-row{display:grid;grid-template-columns:22px 1fr 32px;gap:6px;padding:3px 2px;font-size:11px;border-bottom:1px solid #1d3549}.screen-lineup-row.current{background:#26435a;color:#ffe29b;font-weight:800}.screen-lineup-row.pitcher-row{margin-top:5px;border:1px solid #3d6580;background:#102f47;color:#8edaff;font-weight:800}.screen-lineup-row span:last-child{text-align:right;color:#a9c0d2}@media(max-width:600px){.screen-lineups{grid-template-columns:1fr}}.screen-bases{display:flex;gap:8px;align-items:center}.screen-base{width:24px;height:24px;border:1px solid #68869d;transform:rotate(45deg);background:#102235}.screen-base.on{background:#e4bd72;border-color:#ffe2a0}.screen-count{font:700 14px ui-monospace,monospace;color:#d9efff}.pitcher-field{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:9px;background:#0d1b2b}.pitcher-field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.score{padding:12px}.runs{font-size:26px}.lineup,.lineup-head{grid-template-columns:28px minmax(65px,1fr) 70px 85px auto}.panel{padding:12px}}@media(max-width:480px){main{padding:10px}.team input{font-size:14px}.runs{font-size:21px}.actions{grid-template-columns:repeat(2,1fr)}.lineup,.lineup-head{grid-template-columns:22px minmax(55px,1fr) 62px 70px auto;gap:4px}.lineup input,.lineup select{padding:6px 4px;font-size:12px}.lineup button{padding:5px}}
+</style>
+</head>
+<body>
+<header><div><strong>AHBA GAME CONTROL</strong><div class="small">共通試合操作画面</div></div><div class="row" style="flex:0 1 auto"><button onclick="window.open('./game-display.html?mode=broadcast','_blank')">BROADCAST表示</button><button onclick="window.open('./game-display-preview.html?mode=stadium','_blank')">STADIUM表示</button><button id="undo">↶ 戻す</button><button id="save" class="primary">保存</button><button id="reset">リセット</button></div></header>
+<main>
+
+<div class="game-state"><span id="gameStatus" class="state-pill">試合前</span><button id="startGame" class="primary">▶ 試合開始</button><button id="endGame" class="danger">■ 試合終了</button></div>
+<section class="score">
+ <div class="team"><input id="awayName" value="VISITOR"><div class="small">ビジター</div></div>
+ <div><div class="runs"><span id="awayScore">0</span> - <span id="homeScore">0</span></div><div class="meta"><span id="inning">1回表</span>　｜　<span id="outs">0 OUT</span></div></div>
+ <div class="team"><input id="homeName" value="HOME"><div class="small">ホーム</div></div>
+</section>
+<section class="game-screen" aria-live="polite">
+ <div class="screen-top"><span>AHBA LIVE GAME DISPLAY</span><span id="screenStatus">PRE-GAME</span></div>
+ <div class="screen-score"><div class="screen-team" id="screenAway">VISITOR</div><div class="screen-runs"><span id="screenAwayScore">0</span> - <span id="screenHomeScore">0</span></div><div class="screen-team" id="screenHome">HOME</div></div>
+ <div class="screen-meta" id="screenInning">1回表　|　0 OUT</div>
+ <div class="screen-bottom"><div class="screen-bases"><span class="small">BASE</span><span id="screenBase3" class="screen-base"></span><span id="screenBase2" class="screen-base"></span><span id="screenBase1" class="screen-base"></span></div><div class="screen-count" id="screenCount">B 0　S 0　O 0</div><div class="screen-count" id="screenPitcher">PITCHER —</div><div class="screen-count" id="screenPitchCount">PITCHES 0</div><div class="screen-count" id="screenGameClock">TIME 00:00</div><div class="screen-count" id="screenWallClock">--:--</div></div><div class="screen-line-score" id="screenLineScore"></div><div class="screen-lineups" id="screenLineups"></div>
+</section>
+<div class="grid">
+<div>
+ <section class="panel"><h2>試合操作</h2>
+  <div class="row"><label>攻撃側<select id="offense"><option value="away">ビジター</option><option value="home">ホーム</option></select></label><label>イニング<input id="inningInput" type="number" min="1" value="1"></label><label>表・裏<select id="half"><option value="top">表</option><option value="bottom">裏</option></select></label></div>
+  <div class="count"><span>ボール</span><button data-count="b" data-delta="-1">−</button><strong id="balls">0</strong><button data-count="b" data-delta="1">＋</button></div>
+  <div class="count"><span>ストライク</span><button data-count="s" data-delta="-1">−</button><strong id="strikes">0</strong><button data-count="s" data-delta="1">＋</button></div>
+  <div class="count"><span>アウト</span><button data-count="o" data-delta="-1">−</button><strong id="outCount">0</strong><button data-count="o" data-delta="1">＋</button></div>
+  <div class="small">4ボール・3ストライク・3アウトで自動処理します。四球時はフォース進塁、3アウト時は攻守交代します。</div>
+ </section>
+ <section class="panel"><h2>走者・塁状況</h2><div class="bases">
+  <div class="spacer">.</div><div class="base" id="base2">二塁<br><span>空</span><button data-base="2">走者を配置</button></div><div class="spacer">.</div>
+  <div class="base" id="base3">三塁<br><span>空</span><button data-base="3">走者を配置</button></div><div class="spacer">.</div><div class="base" id="base1">一塁<br><span>空</span><button data-base="1">走者を配置</button></div>
+ </div><div class="row"><button id="scoreRunner">得点を記録</button><button id="clearBases">全走者を解除</button></div></section>
+ <section class="panel"><h2>打席結果</h2><div class="actions" id="results">
+  <button data-result="単打">単打</button><button data-result="二塁打">二塁打</button><button data-result="三塁打">三塁打</button><button data-result="本塁打">本塁打</button><button data-result="四球">四球</button><button data-result="死球">死球</button><button data-result="三振">三振</button><button data-result="犠打">犠打</button><button data-result="犠飛">犠飛</button><button data-result="凡打">凡打</button><button data-result="失策">失策</button><button data-result="その他">その他</button>
+ </div><p class="small">打席結果は履歴に記録されます。走者の進塁は塁状況から別途操作する方式です。</p></section>
+ <section class="panel"><h2>プレー履歴</h2><ol id="history" class="history"><li>試合開始</li></ol></section>
+</div>
+<div>
+ <section class="panel"><h2>出場選手・打順管理</h2>
+  <div class="row"><label>編集するチーム<select id="editTeam"><option value="away">ビジター</option><option value="home">ホーム</option></select></label><label>DH制<select id="dh"><option value="on">DHあり</option><option value="off">DHなし</option></select></label></div>
+  <p class="small">DHありの場合、投手は打順とは別に登録します。DH解除時は投手を打順に組み込んでください。</p>
+  <div id="pitcherField" class="pitcher-field"><label for="pitcherName">投手（DH制のときは打順と別に登録）</label><input id="pitcherName" placeholder="投手名"></div>
+  <div class="lineup-head"><span>#</span><span>選手名</span><span>背番号</span><span>守備</span><span>操作</span></div><div id="lineup"></div>
+  <div class="row"><button id="addSlot">打順枠を追加</button><button id="sortOrder">打順を初期化</button></div>
+  <h3 style="font-size:14px;margin:18px 0 8px">ベンチ・控え選手</h3><div id="bench"></div>
+  <div class="row"><input id="benchName" placeholder="選手名"><input id="benchNumber" placeholder="背番号" style="max-width:85px"><button id="addBench">控えを追加</button></div>
+ </section>
+ <section class="panel"><h2>選手交代・登録変更</h2>
+  <label>交代前の選手<select id="outPlayer"></select></label><label style="display:block;margin-top:8px">交代で入る選手<select id="inPlayer"></select></label>
+  <div class="row" style="margin-top:10px"><label>新しい守備位置<select id="newPosition"><option>P</option><option>C</option><option>1B</option><option>2B</option><option>3B</option><option>SS</option><option>LF</option><option>CF</option><option>RF</option><option>DH</option><option>欠員</option></select></label><button id="substitute" class="primary">交代を確定</button></div>
+  <p class="small">退いた選手は履歴に残り、再出場候補には表示しません（試作版の標準設定）。</p>
+  <div class="row"><button id="dhToggle">DH解除 / 再設定</button><button id="reorder">打順を編集</button></div>
+ </section>
+ <section class="panel"><h2>保存状態</h2><div id="saveStatus" class="small">未保存</div><p class="small">自動保存・手動保存・直前状態への復元に対応。ページを再読み込みしても、この端末の保存内容を読み込みます。</p><button id="restore">保存データを復元</button></section>
+</div>
+</div>
+</main>
+<script>
+(()=>{'use strict';
+const KEY='ahbaGameControlV1';
+const positions=['P','C','1B','2B','3B','SS','LF','CF','RF','DH'];
+const makeTeam=()=>({name:'',dh:true,pitcher:'',pitchCount:0,lineup:Array.from({length:9},(_,i)=>({name:'',number:'',position:['DH','C','1B','2B','3B','SS','LF','CF','RF'][i],active:true})),bench:[],retired:[]});
+let state={teams:{away:makeTeam(),home:makeTeam()},offense:'away',inning:1,half:'top',count:{b:0,s:0,o:0},bases:{1:null,2:null,3:null},score:{away:0,home:0},scoreByInning:{away:[],home:[]},battingIndex:{away:0,home:0},history:['試合開始'],undo:[],started:false,ended:false,clockStartedAt:null,clockEndedAt:null};
+state.teams.away.name='VISITOR';state.teams.home.name='HOME';
+const $=id=>document.getElementById(id);
+const clone=()=>{const snapshot=JSON.parse(JSON.stringify(state));snapshot.undo=[];return snapshot};
+function checkpoint(){state.undo.push(clone());if(state.undo.length>50)state.undo.shift()}
+function log(s){state.history.unshift(new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' '+s);state.history=state.history.slice(0,100);autosave();render()}
+function autosave(){localStorage.setItem(KEY,JSON.stringify(state));$('saveStatus').textContent='自動保存済み · '+new Date().toLocaleTimeString('ja-JP')}
+function formatElapsed(ms){const sec=Math.max(0,Math.floor(ms/1000));return String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function recordPitch(delta){const side=state.offense==='away'?'home':'away',t=state.teams[side],name=t.pitcher||t.lineup.find(p=>p.position==='P'&&p.name)?.name||'未設定';t.pitcherPitchCounts=t.pitcherPitchCounts||{};t.pitcherPitchCounts[name]=Math.max(0,(t.pitcherPitchCounts[name]||0)+delta);t.pitchCount=t.pitcherPitchCounts[name]}
+function activeTeam(){return state.teams[$('editTeam').value]}
+function render(){
+ $('awayName').value=state.teams.away.name;$('homeName').value=state.teams.home.name;
+ $('awayScore').textContent=state.score.away;$('homeScore').textContent=state.score.home;
+ $('inning').textContent=state.inning+'回'+(state.half==='top'?'表':'裏');$('inningInput').value=state.inning;$('half').value=state.half;$('offense').value=state.offense;
+ $('balls').textContent=state.count.b;$('strikes').textContent=state.count.s;$('outCount').textContent=state.count.o;$('outs').textContent=state.count.o+' OUT';
+ $('dh').value=activeTeam().dh?'on':'off';
+ $('pitcherField').classList.toggle('hidden',!activeTeam().dh);
+ $('pitcherName').value=activeTeam().pitcher||'';
+ $('gameStatus').textContent=state.ended?'試合終了':state.started?'試合中':'試合前';
+ $('screenStatus').textContent=state.ended?'FINAL':state.started?'LIVE':'PRE-GAME';
+ $('screenAway').textContent=state.teams.away.name;$('screenHome').textContent=state.teams.home.name;
+ $('screenAwayScore').textContent=state.score.away;$('screenHomeScore').textContent=state.score.home;
+ $('screenInning').textContent=state.inning+'回'+(state.half==='top'?'表':'裏')+'　|　'+state.count.o+' OUT';
+ $('screenCount').textContent='B '+state.count.b+'　S '+state.count.s+'　O '+state.count.o;
+ [1,2,3].forEach(n=>$('screenBase'+n).classList.toggle('on',!!state.bases[n]));
+ const pitching=state.teams[state.offense==='away'?'home':'away'];
+ $('screenPitcher').textContent='PITCHER '+(pitching.pitcher||pitching.lineup.find(p=>p.position==='P'&&p.name)?.name||'—');
+ $('screenPitchCount').textContent='PITCHES '+(pitching.pitchCount||0);
+ $('screenGameClock').textContent='TIME '+formatElapsed(state.clockStartedAt?((state.clockEndedAt||Date.now())-state.clockStartedAt):0);
+ $('screenWallClock').textContent=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+ const maxInning=Math.max(9,state.inning||1);
+ const scoreCells=side=>Array.from({length:maxInning},(_,i)=>'<td>'+(state.scoreByInning?.[side]?.[i]??'—')+'</td>').join('');
+ $('screenLineScore').innerHTML='<table><thead><tr><th>TEAM</th>'+Array.from({length:maxInning},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'<th class="total">R</th></tr></thead><tbody><tr><td>'+esc(state.teams.away.name)+'</td>'+scoreCells('away')+'<td class="total">'+state.score.away+'</td></tr><tr><td>'+esc(state.teams.home.name)+'</td>'+scoreCells('home')+'<td class="total">'+state.score.home+'</td></tr></tbody></table>';
+ $('screenLineups').innerHTML=['away','home'].map(side=>{const t=state.teams[side],current=side===state.offense?(state.battingIndex?.[side]||0):-1,pitcher=t.pitcher||t.lineup.find(p=>p.position==='P'&&p.name)?.name||'—';return '<div class="screen-lineup"><h3>'+esc(t.name)+'　'+(side===state.offense?'NOW BATTING':'LINEUP')+'</h3>'+t.lineup.slice(0,9).map((p,i)=>'<div class="screen-lineup-row '+(i===current?'current':'')+'"><span>'+(i+1)+'</span><span>'+esc(p.name||'—')+'　'+esc(p.position||'')+'</span><span>'+esc(p.number||'')+'</span></div>').join('')+(t.dh?'<div class="screen-lineup-row pitcher-row"><span>P</span><span>'+esc(pitcher)+'　投手（DH）</span><span>—</span></div>':'')+'</div>'}).join('');
+ [1,2,3].forEach(n=>{let el=$('base'+n),p=state.bases[n];el.classList.toggle('occupied',!!p);el.querySelector('span').textContent=p||'空';el.querySelector('button').textContent=p?'走者を解除':'走者を配置'});
+ $('history').innerHTML=state.history.map(x=>'<li>'+esc(x)+'</li>').join('');
+ const team=activeTeam();$('lineup').innerHTML=team.lineup.map((p,i)=>'<div class="lineup"><span class="order">'+(i+1)+'</span><input data-i="'+i+'" data-k="name" placeholder="選手名" value="'+esc(p.name)+'"><input data-i="'+i+'" data-k="number" placeholder="#" value="'+esc(p.number)+'"><select data-i="'+i+'" data-k="position">'+positions.concat(['欠員']).map(v=>'<option '+(p.position===v?'selected':'')+'>'+v+'</option>').join('')+'</select><button data-remove="'+i+'" class="danger">欠員</button></div>').join('');
+ $('bench').innerHTML=team.bench.map((p,i)=>'<div class="row" style="margin:6px 0"><span>'+esc(p.name)+' #'+esc(p.number)+'</span><button data-bench-remove="'+i+'" class="danger">削除</button></div>').join('')||'<span class="small">控え選手なし</span>';
+ const eligible=team.lineup.map((p,i)=>({...p,index:i})).filter(p=>p.name&&p.position!=='欠員');
+ $('outPlayer').innerHTML=eligible.map(p=>'<option value="'+p.index+'">'+(p.index+1)+'番 '+esc(p.name)+' ('+p.position+')</option>').join('');
+ $('inPlayer').innerHTML=team.bench.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+' #'+esc(p.number)+'</option>').join('');
+ $('substitute').disabled=!eligible.length||!team.bench.length;
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.addEventListener('input',e=>{let t=e.target;if(t.id==='awayName'||t.id==='homeName'){state.teams[t.id==='awayName'?'away':'home'].name=t.value;autosave()}if(t.dataset.i!==undefined){let p=activeTeam().lineup[+t.dataset.i];p[t.dataset.k]=t.value;autosave()}});
+document.addEventListener('change',e=>{let t=e.target;if(t.id==='editTeam'){render();return}if(t.dataset.i!==undefined){activeTeam().lineup[+t.dataset.i][t.dataset.k]=t.value;autosave();render()}});
+$('lineup').addEventListener('click',e=>{let i=e.target.dataset.remove;if(i===undefined)return;checkpoint();let p=activeTeam().lineup[+i];p.name='';p.position='欠員';log('打順'+(+i+1)+'番を欠員に変更')});
+$('bench').addEventListener('click',e=>{let i=e.target.dataset.benchRemove;if(i===undefined)return;checkpoint();activeTeam().bench.splice(+i,1);log('控え選手を削除')});
+$('addBench').onclick=()=>{let name=$('benchName').value.trim();if(!name)return;checkpoint();activeTeam().bench.push({name,number:$('benchNumber').value.trim()});$('benchName').value='';$('benchNumber').value='';log('控え選手 '+name+' を登録')};
+$('addSlot').onclick=()=>{checkpoint();activeTeam().lineup.push({name:'',number:'',position:'欠員',active:true});log('打順枠を追加')};
+$('sortOrder').onclick=()=>{checkpoint();activeTeam().lineup.sort((a,b)=>positions.indexOf(a.position)-positions.indexOf(b.position));log('打順枠を守備位置順に並べ替え')};
+$('pitcherName').oninput=()=>{const t=activeTeam();t.pitcher=$('pitcherName').value;t.pitcherPitchCounts=t.pitcherPitchCounts||{};t.pitchCount=t.pitcherPitchCounts[t.pitcher]||0;autosave();renderScreenOnly()};
+function renderScreenOnly(){const pitching=state.teams[state.offense==='away'?'home':'away'];$('screenPitcher').textContent='PITCHER '+(pitching.pitcher||pitching.lineup.find(p=>p.position==='P'&&p.name)?.name||'—');$('screenPitchCount').textContent='PITCHES '+(pitching.pitchCount||0);$('screenGameClock').textContent='TIME '+formatElapsed(state.clockStartedAt?((state.clockEndedAt||Date.now())-state.clockStartedAt):0);$('screenLineups').innerHTML=['away','home'].map(side=>{const t=state.teams[side],current=side===state.offense?(state.battingIndex?.[side]||0):-1,pitcher=t.pitcher||t.lineup.find(p=>p.position==='P'&&p.name)?.name||'—';return '<div class="screen-lineup"><h3>'+esc(t.name)+'　'+(side===state.offense?'NOW BATTING':'LINEUP')+'</h3>'+t.lineup.slice(0,9).map((p,i)=>'<div class="screen-lineup-row '+(i===current?'current':'')+'"><span>'+(i+1)+'</span><span>'+esc(p.name||'—')+'　'+esc(p.position||'')+'</span><span>'+esc(p.number||'')+'</span></div>').join('')+(t.dh?'<div class="screen-lineup-row pitcher-row"><span>P</span><span>'+esc(pitcher)+'　投手（DH）</span><span>—</span></div>':'')+'</div>'}).join('');}
+$('dh').onchange=()=>{checkpoint();const t=activeTeam();t.dh=$('dh').value==='on';log('DH制を'+(t.dh?'設定':'解除'))};
+$('dhToggle').onclick=()=>{checkpoint();const t=activeTeam();t.dh=!t.dh;t.lineup.forEach(p=>{if(!t.dh&&p.position==='DH')p.position='P';else if(t.dh&&p.position==='P')p.position='DH'});log('DHを'+(t.dh?'再設定':'解除'))};
+$('substitute').onclick=()=>{let t=activeTeam(),oi=+$('outPlayer').value,ii=+$('inPlayer').value;if(!t.lineup[oi]||!t.bench[ii])return;checkpoint();let old=t.lineup[oi],incoming=t.bench.splice(ii,1)[0];t.retired.push({...old,retiredAt:Date.now()});t.lineup[oi]={...incoming,position:$('newPosition').value,active:true};log(old.name+' → '+incoming.name+' に交代（'+$('newPosition').value+'）')};
+$('reorder').onclick=()=>{let t=activeTeam();let order=prompt('現在の打順を番号で入力（例：3,1,2,4,5,6,7,8,9）');if(!order)return;let nums=order.split(',').map(x=>Number(x.trim())-1);if(nums.length!==t.lineup.length||new Set(nums).size!==nums.length||nums.some(n=>n<0||n>=t.lineup.length)){alert('打順の指定が正しくありません');return}checkpoint();t.lineup=nums.map(n=>t.lineup[n]);log('打順を変更')};
+function advanceHalf(){
+ state.count={b:0,s:0,o:0};state.bases={1:null,2:null,3:null};
+ if(state.half==='top'){state.half='bottom';state.offense='home'}
+ else{state.half='top';state.offense='away';state.inning++}
+}
+function addOut(reason){
+ state.count.o=Math.min(3,state.count.o+1);
+ if(state.count.o>=3){advanceHalf();log(reason+'・3アウト、攻守交代');return true}
+ return false;
+}
+function awardWalk(){
+ const first=state.bases[1],second=state.bases[2],third=state.bases[3];
+ if(first){if(second){if(third)addRuns(state.offense,1);state.bases[3]=second;state.bases[2]=first}else state.bases[2]=first}
+ state.bases[1]='打者';
+ state.count={b:0,s:0,o:state.count.o};
+ log('四球・走者をフォース進塁');
+}
+function addRuns(side,n){
+ if(n<=0)return;
+ state.score[side]=(state.score[side]||0)+n;
+ state.scoreByInning=state.scoreByInning||{away:[],home:[]};
+ const i=Math.max(0,(state.inning||1)-1);
+ state.scoreByInning[side][i]=(state.scoreByInning[side][i]||0)+n;
+}
+function resetCount(){state.count.b=0;state.count.s=0}
+function advanceBatter(){
+ state.battingIndex=state.battingIndex||{away:0,home:0};
+ const slots=state.teams[state.offense].lineup||[];
+ if(slots.length)state.battingIndex[state.offense]=((state.battingIndex[state.offense]||0)+1)%slots.length;
+}
+function advanceOnHit(bases){
+ const old=state.bases||{1:null,2:null,3:null},next={1:null,2:null,3:null};let runs=0;
+ if(bases===1){
+  if(old[2])runs++;if(old[3])runs++;
+  if(old[1])next[2]=old[1];next[1]='打者';
+ }else{
+  for(let n=3;n>=1;n--){const runner=old[n];if(!runner)continue;const dest=n+bases;if(dest>3)runs++;else next[dest]=runner}
+  if(bases===4)runs++;else next[bases]='打者';
+ }
+ state.bases=next;addRuns(state.offense,runs);
+}
+function advanceOneBase(){
+ const old=state.bases||{},next={1:null,2:null,3:null};let runs=0;
+ for(let n=3;n>=1;n--){if(!old[n])continue;const dest=n+1;if(dest>3)runs++;else next[dest]=old[n]}
+ next[1]='打者';state.bases=next;addRuns(state.offense,runs);
+}
+function completeAtBat(result){
+ if(result==='四球'||result==='死球'){advanceBatter();awardWalk();return}
+ if(result==='三振'){advanceBatter();resetCount();addOut('三振');return}
+ if(['単打','二塁打','三塁打','本塁打'].includes(result)){
+  advanceOnHit({'単打':1,'二塁打':2,'三塁打':3,'本塁打':4}[result]);
+  advanceBatter();resetCount();log('打席結果：'+result+'・走者進塁');return;
+ }
+ if(result==='失策'){
+  advanceOneBase();advanceBatter();resetCount();log('失策で打者が出塁・走者進塁');return;
+ }
+ if(result==='犠打'){
+  const canAdvance=state.count.o<2;if(canAdvance)advanceOneBase();
+  advanceBatter();resetCount();addOut(canAdvance?'犠打成功・走者進塁':'犠打失敗');return;
+ }
+ if(result==='犠飛'){
+  const canScore=state.count.o<2&&!!state.bases[3];
+  if(canScore){state.bases[3]=null;addRuns(state.offense,1)}
+  advanceBatter();resetCount();addOut(canScore?'犠飛・三塁走者生還':'犠飛打球・アウト');return;
+ }
+ if(result==='凡打'){advanceBatter();resetCount();addOut('凡打');return}
+ advanceBatter();resetCount();log('打席結果：'+result);
+}
+document.querySelectorAll('[data-count]').forEach(b=>b.onclick=()=>{
+ if(state.ended)return;let k=b.dataset.count,delta=Number(b.dataset.delta),next=Math.max(0,state.count[k]+delta);
+ if(k==='b'&&delta>0&&next>=4){checkpoint();recordPitch(1);advanceBatter();awardWalk();return}
+ if(k==='s'&&delta>0&&next>=3){checkpoint();const ps=state.offense==='away'?'home':'away';state.teams[ps].pitchCount=(state.teams[ps].pitchCount||0)+1;completeAtBat('三振');return}
+ if(k==='o'&&delta>0&&next>=3){checkpoint();state.count.o=2;addOut('アウト');return}
+ checkpoint();if(k==='b'||k==='s'){recordPitch(delta)}state.count[k]=Math.min(k==='b'?3:k==='s'?2:2,next);log(({b:'ボール',s:'ストライク',o:'アウト'})[k]+'カウントを更新')
+});
+$('inningInput').onchange=()=>{checkpoint();state.inning=Math.max(1,+$('inningInput').value||1);log('イニングを変更')};$('half').onchange=()=>{checkpoint();state.half=$('half').value;log('表裏を変更')};$('offense').onchange=()=>{checkpoint();state.offense=$('offense').value;log('攻撃側を変更')};
+document.querySelectorAll('[data-base]').forEach(b=>b.onclick=()=>{let n=+b.dataset.base,old=state.bases[n];checkpoint();if(old){state.bases[n]=null;log(n+'塁走者を解除');return}let name=prompt(n+'塁に置く走者の名前');if(name){state.bases[n]=name;log(n+'塁に'+name+'を配置')}else state.undo.pop();render()});
+$('scoreRunner').onclick=()=>{let names=Object.values(state.bases).filter(Boolean);if(!names.length)return alert('塁上に走者がいません');let n=prompt('得点した走者名を入力',names[0]);if(!n)return;checkpoint();addRuns(state.offense,1);for(let b=1;b<=3;b++)if(state.bases[b]===n)state.bases[b]=null;log(n+'が生還・得点')};
+$('clearBases').onclick=()=>{checkpoint();state.bases={1:null,2:null,3:null};log('塁上の走者を解除')};
+$('results').onclick=e=>{let r=e.target.dataset.result;if(!r||state.ended)return;checkpoint();completeAtBat(r)};
+$('startGame').onclick=()=>{if(state.ended){if(!confirm('終了した試合を再開しますか？'))return;state.ended=false}checkpoint();state.started=true;if(!state.clockStartedAt)state.clockStartedAt=Date.now();state.clockEndedAt=null;log('試合開始')};
+$('endGame').onclick=()=>{if(state.ended)return;if(!confirm('試合を終了しますか？'))return;checkpoint();state.ended=true;state.clockEndedAt=Date.now();log('試合終了')};
+$('undo').onclick=()=>{if(!state.undo.length)return;let previous=state.undo.pop();let undo=state.undo;state=previous;state.undo=undo;autosave();render()};
+$('save').onclick=()=>{autosave();alert('このブラウザに保存しました')};
+$('restore').onclick=()=>{let raw=localStorage.getItem(KEY);if(!raw)return alert('保存データがありません');state=JSON.parse(raw);render();$('saveStatus').textContent='保存データを復元しました'};
+$('reset').onclick=()=>{if(!confirm('この試合の入力を初期化しますか？'))return;localStorage.removeItem(KEY);location.reload()};
+const saved=localStorage.getItem(KEY);if(saved){try{state=JSON.parse(saved);state.started=!!state.started;state.ended=!!state.ended;state.scoreByInning=state.scoreByInning||{away:[],home:[]};state.battingIndex=state.battingIndex||{away:0,home:0};state.clockStartedAt=state.clockStartedAt||null;state.clockEndedAt=state.clockEndedAt||null;for(const side of ['away','home']){state.teams[side].pitcher=state.teams[side].pitcher||'';state.teams[side].pitchCount=state.teams[side].pitchCount||0;state.teams[side].pitcherPitchCounts=state.teams[side].pitcherPitchCounts||{}}}catch(e){}}render();
+})();
+</script>
+</body></html>
