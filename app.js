@@ -1688,7 +1688,7 @@ playerProfileClose: "關閉",
       if (eyebrow) eyebrow.textContent=heroSlideText(row.eyebrow);
       if (title) title.textContent=heroSlideText(row.title);
       if (description) description.textContent=heroSlideText(row.description);
-      if (link) link.textContent=heroSlideText(row.link_label);
+      if (link) link.textContent=heroSlideText(row.link_label) || (row.linked_news_id ? ({ja:"記事を読む",ko:"기사 읽기",en:"Read article",zh:"閱讀文章"}[currentLang] || "記事を読む") : "");
     });
   }
   function renderPublicHeroSlides() {
@@ -1727,11 +1727,20 @@ playerProfileClose: "關閉",
   }
   async function loadPublicHeroSlides() {
     try{
-      const params=new URLSearchParams({select:"id,sort_order,variant,eyebrow,title,description,link_label,link_url,image_url,is_active",is_active:"eq.true",order:"sort_order.asc,created_at.asc"});
+      const params=new URLSearchParams({select:"id,sort_order,variant,eyebrow,title,description,link_label,link_url,linked_news_id,image_url,is_active",is_active:"eq.true",order:"sort_order.asc,created_at.asc"});
       const response=await fetch(SUPABASE_URL+"/rest/v1/hero_slides?"+params.toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
       if(!response.ok)throw new Error("Hero slide request failed: "+response.status);
       const rows=await response.json();
-      publicHeroSlides=Array.isArray(rows)?rows:[];
+      const publishedNewsResponse=await fetch(SUPABASE_URL+"/rest/v1/news_articles?"+new URLSearchParams({select:"id",published:"eq.true"}).toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
+      let publishedNewsIds=new Set();
+      if(publishedNewsResponse.ok){
+        const publishedNews=await publishedNewsResponse.json();
+        publishedNewsIds=new Set((Array.isArray(publishedNews)?publishedNews:[]).map(article=>String(article.id)));
+      }
+      publicHeroSlides=(Array.isArray(rows)?rows:[]).map(row=>{
+        if(!row.linked_news_id)return row;
+        return {...row,link_url:publishedNewsIds.has(String(row.linked_news_id))?"./notice.html?id="+encodeURIComponent(row.linked_news_id):"#"};
+      });
       renderPublicHeroSlides();
     }catch(error){publicHeroSlides=null;console.warn("Public hero slides could not be loaded; using built-in slides:",error);}
   }
