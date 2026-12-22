@@ -1731,11 +1731,15 @@ playerProfileClose: "關閉",
       const response=await fetch(SUPABASE_URL+"/rest/v1/hero_slides?"+params.toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
       if(!response.ok)throw new Error("Hero slide request failed: "+response.status);
       const rows=await response.json();
-      const publishedNewsResponse=await fetch(SUPABASE_URL+"/rest/v1/news_articles?"+new URLSearchParams({select:"id",published:"eq.true"}).toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
       let publishedNewsIds=new Set();
-      if(publishedNewsResponse.ok){
-        const publishedNews=await publishedNewsResponse.json();
-        publishedNewsIds=new Set((Array.isArray(publishedNews)?publishedNews:[]).map(article=>String(article.id)));
+      try {
+        const publishedNewsResponse=await fetch(SUPABASE_URL+"/rest/v1/news_articles?"+new URLSearchParams({select:"id",published:"eq.true"}).toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
+        if(publishedNewsResponse.ok){
+          const publishedNews=await publishedNewsResponse.json();
+          publishedNewsIds=new Set((Array.isArray(publishedNews)?publishedNews:[]).map(article=>String(article.id)));
+        }
+      } catch(newsError) {
+        console.warn("Published news status could not be checked for hero slides:",newsError);
       }
       publicHeroSlides=(Array.isArray(rows)?rows:[]).map(row=>{
         if(!row.linked_news_id)return row;
