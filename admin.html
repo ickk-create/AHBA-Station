@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./admin.css?v=20261222-player-transfer2">
+  <link rel="stylesheet" href="./admin.css?v=20261222-hero-news-link">
   <style>
     .league-ranking-settings {
       margin: 18px 0;
@@ -405,6 +405,9 @@
       <div><label for="heroSlideDescriptionKo">한국어</label><textarea id="heroSlideDescriptionKo" rows="3" maxlength="500"></textarea></div>
       <div><label for="heroSlideDescriptionZh">繁體中文</label><textarea id="heroSlideDescriptionZh" rows="3" maxlength="500"></textarea></div>
     </div>
+    <label for="heroSlideNewsSelect">リンクするニュース記事（任意）</label>
+    <select id="heroSlideNewsSelect"><option value="">ニュースと連携しない</option></select>
+    <p class="muted">公開中のニュースを1件選ぶと、スライダーのボタンからその記事の詳細ページへ移動します。URLを直接指定する場合は下の欄を使用してください。</p>
     <h4 data-hero-label="heroSlidesLinkLabel">リンクボタンの文言</h4>
     <div class="league-ops-grid">
       <div><label for="heroSlideLinkLabelJa">日本語</label><input id="heroSlideLinkLabelJa" maxlength="80"></div>
@@ -1729,7 +1732,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261222-player-center"></script>
+<script src="./admin.js?v=20261222-hero-news-link"></script>
 
 </body>
 </html>
