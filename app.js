@@ -1719,7 +1719,7 @@ playerProfileClose: "關閉",
         try{const parsed=new URL(String(row.image_url),location.origin);if(parsed.protocol==="https:")imageUrl=parsed.href;}catch(_){}
         if(!imageUrl)return;
         const slide=track.querySelector('[data-hero-slide="'+index+'"]');
-        if(slide){slide.classList.add("has-background-image");slide.style.backgroundImage='url("'+imageUrl.replace(/["\\]/g,"\\  function setupHeroCarousel() {")+'")';}
+        if(slide){slide.classList.add("has-background-image");slide.style.backgroundImage="url("+JSON.stringify(imageUrl)+")";}
       });
       carousel.dataset.heroDynamicReady="true";
     }
