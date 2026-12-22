@@ -692,7 +692,8 @@
       created:"管理者アカウントを作成しました", communicationError:"通信エラー", processFailed:"処理に失敗しました。時間をおいて再度お試しください。",
       createButton:"管理者アカウントを作成", copied:"コピーしました", selectedCopy:"コードを選択しました。手動でコピーしてください。",
       statusConfirmEnable:"を有効化しますか？", statusConfirmStop:"を停止しますか？", statusChangeFailed:"状態の変更に失敗しました。", statusCouldNot:"状態を変更できませんでした。",
-      roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。"
+      roleDenied:"リーグ運営管理の権限がありません。", leagueLoadError:"リーグ一覧を取得できませんでした。",
+      heroSlidesTitle:"スライダー管理",heroSlidesDesc:"トップページのスライドを追加・編集・並べ替えできます。",heroSlidesLoading:"スライドを読み込んでいます...",heroSlidesEmpty:"登録されているスライドはありません。",heroSlidesAdd:"スライドを追加",heroSlidesEdit:"編集",heroSlidesDelete:"削除",heroSlidesDeleteConfirm:"このスライドを削除しますか？",heroSlidesSaved:"スライドを保存しました。",heroSlidesSaveError:"スライドを保存できませんでした: ",heroSlidesDeleteError:"削除できませんでした: ",heroSlidesUpload:"画像をアップロード（8MBまで）",heroSlidesImageUrl:"画像URL（任意）",heroSlidesImageHelp:"画像を設定しない場合は、選択したデザインのグラフィックが表示されます。",heroSlidesOrder:"表示順",heroSlidesVariant:"デザイン",heroSlidesEyebrow:"小見出し",heroSlidesHeadline:"タイトル",heroSlidesDescription:"説明文",heroSlidesLinkLabel:"ボタンの文言",heroSlidesLinkUrl:"リンク先URL",heroSlidesActive:"トップページに表示する",heroSlidesSave:"スライドを保存",heroSlidesCancel:"編集をキャンセル",heroSlidesReload:"再読み込み",heroSlidesClose:"閉じる",heroSlidesInvalidImage:"JPEG・PNG・WebP・GIF形式で8MB以下の画像を使用してください。",heroSlidesInvalidUrl:"ページ内リンク、相対URL、またはhttps:// URLを入力してください。",heroSlidesNoPermission:"スライダーを管理する権限がありません。",heroSlidesMoveUp:"上へ",heroSlidesMoveDown:"下へ",heroSlidesStatus:"公開状態",heroSlidesPublished:"公開中",heroSlidesHidden:"非公開",heroSlidesNew:"スライドを新規作成"
     },
     en: {
       adminLoading:"Loading administrator list...", adminLoadError:"Could not load administrators.", noAdmins:"No administrators are registered.", unavailable:"Unavailable", adminLabel:"Administrator",
