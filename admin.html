@@ -257,6 +257,11 @@
         </a>
 
         <a class="module-card" href="#" data-module="globalPlayers" id="globalPlayersCard"><span class="module-icon">♟</span><span class="module-text"><strong data-i18n="globalPlayers">選手マスター</strong><small data-i18n="globalPlayersDesc">AHBA共通の選手情報・選手ID管理</small></span><span class="module-arrow">↗</span></a>
+<a class="module-card" href="#" data-module="heroSlides" id="heroSlidesCard">
+  <span class="module-icon">▣</span>
+  <span class="module-text"><strong data-hero-label="heroSlidesTitle">スライダー管理</strong><small data-hero-label="heroSlidesDesc">トップページの画像・文章・リンクを編集</small></span>
+  <span class="module-arrow">↗</span>
+</a>
         <a class="module-card" href="#" data-module="news" id="newsManagementCard">
           <span class="module-icon">▧</span>
           <span class="module-text">
@@ -363,6 +368,62 @@
           <div class="league-panel-actions"><button type="submit" id="saveNewsButton" class="primary-button" data-i18n="newsSave">ニュースを保存</button><button type="button" id="cancelNewsEdit" class="outline-button" hidden data-i18n="newsCancel">編集をキャンセル</button></div>
         </form>
       </section>
+<section id="heroSlidesPanel" class="admin-create-panel hero-slides-admin-panel" hidden>
+  <div class="panel-heading">
+    <div><p class="eyebrow">HOMEPAGE / HERO CAROUSEL</p><h2 data-hero-label="heroSlidesTitle">スライダー管理</h2><p class="muted" data-hero-label="heroSlidesDesc">トップページに表示するスライドを編集します。</p></div>
+    <div class="league-panel-actions"><button type="button" id="refreshHeroSlides" class="outline-button">再読み込み</button><button type="button" id="closeHeroSlides" class="outline-button">閉じる</button></div>
+  </div>
+  <p id="heroSlidesMessage" class="muted" role="status" aria-live="polite"></p>
+  <div id="heroSlidesList" class="hero-slide-admin-list"></div>
+  <form id="heroSlideForm" class="admin-create-form league-form" novalidate>
+    <h3 id="heroSlideFormHeading">スライドを新規作成</h3>
+    <input id="heroSlideId" type="hidden">
+    <input id="heroSlideImagePath" type="hidden">
+    <input id="heroSlideOriginalImageUrl" type="hidden">
+    <div class="league-ops-grid">
+      <div><label for="heroSlideOrder" data-hero-label="heroSlidesOrder">表示順</label><input id="heroSlideOrder" type="number" min="0" step="1" value="0" required></div>
+      <div><label for="heroSlideVariant" data-hero-label="heroSlidesVariant">デザイン</label><select id="heroSlideVariant"><option value="identity">AHBA / Identity</option><option value="match">Match Center</option><option value="league">League</option><option value="custom">Custom</option></select></div>
+    </div>
+    <h4 data-hero-label="heroSlidesEyebrow">小見出し</h4>
+    <div class="league-ops-grid">
+      <div><label for="heroSlideEyebrowJa">日本語</label><input id="heroSlideEyebrowJa" maxlength="90"></div>
+      <div><label for="heroSlideEyebrowEn">English</label><input id="heroSlideEyebrowEn" maxlength="90"></div>
+      <div><label for="heroSlideEyebrowKo">한국어</label><input id="heroSlideEyebrowKo" maxlength="90"></div>
+      <div><label for="heroSlideEyebrowZh">繁體中文</label><input id="heroSlideEyebrowZh" maxlength="90"></div>
+    </div>
+    <h4 data-hero-label="heroSlidesHeadline">タイトル</h4>
+    <div class="league-ops-grid">
+      <div><label for="heroSlideTitleJa">日本語</label><input id="heroSlideTitleJa" maxlength="140" required></div>
+      <div><label for="heroSlideTitleEn">English</label><input id="heroSlideTitleEn" maxlength="140"></div>
+      <div><label for="heroSlideTitleKo">한국어</label><input id="heroSlideTitleKo" maxlength="140"></div>
+      <div><label for="heroSlideTitleZh">繁體中文</label><input id="heroSlideTitleZh" maxlength="140"></div>
+    </div>
+    <h4 data-hero-label="heroSlidesDescription">説明文</h4>
+    <div class="league-ops-grid">
+      <div><label for="heroSlideDescriptionJa">日本語</label><textarea id="heroSlideDescriptionJa" rows="3" maxlength="500"></textarea></div>
+      <div><label for="heroSlideDescriptionEn">English</label><textarea id="heroSlideDescriptionEn" rows="3" maxlength="500"></textarea></div>
+      <div><label for="heroSlideDescriptionKo">한국어</label><textarea id="heroSlideDescriptionKo" rows="3" maxlength="500"></textarea></div>
+      <div><label for="heroSlideDescriptionZh">繁體中文</label><textarea id="heroSlideDescriptionZh" rows="3" maxlength="500"></textarea></div>
+    </div>
+    <h4 data-hero-label="heroSlidesLinkLabel">リンクボタンの文言</h4>
+    <div class="league-ops-grid">
+      <div><label for="heroSlideLinkLabelJa">日本語</label><input id="heroSlideLinkLabelJa" maxlength="80"></div>
+      <div><label for="heroSlideLinkLabelEn">English</label><input id="heroSlideLinkLabelEn" maxlength="80"></div>
+      <div><label for="heroSlideLinkLabelKo">한국어</label><input id="heroSlideLinkLabelKo" maxlength="80"></div>
+      <div><label for="heroSlideLinkLabelZh">繁體中文</label><input id="heroSlideLinkLabelZh" maxlength="80"></div>
+    </div>
+    <label for="heroSlideLinkUrl" data-hero-label="heroSlidesLinkUrl">リンク先URL</label>
+    <input id="heroSlideLinkUrl" type="text" placeholder="#games または https://example.com">
+    <div class="hero-slide-image-fields">
+      <div><label for="heroSlideImageUrl" data-hero-label="heroSlidesImageUrl">画像URL（任意）</label><input id="heroSlideImageUrl" type="url" placeholder="https://..."></div>
+      <div><label for="heroSlideImageFile" data-hero-label="heroSlidesUpload">画像をアップロード（8MBまで）</label><input id="heroSlideImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></div>
+    </div>
+    <p class="muted" data-hero-label="heroSlidesImageHelp">画像を設定しない場合は、選択したデザインのグラフィックが表示されます。</p>
+    <img id="heroSlideImagePreview" class="hero-slide-image-preview" alt="スライド画像プレビュー" hidden>
+    <label class="league-publish-toggle"><input id="heroSlideActive" type="checkbox" checked> <span data-hero-label="heroSlidesActive">トップページに表示する</span></label>
+    <div class="league-panel-actions"><button type="submit" id="saveHeroSlideButton" class="primary-button">スライドを保存</button><button type="button" id="cancelHeroSlideEdit" class="outline-button" hidden>編集をキャンセル</button></div>
+  </form>
+</section>
 
 
       <section id="accountPanel" class="admin-create-panel" hidden>
