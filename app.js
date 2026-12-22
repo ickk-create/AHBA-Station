@@ -94,7 +94,7 @@
        
       nextGame: {
         eyebrow: "TODAY'S GAMES",
-        noGame: "本日および今後の試合予定はありません",
+        noGame: "本日の試合予定はありません",
         tbd: "対戦カード未定",
         probable: "予告先発"
       },
@@ -276,7 +276,7 @@ playerProfileClose: "閉じる",
        
       nextGame: {
         eyebrow: "TODAY'S GAMES",
-        noGame: "오늘 및 향후 예정된 경기가 없습니다",
+        noGame: "오늘 예정된 경기가 없습니다",
         tbd: "대진 미정",
         probable: "예고 선발"
       },
@@ -458,7 +458,7 @@ playerProfileClose: "닫기",
        
       nextGame: {
         eyebrow: "TODAY'S GAMES",
-        noGame: "There are no games scheduled today or in the future.",
+        noGame: "There are no games scheduled for today.",
         tbd: "TBD",
         probable: "Probable Pitchers"
       },
@@ -640,7 +640,7 @@ playerProfileClose: "Close",
 
       nextGame: {
         eyebrow: "TODAY'S GAMES",
-        noGame: "今天及未來沒有預定的比賽",
+        noGame: "今天沒有預定的比賽",
         tbd: "待定",
         probable: "預告先發"
       },
@@ -1806,24 +1806,41 @@ playerProfileClose: "關閉",
   }
 
   function renderNextGame() {
-    const container=$("#nextGame"); if(!container)return;
-    const games=Array.isArray(D.games)?D.games:[], todayKey=getDateKeyInZone(new Date());
-    const validGames=games.filter(game=>!isCancelled(game)&&!!getDateKeyInZone(getGameTime(game))).sort(sortByTimeAscending);
-    const todayGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))===todayKey);
-    let displayGames=todayGames, isToday=true;
-    if(!displayGames.length){const futureGames=validGames.filter(game=>getDateKeyInZone(getGameTime(game))>todayKey);if(futureGames.length){const nextDate=getDateKeyInZone(getGameTime(futureGames[0]));displayGames=futureGames.filter(game=>getDateKeyInZone(getGameTime(game))===nextDate);isToday=false;}}
-    const heading=document.querySelector(".home-next-games-head > .section-mini");if(heading)heading.textContent=t(isToday?"next.title":"next.upcomingTitle");
-    if(!displayGames.length){container.innerHTML=`<div class="next-game-empty">${escapeHTML(t("nextGame.noGame"))}</div>`;updateTicker([]);return;}
-    const homeGames=displayGames;
-    container.innerHTML=homeGames.map(game=>{const showScore=isFinished(game)||isLive(game);const score=showScore?`<div class="next-game-score"><span>${escapeHTML(getHomeScore(game))}</span><b>:</b><span>${escapeHTML(getAwayScore(game))}</span></div>`:`<span class="next-game-vs">VS</span>`;return `
-      <a class="next-game-card" href="game.html?id=${encodeURIComponent(game.id || "")}" aria-label="${escapeHTML(getGameHome(game) + " vs " + getGameAway(game) + " - " + formatDate(getGameTime(game)))}">
-        <div class="next-game-card-meta"><div class="next-game-league">${escapeHTML(getEventName(getGameEventId(game)))}</div><span class="next-game-status ${isFinished(game)?"finished":isLive(game)?"live":"upcoming"}">${escapeHTML(getGameStatusLabel(game))}</span></div>
-        <div class="next-game-teams"><strong>${escapeHTML(getGameHome(game))}</strong>${score}<strong>${escapeHTML(getGameAway(game))}</strong></div>
-        <div class="next-game-time">${escapeHTML(formatDate(getGameTime(game)))}</div>
-        ${getGameLocation(game)?`<div class="next-game-server"><span class="game-server">${escapeHTML(getGameLocation(game))}</span></div>`:""}
-${renderProbableStarters(game)}
-      </a>`;}).join("");
-    updateTicker(displayGames);
+    const container = $("#nextGame");
+    if (!container) return;
+
+    // Today's Games must contain only games on the viewer's current calendar date.
+    const todayKey = getDateKeyInZone(new Date());
+    const todayGames = (Array.isArray(D.games) ? D.games : [])
+      .filter(game => !isCancelled(game))
+      .filter(game => getDateKeyInZone(getGameTime(game)) === todayKey)
+      .sort(sortByTimeAscending);
+
+    const heading = document.querySelector(".next-card > .section-mini");
+    if (heading) heading.textContent = t("next.title");
+
+    if (!todayGames.length) {
+      container.innerHTML = `<div class="next-game-empty">${escapeHTML(t("nextGame.noGame"))}</div>`;
+      updateTicker([]);
+      return;
+    }
+
+    container.innerHTML = todayGames.map(game => {
+      const showScore = isFinished(game) || isLive(game);
+      const score = showScore
+        ? `<div class="next-game-score"><span>${escapeHTML(getHomeScore(game))}</span><b>:</b><span>${escapeHTML(getAwayScore(game))}</span></div>`
+        : `<span class="next-game-vs">VS</span>`;
+      return `
+        <a class="next-game-card" href="game.html?id=${encodeURIComponent(game.id || "")}" aria-label="${escapeHTML(getGameHome(game) + " vs " + getGameAway(game) + " - " + formatDate(getGameTime(game)))}">
+          <div class="next-game-card-meta"><div class="next-game-league">${escapeHTML(getEventName(getGameEventId(game)))}</div><span class="next-game-status ${isFinished(game) ? "finished" : isLive(game) ? "live" : "upcoming"}">${escapeHTML(getGameStatusLabel(game))}</span></div>
+          <div class="next-game-teams"><strong>${escapeHTML(getGameHome(game))}</strong>${score}<strong>${escapeHTML(getGameAway(game))}</strong></div>
+          <div class="next-game-time">${escapeHTML(formatDate(getGameTime(game)))}</div>
+          ${getGameLocation(game) ? `<div class="next-game-server"><span class="game-server">${escapeHTML(getGameLocation(game))}</span></div>` : ""}
+          ${renderProbableStarters(game)}
+        </a>`;
+    }).join("");
+
+    updateTicker(todayGames);
   }
   function updateTicker(games) {
     const ticker=$("#tickerText");if(!ticker)return;
