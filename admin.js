@@ -4155,6 +4155,7 @@ async function openCommunication() {
       .order("date", { ascending: false })
       .order("created_at", { ascending: false });
     if (error) throw error;
+    heroSlideNewsRows = data || [];
     select.replaceChildren();
     const empty = document.createElement("option");
     empty.value = "";
