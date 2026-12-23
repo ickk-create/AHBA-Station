@@ -53,10 +53,18 @@ $('broadcastBtn').onclick=()=>{mode='broadcast';render()};$('stadiumBtn').onclic
  if(!["ja","en","ko","zh"].includes(lang))lang="ja";
  const original=new WeakMap(),last=new WeakMap();
  const dictFor=()=>dictionaries[lang]||{};
+ function toJapanese(value){
+   const entries=Object.entries(dictFor()).filter(([,to])=>to).sort((a,b)=>b[1].length-a[1].length);
+   for(const [from,to] of entries)value=value.split(to).join(from);
+   if(lang==="en")value=value.replace(/Top of (\\d+)/g,"$1回表").replace(/Bottom of (\\d+)/g,"$1回裏");
+   if(lang==="ko")value=value.replace(/(\\d+)회초/g,"$1回表").replace(/(\\d+)회말/g,"$1回裏");
+   if(lang==="zh")value=value.replace(/(\\d+)局上/g,"$1回表").replace(/(\\d+)局下/g,"$1回裏");
+   return value;
+ }
  function localizeText(node){
    if(node.nodeType!==3)return;
    const current=node.nodeValue;
-   if(last.has(node)&&current!==last.get(node))original.set(node,current);
+   if(last.has(node)&&current!==last.get(node))original.set(node,toJapanese(current));
    if(!original.has(node))original.set(node,current);
    const source=original.get(node);
    let value=source;
