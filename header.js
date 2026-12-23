@@ -4,6 +4,74 @@
 (function () {
   "use strict";
 
+
+  const sharedHeaderLabels = {
+    ja: { games:"試合情報", calendar:"日程カレンダー", matches:"試合一覧", standings:"順位表", rankings:"個人順位", leagues:"リーグ紹介", news:"お知らせ", about:"AHBA紹介" },
+    en: { games:"Games", calendar:"Schedule", matches:"Match List", standings:"Standings", rankings:"Player Rankings", leagues:"Leagues", news:"News", about:"About AHBA" },
+    ko: { games:"경기 정보", calendar:"일정 캘린더", matches:"경기 목록", standings:"순위표", rankings:"선수 순위", leagues:"리그 소개", news:"공지사항", about:"AHBA 소개" },
+    zh: { games:"賽事資訊", calendar:"賽程日曆", matches:"比賽列表", standings:"排名表", rankings:"個人成績", leagues:"聯盟介紹", news:"公告", about:"關於 AHBA" }
+  };
+
+  function mountSharedHeader() {
+    const mount = document.getElementById("ahbaSharedHeader");
+    if (!mount || mount.dataset.mounted === "true") return;
+    mount.dataset.mounted = "true";
+    mount.innerHTML = `
+      <header class="site-header">
+        <div class="header-inner">
+          <a href="./index.html" class="site-brand">
+            <img src="./E54D2CD1-606D-43CA-8438-216137170723.png" class="site-logo" alt="Asia HCBB Baseball Alliance">
+            <div class="site-brand-text"><div class="site-brand-main">ASIA HCBB</div><div class="site-brand-sub">BASEBALL ALLIANCE</div></div>
+          </a>
+          <nav class="main-nav" aria-label="Main navigation">
+            <a href="./index.html#games" data-ahba-nav="games">Games</a>
+            <a href="./calendar.html" data-ahba-nav="calendar">Schedule</a>
+            <a href="./match-list.html" data-ahba-nav="matches">Match List</a>
+            <a href="./index.html#standings" data-ahba-nav="standings">Standings</a>
+            <a href="./index.html#player-rankings" data-ahba-nav="rankings">Player Rankings</a>
+            <a href="./index.html#leagues" data-ahba-nav="leagues">Leagues</a>
+            <a href="./news.html" data-ahba-nav="news">News</a>
+            <a href="./ahba.html" data-ahba-nav="about">About AHBA</a>
+          </nav>
+          <div class="header-right">
+            <div class="header-clock"><span id="clock">--:--:--</span><small id="tz">JST</small></div>
+            <div class="header-language">
+              <button type="button" data-lang="ja" title="日本語">JP</button>
+              <button type="button" data-lang="ko" title="한국어">KR</button>
+              <button type="button" data-lang="zh" title="中文">中文</button>
+              <button type="button" data-lang="en" title="English">EN</button>
+            </div>
+          </div>
+        </div>
+      </header>`;
+    updateSharedHeaderLanguage();
+    const currentPath = location.pathname.split("/").pop() || "index.html";
+    const activeGroup = ({ "notice.html":"news", "team.html":"leagues", "league.html":"leagues", "game.html":"games" })[currentPath] || currentPath.replace(".html","");
+    mount.querySelectorAll("[data-ahba-nav]").forEach(link => {
+      if (link.dataset.ahbaNav === activeGroup) link.setAttribute("aria-current","page");
+    });
+    mount.addEventListener("click", event => {
+      const button = event.target.closest("[data-lang]");
+      if (!button) return;
+      const lang = button.dataset.lang;
+      if (!languageLocales[lang]) return;
+      localStorage.setItem("asiaHCBBLanguage", lang);
+      updateSharedHeaderLanguage();
+    });
+  }
+
+  function updateSharedHeaderLanguage() {
+    const lang = getCurrentLanguage();
+    const labels = sharedHeaderLabels[lang] || sharedHeaderLabels.ja;
+    document.querySelectorAll("[data-ahba-nav]").forEach(link => {
+      const key = link.dataset.ahbaNav;
+      if (labels[key]) link.textContent = labels[key];
+    });
+    document.querySelectorAll(".header-language [data-lang]").forEach(button => {
+      button.classList.toggle("active", button.dataset.lang === lang);
+    });
+  }
+
   const STORAGE_KEY = "ahbaTimeZone";
   const zones = [
     ["Asia/Tokyo", "Japan — Tokyo (JST)"],
@@ -185,10 +253,13 @@
   window.refreshAHBAHeader = refreshHeader;
 
   function init() {
+    mountSharedHeader();
     refreshHeader();
     setInterval(updateClock, 1000);
     window.addEventListener("ahba-language-change", refreshHeader);
   }
+
+  mountSharedHeader();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
