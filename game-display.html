@@ -90,7 +90,7 @@ $('broadcastBtn').onclick=()=>{mode='broadcast';render()};$('stadiumBtn').onclic
    });
  }
  function setLanguage(next){
-   lang=next;localStorage.setItem(langKey,lang);
+   lang=next;document.documentElement.lang=lang;localStorage.setItem(langKey,lang);
    const select=document.getElementById("ahbaGameLanguage");if(select)select.value=lang;
    translateElement();
  }
@@ -101,9 +101,10 @@ $('broadcastBtn').onclick=()=>{mode='broadcast';render()};$('stadiumBtn').onclic
    langs.forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;select.appendChild(o)});
    select.value=lang;select.addEventListener("change",()=>setLanguage(select.value));host.appendChild(select);
  }
+ document.documentElement.lang=lang;
  addPicker();translateElement();
  const observer=new MutationObserver(records=>{for(const r of records){if(r.type==="characterData")localizeText(r.target);else r.addedNodes.forEach(n=>{if(n.nodeType===3)localizeText(n);else if(n.nodeType===1)translateElement(n)})}});
  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
- window.addEventListener("storage",e=>{if(e.key===langKey&&e.newValue&&e.newValue!==lang){lang=e.newValue;const select=document.getElementById("ahbaGameLanguage");if(select)select.value=lang;translateElement()}});
+ window.addEventListener("storage",e=>{if(e.key===langKey&&e.newValue&&e.newValue!==lang){lang=e.newValue;document.documentElement.lang=lang;const select=document.getElementById("ahbaGameLanguage");if(select)select.value=lang;translateElement()}});
 })();
 </script></body></html>
