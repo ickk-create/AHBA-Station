@@ -86,6 +86,18 @@ const translations = {
       }
     },
 
+    applications: {
+      eyebrow: "GET INVOLVED",
+      title: "リーグ・運営への参加申請",
+      intro: "AHBAへのリーグ登録、またはAHBA Stationの管理アカウントを希望する方はこちらから申請できます。",
+      leagueTitle: "リーグ登録申請",
+      leagueText: "AHBAへの参加・リーグ情報の掲載を希望するリーグ運営者向けの申請フォームです。",
+      leagueButton: "リーグ登録を申請する →",
+      adminTitle: "Adminアカウント申請",
+      adminText: "AHBA Stationの管理機能を利用するためのAdminアカウント申請フォームです。",
+      adminButton: "Adminアカウントを申請する →"
+    },
+
     discord: {
 
       eyebrow:
@@ -208,6 +220,18 @@ const translations = {
         text:
           "일본·한국·대만 등 아시아의 HCBB 커뮤니티를 연결합니다."
       }
+    },
+
+    applications: {
+      eyebrow: "GET INVOLVED",
+      title: "리그 및 운영 참여 신청",
+      intro: "AHBA 리그 등록 또는 AHBA Station 관리 계정을 원하시는 분은 아래에서 신청해 주세요.",
+      leagueTitle: "리그 등록 신청",
+      leagueText: "AHBA 참가 및 리그 정보 등록을 희망하는 리그 운영자를 위한 신청 양식입니다.",
+      leagueButton: "리그 등록 신청하기 →",
+      adminTitle: "Admin 계정 신청",
+      adminText: "AHBA Station의 관리 기능을 이용하기 위한 Admin 계정 신청 양식입니다.",
+      adminButton: "Admin 계정 신청하기 →"
     },
 
     discord: {
@@ -334,6 +358,18 @@ const translations = {
       }
     },
 
+    applications: {
+      eyebrow: "GET INVOLVED",
+      title: "League & Admin Applications",
+      intro: "Use the forms below to register a league with AHBA or request an AHBA Station admin account.",
+      leagueTitle: "League Registration",
+      leagueText: "For league operators who want to join AHBA and have their league information listed.",
+      leagueButton: "Apply to Register a League →",
+      adminTitle: "Admin Account Application",
+      adminText: "Request an admin account to use AHBA Station's management features.",
+      adminButton: "Apply for an Admin Account →"
+    },
+
     discord: {
 
       eyebrow:
@@ -456,6 +492,18 @@ const translations = {
         text:
           "連結日本、韓國、臺灣以及亞洲其他地區的 HCBB 社群。"
       }
+    },
+
+    applications: {
+      eyebrow: "GET INVOLVED",
+      title: "聯賽與管理員申請",
+      intro: "如需向 AHBA 登記聯賽，或申請 AHBA Station 管理員帳戶，請使用以下表單。",
+      leagueTitle: "聯賽登記申請",
+      leagueText: "提供給希望加入 AHBA 並刊登聯賽資訊的聯賽管理者使用。",
+      leagueButton: "申請聯賽登記 →",
+      adminTitle: "管理員帳戶申請",
+      adminText: "申請 AHBA Station 管理功能所需的管理員帳戶。",
+      adminButton: "申請管理員帳戶 →"
     },
 
     discord: {
