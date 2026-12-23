@@ -3556,3 +3556,13 @@ footer {
 .hero-slide.has-background-image .hero-slide-art{display:none}
 .hero-slide--custom{background:linear-gradient(125deg,#07111e 0%,#173047 54%,#23435a 100%)}
 .hero-slide[hidden],.hero-carousel[hidden]{display:none!important}
+
+
+/* Shared header: consistent active-page treatment */
+.main-nav a[aria-current="page"] {
+  color: #ffffff;
+  background: rgba(111, 220, 255, .09);
+}
+.main-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
