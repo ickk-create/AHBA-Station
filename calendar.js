@@ -20,13 +20,7 @@ function updateStaticLanguage(){
  const title=document.querySelector(".calendar-page h1");if(title)title.textContent=tr("title");
  const desc=document.querySelector(".calendar-page .muted");if(desc)desc.textContent=tr("description");
  document.querySelectorAll("[data-calendar-i18n]").forEach(el=>{const key=el.dataset.calendarI18n;el.textContent=tr(key)});
- if(title){
-  const nav=document.querySelectorAll(".main-nav a");
-  ["navGames","navCalendar","navStandings","navLeagues","navAbout"].forEach((key,i)=>{if(nav[i])nav[i].textContent=tr(key)});
- }else{
-  const navKeys={"nav.games":"navGames","nav.standings":"navStandings","nav.schedule":"navCalendar","nav.leagues":"navLeagues","nav.about":"navAbout"};
-  document.querySelectorAll("[data-league-i18n]").forEach(el=>{const key=navKeys[el.dataset.leagueI18n];if(key)el.textContent=tr(key)});
- }
+ // Navigation labels are managed centrally by header.js.
 }
 document.querySelectorAll("[data-lang]").forEach(button=>button.addEventListener("click",()=>{
  const lang=button.dataset.lang;if(!I18N[lang])return;
