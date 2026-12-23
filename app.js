@@ -2291,10 +2291,6 @@ playerProfileClose: "關閉",
           )}
         </td>
 
-        <td>
-          ${escapeHTML(Number(team?.gamesBehind||0).toFixed(1))}
-        </td>
-
         <td style="${(team?.rankingMethod||"win_pct")==="points"?"":"display:none"}">
           ${escapeHTML(
             String(team?.points ?? "-")
@@ -2305,6 +2301,10 @@ playerProfileClose: "關閉",
           ${escapeHTML(
             String(winRateText)
           )}
+        </td>
+
+        <td>
+          ${escapeHTML(Number(team?.gamesBehind||0).toFixed(1))}
         </td>
 
         <td>
