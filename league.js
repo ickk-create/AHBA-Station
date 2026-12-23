@@ -64,7 +64,7 @@
         empty:
           "参加チーム情報はありません。"
       },
-      games: { todayEyebrow:"本日の試合",calendarEyebrow:"リーグ日程",matchesEyebrow:"シーズン試合",standingsEyebrow:"シーズン順位表",rankingsEyebrow:"個人成績", title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止", viewDetail: "試合詳細を見る", standingsTitle: "順位表", noStandings: "このシーズンの順位表はありません。", rank: "順位", team: "チーム", played: "試合", wins: "勝", losses: "敗", draws: "分", pct: "勝率", runsFor: "得点", runsAgainst: "失点", runDiff: "得失点", points: "勝点", season: "シーズン", allTeams: "すべてのチーム", allStatus: "すべての試合", rankingTitle: "個人順位", todayTitle: "本日の試合", noTodayGames: "本日の試合はありません。", rankingCategory: "成績カテゴリ", noRanking: "このシーズンの個人成績はありません。", record: "記録", player: "選手" },
+      games: { todayEyebrow:"本日の試合",calendarEyebrow:"リーグ日程",matchesEyebrow:"シーズン試合",standingsEyebrow:"シーズン順位表",rankingsEyebrow:"個人成績", title: "試合結果・予定", noGames: "このシーズンの試合はありません。", upcoming: "予定", finished: "終了", live: "試合中", cancelled: "中止", viewDetail: "試合詳細を見る", standingsTitle: "順位表", noStandings: "このシーズンの順位表はありません。", rank: "順位", team: "チーム", played: "試合", wins: "勝", losses: "敗", draws: "分", pct: "勝率", gb: "勝差", gb: "GB", runsFor: "得点", runsAgainst: "失点", runDiff: "得失点", points: "勝点", season: "シーズン", allTeams: "すべてのチーム", allStatus: "すべての試合", rankingTitle: "個人順位", todayTitle: "本日の試合", noTodayGames: "本日の試合はありません。", rankingCategory: "成績カテゴリ", noRanking: "このシーズンの個人成績はありません。", record: "記録", player: "選手" },
       staff: { eyebrow:"リーグスタッフ", title: "リーグスタッフ", empty: "リーグスタッフ情報はありません。" },
       news: { eyebrow:"リーグニュース", title: "リーグニュース", empty: "このリーグのニュースはまだありません。", date: "掲載日", issuer: "発信元" },
       roblox: { eyebrow:"Robloxコミュニティ", title: "公式Robloxコミュニティ", description: "このリーグのRobloxコミュニティに参加できます。", button: "Robloxコミュニティへ" },
@@ -125,7 +125,7 @@
         empty:
           "참가 팀 정보가 없습니다."
       },
-      games: { todayEyebrow:"오늘의 경기",calendarEyebrow:"리그 일정",matchesEyebrow:"시즌 경기",standingsEyebrow:"시즌 순위표",rankingsEyebrow:"개인 기록", title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소", viewDetail: "경기 상세 보기", standingsTitle: "순위표", noStandings: "이 시즌의 순위표가 없습니다.", rank: "순위", team: "팀", played: "경기", wins: "승", losses: "패", draws: "무", pct: "승률", runsFor: "득점", runsAgainst: "실점", runDiff: "득실차", points: "승점", season: "시즌", allTeams: "모든 팀", allStatus: "모든 경기", rankingTitle: "개인 순위", todayTitle: "오늘의 경기", noTodayGames: "오늘 예정된 경기가 없습니다.", rankingCategory: "기록 항목", noRanking: "이 시즌의 개인 기록이 없습니다.", record: "기록", player: "선수" },
+      games: { todayEyebrow:"오늘의 경기",calendarEyebrow:"리그 일정",matchesEyebrow:"시즌 경기",standingsEyebrow:"시즌 순위표",rankingsEyebrow:"개인 기록", title: "경기 결과·일정", noGames: "이 시즌의 경기가 없습니다.", upcoming: "예정", finished: "종료", live: "경기 중", cancelled: "취소", viewDetail: "경기 상세 보기", standingsTitle: "순위표", noStandings: "이 시즌의 순위표가 없습니다.", rank: "순위", team: "팀", played: "경기", wins: "승", losses: "패", draws: "무", pct: "승률", gb: "게임차", runsFor: "득점", runsAgainst: "실점", runDiff: "득실차", points: "승점", season: "시즌", allTeams: "모든 팀", allStatus: "모든 경기", rankingTitle: "개인 순위", todayTitle: "오늘의 경기", noTodayGames: "오늘 예정된 경기가 없습니다.", rankingCategory: "기록 항목", noRanking: "이 시즌의 개인 기록이 없습니다.", record: "기록", player: "선수" },
       staff: { eyebrow:"리그 스태프", title: "리그 스태프", empty: "등록된 리그 스태프가 없습니다." },
       news: { eyebrow:"리그 뉴스", title: "리그 뉴스", empty: "아직 이 리그의 뉴스가 없습니다.", date: "게시일", issuer: "발신처" },
       roblox: { eyebrow:"Roblox 커뮤니티", title: "공식 Roblox 커뮤니티", description: "이 리그의 Roblox 커뮤니티에 참여할 수 있습니다.", button: "Roblox 커뮤니티로 이동" },
@@ -247,7 +247,7 @@
         empty:
           "No participating team information is available."
       },
-      games: { todayEyebrow:"Today's Games",calendarEyebrow:"League Schedule",matchesEyebrow:"Season Matches",standingsEyebrow:"Season Standings",rankingsEyebrow:"Player Rankings", title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled", viewDetail: "View match details", standingsTitle: "Standings", noStandings: "No standings are available for this season.", rank: "Rank", team: "Team", played: "GP", wins: "W", losses: "L", draws: "D", pct: "PCT", runsFor: "RS", runsAgainst: "RA", runDiff: "DIFF", points: "PTS", season: "Season", allTeams: "All teams", allStatus: "All games", rankingTitle: "Player Rankings", todayTitle: "TODAY'S GAMES", noTodayGames: "There are no games scheduled for today.", rankingCategory: "Stat category", noRanking: "No player rankings are available for this season.", record: "Value", player: "Player" },
+      games: { todayEyebrow:"Today's Games",calendarEyebrow:"League Schedule",matchesEyebrow:"Season Matches",standingsEyebrow:"Season Standings",rankingsEyebrow:"Player Rankings", title: "Results & Schedule", noGames: "There are no games for this season.", upcoming: "Upcoming", finished: "Finished", live: "Live", cancelled: "Cancelled", viewDetail: "View match details", standingsTitle: "Standings", noStandings: "No standings are available for this season.", rank: "Rank", team: "Team", played: "GP", wins: "W", losses: "L", draws: "D", pct: "PCT", gb: "GB", runsFor: "RS", runsAgainst: "RA", runDiff: "DIFF", points: "PTS", season: "Season", allTeams: "All teams", allStatus: "All games", rankingTitle: "Player Rankings", todayTitle: "TODAY'S GAMES", noTodayGames: "There are no games scheduled for today.", rankingCategory: "Stat category", noRanking: "No player rankings are available for this season.", record: "Value", player: "Player" },
       staff: { eyebrow:"League Staff", title: "League Staff", empty: "No league staff information is available." },
       news: { eyebrow:"League News", title: "League News", empty: "There is no news for this league yet.", date: "DATE", issuer: "ISSUED BY" },
       roblox: { eyebrow:"Roblox Community", title: "Official Roblox Community", description: "Join the Roblox community for this league.", button: "Visit Roblox Community" },
@@ -1194,13 +1194,15 @@
         const bv = method === "points" ? Number(b.points||0) : Number(b.win_pct||0);
         return bv-av || Number(b.run_diff||0)-Number(a.run_diff||0) || Number(b.runs_for||0)-Number(a.runs_for||0);
       });
-      const headers = [labels.rank,labels.team,labels.played,labels.wins,labels.losses,labels.draws,labels.pct,labels.runsFor,labels.runsAgainst,labels.runDiff];
+      const leader=rows[0];
+      const headers = [labels.rank,labels.team,labels.played,labels.wins,labels.losses,labels.draws,labels.pct,labels.gb,labels.runsFor,labels.runsAgainst,labels.runDiff];
       if (method === "points") headers.push(labels.points);
       container.innerHTML = '<div class="league-standings-table-wrap"><table class="league-standings-table"><thead><tr>' +
         headers.map(label => '<th>' + escapeHTML(label) + '</th>').join("") +
         '</tr></thead><tbody>' + rows.map((row,index) => {
           const pct = Number(row.win_pct||0);
-          const values = [index+1,row.team_name||"—",Number(row.played||0),Number(row.wins||0),Number(row.losses||0),Number(row.draws||0),pct<=1?pct.toFixed(3).replace(/^0/,""):pct.toFixed(3),Number(row.runs_for||0),Number(row.runs_against||0),Number(row.run_diff||0)];
+          const gamesBehind=((Number(leader.wins||0)-Number(row.wins||0))+(Number(row.losses||0)-Number(leader.losses||0)))/2;
+          const values = [index+1,row.team_name||"—",Number(row.played||0),Number(row.wins||0),Number(row.losses||0),Number(row.draws||0),pct<=1?pct.toFixed(3).replace(/^0/,""):pct.toFixed(3),gamesBehind.toFixed(1),Number(row.runs_for||0),Number(row.runs_against||0),Number(row.run_diff||0)];
           if (method === "points") values.push(Number(row.points||0));
           return '<tr>' + values.map((value,i) => i===1 ? '<th scope="row">'+escapeHTML(value)+'</th>' : '<td>'+escapeHTML(value)+'</td>').join("") + '</tr>';
         }).join("") + '</tbody></table></div>';
