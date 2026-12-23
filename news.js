@@ -26,6 +26,7 @@
       date: "掲載日",
       category: "種類",
       issuer: "発信元",
+      home: "← ホームへ戻る",
       imageError: "画像を表示できませんでした"
     },
     ko: {
@@ -38,6 +39,7 @@
       date: "게시일",
       category: "종류",
       issuer: "발신처",
+      home: "← 홈으로",
       imageError: "이미지를 표시할 수 없습니다"
     },
     en: {
@@ -50,6 +52,7 @@
       date: "Published",
       category: "Category",
       issuer: "Issued by",
+      home: "← Back to Home",
       imageError: "Image could not be displayed"
     },
     zh: {
@@ -62,6 +65,7 @@
       date: "發布日期",
       category: "類別",
       issuer: "發布方",
+      home: "← 返回首頁",
       imageError: "無法顯示圖片"
     }
   };
@@ -317,6 +321,9 @@
 
   function renderPage() {
     document.documentElement.lang = lang;
+
+    const backHome = document.querySelector(".news-back");
+    if (backHome) backHome.textContent = t().home;
 
     const listTitle = document.getElementById("newsPageTitle");
     if (listTitle) listTitle.textContent = t().list;
