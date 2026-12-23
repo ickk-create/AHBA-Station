@@ -223,8 +223,7 @@ playerProfileClose: "閉じる",
 
       notices: {
 　　　　  eyebrow: "AHBA NEWS",
-        title: "AHBAからのお知らせ"
-        more: "すべてのお知らせを見る →",,
+        title: "AHBAからのお知らせ",
 　　　　  noNotices: "現在、お知らせはありません",
         date: "掲載日",
         issuer: "発信元"
@@ -409,8 +408,7 @@ playerProfileClose: "닫기",
 
       notices: {
         eyebrow: "AHBA NEWS",
-        title: "AHBA 공지사항"
-        more: "모든 공지 보기 →",,
+        title: "AHBA 공지사항",
         noNotices: "현재 공지사항이 없습니다",
         date: "게시일",
         issuer: "발신처"
@@ -594,8 +592,7 @@ playerProfileClose: "Close",
 
       notices: {
         eyebrow: "AHBA NEWS",
-        title: "AHBA News"
-        more: "View all news →",,
+        title: "AHBA News",
         noNotices: "There are currently no notices",
         date: "DATE",
         issuer: "ISSUED BY"
@@ -781,8 +778,7 @@ playerProfileClose: "關閉",
 
       notices: {
         eyebrow: "AHBA NEWS",
-        title: "AHBA 公告"
-        more: "查看所有公告 →",,
+        title: "AHBA 公告",
         noNotices: "目前沒有公告",
         date: "發布日期",
         issuer: "發布方"
