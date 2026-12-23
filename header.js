@@ -12,6 +12,20 @@
     zh: { games:"賽事資訊", calendar:"賽程日曆", matches:"比賽列表", standings:"排名表", rankings:"個人成績", leagues:"聯盟介紹", news:"公告", about:"關於 AHBA" }
   };
 
+
+  const sharedHeaderUiLabels = {
+    ja: { navigation: "メインナビゲーション", timezone: "表示タイムゾーン" },
+    en: { navigation: "Main navigation", timezone: "Display timezone" },
+    ko: { navigation: "주요 탐색 메뉴", timezone: "표시 시간대" },
+    zh: { navigation: "主要導覽", timezone: "顯示時區" }
+  };
+  const localizedZoneLabels = {
+    ja: ["日本・東京 (JST)","韓国・ソウル (KST)","台湾・台北 (TST)","シンガポール (SGT)","オーストラリア・シドニー (AET)","ニュージーランド・オークランド (NZT)","米国・カナダ 太平洋時間 (PT)","米国・カナダ 山岳部時間 (MT)","米国・カナダ 中部時間 (CT)","米国・カナダ 東部時間 (ET)","カナダ・トロント (ET)","英国 (UK time)","中央ヨーロッパ (CET)","アラブ首長国連邦 (GST)"],
+    en: ["Japan — Tokyo (JST)","South Korea — Seoul (KST)","Taiwan — Taipei (TST)","Singapore (SGT)","Australia — Sydney (AET)","New Zealand — Auckland (NZT)","US / Canada — Pacific (PT)","US / Canada — Mountain (MT)","US / Canada — Central (CT)","US / Canada — Eastern (ET)","Canada — Toronto (ET)","United Kingdom (UK time)","Central Europe (CET)","United Arab Emirates (GST)"],
+    ko: ["일본 · 도쿄 (JST)","대한민국 · 서울 (KST)","대만 · 타이베이 (TST)","싱가포르 (SGT)","호주 · 시드니 (AET)","뉴질랜드 · 오클랜드 (NZT)","미국·캐나다 태평양 시간 (PT)","미국·캐나다 산악 시간 (MT)","미국·캐나다 중부 시간 (CT)","미국·캐나다 동부 시간 (ET)","캐나다 · 토론토 (ET)","영국 시간","중앙유럽 시간 (CET)","아랍에미리트 (GST)"],
+    zh: ["日本・東京 (JST)","韓國・首爾 (KST)","台灣・台北 (TST)","新加坡 (SGT)","澳洲・雪梨 (AET)","紐西蘭・奧克蘭 (NZT)","美國／加拿大 太平洋時間 (PT)","美國／加拿大 山區時間 (MT)","美國／加拿大 中部時間 (CT)","美國／加拿大 東部時間 (ET)","加拿大・多倫多 (ET)","英國時間","中歐時間 (CET)","阿拉伯聯合大公國 (GST)"]
+  };
+
   function mountSharedHeader() {
     const mount = document.getElementById("ahbaSharedHeader");
     if (!mount || mount.dataset.mounted === "true") return;
@@ -63,6 +77,9 @@
   function updateSharedHeaderLanguage() {
     const lang = getCurrentLanguage();
     const labels = sharedHeaderLabels[lang] || sharedHeaderLabels.ja;
+    const uiLabels = sharedHeaderUiLabels[lang] || sharedHeaderUiLabels.ja;
+    const nav = document.querySelector(".main-nav");
+    if (nav) nav.setAttribute("aria-label", uiLabels.navigation);
     document.querySelectorAll("[data-ahba-nav]").forEach(link => {
       const key = link.dataset.ahbaNav;
       if (labels[key]) link.textContent = labels[key];
@@ -200,7 +217,7 @@
     const select = document.createElement("select");
     select.id = "ahbaTimezoneSelect";
     select.className = "header-timezone";
-    select.setAttribute("aria-label", "Display timezone");
+    select.setAttribute("aria-label", (sharedHeaderUiLabels[getCurrentLanguage()] || sharedHeaderUiLabels.ja).timezone);
     const current = getTimeZone();
     const known = zones.some(([zone]) => zone === current);
     if (!known) {
@@ -228,6 +245,19 @@
     else headerRight.appendChild(select);
   }
 
+  function updateTimezonePickerLanguage() {
+    const select = document.getElementById("ahbaTimezoneSelect");
+    if (!select) return;
+    const lang = getCurrentLanguage();
+    const ui = sharedHeaderUiLabels[lang] || sharedHeaderUiLabels.ja;
+    select.setAttribute("aria-label", ui.timezone);
+    const labels = localizedZoneLabels[lang] || localizedZoneLabels.ja;
+    zones.forEach(([zone], index) => {
+      const option = Array.from(select.options).find(item => item.value === zone);
+      if (option) option.textContent = labels[index] || zone;
+    });
+  }
+
   function updateLanguageButton() {
     const currentLanguage = getCurrentLanguage();
     document.querySelectorAll("[data-lang]").forEach(button => {
@@ -241,6 +271,7 @@
     if (select) select.value = getTimeZone();
     updateClock();
     updateLanguageButton();
+    updateTimezonePickerLanguage();
   }
 
   window.AHBA_TIMEZONE = {
