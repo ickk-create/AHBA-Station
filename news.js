@@ -120,10 +120,12 @@
   function formatDate(date) {
     if (!date) return "-";
 
-    const parts = String(date).split("-");
-    if (parts.length !== 3) return escapeHTML(date);
-
-    return `${parts[0]}.${parts[1]}.${parts[2]}`;
+    const parsed = new Date(`${String(date).slice(0, 10)}T12:00:00Z`);
+    if (Number.isNaN(parsed.getTime())) return escapeHTML(date);
+    const locale = ({ ja: "ja-JP", ko: "ko-KR", en: "en-US", zh: "zh-TW" })[lang] || "ja-JP";
+    return new Intl.DateTimeFormat(locale, {
+      timeZone: "UTC", year: "numeric", month: "short", day: "numeric"
+    }).format(parsed);
   }
 
   function metadata(notice, detailed = false) {
@@ -306,43 +308,8 @@
   }
 
   function updateHeader() {
-    document.querySelectorAll(".main-nav [data-i18n]").forEach(link => {
-      const key = link.dataset.i18n.replace("nav.", "");
-      const value = t().nav?.[key];
-      if (value) link.textContent = value;
-    });
-
-    const clock = document.getElementById("clock");
-    const tz = document.getElementById("tz");
-    const languageZones = {
-      ja: "Asia/Tokyo",
-      ko: "Asia/Seoul",
-      en: "America/New_York",
-      zh: "Asia/Taipei"
-    };
-    const zoneLabels = {
-      ja: "JST",
-      ko: "KST",
-      en: "ET",
-      zh: "TST"
-    };
-    const zone = languageZones[lang] || "Asia/Tokyo";
-
-    if (clock) {
-      clock.textContent = new Intl.DateTimeFormat("ja-JP", {
-        timeZone: zone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).format(new Date());
-    }
-
-    if (tz) tz.textContent = zoneLabels[lang] || "JST";
-
+    // The shared header owns the clock, date, timezone and navigation.
+    // This page only synchronizes the active language button state.
     document.querySelectorAll("[data-lang]").forEach(button => {
       button.classList.toggle("active", button.dataset.lang === lang);
     });
@@ -373,5 +340,4 @@
   renderPage();
   loadPublicNotices();
   updateHeader();
-  setInterval(updateHeader, 1000);
 })();
