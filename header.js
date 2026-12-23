@@ -46,7 +46,7 @@
       </header>`;
     updateSharedHeaderLanguage();
     const currentPath = location.pathname.split("/").pop() || "index.html";
-    const activeGroup = ({ "notice.html":"news", "team.html":"leagues", "league.html":"leagues", "game.html":"games" })[currentPath] || currentPath.replace(".html","");
+    const activeGroup = ({ "index.html":"games", "notice.html":"news", "news.html":"news", "team.html":"leagues", "league.html":"leagues", "game.html":"games", "match-list.html":"matches", "calendar.html":"calendar", "ahba.html":"about" })[currentPath] || currentPath.replace(".html","");
     mount.querySelectorAll("[data-ahba-nav]").forEach(link => {
       if (link.dataset.ahbaNav === activeGroup) link.setAttribute("aria-current","page");
     });
@@ -256,7 +256,7 @@
     mountSharedHeader();
     refreshHeader();
     setInterval(updateClock, 1000);
-    window.addEventListener("ahba-language-change", refreshHeader);
+    window.addEventListener("ahba-language-change", () => { updateSharedHeaderLanguage(); refreshHeader(); });
   }
 
   mountSharedHeader();
