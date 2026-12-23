@@ -213,6 +213,8 @@ playerProfileClose: "閉じる",
       },
 
       common: {
+        newsMore: "すべてのお知らせを見る →", matchListMore: "全試合をリストで見る →", guide: "GUIDE / ご利用案内", tickerLoading: "データを読み込んでいます…",
+
         home: "ホーム",
         away: "ビジター",
         vs: "VS",
@@ -221,7 +223,8 @@ playerProfileClose: "閉じる",
 
       notices: {
 　　　　  eyebrow: "AHBA NEWS",
-        title: "AHBAからのお知らせ",
+        title: "AHBAからのお知らせ"
+        more: "すべてのお知らせを見る →",,
 　　　　  noNotices: "現在、お知らせはありません",
         date: "掲載日",
         issuer: "発信元"
@@ -396,6 +399,8 @@ playerProfileClose: "닫기",
       },
 
       common: {
+        newsMore: "모든 공지 보기 →", matchListMore: "전체 경기를 목록으로 보기 →", guide: "GUIDE / 이용 안내", tickerLoading: "데이터를 불러오는 중…",
+
         home: "홈",
         away: "원정",
         vs: "VS",
@@ -404,7 +409,8 @@ playerProfileClose: "닫기",
 
       notices: {
         eyebrow: "AHBA NEWS",
-        title: "AHBA 공지사항",
+        title: "AHBA 공지사항"
+        more: "모든 공지 보기 →",,
         noNotices: "현재 공지사항이 없습니다",
         date: "게시일",
         issuer: "발신처"
@@ -578,6 +584,8 @@ playerProfileClose: "Close",
       },
 
       common: {
+        newsMore: "View all news →", matchListMore: "View all matches as a list →", guide: "GUIDE / User Guide", tickerLoading: "Loading data…",
+
         home: "Home",
         away: "Away",
         vs: "VS",
@@ -586,7 +594,8 @@ playerProfileClose: "Close",
 
       notices: {
         eyebrow: "AHBA NEWS",
-        title: "AHBA News",
+        title: "AHBA News"
+        more: "View all news →",,
         noNotices: "There are currently no notices",
         date: "DATE",
         issuer: "ISSUED BY"
@@ -762,6 +771,8 @@ playerProfileClose: "關閉",
       },
 
       common: {
+        newsMore: "查看所有公告 →", matchListMore: "以列表查看所有比賽 →", guide: "GUIDE / 使用指南", tickerLoading: "正在載入資料…",
+
         home: "主隊",
         away: "客隊",
         vs: "VS",
@@ -770,7 +781,8 @@ playerProfileClose: "關閉",
 
       notices: {
         eyebrow: "AHBA NEWS",
-        title: "AHBA 公告",
+        title: "AHBA 公告"
+        more: "查看所有公告 →",,
         noNotices: "目前沒有公告",
         date: "發布日期",
         issuer: "發布方"
