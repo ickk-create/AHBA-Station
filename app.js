@@ -128,6 +128,7 @@
         draws: "分",
         points: "勝ち点",
 　　　　  pct: "PCT",
+        gb: "GB",
 　　　　  runsScored: "RS",
 　　　　  runsAllowed: "RA",
 　　　　  diff: "DIFF",
@@ -310,6 +311,7 @@ playerProfileClose: "閉じる",
         draws: "무",
         points: "승점",
 　　　　  pct: "승률",
+        gb: "게임차",
 　　　　  runsScored: "득점",
 　　　　  runsAllowed: "실점",
 　　　　  diff: "득실차",
@@ -674,6 +676,8 @@ playerProfileClose: "Close",
         draws: "和",
         points: "積分",
         pct: "勝率",
+        gb: "勝差",
+        gb: "GB",
         runsScored: "得分",
         runsAllowed: "失分",
         diff: "淨勝分",
@@ -2131,8 +2135,12 @@ playerProfileClose: "關閉",
     const selectedMethod=rows[0]?.rankingMethod||"win_pct";
     const pointsHeader=$("#standingsPointsHeader");
     if(pointsHeader) pointsHeader.style.display=selectedMethod==="points"?"":"none";
-    if(!rows.length){body.innerHTML='<tr><td colspan="11" class="empty-state">'+escapeHTML(t("standings.noData"))+'</td></tr>';return;}
-    body.innerHTML=rows.map((team,index)=>createStandingRow(team,index)).join("");
+    if(!rows.length){body.innerHTML='<tr><td colspan="12" class="empty-state">'+escapeHTML(t("standings.noData"))+'</td></tr>';return;}
+    const leader=rows[0]||null;
+    body.innerHTML=rows.map((team,index)=>{
+      const gamesBehind=leader?((Number(leader.wins||0)-Number(team.wins||0))+(Number(team.losses||0)-Number(leader.losses||0)))/2:0;
+      return createStandingRow({...team,gamesBehind},index);
+    }).join("");
   }
 
   function createStandingRow(
@@ -2273,6 +2281,10 @@ playerProfileClose: "關閉",
           ${escapeHTML(
             String(draws)
           )}
+        </td>
+
+        <td>
+          ${escapeHTML(Number(team?.gamesBehind||0).toFixed(1))}
         </td>
 
         <td style="${(team?.rankingMethod||"win_pct")==="points"?"":"display:none"}">
