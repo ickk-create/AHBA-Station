@@ -52,7 +52,7 @@
             <div class="header-language">
               <button type="button" data-lang="ja" title="日本語">JP</button>
               <button type="button" data-lang="ko" title="한국어">KR</button>
-              <button type="button" data-lang="zh" title="中文">中文</button>
+              <button type="button" data-lang="zh" title="繁體中文">繁體</button>
               <button type="button" data-lang="en" title="English">EN</button>
             </div>
           </div>
