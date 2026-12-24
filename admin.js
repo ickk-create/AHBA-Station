@@ -803,7 +803,7 @@
     ja: {
       leagueLoading:"リーグ一覧を読み込んでいます...", leagueCreate:"リーグを新規登録", regionExample:"例：東アジア / 北米",
       teamTitle:"チーム管理", teamCreate:"チームを新規登録", teamActive:"有効なチーム", teamSave:"チームを登録",
-      seasonTitle:"シーズン管理", seasonCreate:"シーズンを新規登録", seasonStart:"開始日", seasonEnd:"終了日", currentSeason:"現行シーズン", publishSeason:"公式サイトに公開する", archiveSeason:"アーカイブ済みにする", seasonSave:"シーズンを登録",
+      seasonTitle:"シーズン管理", seasonCreate:"シーズンを新規登録", seasonStart:"開始日", seasonEnd:"終了日", seasonGamesPerTeam:"1チームあたりのシーズン試合数（任意）", currentSeason:"現行シーズン", publishSeason:"公式サイトに公開する", archiveSeason:"アーカイブ済みにする", seasonSave:"シーズンを登録",
       rosterTitle:"選手名簿・スタッフ管理（シーズン別）", rosterDesc:"チームとシーズンを選択して登録します。選手・スタッフがいない場合は空欄のままで問題ありません。",
       team:"チーム", season:"シーズン", playerRoster:"選手名簿", addPlayer:"選手を追加", playerNumber:"背番号", nationality:"国籍", batting:"打席", throwing:"投球", profile:"プロフィール", playerNotes:"備考", playerNotesPlaceholder:"運営用メモ・特記事項など", playerActive:"現役・登録中", playerSave:"選手を登録",
       staffInfo:"スタッフ情報", addStaff:"スタッフを追加", staffName:"氏名", staffRole:"役職名（自由記述）", staffAssignment:"担当", staffActive:"在任中", staffSave:"スタッフを登録",
@@ -815,7 +815,7 @@
     en: {
       leagueLoading:"Loading leagues...", leagueCreate:"Create League", regionExample:"e.g. East Asia / North America",
       teamTitle:"Team Management", teamCreate:"Add Team", teamActive:"Active Team", teamSave:"Save Team",
-      seasonTitle:"Season Management", seasonCreate:"Create Season", seasonStart:"Start Date", seasonEnd:"End Date", currentSeason:"Current Season", publishSeason:"Publish on Official Website", archiveSeason:"Archive this season", seasonSave:"Save Season",
+      seasonTitle:"Season Management", seasonCreate:"Create Season", seasonStart:"Start Date", seasonEnd:"End Date", seasonGamesPerTeam:"Season games per team (optional)", currentSeason:"Current Season", publishSeason:"Publish on Official Website", archiveSeason:"Archive this season", seasonSave:"Save Season",
       rosterTitle:"Roster & Staff Management (by Season)", rosterDesc:"Select a team and season to manage its roster. Leave the fields blank if no players or staff are available yet.",
       team:"Team", season:"Season", playerRoster:"Player Roster", addPlayer:"Add Player", playerNumber:"Jersey Number", nationality:"Nationality", batting:"Bats", throwing:"Throws", profile:"Profile", playerNotes:"Notes", playerNotesPlaceholder:"Internal notes or special remarks", playerActive:"Active / Registered", playerSave:"Save Player",
       staffInfo:"Staff Information", addStaff:"Add Staff Member", staffName:"Name", staffRole:"Role Title (Free Text)", staffAssignment:"Assignment", staffActive:"Active", staffSave:"Save Staff Member",
@@ -827,7 +827,7 @@
     ko: {
       leagueLoading:"리그 목록을 불러오는 중...", leagueCreate:"리그 신규 등록", regionExample:"예: 동아시아 / 북미",
       teamTitle:"팀 관리", teamCreate:"팀 신규 등록", teamActive:"활성 팀", teamSave:"팀 등록",
-      seasonTitle:"시즌 관리", seasonCreate:"시즌 신규 등록", seasonStart:"시작일", seasonEnd:"종료일", currentSeason:"현재 시즌", publishSeason:"공식 사이트에 공개", archiveSeason:"아카이브 처리", seasonSave:"시즌 등록",
+      seasonTitle:"시즌 관리", seasonCreate:"시즌 신규 등록", seasonStart:"시작일", seasonEnd:"종료일", seasonGamesPerTeam:"팀당 시즌 경기 수 (선택)", currentSeason:"현재 시즌", publishSeason:"공식 사이트에 공개", archiveSeason:"아카이브 처리", seasonSave:"시즌 등록",
       rosterTitle:"선수 명단 및 스태프 관리 (시즌별)", rosterDesc:"팀과 시즌을 선택해 등록하세요. 선수나 스태프가 아직 없다면 비워 두어도 됩니다.",
       team:"팀", season:"시즌", playerRoster:"선수 명단", addPlayer:"선수 추가", playerNumber:"등번호", nationality:"국적", batting:"타격", throwing:"투구", profile:"프로필", playerNotes:"비고", playerNotesPlaceholder:"운영 메모 또는 특이사항", playerActive:"현역 / 등록 중", playerSave:"선수 등록",
       staffInfo:"스태프 정보", addStaff:"스태프 추가", staffName:"이름", staffRole:"직책명 (자유 입력)", staffAssignment:"담당", staffActive:"재직 중", staffSave:"스태프 등록",
@@ -839,7 +839,7 @@
     zh: {
       leagueLoading:"正在載入聯盟列表...", leagueCreate:"新增聯盟", regionExample:"例如：東亞／北美",
       teamTitle:"球隊管理", teamCreate:"新增球隊", teamActive:"啟用球隊", teamSave:"儲存球隊",
-      seasonTitle:"賽季管理", seasonCreate:"新增賽季", seasonStart:"開始日期", seasonEnd:"結束日期", currentSeason:"目前賽季", publishSeason:"發布至官方網站", archiveSeason:"設為封存", seasonSave:"儲存賽季",
+      seasonTitle:"賽季管理", seasonCreate:"新增賽季", seasonStart:"開始日期", seasonEnd:"結束日期", seasonGamesPerTeam:"每隊賽季預定場次（選填）", currentSeason:"目前賽季", publishSeason:"發布至官方網站", archiveSeason:"設為封存", seasonSave:"儲存賽季",
       rosterTitle:"球員名單與工作人員管理（依賽季）", rosterDesc:"選擇球隊與賽季後進行管理。若目前尚無球員或工作人員，可先留空。",
       team:"球隊", season:"賽季", playerRoster:"球員名單", addPlayer:"新增球員", playerNumber:"背號", nationality:"國籍", batting:"打擊", throwing:"投球", profile:"個人資料", playerNotes:"備註", playerNotesPlaceholder:"內部備註或特別事項", playerActive:"現役／已登錄", playerSave:"登錄球員",
       staffInfo:"工作人員資訊", addStaff:"新增工作人員", staffName:"姓名", staffRole:"職稱（自由填寫）", staffAssignment:"負責項目", staffActive:"在任中", staffSave:"登錄工作人員",
@@ -1016,7 +1016,7 @@
     const sectionMap = {
       "#leagueManagementMessage":"leagueLoading", "#leagueFormHeading":"leagueCreate",
       "#teamManagementTitle":"teamTitle", "#teamFormHeading":"teamCreate", "#teamActiveLabel":"teamActive", "#saveTeamButton":"teamSave",
-      "#seasonManagementTitle":"seasonTitle", "#seasonFormHeading":"seasonCreate", "#seasonStartDateLabel":"seasonStart", "#seasonEndDateLabel":"seasonEnd",
+      "#seasonManagementTitle":"seasonTitle", "#seasonFormHeading":"seasonCreate", "#seasonStartDateLabel":"seasonStart", "#seasonEndDateLabel":"seasonEnd", "#seasonGamesPerTeamLabel":"seasonGamesPerTeam",
       "#seasonCurrentLabel":"currentSeason", "#seasonPublishedLabel":"publishSeason", "#seasonArchivedLabel":"archiveSeason", "#saveSeasonButton":"seasonSave",
       "#rosterStaffTitle":"rosterTitle", "#rosterStaffDesc":"rosterDesc", "#rosterTeamLabel":"team", "#rosterSeasonLabel":"season",
       "#playerSectionTitle":"playerRoster", "#playerFormHeading":"addPlayer", "#playerNumberLabel":"playerNumber", "#playerNationalityLabel":"nationality",
@@ -2803,7 +2803,7 @@ async function openCommunication() {
   }
   function resetSeasonForm() {
     editingSeasonId = null; $("seasonForm").reset(); $("seasonCurrent").disabled = false;
-    $("seasonStandingsMode").value = "auto"; $("seasonManualStandings").value = ""; $("seasonManualStandingsWrap").hidden = true;
+    $("seasonStandingsMode").value = "auto"; $("seasonGamesPerTeam").value = ""; $("seasonManualStandings").value = ""; $("seasonManualStandingsWrap").hidden = true;
     $("seasonFormHeading").textContent = t("seasonNew"); $("saveSeasonButton").textContent = t("seasonCreate"); $("cancelSeasonEdit").hidden = true;
   }
   async function loadLeagueOperations(targetLeagueId = null) {
@@ -2834,7 +2834,7 @@ async function openCommunication() {
     operationMessage(t("loadingRecords"));
     const [tr, sr, lr] = await Promise.all([
       client.from("teams").select("id,league_id,name,short_name,overview,overview_translations,discord_url,is_active").eq("league_id", leagueId).order("name"),
-      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published,is_archived,standings_mode,manual_standings").eq("league_id", leagueId).order("start_date", {ascending:false}),
+      client.from("seasons").select("id,league_id,name,start_date,end_date,is_current,is_published,is_archived,standings_mode,manual_standings,games_per_team").eq("league_id", leagueId).order("start_date", {ascending:false}),
       client.from("leagues").select("id,ranking_method,win_points,draw_points,loss_points,tie_breaker_order").eq("id", leagueId).single()
     ]);
     if (tr.error || sr.error || lr.error) { operationMessage(t("loadError") + (tr.error || sr.error || lr.error).message, true); return; }
@@ -2871,7 +2871,7 @@ async function openCommunication() {
       const row=document.createElement("tr"), period=(season.start_date||t("unset"))+" ～ "+(season.end_date||t("unset"));
       [season.name,period,season.is_current?t("current"):"—",season.is_published?t("published"):t("unpublished"),season.is_archived?t("archived"):"—"].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});
       const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="outline-button";btn.textContent=t("edit");
-      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonArchived").checked=!!season.is_archived;$("seasonCurrent").disabled=!!season.is_archived;$("seasonStandingsMode").value=season.standings_mode||"auto";$("seasonManualStandings").value=formatManualStandingsInput(season.manual_standings||[]);$("seasonManualStandingsWrap").hidden=$("seasonStandingsMode").value!=="manual";$("seasonFormHeading").textContent=t("seasonEdit");$("saveSeasonButton").textContent=t("saveChanges");$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      btn.addEventListener("click",()=>{editingSeasonId=season.id;$("seasonName").value=season.name||"";$("seasonStartDate").value=season.start_date||"";$("seasonEndDate").value=season.end_date||"";$("seasonCurrent").checked=!!season.is_current;$("seasonPublished").checked=!!season.is_published;$("seasonArchived").checked=!!season.is_archived;$("seasonCurrent").disabled=!!season.is_archived;$("seasonGamesPerTeam").value=season.games_per_team??"";$("seasonStandingsMode").value=season.standings_mode||"auto";$("seasonManualStandings").value=formatManualStandingsInput(season.manual_standings||[]);$("seasonManualStandingsWrap").hidden=$("seasonStandingsMode").value!=="manual";$("seasonFormHeading").textContent=t("seasonEdit");$("saveSeasonButton").textContent=t("saveChanges");$("cancelSeasonEdit").hidden=false;$("seasonForm").scrollIntoView({behavior:"smooth",block:"start"});});
       td.appendChild(btn);row.appendChild(td);sb.appendChild(row);
     }
     fillRosterSelect($("rosterSeasonSelect"), sr.data || [], x => x.name + (x.is_archived ? "（" + t("archived") + "）" : ""));
@@ -2996,6 +2996,12 @@ async function openCommunication() {
     const name = $("seasonName").value.trim();
     const start = $("seasonStartDate").value || null;
     const end = $("seasonEndDate").value || null;
+    const gamesPerTeamRaw = $("seasonGamesPerTeam").value.trim();
+    const gamesPerTeam = gamesPerTeamRaw === "" ? null : Number(gamesPerTeamRaw);
+    if (gamesPerTeam !== null && (!Number.isInteger(gamesPerTeam) || gamesPerTeam < 1 || gamesPerTeam > 999)) {
+      operationMessage("シーズン試合数は1〜999の整数で入力してください。", true);
+      return;
+    }
     if (!name) {
       operationMessage(art("seasonRequired"), true);
       return;
@@ -3025,7 +3031,8 @@ async function openCommunication() {
       if (!data) throw new Error(art("saveResultMissing"));
       const standingsUpdate = await client.from("seasons").update({
         standings_mode: $("seasonStandingsMode").value,
-        manual_standings: manualRows
+        manual_standings: manualRows,
+        games_per_team: gamesPerTeam
       }).eq("id", data).eq("league_id", leagueId);
       if (standingsUpdate.error) throw standingsUpdate.error;
       resetSeasonForm();
