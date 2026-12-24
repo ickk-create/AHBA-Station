@@ -2339,7 +2339,7 @@ playerProfileClose: "關閉",
       const [res,leagueResponse,seasonResponse]=await Promise.all([
         fetch(SUPABASE_URL+"/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
         fetch(SUPABASE_URL+"/rest/v1/leagues?select=id,is_published,ranking_method&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
-        fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,league_id,name,standings_mode,manual_standings&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
+        fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,league_id,name,standings_mode,manual_standings,games_per_team&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
       ]);
       if(!res.ok)throw new Error("Standings request failed: "+res.status);
       if(!leagueResponse.ok)throw new Error("Published leagues request failed: "+leagueResponse.status);
