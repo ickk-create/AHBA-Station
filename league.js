@@ -1195,14 +1195,26 @@
         return bv-av || Number(b.run_diff||0)-Number(a.run_diff||0) || Number(b.runs_for||0)-Number(a.runs_for||0);
       });
       const leader=rows[0];
+      const seasonGames=(Array.isArray(league.games)?league.games:[]).filter(game=>String(game.season_id||game.seasonId||"")===String(seasonId));
+      const remainingFor=teamId=>seasonGames.filter(game=>{
+        const status=String(game.status||"").toLowerCase();
+        const finished=["finished","completed","complete","final","cancelled","canceled","中止"].includes(status);
+        return !finished && (String(game.home_team_id||"")===String(teamId)||String(game.away_team_id||"")===String(teamId));
+      }).length;
+      const second=rows[1]||null;
+      const magicNumber=(method!=="points"&&second&&seasonGames.length)
+        ? Number(second.wins||0)+remainingFor(second.team_id)+1-Number(leader.wins||0)
+        : null;
+      const champion=magicNumber!==null&&magicNumber<=0;
       const headers = [labels.rank,labels.team,labels.played,labels.wins,labels.losses,labels.draws,labels.pct,labels.gb,labels.runsFor,labels.runsAgainst,labels.runDiff];
       if (method === "points") headers.push(labels.points);
-      container.innerHTML = '<div class="league-standings-table-wrap"><table class="league-standings-table"><thead><tr>' +
+      container.innerHTML = (magicNumber!==null ? '<div class="league-standings-status">'+(champion?'<span class="league-standings-champion">🏆 '+escapeHTML(labels.champion||"優勝")+'</span>':'<span class="league-standings-magic">M '+escapeHTML(String(magicNumber))+'</span>')+'</div>' : '') +
+        '<div class="league-standings-table-wrap"><table class="league-standings-table"><thead><tr>' +
         headers.map(label => '<th>' + escapeHTML(label) + '</th>').join("") +
         '</tr></thead><tbody>' + rows.map((row,index) => {
           const pct = Number(row.win_pct||0);
           const gamesBehind=((Number(leader.wins||0)-Number(row.wins||0))+(Number(row.losses||0)-Number(leader.losses||0)))/2;
-          const values = [index+1,row.team_name||"—",Number(row.played||0),Number(row.wins||0),Number(row.losses||0),Number(row.draws||0),pct<=1?pct.toFixed(3).replace(/^0/,""):pct.toFixed(3),gamesBehind.toFixed(1),Number(row.runs_for||0),Number(row.runs_against||0),Number(row.run_diff||0)];
+          const values = [index+1,row.team_name||"—",Number(row.played||0),Number(row.wins||0),Number(row.losses||0),Number(row.draws||0),pct<=1?pct.toFixed(3).replace(/^0/,""):pct.toFixed(3),index===0?"-":gamesBehind.toFixed(1),Number(row.runs_for||0),Number(row.runs_against||0),Number(row.run_diff||0)];
           if (method === "points") values.push(Number(row.points||0));
           return '<tr>' + values.map((value,i) => i===1 ? '<th scope="row">'+escapeHTML(value)+'</th>' : '<td>'+escapeHTML(value)+'</td>').join("") + '</tr>';
         }).join("") + '</tbody></table></div>';
