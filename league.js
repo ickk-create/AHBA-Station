@@ -1198,12 +1198,17 @@
       const seasonGames=(Array.isArray(league.games)?league.games:[]).filter(game=>String(game.season_id||game.seasonId||"")===String(seasonId));
       const remainingFor=teamId=>seasonGames.filter(game=>{
         const status=String(game.status||"").toLowerCase();
-        const finished=["finished","completed","complete","final","cancelled","canceled","中止"].includes(status);
+        const finished=["finished","completed","complete","final","finalized","cancelled","canceled","中止"].includes(status);
         return !finished && (String(game.home_team_id||"")===String(teamId)||String(game.away_team_id||"")===String(teamId));
       }).length;
       const second=rows[1]||null;
-      const magicNumber=(method!=="points"&&second&&seasonGames.length)
-        ? Number(second.wins||0)+remainingFor(second.team_id)+1-Number(leader.wins||0)
+      const plannedGames=Number(selectedSeason?.games_per_team||0);
+      const secondRemaining=plannedGames>0
+        ? Math.max(0,plannedGames-Number(second?.played||0))
+        : (second?remainingFor(second.team_id):0);
+      const hasScheduleData=seasonGames.length>0;
+      const magicNumber=(method!=="points"&&second&&(plannedGames>0||hasScheduleData))
+        ? Number(second.wins||0)+secondRemaining+1-Number(leader.wins||0)
         : null;
       const champion=magicNumber!==null&&magicNumber<=0;
       const headers = [labels.rank,labels.team,labels.played,labels.wins,labels.losses,labels.draws,labels.pct,labels.gb,labels.runsFor,labels.runsAgainst,labels.runDiff];
@@ -1338,7 +1343,7 @@
       if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
       const teamRows = await teamResponse.json();
       const seasonParams = new URLSearchParams({
-        select: "id,name,is_current,start_date,standings_mode,manual_standings",
+        select: "id,name,is_current,start_date,standings_mode,manual_standings,games_per_team",
         league_id: `eq.${id}`,
         is_published: "eq.true",
         order: "start_date.desc"
