@@ -2304,7 +2304,7 @@ playerProfileClose: "關閉",
         </td>
 
         <td>
-          ${escapeHTML(Number(team?.gamesBehind||0).toFixed(1))}
+          ${escapeHTML(index===0?"-":Number(team?.gamesBehind||0).toFixed(1))}
         </td>
 
         <td>
