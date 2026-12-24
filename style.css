@@ -3566,3 +3566,78 @@ footer {
 .main-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
+
+
+/* Keep every homepage hero slide at the same dimensions, regardless of copy length. */
+.home-page .hero-carousel-track {
+  height: clamp(390px, 43vw, 540px);
+  min-height: 0;
+}
+.home-page .hero-slide,
+.home-page .hero-slide.is-active {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+}
+.home-page .hero-slide-copy {
+  min-width: 0;
+  max-width: 660px;
+}
+.home-page .hero-slide-copy h1,
+.home-page .hero-slide-copy h2 {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.home-page .hero-slide-copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+@media (max-width: 900px) {
+  .home-page .hero-carousel-track {
+    height: clamp(560px, 76vw, 700px);
+  }
+  .home-page .hero-slide,
+  .home-page .hero-slide.is-active {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+  .home-page .hero-slide-art {
+    min-height: 180px;
+    max-height: 210px;
+    margin: 0;
+  }
+}
+@media (max-width: 600px) {
+  .home-page .hero-carousel-track {
+    height: 590px;
+    min-height: 590px;
+  }
+  .home-page .hero-slide,
+  .home-page .hero-slide.is-active {
+    padding: 28px 22px 58px;
+    gap: 18px;
+    align-content: center;
+  }
+  .home-page .hero-slide-copy h1,
+  .home-page .hero-slide-copy h2 {
+    font-size: clamp(28px, 7.5vw, 38px);
+    line-height: 1.16;
+    margin-bottom: 14px;
+  }
+  .home-page .hero-slide-copy p {
+    font-size: 12px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+  .home-page .hero-slide-art {
+    min-height: 138px;
+    max-height: 150px;
+    padding: 18px;
+  }
+}
