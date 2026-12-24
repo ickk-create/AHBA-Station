@@ -776,6 +776,7 @@
               <label id="seasonNameLabel" for="seasonName">シーズン名</label><input id="seasonName" maxlength="100" required>
               <label id="seasonStartDateLabel" for="seasonStartDate">開始日</label><input id="seasonStartDate" type="date">
               <label id="seasonEndDateLabel" for="seasonEndDate">終了日</label><input id="seasonEndDate" type="date">
+              <label id="seasonGamesPerTeamLabel" for="seasonGamesPerTeam">1チームあたりのシーズン試合数（任意）</label><input id="seasonGamesPerTeam" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="例：30"><p class="muted">順位表のマジックナンバー・優勝判定に使用します。未入力の場合は登録済みの日程から計算します。</p>
               <label for="seasonStandingsMode">順位表の管理方法</label>
               <select id="seasonStandingsMode"><option value="auto">試合結果から自動集計</option><option value="manual">手動入力</option></select>
               <div id="seasonManualStandingsWrap" hidden>
