@@ -1,604 +1,73 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#081321">
+  <meta name="theme-color" content="#000000">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="AHBA Station">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="icon" href="/icons/ahba-icon.svg" type="image/svg+xml">
-
+  <link rel="manifest" href="/manifest.webmanifest?v=20261225-user-logo">
+  <link rel="icon" href="/icons/ahba-icon.svg?v=20261225-user-logo" type="image/svg+xml">
   <title>AHBA Station | Asia HCBB Baseball Alliance</title>
   <meta name="description" content="アジア各地域のHCBBコミュニティをつなぐAHBA Station。リーグ・大会・試合日程・試合結果・順位表・選手成績を確認できます。">
   <link rel="canonical" href="https://ahba-station.pages.dev/">
-
-  <!-- Open Graph: Discord and other social link previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AHBA Station">
   <meta property="og:title" content="AHBA Station | Asia HCBB Baseball Alliance">
   <meta property="og:description" content="アジア各地域のHCBBコミュニティをつなぐプラットフォーム。リーグ・大会・試合日程・試合結果・順位表・選手成績を掲載しています。">
   <meta property="og:url" content="https://ahba-station.pages.dev/">
   <meta property="og:locale" content="ja_JP">
-
-  <!-- X / Twitter -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="AHBA Station | Asia HCBB Baseball Alliance">
   <meta name="twitter:description" content="アジア各地域のHCBBコミュニティをつなぐプラットフォーム。リーグ・大会・試合日程・試合結果・順位表・選手成績を掲載しています。">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@500;700;800&display=swap"
-    rel="stylesheet"
-  >
-
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=20261223-shared-header">
-
   <style>
-
-.about-ahba-home {
-  margin-top: 24px;
-}
-
-
-.about-ahba-card {
-
-  display: flex;
-
-  align-items: center;
-
-  justify-content: space-between;
-
-  gap: 32px;
-
-  padding: 36px;
-
-  border:
-    1px solid
-    rgba(100, 210, 255, .16);
-
-  border-radius: 18px;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(19, 35, 62, .82),
-      rgba(7, 14, 27, .94)
-    );
-
-  box-shadow:
-    0 18px 50px
-    rgba(0, 0, 0, .22);
-}
-
-
-.about-ahba-card h2 {
-
-  margin:
-    8px 0 14px;
-
-}
-
-
-.about-ahba-card h2 span {
-
-  color:
-    #64d6ff;
-
-}
-
-
-.about-ahba-card p {
-
-  max-width:
-    720px;
-
-  line-height:
-    1.9;
-
-  opacity:
-    .72;
-
-}
-
-
-@media (max-width: 760px) {
-
-  .about-ahba-card {
-
-    flex-direction:
-      column;
-
-    align-items:
-      flex-start;
-
-  }
-
-}
-
-</style>
+.about-ahba-home { margin-top: 24px; }
+.about-ahba-card { display:flex; align-items:center; justify-content:space-between; gap:32px; padding:36px; border:1px solid rgba(100,210,255,.16); border-radius:18px; background:linear-gradient(135deg,rgba(19,35,62,.82),rgba(7,14,27,.94)); box-shadow:0 18px 50px rgba(0,0,0,.22); }
+.about-ahba-card h2 { margin:8px 0 14px; }
+.about-ahba-card h2 span { color:#64d6ff; }
+.about-ahba-card p { max-width:720px; line-height:1.9; opacity:.72; }
+@media (max-width:760px) { .about-ahba-card { flex-direction:column; align-items:flex-start; } }
+  </style>
 </head>
-
 <body class="home-page">
-
 <div id="ahbaSharedHeader"></div>
-
-
 <main>
-
-<!-- HERO -->
-
 <section class="hero-carousel" aria-label="AHBAメインビジュアル">
   <div class="hero-carousel-track">
     <article class="hero-slide hero-slide--identity is-active" data-hero-slide="0" aria-hidden="false">
-      <div class="hero-slide-copy">
-        <div class="eyebrow" data-i18n="hero.eyebrow">ASIA HCBB BASEBALL ALLIANCE</div>
-        <h1 data-i18n-html="hero.title">アジアのHCBBを、<br><span>ひとつにつなぐ。</span></h1>
-        <p data-i18n="hero.description">アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有します。</p>
-        <a class="btn primary" href="#leagues" data-i18n="hero.button">リーグ・試合情報を見る →</a>
-      </div>
-      <div class="hero-slide-art hero-slide-art--identity" aria-hidden="true">
-        <span class="hero-art-kicker">COMMUNITY / COMPETITION / CONNECTION</span>
-        <strong>AHBA</strong>
-        <span class="hero-art-sub">ASIA HCBB<br>BASEBALL ALLIANCE</span>
-        <span class="hero-art-orbit"></span>
-      </div>
-      <span class="hero-slide-index" aria-hidden="true">01 <i>/ 03</i></span>
+      <div class="hero-slide-copy"><div class="eyebrow" data-i18n="hero.eyebrow">ASIA HCBB BASEBALL ALLIANCE</div><h1 data-i18n-html="hero.title">アジアのHCBBを、<br><span>ひとつにつなぐ。</span></h1><p data-i18n="hero.description">アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有します。</p><a class="btn primary" href="#leagues" data-i18n="hero.button">リーグ・試合情報を見る →</a></div>
+      <div class="hero-slide-art hero-slide-art--identity" aria-hidden="true"><span class="hero-art-kicker">COMMUNITY / COMPETITION / CONNECTION</span><strong>AHBA</strong><span class="hero-art-sub">ASIA HCBB<br>BASEBALL ALLIANCE</span><span class="hero-art-orbit"></span></div><span class="hero-slide-index" aria-hidden="true">01 <i>/ 03</i></span>
     </article>
-
-    <article class="hero-slide hero-slide--match" data-hero-slide="1" aria-hidden="true">
-      <div class="hero-slide-copy">
-        <div class="eyebrow" data-i18n="games.eyebrow">MATCH CENTER</div>
-        <h2 data-i18n="games.title">試合結果・予定</h2>
-        <p data-i18n="hero.description">アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有します。</p>
-        <a class="btn primary" href="#games" data-i18n="hero.games">試合を見る</a>
-      </div>
-      <div class="hero-slide-art hero-slide-art--match" aria-hidden="true">
-        <span class="hero-art-kicker">MATCH CENTER / LIVE DATA</span>
-        <strong>GAME<br><em>ON.</em></strong>
-        <div class="hero-art-score"><span>HOME</span><b>VS</b><span>AWAY</span></div>
-      </div>
-      <span class="hero-slide-index" aria-hidden="true">02 <i>/ 03</i></span>
-    </article>
-
-    <article class="hero-slide hero-slide--league" data-hero-slide="2" aria-hidden="true">
-      <div class="hero-slide-copy">
-        <div class="eyebrow" data-i18n="leagues.eyebrow">LEAGUE INTRODUCTION</div>
-        <h2 data-i18n="leagues.title">リーグ紹介</h2>
-        <p data-i18n="about.description">Asia HCBB Baseball Allianceは、アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有するためのAllianceです。</p>
-        <a class="btn primary" href="#leagues" data-i18n="hero.button">リーグ・試合情報を見る →</a>
-      </div>
-      <div class="hero-slide-art hero-slide-art--league" aria-hidden="true">
-        <span class="hero-art-kicker">ACROSS ASIA / ONE ALLIANCE</span>
-        <strong>ONE<br><em>ALLIANCE.</em></strong>
-        <div class="hero-art-map"><span>JP</span><span>KR</span><span>TW</span><span>ASIA</span></div>
-      </div>
-      <span class="hero-slide-index" aria-hidden="true">03 <i>/ 03</i></span>
-    </article>
+    <article class="hero-slide hero-slide--match" data-hero-slide="1" aria-hidden="true"><div class="hero-slide-copy"><div class="eyebrow" data-i18n="games.eyebrow">MATCH CENTER</div><h2 data-i18n="games.title">試合結果・予定</h2><p data-i18n="hero.description">アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有します。</p><a class="btn primary" href="#games" data-i18n="hero.games">試合を見る</a></div><div class="hero-slide-art hero-slide-art--match" aria-hidden="true"><span class="hero-art-kicker">MATCH CENTER / LIVE DATA</span><strong>GAME<br><em>ON.</em></strong><div class="hero-art-score"><span>HOME</span><b>VS</b><span>AWAY</span></div></div><span class="hero-slide-index" aria-hidden="true">02 <i>/ 03</i></span></article>
+    <article class="hero-slide hero-slide--league" data-hero-slide="2" aria-hidden="true"><div class="hero-slide-copy"><div class="eyebrow" data-i18n="leagues.eyebrow">LEAGUE INTRODUCTION</div><h2 data-i18n="leagues.title">リーグ紹介</h2><p data-i18n="about.description">Asia HCBB Baseball Allianceは、アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有するためのAllianceです。</p><a class="btn primary" href="#leagues" data-i18n="hero.button">リーグ・試合情報を見る →</a></div><div class="hero-slide-art hero-slide-art--league" aria-hidden="true"><span class="hero-art-kicker">ACROSS ASIA / ONE ALLIANCE</span><strong>ONE<br><em>ALLIANCE.</em></strong><div class="hero-art-map"><span>JP</span><span>KR</span><span>TW</span><span>ASIA</span></div></div><span class="hero-slide-index" aria-hidden="true">03 <i>/ 03</i></span></article>
   </div>
-
-  <div class="hero-carousel-controls">
-    <div class="hero-carousel-dots" role="group" aria-label="スライド選択">
-      <button type="button" class="is-active" data-hero-dot="0" aria-label="1枚目を表示" aria-pressed="true"></button>
-      <button type="button" data-hero-dot="1" aria-label="2枚目を表示" aria-pressed="false"></button>
-      <button type="button" data-hero-dot="2" aria-label="3枚目を表示" aria-pressed="false"></button>
-    </div>
-    <div class="hero-carousel-arrows">
-      <button type="button" data-hero-prev aria-label="前のスライド">←</button>
-      <button type="button" data-hero-next aria-label="次のスライド">→</button>
-    </div>
-  </div>
+  <div class="hero-carousel-controls"><div class="hero-carousel-dots" role="group" aria-label="スライド選択"><button type="button" class="is-active" data-hero-dot="0" aria-label="1枚目を表示" aria-pressed="true"></button><button type="button" data-hero-dot="1" aria-label="2枚目を表示" aria-pressed="false"></button><button type="button" data-hero-dot="2" aria-label="3枚目を表示" aria-pressed="false"></button></div><div class="hero-carousel-arrows"><button type="button" data-hero-prev aria-label="前のスライド">←</button><button type="button" data-hero-next aria-label="次のスライド">→</button></div></div>
 </section>
-
-
-<!-- TODAY'S GAMES -->
-
-<section class="next-card">
-
-  <div
-    class="section-mini"
-    data-i18n="next.title"
-  >
-    TODAY'S GAMES
-  </div>
-
-  <div id="nextGame">
-  </div>
-
-</section>
-
-
-<!-- TICKER -->
-
-<div class="ticker">
-
-  <span class="live-dot"></span>
-
-  <b>
-    ALLIANCE LIVE
-  </b>
-
-  <span id="tickerText">
-    データを読み込んでいます…
-  </span>
-
-</div>
-
-
-<!-- AHBA NEWS -->
-
-<section
-  id="notices"
-  class="section ahba-notices"
->
-
-  <div class="section-head">
-
-    <div>
-
-      <div
-        class="eyebrow"
-        data-i18n="notices.eyebrow"
-      >
-        AHBA NEWS
-      </div>
-
-      <h2 data-i18n="notices.title">
-        AHBAからのお知らせ
-      </h2>
-
-    </div>
-
-  </div>
-
-
-  <div
-    id="noticesList"
-    class="notices-list"
-  ></div>
-
-  
-<div class="notices-more">
-  <a href="./news.html" class="btn" data-i18n="common.newsMore">
-    すべてのお知らせを見る →
-  </a>
-</div>
-
-
-</section>
-
-  
-<!-- MATCH CENTER -->
-
-<section id="games" class="section">
-
-  <div class="section-head">
-
-    <div>
-
-      <div
-        class="eyebrow"
-        data-i18n="games.eyebrow"
-      >
-        MATCH CENTER
-      </div>
-
-      <h2 data-i18n="games.title">
-        試合結果・予定
-      </h2>
-
-    </div>
-
-
-    <div class="filters">
-
-      <label class="match-filter match-search">
-        <span data-i18n="matchCenter.search">検索</span>
-        <input id="gameSearch" type="search" autocomplete="off" placeholder="試合・チーム・選手を検索" aria-label="試合・チーム・選手を検索">
-      </label>
-      <label class="match-filter">
-        <span data-i18n="matchCenter.eventFilter">リーグ・大会</span>
-        <select id="leagueFilter" aria-label="リーグ・大会"></select>
-      </label>
-
-      <label class="match-filter">
-        <span data-i18n="matchCenter.seasonFilter">シーズン</span>
-        <select id="seasonFilter" aria-label="シーズン"></select>
-      </label>
-
-      <select id="statusFilter">
-
-        <option
-          value="all"
-          data-i18n="filter.all"
-        >
-          すべての試合
-        </option>
-
-        <option
-          value="upcoming"
-          data-i18n="filter.upcoming"
-        >
-          予定
-        </option>
-
-        <option
-          value="finished"
-          data-i18n="filter.finished"
-        >
-          終了
-        </option>
-
-      </select>
-
-    </div>
-
-  </div>
-
-
-  <div id="gameViewTabs" class="game-view-tabs" role="group" aria-label="試合表示">
-    <button type="button" class="active" data-game-view="current" aria-pressed="true" data-i18n="matchCenter.currentGames">現行シーズン</button>
-    <button type="button" data-game-view="archive" aria-pressed="false" data-i18n="matchCenter.pastGames">過去の試合</button>
-  </div>
-  <div id="gamesGrid" class="games-grid"></div>
-  <div id="gamesPagination" class="games-pagination" aria-label="試合一覧ページ"></div>
-  <div class="match-list-more">
-    <a class="btn" href="match-list.html" data-i18n="common.matchListMore">全試合をリストで見る →</a>
-  </div>
-
-</section>
-
-
-<!-- STANDINGS -->
-
-<section id="standings" class="section">
-
-  <div class="section-head">
-
-    <div>
-
-      <div
-        class="eyebrow"
-        data-i18n="standings.eyebrow"
-      >
-        STANDINGS
-      </div>
-
-      <h2 data-i18n="standings.title">
-        順位表
-      </h2>
-
-    </div>
-
-    <div class="ranking-filters standings-filters">
-      <label class="ranking-filter">
-        <span data-i18n="standings.eventFilter">リーグ・大会</span>
-        <select id="standingsEvent"></select>
-      </label>
-      <label class="ranking-filter">
-        <span data-i18n="standings.seasonFilter">シーズン</span>
-        <select id="standingsSeason"></select>
-      </label>
-    </div>
-
-  </div>
-
-
-  <div class="table-wrap">
-
-    <table>
-
-      <thead>
-　　　　  <tr>
-          <th data-i18n="standings.rank">#</th>
-          <th data-i18n="standings.team">チーム</th>
-          <th data-i18n="standings.games">G</th>
-　　       <th data-i18n="standings.wins">W</th>
-　　       <th data-i18n="standings.losses">L</th>
-          <th data-i18n="standings.draws">分</th>
-          <th id="standingsPointsHeader" data-i18n="standings.points">PTS</th>
-          <th data-i18n="standings.pct">PCT</th>
-          <th data-i18n="standings.gb">GB</th>
-          <th data-i18n="standings.runsScored">RS</th>
-          <th data-i18n="standings.runsAllowed">RA</th>
-          <th data-i18n="standings.diff">DIFF</th>
-        </tr>
-      </thead>
-
-      <tbody id="standingsBody"></tbody>
-
-    </table>
-
-  </div>
-
-</section>
-
-<!-- PLAYER RANKINGS -->
-
-<section id="player-rankings" class="section">
-  <div class="section-head">
-    <div>
-      <div class="eyebrow" data-i18n="standings.playerEyebrow">PLAYER RANKINGS</div>
-      <h2 data-i18n="standings.playerTitle">個人順位</h2>
-    </div>
-    <div class="ranking-filters">
-      <label class="ranking-filter">
-        <span data-i18n="standings.playerEvent">リーグ・大会</span>
-        <select id="playerRankingsEvent"></select>
-      </label>
-      <label class="ranking-filter">
-        <span data-i18n="standings.playerSeason">シーズン</span>
-        <select id="playerRankingsSeason"></select>
-      </label>
-      <label class="ranking-filter">
-        <span data-i18n="standings.playerCategory">成績カテゴリ</span>
-        <select id="playerRankingsCategory"></select>
-      </label>
-    </div>
-  </div>
-  <p id="playerRankingsMessage" class="muted ranking-status" role="status" aria-live="polite"></p>
-  <div class="table-wrap">
-    <table class="player-rankings-table">
-      <thead><tr>
-        <th data-i18n="standings.playerRank">順位</th>
-        <th data-i18n="standings.playerName">選手</th>
-        <th data-i18n="standings.playerTeam">チーム</th>
-        <th data-i18n="standings.playerValue">記録</th>
-      </tr></thead>
-      <tbody id="playerRankingsBody"></tbody>
-    </table>
-  </div>
-  <dialog id="playerProfileDialog" class="player-profile-dialog" aria-labelledby="playerProfileName">
-    <div class="player-profile-head">
-      <div>
-        <div class="eyebrow" data-i18n="standings.playerProfile">PLAYER DETAILS</div>
-        <h3 id="playerProfileName"></h3>
-        <p id="playerProfileMeta" class="muted"></p>
-      </div>
-      <button type="button" id="playerProfileClose" class="player-profile-close" data-i18n="standings.playerProfileClose">閉じる</button>
-    </div>
-    <p id="playerProfileStatus" class="muted" role="status" aria-live="polite"></p>
-    <section class="player-profile-comparison" aria-labelledby="playerProfileCompareHeading">
-      <h4 id="playerProfileCompareHeading" data-i18n="standings.playerProfileCompare">過去シーズンと比較</h4>
-      <p class="muted player-profile-compare-hint" data-i18n="standings.playerProfileCompareHint"></p>
-      <label class="ranking-filter">
-        <span data-i18n="standings.playerProfileCompareSeason">比較するシーズン</span>
-        <select id="playerProfileCompareSeason"></select>
-      </label>
-      <p id="playerProfileCompareStatus" class="muted" role="status" aria-live="polite"></p>
-      <div class="table-wrap">
-        <table class="player-profile-table">
-          <thead><tr>
-            <th data-i18n="standings.playerProfileCategory">成績項目</th>
-            <th data-i18n="standings.playerProfilePreviousRank">前シーズン順位</th>
-            <th data-i18n="standings.playerProfilePreviousValue">前シーズン記録</th>
-            <th data-i18n="standings.playerProfileCurrentRank">選択中順位</th>
-            <th data-i18n="standings.playerProfileCurrentValue">選択中記録</th>
-            <th data-i18n="standings.playerProfileMovement">順位変動</th>
-          </tr></thead>
-          <tbody id="playerProfileCompareBody"></tbody>
-        </table>
-      </div>
-    </section>
-    <div class="table-wrap">
-      <table class="player-profile-table">
-        <thead><tr>
-          <th data-i18n="standings.playerProfileCategory">成績項目</th>
-          <th data-i18n="standings.playerProfileRank">順位</th>
-          <th data-i18n="standings.playerProfileValue">記録</th>
-        </tr></thead>
-        <tbody id="playerProfileBody"></tbody>
-      </table>
-    </div>
-  </dialog>
-</section>
-
-<!-- LEAGUES -->
-
-<section id="leagues" class="section">
-
-  <div
-    class="eyebrow"
-    data-i18n="leagues.eyebrow"
-  >
-    LEAGUE INTRODUCTION
-  </div>
-
-  <h2 data-i18n="leagues.title">
-    リーグ紹介
-  </h2>
-
-  <div id="leagueCards" class="league-cards"></div>
-
-</section>
-
-<section class="section about-ahba-home">
-
-  <div class="about-ahba-card">
-
-    <div>
-
-      <div
-        class="eyebrow"
-        data-i18n="about.eyebrow"
-      >
-        ABOUT AHBA
-      </div>
-
-      <h2
-        data-i18n-html="about.title"
-      >
-        アジアのHCBBを、<br>
-        <span>ひとつにつなぐ。</span>
-      </h2>
-
-      <p
-        data-i18n="about.description"
-      >
-        Asia HCBB Baseball Alliance（AHBA）は、
-        アジア各地域のHCBBコミュニティをつなぎ、
-        試合・リーグ・大会・交流の情報を共有するためのAllianceです。
-      </p>
-
-    </div>
-
-
-    <a
-      class="btn primary"
-      href="ahba.html"
-      data-i18n="about.button"
-    >
-      AHBAについて詳しく見る →
-    </a>
-
-  </div>
-
-</section>
-
+<section class="next-card"><div class="section-mini" data-i18n="next.title">TODAY'S GAMES</div><div id="nextGame"></div></section>
+<div class="ticker"><span class="live-dot"></span><b>ALLIANCE LIVE</b><span id="tickerText">データを読み込んでいます…</span></div>
+<section id="notices" class="section ahba-notices"><div class="section-head"><div><div class="eyebrow" data-i18n="notices.eyebrow">AHBA NEWS</div><h2 data-i18n="notices.title">AHBAからのお知らせ</h2></div></div><div id="noticesList" class="notices-list"></div><div class="notices-more"><a href="./news.html" class="btn" data-i18n="common.newsMore">すべてのお知らせを見る →</a></div></section>
+<section id="games" class="section"><div class="section-head"><div><div class="eyebrow" data-i18n="games.eyebrow">MATCH CENTER</div><h2 data-i18n="games.title">試合結果・予定</h2></div><div class="filters"><label class="match-filter match-search"><span data-i18n="matchCenter.search">検索</span><input id="gameSearch" type="search" autocomplete="off" placeholder="試合・チーム・選手を検索" aria-label="試合・チーム・選手を検索"></label><label class="match-filter"><span data-i18n="matchCenter.eventFilter">リーグ・大会</span><select id="leagueFilter" aria-label="リーグ・大会"></select></label><label class="match-filter"><span data-i18n="matchCenter.seasonFilter">シーズン</span><select id="seasonFilter" aria-label="シーズン"></select></label><select id="statusFilter"><option value="all" data-i18n="filter.all">すべての試合</option><option value="upcoming" data-i18n="filter.upcoming">予定</option><option value="finished" data-i18n="filter.finished">終了</option></select></div></div><div id="gameViewTabs" class="game-view-tabs" role="group" aria-label="試合表示"><button type="button" class="active" data-game-view="current" aria-pressed="true" data-i18n="matchCenter.currentGames">現行シーズン</button><button type="button" data-game-view="archive" aria-pressed="false" data-i18n="matchCenter.pastGames">過去の試合</button></div><div id="gamesGrid" class="games-grid"></div><div id="gamesPagination" class="games-pagination" aria-label="試合一覧ページ"></div><div class="match-list-more"><a class="btn" href="match-list.html" data-i18n="common.matchListMore">全試合をリストで見る →</a></div></section>
+<section id="standings" class="section"><div class="section-head"><div><div class="eyebrow" data-i18n="standings.eyebrow">STANDINGS</div><h2 data-i18n="standings.title">順位表</h2></div><div class="ranking-filters standings-filters"><label class="ranking-filter"><span data-i18n="standings.eventFilter">リーグ・大会</span><select id="standingsEvent"></select></label><label class="ranking-filter"><span data-i18n="standings.seasonFilter">シーズン</span><select id="standingsSeason"></select></label></div></div><div class="table-wrap"><table><thead><tr><th data-i18n="standings.rank">#</th><th data-i18n="standings.team">チーム</th><th data-i18n="standings.games">G</th><th data-i18n="standings.wins">W</th><th data-i18n="standings.losses">L</th><th data-i18n="standings.draws">分</th><th id="standingsPointsHeader" data-i18n="standings.points">PTS</th><th data-i18n="standings.pct">PCT</th><th data-i18n="standings.gb">GB</th><th data-i18n="standings.runsScored">RS</th><th data-i18n="standings.runsAllowed">RA</th><th data-i18n="standings.diff">DIFF</th></tr></thead><tbody id="standingsBody"></tbody></table></div></section>
+<section id="player-rankings" class="section"><div class="section-head"><div><div class="eyebrow" data-i18n="standings.playerEyebrow">PLAYER RANKINGS</div><h2 data-i18n="standings.playerTitle">個人順位</h2></div><div class="ranking-filters"><label class="ranking-filter"><span data-i18n="standings.playerEvent">リーグ・大会</span><select id="playerRankingsEvent"></select></label><label class="ranking-filter"><span data-i18n="standings.playerSeason">シーズン</span><select id="playerRankingsSeason"></select></label><label class="ranking-filter"><span data-i18n="standings.playerCategory">成績カテゴリ</span><select id="playerRankingsCategory"></select></label></div></div><p id="playerRankingsMessage" class="muted ranking-status" role="status" aria-live="polite"></p><div class="table-wrap"><table class="player-rankings-table"><thead><tr><th data-i18n="standings.playerRank">順位</th><th data-i18n="standings.playerName">選手</th><th data-i18n="standings.playerTeam">チーム</th><th data-i18n="standings.playerValue">記録</th></tr></thead><tbody id="playerRankingsBody"></tbody></table></div><dialog id="playerProfileDialog" class="player-profile-dialog" aria-labelledby="playerProfileName"><div class="player-profile-head"><div><div class="eyebrow" data-i18n="standings.playerProfile">PLAYER DETAILS</div><h3 id="playerProfileName"></h3><p id="playerProfileMeta" class="muted"></p></div><button type="button" id="playerProfileClose" class="player-profile-close" data-i18n="standings.playerProfileClose">閉じる</button></div><p id="playerProfileStatus" class="muted" role="status" aria-live="polite"></p><section class="player-profile-comparison" aria-labelledby="playerProfileCompareHeading"><h4 id="playerProfileCompareHeading" data-i18n="standings.playerProfileCompare">過去シーズンと比較</h4><p class="muted player-profile-compare-hint" data-i18n="standings.playerProfileCompareHint"></p><label class="ranking-filter"><span data-i18n="standings.playerProfileCompareSeason">比較するシーズン</span><select id="playerProfileCompareSeason"></select></label><p id="playerProfileCompareStatus" class="muted" role="status" aria-live="polite"></p><div class="table-wrap"><table class="player-profile-table"><thead><tr><th data-i18n="standings.playerProfileCategory">成績項目</th><th data-i18n="standings.playerProfilePreviousRank">前シーズン順位</th><th data-i18n="standings.playerProfilePreviousValue">前シーズン記録</th><th data-i18n="standings.playerProfileCurrentRank">選択中順位</th><th data-i18n="standings.playerProfileCurrentValue">選択中記録</th><th data-i18n="standings.playerProfileMovement">順位変動</th></tr></thead><tbody id="playerProfileCompareBody"></tbody></table></div></section><div class="table-wrap"><table class="player-profile-table"><thead><tr><th data-i18n="standings.playerProfileCategory">成績項目</th><th data-i18n="standings.playerProfileRank">順位</th><th data-i18n="standings.playerProfileValue">記録</th></tr></thead><tbody id="playerProfileBody"></tbody></table></div></dialog></section>
+<section id="leagues" class="section"><div class="eyebrow" data-i18n="leagues.eyebrow">LEAGUE INTRODUCTION</div><h2 data-i18n="leagues.title">リーグ紹介</h2><div id="leagueCards" class="league-cards"></div></section>
+<section class="section about-ahba-home"><div class="about-ahba-card"><div><div class="eyebrow" data-i18n="about.eyebrow">ABOUT AHBA</div><h2 data-i18n-html="about.title">アジアのHCBBを、<br><span>ひとつにつなぐ。</span></h2><p data-i18n="about.description">Asia HCBB Baseball Alliance（AHBA）は、アジア各地域のHCBBコミュニティをつなぎ、試合・リーグ・大会・交流の情報を共有するためのAllianceです。</p></div><a class="btn primary" href="ahba.html" data-i18n="about.button">AHBAについて詳しく見る →</a></div></section>
 </main>
-
-
-<footer>
-
-  <div>
-
-    <b>
-      ASIA HCBB BASEBALL ALLIANCE
-    </b>
-
-    <br>
-
-    <span data-i18n="footer.subtitle">
-      Community・Competition・Connection
-    </span>
-
-  </div>
-
-  <div class="footer-right">
-    <a class="btn primary footer-admin-link" href="./admin.html" data-i18n="footer.adminPortal">管理者ログイン</a>
-    <a class="btn footer-guide-link" href="./guide.html" data-i18n="common.guide">GUIDE / ご利用案内</a>
-    <span>© 2026 Asia HCBB Baseball Alliance</span>
-  </div>
-
-</footer>
-
-
+<footer><div><b>ASIA HCBB BASEBALL ALLIANCE</b><br><span data-i18n="footer.subtitle">Community・Competition・Connection</span></div><div class="footer-right"><a class="btn primary footer-admin-link" href="./admin.html" data-i18n="footer.adminPortal">管理者ログイン</a><a class="btn footer-guide-link" href="./guide.html" data-i18n="common.guide">GUIDE / ご利用案内</a><span>© 2026 Asia HCBB Baseball Alliance</span></div></footer>
 <script src="./data.js"></script>
 <script src="./header.js?v=20261223-i18n"></script>
 <script src="./app.js?v=20261225-gb-fix"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("/sw.js").catch(error => {
-          console.warn("AHBA service worker registration failed:", error);
-        });
-      });
-    }
-  </script>
-  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(error => console.warn("AHBA service worker registration failed:", error));
+  });
+}
+</script>
 </body>
 </html>
