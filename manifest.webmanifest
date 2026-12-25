@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "AHBA Station",
+  "short_name": "AHBA",
+  "description": "Asia HCBB Baseball Alliance - リーグ・大会・試合情報プラットフォーム",
+  "lang": "ja",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071221",
+  "theme_color": "#081321",
+  "icons": [
+    {
+      "src": "/icons/ahba-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
