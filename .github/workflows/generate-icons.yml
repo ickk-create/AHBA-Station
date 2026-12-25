@@ -37,5 +37,6 @@ jobs:
             echo "PNG icons are already up to date."
           else
             git commit -m "Generate PNG icons for AHBA Station PWA"
+            git pull --rebase origin main
             git push
           fi
