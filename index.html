@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AHBA Station">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/ahba-icon.svg" type="image/svg+xml">
 
   <title>AHBA Station | Asia HCBB Baseball Alliance</title>
   <meta name="description" content="アジア各地域のHCBBコミュニティをつなぐAHBA Station。リーグ・大会・試合日程・試合結果・順位表・選手成績を確認できます。">
@@ -583,6 +590,15 @@
 <script src="./data.js"></script>
 <script src="./header.js?v=20261223-i18n"></script>
 <script src="./app.js?v=20261225-gb-fix"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(error => {
+          console.warn("AHBA service worker registration failed:", error);
+        });
+      });
+    }
+  </script>
   
 </body>
 </html>
