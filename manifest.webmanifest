@@ -12,9 +12,9 @@
   "theme_color": "#050b16",
   "icons": [
     {
-      "src": "/icons/ahba-station-icon.svg?v=20261225-reference-image",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/Untitled%20design.png?v=20261226-original-logo",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
