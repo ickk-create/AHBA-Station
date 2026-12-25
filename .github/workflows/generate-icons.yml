@@ -1,0 +1,45 @@
+name: Generate AHBA PWA icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'icons/ahba-icon-512.jpg'
+      - '.github/workflows/generate-icons.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create PNG icons from the original image
+        run: |
+          python -m pip install --upgrade pillow
+          python - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+
+          source = Path("icons/ahba-icon-512.jpg")
+          image = Image.open(source).convert("RGBA")
+          for size in (192, 512):
+              resized = image.resize((size, size), Image.Resampling.LANCZOS)
+              resized.save(Path(f"icons/ahba-icon-{size}.png"), format="PNG", optimize=True)
+          PY
+
+      - name: Commit generated PNG icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/ahba-icon-192.png icons/ahba-icon-512.png
+          if git diff --cached --quiet; then
+            echo "PNG icons are already up to date."
+          else
+            git commit -m "Generate PNG icons for AHBA Station PWA"
+            git push
+          fi
