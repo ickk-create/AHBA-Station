@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'icons/ahba-icon-512.jpg'
+      - 'index.html'
       - '.github/workflows/generate-icons.yml'
   workflow_dispatch:
 
