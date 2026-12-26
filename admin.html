@@ -683,7 +683,7 @@
               <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentPlayersBody"></tbody></table></div>
             </section>
             <section><h4>チームスタッフ</h4>
-              <label for="tournamentStaffName">氏名</label><input id="tournamentStaffName" maxlength="120"><label for="tournamentStaffRole">役職</label><input id="tournamentStaffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
+              <label for="tournamentStaffPlayerSelect">スタッフ（選手マスターから選択）</label><select id="tournamentStaffPlayerSelect"><option value="">選択しない（氏名を直接入力）</option></select><label for="tournamentStaffName">氏名</label><input id="tournamentStaffName" maxlength="120"><label for="tournamentStaffRole">役職</label><input id="tournamentStaffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
               <label for="tournamentStaffSortOrder">表示順（数字が小さいほど上）</label><input id="tournamentStaffSortOrder" type="number" min="0" step="1" value="1" required>
               <label for="tournamentStaffAssignment">担当</label><input id="tournamentStaffAssignment" maxlength="160"><label for="tournamentStaffProfile">プロフィール</label><textarea id="tournamentStaffProfile" rows="3"></textarea>
               <label class="league-publish-toggle"><input id="tournamentStaffActive" type="checkbox" checked><span>登録中</span></label>
