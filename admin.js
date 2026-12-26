@@ -6324,6 +6324,12 @@ $("messageForm").addEventListener(
     });
     $("staffForm").addEventListener("submit", saveStaffRecord);
     $("leagueStaffForm").addEventListener("submit", saveLeagueStaffRecord);
+    [["staffPlayerSelect","staffName"],["leagueStaffPlayerSelect","leagueStaffName"],["tournamentStaffPlayerSelect","tournamentStaffName"]].forEach(([selectId,nameId]) => {
+      $(selectId).addEventListener("change", () => {
+        const player = globalPlayers.find(item => item.id === $(selectId).value);
+        if (player) $(nameId).value = player.display_name;
+      });
+    });
     $("cancelLeagueStaffEdit").addEventListener("click", resetLeagueStaffForm);
     $("participationSeasonSelect").addEventListener("change", loadSeasonTeamOptions);
     $("saveSeasonTeamsButton").addEventListener("click", saveSeasonTeamSelection);
