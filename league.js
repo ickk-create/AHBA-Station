@@ -74,7 +74,7 @@
         title: "公式Discordサーバー",
         description:
           "このリーグの運営・連絡・交流はDiscordサーバーで行われます。",
-        code: "サーバーコード",
+        code: "Roblox リーグサーバーコード",
         button: "Discordサーバーへ"
       },
 
@@ -135,7 +135,7 @@
         title: "공식 Discord 서버",
         description:
           "이 리그의 운영·연락·교류는 Discord 서버를 통해 진행됩니다.",
-        code: "서버 코드",
+        code: "Roblox 리그 서버 코드",
         button: "Discord 서버로 이동"
       },
 
@@ -196,7 +196,7 @@
         title: "官方 Discord 伺服器",
         description:
           "本聯賽的營運、聯絡與交流將透過 Discord 伺服器進行。",
-        code: "伺服器代碼",
+        code: "Roblox 聯盟伺服器代碼",
         button: "前往 Discord 伺服器"
       },
 
@@ -257,7 +257,7 @@
         title: "Official Discord Server",
         description:
           "League operations, communication, and community activities are conducted through the Discord server.",
-        code: "Server Code",
+        code: "Roblox League Server Code",
         button: "Go to Discord Server"
       },
 
@@ -1423,6 +1423,7 @@
         timezone: info.timezone || fallback.timezone || "Asia/Tokyo",
         matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
         owner: info.owner || fallback.owner || "",
+        robloxLeagueServerCode: info.robloxLeagueServerCode || info.discord?.code || fallback.robloxLeagueServerCode || "",
         discord: { ...(fallback.discord || {}), ...discord },
         robloxCommunity: { ...(fallback.robloxCommunity || {}), ...robloxCommunity },
         news: newsRows || [],
