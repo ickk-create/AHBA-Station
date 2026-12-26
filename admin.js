@@ -851,7 +851,7 @@
   };
 
   Object.assign(adminSectionTranslations.ja, {
-    countryLabel:"国・国名", timezoneLabel:"タイムゾーン（IANA形式）", scheduleLabel:"試合日程（1行に1日・時刻）", ownerLabel:"運営者・オーナー", discordUrlLabel:"Discord招待URL", discordCodeLabel:"Discordサーバーコード",
+    countryLabel:"国・国名", timezoneLabel:"タイムゾーン（IANA形式）", scheduleLabel:"試合日程（1行に1日・時刻）", ownerLabel:"運営者・オーナー", discordUrlLabel:"Discord招待URL", discordCodeLabel:"Roblox リーグサーバーコード",
     regionHelp:"国は所属国、地域は活動エリア・地理的な区分です。複数国にまたがる場合は地域を広域で設定できます。",
     descriptionHeading:"リーグ紹介文（多言語）", rankingHeading:"順位決定方式・勝ち点設定（新規作成／編集）", rankingHelp:"既存リーグを編集する場合も、ここで順位決定方式と勝ち点を変更できます。",
     tieHeading:"同率時の順位決定順", scheduleHelp:"曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。",
@@ -860,7 +860,7 @@
     playerPositionPlaceholder:"例：投手、捕手、内野手", staffRolePlaceholder:"役職名を自由に入力", staffAssignmentPlaceholder:"例：投手、打撃、守備・走塁"
   });
   Object.assign(adminSectionTranslations.en, {
-    countryLabel:"Country", timezoneLabel:"Time Zone (IANA)", scheduleLabel:"Match Schedule (one day/time per line)", ownerLabel:"League Owner", discordUrlLabel:"Discord Invite URL", discordCodeLabel:"Discord Server Code",
+    countryLabel:"Country", timezoneLabel:"Time Zone (IANA)", scheduleLabel:"Match Schedule (one day/time per line)", ownerLabel:"League Owner", discordUrlLabel:"Discord Invite URL", discordCodeLabel:"Roblox League Server Code",
     regionHelp:"Country is the league's country of affiliation; region describes its operating area or geographic scope. For leagues spanning multiple countries, use a broader region.",
     descriptionHeading:"League Description (Multilingual)", rankingHeading:"Standings & Points Settings (Create / Edit)", rankingHelp:"You can also change the standings method and points while editing an existing league.",
     tieHeading:"Tiebreaker Order", scheduleHelp:"Use Monday–Sunday for weekdays and 24-hour time (HH:MM).",
@@ -869,7 +869,7 @@
     playerPositionPlaceholder:"e.g. Pitcher, Catcher, Infielder", staffRolePlaceholder:"Enter any role title", staffAssignmentPlaceholder:"e.g. Pitching, Hitting, Fielding / Baserunning"
   });
   Object.assign(adminSectionTranslations.ko, {
-    countryLabel:"국가", timezoneLabel:"시간대(IANA 형식)", scheduleLabel:"경기 일정(한 줄에 요일·시간)", ownerLabel:"운영자·오너", discordUrlLabel:"Discord 초대 URL", discordCodeLabel:"Discord 서버 코드",
+    countryLabel:"국가", timezoneLabel:"시간대(IANA 형식)", scheduleLabel:"경기 일정(한 줄에 요일·시간)", ownerLabel:"운영자·오너", discordUrlLabel:"Discord 초대 URL", discordCodeLabel:"Roblox 리그 서버 코드",
     regionHelp:"국가는 소속 국가, 지역은 활동 범위와 지리적 구분을 의미합니다. 여러 국가에 걸친 경우 더 넓은 지역으로 설정할 수 있습니다.",
     descriptionHeading:"리그 소개문(다국어)", rankingHeading:"순위 결정 방식·승점 설정(신규 등록/수정)", rankingHelp:"기존 리그를 수정할 때도 여기에서 순위 결정 방식과 승점을 변경할 수 있습니다.",
     tieHeading:"동률 시 순위 결정 순서", scheduleHelp:"요일은 Monday~Sunday, 시간은 24시간 형식(HH:MM)으로 입력하세요.",
@@ -878,7 +878,7 @@
     playerPositionPlaceholder:"예: 투수, 포수, 내야수", staffRolePlaceholder:"직책명을 자유롭게 입력", staffAssignmentPlaceholder:"예: 투수, 타격, 수비·주루"
   });
   Object.assign(adminSectionTranslations.zh, {
-    countryLabel:"國家", timezoneLabel:"時區（IANA 格式）", scheduleLabel:"賽程（每行輸入一個星期與時間）", ownerLabel:"營運者／負責人", discordUrlLabel:"Discord 邀請網址", discordCodeLabel:"Discord 伺服器代碼",
+    countryLabel:"國家", timezoneLabel:"時區（IANA 格式）", scheduleLabel:"賽程（每行輸入一個星期與時間）", ownerLabel:"營運者／負責人", discordUrlLabel:"Discord 邀請網址", discordCodeLabel:"Roblox 聯盟伺服器代碼",
     regionHelp:"國家代表所屬國，地區代表活動範圍與地理區域。若聯盟跨越多個國家，可設定較廣泛的地區。",
     descriptionHeading:"聯盟介紹（多語言）", rankingHeading:"排名方式與積分設定（新增／編輯）", rankingHelp:"編輯既有聯盟時，也可以在此變更排名方式與積分。",
     tieHeading:"同分時的排名判定順序", scheduleHelp:"星期請使用 Monday–Sunday，時間請使用 24 小時制（HH:MM）。",
@@ -2497,7 +2497,7 @@ async function openCommunication() {
       : "";
     $("leagueOwner").value = publicInfo.owner || "";
     $("leagueDiscordUrl").value = publicInfo.discord?.url || "";
-    $("leagueDiscordCode").value = publicInfo.discord?.code || "";
+    $("leagueDiscordCode").value = publicInfo.robloxLeagueServerCode || publicInfo.discord?.code || "";
     $("leagueRobloxCommunityUrl").value = publicInfo.robloxCommunity?.url || "";
     $("leagueStatus").value = league.status || "preparing";
     $("leaguePublished").checked = Boolean(league.is_published);
@@ -2736,7 +2736,8 @@ async function openCommunication() {
         zh: $("leagueDescriptionZh").value.trim()
       },
       owner: $("leagueOwner").value.trim(),
-      discord: { url: discordUrl, code: $("leagueDiscordCode").value.trim() },
+      discord: { url: discordUrl },
+      robloxLeagueServerCode: $("leagueDiscordCode").value.trim(),
       robloxCommunity: { url: robloxCommunityUrl }
     };
   }
@@ -2841,6 +2842,11 @@ async function openCommunication() {
     $("seasonStandingsMode").value = "auto"; $("seasonGamesPerTeam").value = ""; $("seasonManualStandings").value = ""; $("seasonManualStandingsWrap").hidden = true;
     $("seasonFormHeading").textContent = t("seasonNew"); $("saveSeasonButton").textContent = t("seasonCreate"); $("cancelSeasonEdit").hidden = true;
   }
+  function setLeagueOperationsView(view = "teams") {
+    document.querySelectorAll("[data-league-ops-page]").forEach(node => { node.hidden = node.dataset.leagueOpsPage !== view; });
+    document.querySelectorAll("[data-league-ops-view]").forEach(button => button.classList.toggle("is-active", button.dataset.leagueOpsView === view));
+  }
+
   async function loadLeagueOperations(targetLeagueId = null) {
     if (!canManageLeagueOperations()) { operationMessage(t("noPermission"), true); return; }
     operationMessage(t("loadingLeague"));
@@ -6217,6 +6223,8 @@ $("messageForm").addEventListener(
     $("cancelGameEdit").addEventListener("click", resetGameForm);
 
     $("refreshLeagueOperations").addEventListener("click", loadLeagueOperations);
+    document.querySelectorAll("[data-league-ops-view]").forEach(button => button.addEventListener("click", () => setLeagueOperationsView(button.dataset.leagueOpsView)));
+    setLeagueOperationsView("teams");
     $("saveOperationRankingSettings").addEventListener("click", saveOperationRankingSettings);
     $("closeLeagueOperations").addEventListener("click",()=>closeAdminPanel("leagueOperationsPanel"));
     $("operationLeagueSelect").addEventListener("change", () => { resetTeamForm(); resetSeasonForm(); loadLeagueOperationRecords(); });
