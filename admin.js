@@ -5120,45 +5120,50 @@ async function openCommunication() {
       return;
     }
     rankingsMessage(t("gameLoading"));
-    let query=client.from("leagues").select("id,name").order("name");
-    const roles=getAdminRoles(currentProfile);
-    if(!roles.includes("super_admin")&&!roles.includes("ahba_admin")){
-      const {data:assignments,error}=await client.from("league_admin_assignments").select("league_id").eq("user_id",currentProfile.id);
-      if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
-      const ids=(assignments||[]).map(row=>row.league_id);
-      if(!ids.length){
-        rankingLeagues=[];
-        fillRankingSelect($("rankingLeagueSelect"),[],row=>row.name);
-        rankingsMessage(t("noAssignedLeagues"),true);
+    let query = client.from("leagues").select("id,name").order("name");
+    const roles = getAdminRoles(currentProfile);
+    if (!roles.includes("super_admin") && !roles.includes("ahba_admin")) {
+      const { data: assignments, error: assignmentError } = await client.from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
+      if (assignmentError) { rankingsMessage(t("rankingLoadError") + assignmentError.message, true); return; }
+      const assignedIds = (assignments || []).map(row => row.league_id);
+      if (!assignedIds.length) {
+        rankingLeagues = [];
+        fillRankingSelect($("rankingLeagueSelect"), [], row => row.name);
+        rankingsMessage(t("noAssignedLeagues"), true);
         return;
       }
-      query=query.in("id",ids);
+      query = query.in("id", assignedIds);
     }
-    const {data,error}=await query;
-    if(error){rankingsMessage(t("rankingLoadError")+error.message,true);return;}
-    rankingLeagues=data||[];
-    fillRankingSelect($("rankingLeagueSelect"),rankingLeagues,row=>row.name+" ("+row.id+")");
-    rankingTournaments=[];
-    if(isGlobalRankingAdmin()){
-      const result=await client.from("tournaments").select("id,name,status,is_published").order("name");
-      if(result.error){rankingsMessage(t("rankingLoadError")+result.error.message,true);return;}
-      rankingTournaments=result.data||[];
-      fillRankingSelect($("rankingTournamentSelect"),rankingTournaments,row=>row.name+(row.is_published?"":" · "+t("unpublished")));
-      $("rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
-      // AHBA administrators and super administrators can manage both league-season and tournament rankings.
-      $("rankingCompetitionType").querySelector('option[value="league"]').hidden=false;
-      $("rankingCompetitionType").querySelector('option[value="tournament"]').hidden=false;
-      if(!$("rankingCompetitionType").value)$("rankingCompetitionType").value="league";
-    }else{
-      $("rankingCompetitionType").querySelector('option[value="tournament"]').hidden=true;
-      $("rankingCompetitionType").value="league";
+    const { data, error } = await query;
+    if (error) { rankingsMessage(t("rankingLoadError") + error.message, true); return; }
+    const candidateLeagues = data || [];
+    const candidateLeagueIds = candidateLeagues.map(row => row.id);
+    if (!candidateLeagueIds.length) {
+      rankingLeagues = [];
+      fillRankingSelect($("rankingLeagueSelect"), [], row => row.name);
+      rankingsMessage("個人順位を搭載したリーグがありません。", true);
+      return;
     }
+    const { data: seasons, error: seasonError } = await client.from("seasons").select("id,league_id").in("league_id", candidateLeagueIds);
+    if (seasonError) { rankingsMessage(t("rankingLoadError") + seasonError.message, true); return; }
+    const seasonIds = (seasons || []).map(row => row.id);
+    if (!seasonIds.length) {
+      rankingLeagues = [];
+      fillRankingSelect($("rankingLeagueSelect"), [], row => row.name);
+      rankingsMessage("個人順位を搭載したリーグがありません。", true);
+      return;
+    }
+    const { data: categories, error: categoryError } = await client.from("ranking_categories").select("season_id").in("season_id", seasonIds).eq("enabled", true);
+    if (categoryError) { rankingsMessage(t("rankingLoadError") + categoryError.message, true); return; }
+    const eligibleSeasonIds = new Set((categories || []).map(row => row.season_id).filter(Boolean));
+    const eligibleLeagueIds = new Set((seasons || []).filter(row => eligibleSeasonIds.has(row.id)).map(row => row.league_id));
+    rankingLeagues = candidateLeagues.filter(row => eligibleLeagueIds.has(row.id));
+    fillRankingSelect($("rankingLeagueSelect"), rankingLeagues, row => row.name + " (" + row.id + ")");
+    $("rankingCompetitionType").value = "league";
     updateRankingScopeFields();
-    if($("rankingCompetitionType").value==="tournament")await loadTournamentRankingOptions();
-    else if(rankingLeagues.length)await loadRankingOptions();
-    else rankingsMessage(t("noAssignedLeagues"),true);
+    if (rankingLeagues.length) await loadRankingOptions();
+    else rankingsMessage("個人順位を搭載したリーグがありません。", true);
   }
-
   async function loadRankingOptions() {
     if($("rankingCompetitionType").value==="tournament"){await loadTournamentRankingOptions();return;}
     const leagueId=$("rankingLeagueSelect").value;
@@ -5169,7 +5174,12 @@ async function openCommunication() {
       client.from("teams").select("id,league_id,name,short_name,is_active").eq("league_id",leagueId).order("name")
     ]);
     if(seasonsResult.error||teamsResult.error){rankingsMessage(t("rankingLoadError")+(seasonsResult.error||teamsResult.error).message,true);return;}
-    rankingSeasons=seasonsResult.data||[];rankingTeams=teamsResult.data||[];
+    const candidateSeasons=seasonsResult.data||[];
+    const candidateSeasonIds=candidateSeasons.map(row=>row.id);
+    const {data:enabledCategories,error:enabledCategoryError}=candidateSeasonIds.length?await client.from("ranking_categories").select("season_id").in("season_id",candidateSeasonIds).eq("enabled",true):{data:[],error:null};
+    if(enabledCategoryError){rankingsMessage(t("rankingLoadError")+enabledCategoryError.message,true);return;}
+    const enabledSeasonIds=new Set((enabledCategories||[]).map(row=>row.season_id));
+    rankingSeasons=candidateSeasons.filter(row=>enabledSeasonIds.has(row.id));rankingTeams=teamsResult.data||[];
     fillRankingSelect($("rankingSeasonSelect"),rankingSeasons,row=>row.name+(row.is_archived?" · "+t("archived"):""));
     fillRankingSelect($("rankingPlayerTeam"),rankingTeams,row=>row.name+(row.short_name?" ("+row.short_name+")":""));
     const noTeam=document.createElement("option");noTeam.value="";noTeam.textContent="—";$("rankingPlayerTeam").prepend(noTeam);
