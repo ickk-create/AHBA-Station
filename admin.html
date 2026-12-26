@@ -517,7 +517,7 @@
           <input id="leagueOwner" type="text" maxlength="100" placeholder="例：League Owner">
           <label for="leagueDiscordUrl">Discord招待URL</label>
           <input id="leagueDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
-          <label for="leagueDiscordCode">Discordサーバーコード</label>
+          <label for="leagueDiscordCode">Roblox リーグサーバーコード</label>
           <input id="leagueDiscordCode" type="text" maxlength="80">
           <label for="leagueRobloxCommunityUrl">RobloxコミュニティURL</label>
           <input id="leagueRobloxCommunityUrl" type="url" maxlength="500" placeholder="https://www.roblox.com/communities/...">
@@ -826,7 +826,7 @@
               <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>氏名</th><th>役職</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="staffManagementBody"></tbody></table></div>
               <form id="staffForm" class="admin-create-form league-form">
                 <h4 id="staffFormHeading">スタッフを追加</h4>
-                <label id="staffNameLabel" for="staffName">氏名</label><input id="staffName" maxlength="100" required>
+                <label for="staffPlayerSelect">スタッフ（選手マスターから選択）</label><select id="staffPlayerSelect"><option value="">選択しない（氏名を直接入力）</option></select><label id="staffNameLabel" for="staffName">氏名</label><input id="staffName" maxlength="100" required>
                 <label id="staffRoleLabel" for="staffRole">役職名（自由記述）</label><input id="staffRole" maxlength="100" placeholder="役職名を自由に入力">
                 <label for="staffSortOrder">表示順（数字が小さいほど上）</label><input id="staffSortOrder" type="number" min="0" step="1" value="1" required>
                 <label id="staffAssignmentLabel" for="staffAssignment">担当</label><input id="staffAssignment" maxlength="100" placeholder="例：投手、打撃、守備・走塁">
@@ -854,7 +854,7 @@
           <div class="admin-table-wrap"><table class="admin-table" id="leagueStaffTable"><thead><tr><th>氏名</th><th>役職名</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="leagueStaffManagementBody"></tbody></table></div>
           <form id="leagueStaffForm" class="admin-create-form league-form">
             <h4 id="leagueStaffFormHeading">リーグスタッフを追加</h4>
-            <label id="leagueStaffNameLabel" for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
+            <label for="leagueStaffPlayerSelect">スタッフ（選手マスターから選択）</label><select id="leagueStaffPlayerSelect"><option value="">選択しない（氏名を直接入力）</option></select><label id="leagueStaffNameLabel" for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
             <label id="leagueStaffRoleLabel" for="leagueStaffRole">役職名（自由記述）</label><input id="leagueStaffRole" maxlength="120" placeholder="例：リーグ代表、運営責任者、審判統括">
             <label for="leagueStaffSortOrder">表示順（数字が小さいほど上）</label><input id="leagueStaffSortOrder" type="number" min="0" step="1" value="1" required>
             <label id="leagueStaffAssignmentLabel" for="leagueStaffAssignment">担当</label><input id="leagueStaffAssignment" maxlength="120">
@@ -1481,15 +1481,6 @@
   <section id="playerListView" class="player-center-view">
     <div class="player-center-toolbar">
       <input id="playerCenterSearch" type="search" placeholder="選手名・選手ID・旧姓・別名で検索" aria-label="選手検索">
-      <select id="playerCenterStatus" aria-label="選手状態で絞り込み">
-        <option value="">すべての選手状態</option>
-        <option value="active">現役</option>
-        <option value="retired">引退</option>
-        <option value="departed">退団</option>
-        <option value="contract_ended">契約終了</option>
-        <option value="other">その他</option>
-        <option value="unset">未設定</option>
-      </select>
       <select id="playerCenterActive" aria-label="有効・無効で絞り込み">
         <option value="all">有効・無効すべて</option>
         <option value="active">有効</option>
@@ -1500,7 +1491,7 @@
     <p id="playerCenterCount" class="muted"></p>
     <div class="admin-table-wrap">
       <table class="admin-table player-center-table">
-        <thead><tr><th>選手ID</th><th>選手名</th><th>国籍</th><th>選手状態</th><th>登録状態</th><th>操作</th></tr></thead>
+        <thead><tr><th>選手ID</th><th>選手名</th><th>国籍</th><th>登録状態</th><th>操作</th></tr></thead>
         <tbody id="globalPlayersBody"></tbody>
       </table>
     </div>
@@ -1517,15 +1508,6 @@
       <input id="globalPlayerNationality" maxlength="160">
       <label for="globalPlayerProfile">プロフィール</label>
       <textarea id="globalPlayerProfile" rows="4" maxlength="4000"></textarea>
-      <label for="globalPlayerStatus">選手状態</label>
-      <select id="globalPlayerStatus">
-        <option value="">未設定</option>
-        <option value="active">現役</option>
-        <option value="retired">引退</option>
-        <option value="departed">退団</option>
-        <option value="contract_ended">契約終了</option>
-        <option value="other">その他</option>
-      </select>
       <fieldset class="player-position-fieldset">
         <legend>守備位置（複数選択可・優先順位なし）</legend>
         <div id="globalPlayerPositionOptions" class="player-position-options"><span class="muted">読み込み中...</span></div>
@@ -1549,7 +1531,6 @@
     <nav class="player-detail-tabs" aria-label="選手詳細">
       <button type="button" class="is-active" data-player-detail-tab="basic">基本情報</button>
       <button type="button" data-player-detail-tab="affiliations">所属履歴</button>
-      <button type="button" data-player-detail-tab="contracts">契約履歴</button>
       <button type="button" data-player-detail-tab="stats">成績</button>
       <button type="button" data-player-detail-tab="logs">操作履歴</button>
     </nav>
