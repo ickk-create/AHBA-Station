@@ -1323,6 +1323,16 @@
       }
 
       const admins = data.admins || [];
+      const adminIds = admins.map(admin => admin.id).filter(Boolean);
+      const [profileResult, playerResult] = await Promise.all([
+        adminIds.length ? client.from("profiles").select("id,player_id").in("id", adminIds) : Promise.resolve({data:[],error:null}),
+        client.from("players").select("id,display_name,is_active,merged_into_player_id").order("display_name")
+      ]);
+      if (profileResult.error || playerResult.error) throw (profileResult.error || playerResult.error);
+      const adminPlayerLinks = profileResult.data || [];
+      const adminPlayerMap = new Map(adminPlayerLinks.map(row => [row.id, row.player_id]));
+      const linkedPlayerOwners = new Map(adminPlayerLinks.filter(row => row.player_id).map(row => [row.player_id, row.id]));
+      const adminPlayers = (playerResult.data || []).filter(player => player.is_active && !player.merged_into_player_id);
 
       if (admins.length === 0) {
         message.textContent = art("noAdmins");
@@ -1352,6 +1362,31 @@
         statusCell.className = admin.is_active
           ? "admin-status-active"
           : "admin-status-inactive";
+
+        const mappingCell = document.createElement("td");
+        const playerSelect = document.createElement("select");
+        playerSelect.className = "admin-inline-player-link";
+        const noLink = document.createElement("option"); noLink.value = ""; noLink.textContent = "紐付けなし"; playerSelect.appendChild(noLink);
+        const currentPlayerId = adminPlayerMap.get(admin.id) || "";
+        for (const player of adminPlayers) {
+          const option = document.createElement("option"); option.value = player.id;
+          option.textContent = player.display_name + "（" + player.id.slice(0,8) + "）";
+          const owner = linkedPlayerOwners.get(player.id);
+          if (owner && owner !== admin.id) { option.disabled = true; option.textContent += "（他Adminに紐付け済み）"; }
+          playerSelect.appendChild(option);
+        }
+        playerSelect.value = currentPlayerId;
+        const savePlayerLink = document.createElement("button"); savePlayerLink.type = "button"; savePlayerLink.className = "outline-button"; savePlayerLink.textContent = "保存"; savePlayerLink.style.marginLeft = "6px";
+        savePlayerLink.addEventListener("click", async () => {
+          savePlayerLink.disabled = true;
+          try {
+            const {error} = await client.from("profiles").update({player_id: playerSelect.value || null}).eq("id", admin.id);
+            if (error) throw error;
+            await loadAdminList();
+          } catch (error) { alert("Admin IDとPlayer IDを紐付けできませんでした: " + error.message); savePlayerLink.disabled = false; }
+        });
+        mappingCell.append(playerSelect, savePlayerLink);
+        tr.appendChild(mappingCell);
 
         const actionCell = document.createElement("td");
 
