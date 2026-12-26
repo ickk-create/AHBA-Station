@@ -884,7 +884,7 @@
     if (discordCode) {
 
       discordCode.textContent =
-        discord.code || "--";
+        league.robloxLeagueServerCode || discord.code || "--";
 
     }
 
