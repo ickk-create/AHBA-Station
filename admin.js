@@ -1297,7 +1297,7 @@
 
     $("adminAccountsCard").hidden = !roles.includes("super_admin");
     $("superAdminLoginIdPanel").hidden = !roles.includes("super_admin");
-    $("globalPlayersCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
+    $("globalPlayersCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin") || roles.includes("league_admin"));
     $("overviewCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     $("newsManagementCard").hidden = !(roles.includes("super_admin") || roles.includes("ahba_admin"));
     loadGlobalPlayers();
@@ -2803,6 +2803,8 @@ async function openCommunication() {
 
     if (!editingLeagueId) payload.id = $("leagueId").value.trim();
 
+    const savedLeagueId = editingLeagueId;
+    const isSuperAdminEditor = getAdminRoles(currentProfile).includes("super_admin");
     button.disabled = true;
     setLeagueMessage(t("saving"));
 
@@ -2816,7 +2818,8 @@ async function openCommunication() {
 
       resetLeagueForm();
       setLeagueMessage(t("leagueSaved"));
-      await loadLeagueManagement();
+      if (isSuperAdminEditor) await loadLeagueManagement();
+      else await loadLeagueOperations(savedLeagueId);
       await loadLeagueOptions();
     } catch (error) {
       console.error("League save error:", error);
