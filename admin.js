@@ -3688,7 +3688,7 @@ async function openCommunication() {
     node.dataset.state = error ? "error" : "normal";
   }
   function resetPlayerForm() {
-    editingPlayerId = null; $("playerForm").reset(); $("playerActive").checked = true; $("playerNotes").value = ""; populateGlobalPlayerSelect($("playerGlobalSelect")); $("playerName").readOnly = false;
+    editingPlayerId = null; $("playerForm").reset(); $("playerActive").checked = true; $("playerNotes").value = ""; populateGlobalPlayerSelect($("playerGlobalSelect")); $("playerName").readOnly = false; $("playerNationality").readOnly = false;
     $("playerFormHeading").textContent = t("playerAdd"); $("savePlayerButton").textContent = t("playerCreate"); $("cancelPlayerEdit").hidden = true;
   }
   function resetStaffForm() {
@@ -3712,7 +3712,7 @@ async function openCommunication() {
     const row = document.createElement("tr");
     row.dataset.transferForm = player.id;
     row.dataset.rosterTransferForm = "true";
-    const cell = document.createElement("td"); cell.colSpan = 6;
+    const cell = document.createElement("td"); cell.colSpan = 7;
     const form = document.createElement("form"); form.className = "admin-create-form league-form";
     const heading = document.createElement("h4"); heading.textContent = player.name + " の移籍・退団";
     const help = document.createElement("p"); help.className = "muted";
@@ -3798,10 +3798,10 @@ async function openCommunication() {
     if (players.error || staff.error) { rosterMessage(art("dataFetchError") + (players.error || staff.error).message, true); return; }
     for (const p of players.data || []) {
       const row=document.createElement("tr");
-      [p.jersey_number || "—",p.name,p.position || "—",p.notes ? "あり" : "—",p.is_active ? t("registered") : t("notRegistered")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
+      [p.jersey_number || "—",p.name,p.position || "—",({draft:"Draft",receive:"Receive",sign:"Sign"})[p.acquisition_type] || "—",p.notes ? "あり" : "—",p.is_active ? t("registered") : t("notRegistered")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
       const td=document.createElement("td"), edit=document.createElement("button"), del=document.createElement("button");
       edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent=t("edit");del.textContent=t("delete");del.style.marginLeft="6px";
-      edit.addEventListener("click",()=>{editingPlayerId=p.id;populateGlobalPlayerSelect($("playerGlobalSelect"),p.player_id||"");$("playerName").value=p.name||"";$("playerName").readOnly=!!p.player_id;$("playerNumber").value=p.jersey_number||"";$("playerPosition").value=p.position||"";$("playerNationality").value=p.nationality||"";$("playerNationality").readOnly=!!p.player_id;$("playerAcquisitionType").value=p.acquisition_type||"sign";$("playerBatting").value=p.batting_hand||"";$("playerThrowing").value=p.throwing_hand||"";$("playerProfile").value=p.profile||"";$("playerNotes").value=p.notes||"";$("playerActive").checked=!!p.is_active;$("playerFormHeading").textContent=t("playerEdit");$("savePlayerButton").textContent=t("saveChanges");$("cancelPlayerEdit").hidden=false;$("playerForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      edit.addEventListener("click",()=>{editingPlayerId=p.id;populateGlobalPlayerSelect($("playerGlobalSelect"),p.player_id||"");$("playerName").value=p.name||"";$("playerName").readOnly=!!p.player_id;$("playerNumber").value=p.jersey_number||"";$("playerPosition").value=p.position||"";$("playerNationality").value=p.nationality||"";$("playerNationality").readOnly=!!p.player_id;$("playerAcquisitionType").value=p.acquisition_type||"";$("playerBatting").value=p.batting_hand||"";$("playerThrowing").value=p.throwing_hand||"";$("playerProfile").value=p.profile||"";$("playerNotes").value=p.notes||"";$("playerActive").checked=!!p.is_active;$("playerFormHeading").textContent=t("playerEdit");$("savePlayerButton").textContent=t("saveChanges");$("cancelPlayerEdit").hidden=false;$("playerForm").scrollIntoView({behavior:"smooth",block:"start"});});
       del.addEventListener("click",async()=>{if(!window.confirm(p.name+t("deletePlayerConfirm")))return;const r=await client.from("team_players").delete().eq("id",p.id).eq("team_id",teamId).eq("season_id",seasonId);if(r.error)rosterMessage(t("deleteError")+r.error.message,true);else await loadRosterRecords();});
       if (p.player_id && p.is_active && canManageLeagueOperations()) {
         const move=document.createElement("button");move.type="button";move.className="outline-button";move.textContent="移籍・退団";move.style.marginLeft="6px";
