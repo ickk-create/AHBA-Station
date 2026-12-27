@@ -4309,8 +4309,9 @@ async function openCommunication() {
     $("heroSlideOrder").value = String(heroSlideRows.reduce((max, row) => Math.max(max, Number(row.sort_order) || 0), -1) + 1);
     $("heroSlideVariant").value = "identity";
     $("heroSlideAlignment").value = "left";
-    $("heroSlideAccentColor").value = "#64d6ff";
-    $("heroSlideOverlayOpacity").value = "0.72";
+    $("heroSlideAccentColor").value = "#55d8ff";
+    $("heroSlideTitleSize").value = "64";
+    $("heroSlideOverlayOpacity").value = "78";
     $("heroSlideImagePosition").value = "center";
     $("heroSlideActive").checked = true;
     $("heroSlideImagePreview").hidden = true;
@@ -4330,9 +4331,10 @@ async function openCommunication() {
     $("heroSlideVariant").value = row.variant || "identity";
     const design = row.design_settings && typeof row.design_settings === "object" ? row.design_settings : {};
     $("heroSlideAlignment").value = design.alignment === "center" ? "center" : "left";
-    $("heroSlideAccentColor").value = /^#[0-9a-f]{6}$/i.test(design.accent_color || "") ? design.accent_color : "#64d6ff";
-    $("heroSlideOverlayOpacity").value = String(Math.min(0.9, Math.max(0.25, Number(design.overlay_opacity) || 0.72)));
-    $("heroSlideImagePosition").value = ["center","top","bottom","left","right"].includes(design.image_position) ? design.image_position : "center";
+    $("heroSlideAccentColor").value = /^#[0-9a-f]{6}$/i.test(design.accent_color || "") ? design.accent_color : "#55d8ff";
+    $("heroSlideTitleSize").value = String(Math.min(76, Math.max(32, Number(design.title_size) || 64)));
+    $("heroSlideOverlayOpacity").value = String(Math.min(90, Math.max(25, Number(design.overlay_opacity) || 78)));
+    $("heroSlideImagePosition").value = ["center","top","bottom","left","right"].includes(design.background_position) ? design.background_position : "center";
     ["eyebrow","title","description","linkLabel"].forEach(prefix => {
       const value = row[prefix === "linkLabel" ? "link_label" : prefix] || {};
       const fieldPrefix = heroSlidePrefixLabels[prefix];
@@ -4468,8 +4470,9 @@ async function openCommunication() {
         design_settings: {
           alignment: $("heroSlideAlignment").value,
           accent_color: $("heroSlideAccentColor").value,
-          overlay_opacity: Math.min(0.9, Math.max(0.25, Number($("heroSlideOverlayOpacity").value) || 0.72)),
-          image_position: $("heroSlideImagePosition").value
+          title_size: Math.min(76, Math.max(32, Number($("heroSlideTitleSize").value) || 64)),
+          overlay_opacity: Math.min(90, Math.max(25, Number($("heroSlideOverlayOpacity").value) || 78)),
+          background_position: $("heroSlideImagePosition").value
         },
         eyebrow: heroSlideLocalizedInput("eyebrow"),
         title: heroSlideLocalizedInput("title"),
