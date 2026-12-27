@@ -2350,9 +2350,20 @@ playerProfileClose: "關閉",
       const leagueMap=new Map(leagueRows.map(league=>[String(league.id),league]));
       const publishedSeasonIds=new Set(seasonRows.map(season=>String(season.id)));
       const manualSeasonIds=new Set(seasonRows.filter(season=>season.standings_mode==="manual").map(season=>String(season.id)));
-      const automaticRows=rows.filter(row=>
+      const publishedAutomaticRows=rows.filter(row=>
         row.event_type==="tournament" ||
         (row.event_type==="league" && publishedLeagueIds.has(String(row.league_id)) && publishedSeasonIds.has(String(row.season_id)) && !manualSeasonIds.has(String(row.season_id)))
+      );
+      const seasonsWithStandings=new Set(publishedAutomaticRows
+        .filter(row=>row.event_type==="league"&&Number(row.played||0)>0)
+        .map(row=>String(row.season_id)));
+      const tournamentsWithStandings=new Set(publishedAutomaticRows
+        .filter(row=>row.event_type==="tournament"&&Number(row.played||0)>0)
+        .map(row=>String(row.tournament_id)));
+      const automaticRows=publishedAutomaticRows.filter(row=>
+        row.event_type==="league"
+          ? seasonsWithStandings.has(String(row.season_id))
+          : tournamentsWithStandings.has(String(row.tournament_id))
       );
       const manualRows=seasonRows.filter(season=>season.standings_mode==="manual"&&publishedLeagueIds.has(String(season.league_id))).flatMap(season=>{
         const league=leagueMap.get(String(season.league_id));
