@@ -821,13 +821,19 @@
         )
       : allTeams;
 
-    const teamCountLabel =
-      leagueTranslations[currentLanguage].teams.count;
+    const currentSeason = seasons.find(isCurrentSeason);
+    const currentSeasonTeams = currentSeason
+      ? allTeams.filter(team => seasonTeams.some(link =>
+          String(link.team_id) === String(team.id) &&
+          String(link.season_id) === String(currentSeason.id)
+        ))
+      : [];
+    const teamCountLabel = leagueTranslations[currentLanguage].teams.count;
 
     $("#leagueTeamCount").textContent =
       currentLanguage === "en"
-        ? `${teams.length} ${teamCountLabel}`
-        : `${teams.length}${teamCountLabel}`;
+        ? `${currentSeasonTeams.length} ${teamCountLabel}`
+        : `${currentSeasonTeams.length}${teamCountLabel}`;
 
     const teamsList = $("#teamsList");
     teamsList.innerHTML = "";
