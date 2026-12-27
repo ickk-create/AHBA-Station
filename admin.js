@@ -3516,7 +3516,7 @@ async function openCommunication() {
           period + "・背番号 " + (row.jersey_number || "—") + "・守備位置 " + (row.position || "—") + "・" + (row.is_active ? "登録中" : "登録終了"));
       }
       if (playerDetailCache.movements.length) {
-        const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
+        const reasonLabels = {pre_sign:"Pre-sign",draft:"Draft",sign:"sign",waiver:"waiver",release:"release",remove:"remove",receive:"receive",trade:"Trade",suspended:"Suspended",free_agency:"FA移籍",contract_expired:"契約満了",retirement:"引退",other:"その他"};
         for (const movement of playerDetailCache.movements) {
           addLine("移籍履歴：" + (movement.reason==="draft"&&movement.draft_round ? "Draft（"+movement.draft_round+"巡目）" : (reasonLabels[movement.reason] || movement.reason)),
             (movement.from_team?.name || "所属なし") + " → " + (movement.to_team?.name || "退団") +
@@ -3715,14 +3715,14 @@ async function openCommunication() {
     row.dataset.transferForm = player.id;
     row.dataset.rosterTransferForm = "true";
     const cell = document.createElement("td"); cell.colSpan = 7;
-    const form = document.createElement("form"); form.className = "admin-create-form league-form";
+    const form = document.createElement("form"); form.className = "admin-create-form league-form roster-transfer-form";
     const heading = document.createElement("h4"); heading.textContent = player.name + " の移籍・退団";
     const help = document.createElement("p"); help.className = "muted";
     help.textContent = "このリーグ内でのみ処理します。Tradeはトレード、receiveは他チームからの獲得、releaseは非ドラフト選手（Pre-signを含む）の放出、removeはドラフト選手の放出に使用します。";
     form.append(heading, help);
     const makeLabel = (labelText, control) => { const label=document.createElement("label"); label.append(document.createTextNode(labelText),control); form.appendChild(label); };
     const reason = document.createElement("select");
-    for (const [value,label] of [["trade","Trade"],["receive","receive（獲得）"],["release","release"],["remove","remove"]]) {
+    for (const [value,label] of [["trade","Trade"],["receive","receive（獲得）"],["release","release"],["remove","remove"],["suspended","Suspended（停止）"]]) {
       const option=document.createElement("option"); option.value=value; option.textContent=label; reason.appendChild(option);
     }
     makeLabel("移籍・退団理由",reason);
