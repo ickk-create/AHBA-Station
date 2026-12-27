@@ -1003,7 +1003,7 @@
     const container = $("#leagueTodayGamesList");
     if (!section || !container) return;
     const seasons = Array.isArray(league.seasons) ? league.seasons : [];
-    const currentSeason = seasons.find(isCurrentSeason) || seasons[0];
+    const currentSeason = seasons.find(isCurrentSeason);
     const games = Array.isArray(league.games) ? league.games : [];
     if (!currentSeason) {
       section.hidden = true;
@@ -1446,7 +1446,7 @@
         staff: staffRows || []
       };
       activeLeague = league;
-      const currentSeason = seasonRows.find(season => season.is_current);
+      const currentSeason = seasonRows.find(isCurrentSeason);
       selectedSeasonId = seasonRows.length ? String((currentSeason || seasonRows[0]).id) : "";
       renderLeague(league);
     } catch (error) {
