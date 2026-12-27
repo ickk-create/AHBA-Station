@@ -700,7 +700,8 @@
         </div>
         <label for="operationLeagueSelect" data-i18n="leagueSelect">管理対象リーグ</label><select id="operationLeagueSelect"></select>
         <p id="leagueOperationsMessage" class="muted" role="status"></p>
-        <nav class="player-center-nav" aria-label="リーグ・チーム編集"><button type="button" class="player-center-nav-button is-active" data-league-ops-view="teams">チーム・シーズン管理</button><button type="button" class="player-center-nav-button" data-league-ops-view="league">リーグ・スタッフ管理</button></nav>
+        <nav class="player-center-nav" aria-label="リーグ管理"><button type="button" class="player-center-nav-button is-active" data-league-ops-view="league">リーグ</button><button type="button" class="player-center-nav-button" data-league-ops-view="seasons">シーズン</button><button type="button" class="player-center-nav-button" data-league-ops-view="teams">チーム</button></nav>
+        <section class="league-ops-card" data-league-ops-page="league" id="assignedLeagueInfoPanel" style="margin:16px 0"><h3>リーグ基本情報</h3><div id="assignedLeagueInfoEditor"></div></section>
         <section class="league-ops-card" data-league-ops-page="league" style="margin:16px 0">
           <h3>順位決定方式・勝ち点設定</h3>
           <p class="muted">選択中の担当リーグについて、順位表の計算方法と勝ち点を設定します。</p>
@@ -771,7 +772,7 @@
               <div class="league-panel-actions"><button type="submit" id="saveTeamButton" class="primary-button">チームを登録</button><button type="button" id="cancelTeamEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
           </section>
-          <section class="league-ops-card" data-league-ops-page="teams"><h3 id="seasonManagementTitle">シーズン管理</h3>
+          <section class="league-ops-card" data-league-ops-page="seasons"><h3 id="seasonManagementTitle">シーズン管理</h3>
             <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>シーズン名</th><th>期間</th><th>現行</th><th>公開</th><th>状態</th><th>操作</th></tr></thead><tbody id="seasonManagementBody"></tbody></table></div>
             <form id="seasonForm" class="admin-create-form league-form"><h4 id="seasonFormHeading">シーズンを新規登録</h4>
               <label id="seasonNameLabel" for="seasonName">シーズン名</label><input id="seasonName" maxlength="100" required>
@@ -838,7 +839,7 @@
           </div>
         </section>
 
-        <section class="league-ops-card" id="seasonTeamsPanel">
+        <section class="league-ops-card" id="seasonTeamsPanel" data-league-ops-page="seasons">
           <h3 id="seasonTeamsTitle">シーズン参加チーム</h3>
           <p id="seasonTeamsDesc" class="muted">各シーズンに参加するチームを登録します。既存の選手・スタッフ名簿の紐付けは保持されます。</p>
           <label id="participationSeasonLabel" for="participationSeasonSelect">対象シーズン</label>
