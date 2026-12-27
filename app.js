@@ -3520,30 +3520,42 @@ function createNoticeCard(notice) {
       const ids = rows.map(row => row.id).filter(Boolean);
       if (ids.length) {
         try {
-          const teamParams = new URLSearchParams({
-            select: "id,league_id,name,short_name,is_active",
-            is_active: "eq.true",
+          const seasonParams = new URLSearchParams({
+            select: "id,league_id,is_current,is_archived,end_date",
             league_id: `in.(${ids.map(id => JSON.stringify(String(id))).join(",")})`,
-            order: "name.asc"
+            is_published: "eq.true"
           });
-          const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
+          const seasonResponse = await fetch(`${SUPABASE_URL}/rest/v1/seasons?${seasonParams.toString()}`, {
             headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
           });
-          if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
-          const teamRows = await teamResponse.json();
-          const byLeague = new Map();
-          teamRows.forEach(team => {
-            const key = String(team.league_id);
-            if (!byLeague.has(key)) byLeague.set(key, []);
-            byLeague.get(key).push({ id: team.id, name: team.name, country: "" });
-          });
+          if (!seasonResponse.ok) throw new Error(`Supabase seasons request failed: ${seasonResponse.status}`);
+          const seasonRows = await seasonResponse.json();
+          const today = new Date().toISOString().slice(0, 10);
+          const currentSeasonIds = seasonRows.filter(season => season.is_current && !season.is_archived && (!season.end_date || season.end_date >= today)).map(season => season.id);
+          const countByLeague = new Map();
+          if (currentSeasonIds.length) {
+            const membershipParams = new URLSearchParams({
+              select: "season_id,team_id",
+              season_id: `in.(${currentSeasonIds.map(id => JSON.stringify(String(id))).join(",")})`
+            });
+            const membershipResponse = await fetch(`${SUPABASE_URL}/rest/v1/season_teams?${membershipParams.toString()}`, {
+              headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
+            });
+            if (!membershipResponse.ok) throw new Error(`Supabase season teams request failed: ${membershipResponse.status}`);
+            const memberships = await membershipResponse.json();
+            const leagueBySeason = new Map(seasonRows.map(season => [String(season.id), String(season.league_id)]));
+            memberships.forEach(link => {
+              const leagueId = leagueBySeason.get(String(link.season_id));
+              if (leagueId) countByLeague.set(leagueId, (countByLeague.get(leagueId) || 0) + 1);
+            });
+          }
           D.leagues = D.leagues.map(league => ({
             ...league,
-            teams: byLeague.get(String(league.id)) || league.teams || []
+            teams: Array.from({ length: countByLeague.get(String(league.id)) || 0 }, (_, index) => ({ id: `current-${league.id}-${index}` }))
           }));
           renderLeagues();
         } catch (teamError) {
-          console.warn("Public league cards loaded, but team counts could not be refreshed:", teamError);
+          console.warn("Public league cards loaded, but current-season team counts could not be refreshed:", teamError);
         }
       }
     } catch (error) {
@@ -3555,7 +3567,7 @@ function createNoticeCard(notice) {
   async function loadPublicGames() {
     try {
       const baseSelect = "id,league_id,season_id,tournament_id,scheduled_at,status,home_score,away_score,counts_for_standings,detail,home:teams!games_home_team_id_fkey(name),away:teams!games_away_team_id_fkey(name)";
-      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published,is_current,is_archived),league:leagues(name,is_published)";
+      const seasonSelect = baseSelect + ",season:seasons!inner(name,is_published,is_current,is_archived,end_date),league:leagues(name,is_published)";
       const tournamentSelect = baseSelect + ",tournament:tournaments!inner(name,description,is_published,end_date)";
       const headers = {
         apikey: SUPABASE_PUBLISHABLE_KEY,
@@ -3638,8 +3650,8 @@ function createNoticeCard(notice) {
           status: String(row.status || "scheduled").toLowerCase(),
           round: row.detail?.round || row.detail?.roundTitle || "",
           seasonName: row.season?.name || "",
-          seasonIsCurrent: typeof row.season?.is_current === "boolean" ? row.season.is_current : undefined,
-          seasonIsArchived: typeof row.season?.is_archived === "boolean" ? row.season.is_archived : undefined,
+          seasonIsCurrent: typeof row.season?.is_current === "boolean" ? (row.season.is_current && !row.season?.is_archived && (!row.season?.end_date || row.season.end_date >= new Date().toISOString().slice(0, 10))) : undefined,
+          seasonIsArchived: typeof row.season?.is_archived === "boolean" ? (row.season.is_archived || (!!row.season?.end_date && row.season.end_date < new Date().toISOString().slice(0, 10))) : undefined,
           tournamentEndDate: row.tournament?.end_date || "",
           countsForStandings: row.counts_for_standings,
           detail: row.detail || null,
