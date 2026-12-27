@@ -1698,10 +1698,11 @@ playerProfileClose: "關閉",
       if (!slide) return;
       const eyebrow=slide.querySelector("[data-hero-eyebrow]"), title=slide.querySelector("[data-hero-title]"), description=slide.querySelector("[data-hero-description]"), link=slide.querySelector("[data-hero-link]");
       const design = row.design_settings && typeof row.design_settings === "object" ? row.design_settings : {};
-      const accent = /^#[0-9a-f]{6}$/i.test(design.accent_color || "") ? design.accent_color : "#64d6ff";
+      const accent = /^#[0-9a-f]{6}$/i.test(design.accent_color || "") ? design.accent_color : "#55d8ff";
       slide.style.setProperty("--hero-accent-color", accent);
-      slide.style.setProperty("--hero-overlay-opacity", String(Math.min(0.9, Math.max(0.25, Number(design.overlay_opacity) || 0.72))));
-      slide.style.backgroundPosition = ({center:"center",top:"center top",bottom:"center bottom",left:"left center",right:"right center"}[design.image_position] || "center");
+      slide.style.setProperty("--hero-title-size", Math.min(76, Math.max(32, Number(design.title_size) || 64)) + "px");
+      slide.style.setProperty("--hero-overlay-opacity", String(Math.min(90, Math.max(25, Number(design.overlay_opacity) || 78)) / 100));
+      slide.style.backgroundPosition = ({center:"center",top:"center top",bottom:"center bottom",left:"left center",right:"right center"}[design.background_position] || "center");
       slide.classList.toggle("hero-text-centered", design.alignment === "center");
       if (eyebrow) eyebrow.textContent=heroSlideText(row.eyebrow);
       if (title) title.textContent=heroSlideText(row.title);
