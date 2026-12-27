@@ -115,7 +115,8 @@
         const memberships=await api("season_teams",membershipParams);
         const memberIds=new Set(memberships.map(row=>String(row.season_id)));
         const teamSeasons=seasonRows.filter(season=>memberIds.has(String(season.id)));
-        const today=new Date().toISOString().slice(0,10);\n        const current=teamSeasons.find(season=>season.is_current&&!season.is_archived&&(!season.end_date||season.end_date>=today));
+        const today=new Date().toISOString().slice(0,10);
+        const current=teamSeasons.find(season=>season.is_current&&!season.is_archived&&(!season.end_date||season.end_date>=today));
         const chosenSeason=current || teamSeasons[0];
         teamSeasonId=chosenSeason ? String(chosenSeason.id) : "";
         teamSeasonName=chosenSeason ? chosenSeason.name : "";
