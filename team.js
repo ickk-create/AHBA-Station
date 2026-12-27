@@ -52,16 +52,17 @@
   function showCards(target, rows, emptyText, renderer){
     target.innerHTML = rows.length ? rows.map(renderer).join("") : '<div class="team-empty">'+esc(emptyText)+'</div>';
   }
+  function sortRosterPlayers(rows){const rank={pm:0,pre_sign:1,draft:2,receive:3,sign:4};return [...rows].sort((a,b)=>(rank[a.acquisition_type]??99)-(rank[b.acquisition_type]??99)||(a.acquisition_type==="draft"?(a.draft_round??999)-(b.draft_round??999):0)||new Date(a.created_at||0)-new Date(b.created_at||0)||String(a.id).localeCompare(String(b.id)));}
   async function loadSeasonRoster(){
     const seasonId=teamSeasonId;
     $("teamPlayersList").innerHTML=""; $("teamStaffList").innerHTML="";
     if(!seasonId){$("teamSeasonMessage").textContent=text[lang].emptyPlayers;return;}
     $("teamSeasonMessage").textContent=text[lang].loading;
     try{
-      const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
+      const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,acquisition_type,draft_round,created_at",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"created_at.asc"});
       const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,season_id:"eq."+seasonId,is_active:"eq.true",order:"sort_order.asc,role_title.asc.nullslast,name.asc"});
       const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
-      showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
+      showCards($("teamPlayersList"),sortRosterPlayers(players),text[lang].emptyPlayers,p=>{
         const meta=[displayPosition(p.position),p.nationality].filter(Boolean).map(esc).join(" · ");
         const hands=[p.batting_hand?text[lang].bats+" "+displayHand(p.batting_hand):"",p.throwing_hand?text[lang].throws+" "+displayHand(p.throwing_hand):""].filter(Boolean).join(" / ");
         return '<article class="team-detail-card"><div class="team-detail-number">'+esc(p.jersey_number||"—")+'</div><h3>'+esc(p.name)+'</h3>'+(meta?'<div class="team-detail-role">'+meta+'</div>':"")+(hands?'<small>'+esc(hands)+'</small>':"")+(p.profile?'<p>'+esc(p.profile)+'</p>':"")+'</article>';
@@ -77,10 +78,10 @@
     $("teamPlayersList").innerHTML=""; $("teamStaffList").innerHTML="";
     $("teamSeasonMessage").textContent=text[lang].loading;
     try{
-      const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,name.asc"});
+      const playerParams=new URLSearchParams({select:"id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,acquisition_type,draft_round,created_at",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"created_at.asc"});
       const staffParams=new URLSearchParams({select:"id,name,role_title,assignment,profile",team_id:"eq."+team.id,tournament_id:"eq."+tournamentId,is_active:"eq.true",order:"sort_order.asc,role_title.asc.nullslast,name.asc"});
       const [players,staff]=await Promise.all([api("team_players",playerParams),api("team_staff",staffParams)]);
-      showCards($("teamPlayersList"),players,text[lang].emptyPlayers,p=>{
+      showCards($("teamPlayersList"),sortRosterPlayers(players),text[lang].emptyPlayers,p=>{
         const meta=[displayPosition(p.position),p.nationality].filter(Boolean).map(esc).join(" · ");
         const hands=[p.batting_hand?text[lang].bats+" "+displayHand(p.batting_hand):"",p.throwing_hand?text[lang].throws+" "+displayHand(p.throwing_hand):""].filter(Boolean).join(" / ");
         return '<article class="team-detail-card"><div class="team-detail-number">'+esc(p.jersey_number||"—")+'</div><h3>'+esc(p.name)+'</h3>'+(meta?'<div class="team-detail-role">'+meta+'</div>':"")+(hands?'<small>'+esc(hands)+'</small>':"")+(p.profile?'<p>'+esc(p.profile)+'</p>':"")+'</article>';
