@@ -2339,7 +2339,7 @@ playerProfileClose: "關閉",
       const [res,leagueResponse,seasonResponse]=await Promise.all([
         fetch(SUPABASE_URL+"/rest/v1/ahba_event_standings?select=season_id,tournament_id,event_key,event_name,event_type,league_id,league_name,season_name,team_id,team_name,played,wins,losses,draws,win_pct,runs_for,runs_against,run_diff,points,ranking_method,tie_breaker_order,head_to_head_records&order=event_type.asc,event_name.asc,team_name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
         fetch(SUPABASE_URL+"/rest/v1/leagues?select=id,is_published,ranking_method&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
-        fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,league_id,name,standings_mode,manual_standings,games_per_team&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
+        fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,league_id,name,is_archived,standings_mode,manual_standings,games_per_team&is_published=eq.true",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
       ]);
       if(!res.ok)throw new Error("Standings request failed: "+res.status);
       if(!leagueResponse.ok)throw new Error("Published leagues request failed: "+leagueResponse.status);
@@ -2348,10 +2348,11 @@ playerProfileClose: "關閉",
       if(!Array.isArray(rows)||!Array.isArray(leagueRows)||!Array.isArray(seasonRows))throw new Error("Invalid standings, league or season response");
       const publishedLeagueIds=new Set(leagueRows.map(league=>String(league.id)));
       const leagueMap=new Map(leagueRows.map(league=>[String(league.id),league]));
+      const publishedSeasonIds=new Set(seasonRows.map(season=>String(season.id)));
       const manualSeasonIds=new Set(seasonRows.filter(season=>season.standings_mode==="manual").map(season=>String(season.id)));
       const automaticRows=rows.filter(row=>
         row.event_type==="tournament" ||
-        (row.event_type==="league" && publishedLeagueIds.has(String(row.league_id)) && !manualSeasonIds.has(String(row.season_id)))
+        (row.event_type==="league" && publishedLeagueIds.has(String(row.league_id)) && publishedSeasonIds.has(String(row.season_id)) && !manualSeasonIds.has(String(row.season_id)))
       );
       const manualRows=seasonRows.filter(season=>season.standings_mode==="manual"&&publishedLeagueIds.has(String(season.league_id))).flatMap(season=>{
         const league=leagueMap.get(String(season.league_id));
@@ -2688,17 +2689,21 @@ playerProfileClose: "關閉",
       refreshPlayerRankingSeasonLabels();
     };
     try{
-      const [sr,tr,cr]=await Promise.all([
+      const [sr,tr,cr,pr]=await Promise.all([
         fetch(SUPABASE_URL+"/rest/v1/seasons?select=id,name,league_id,is_current,is_archived,start_date,leagues(name)&is_published=eq.true&order=start_date.desc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
         fetch(SUPABASE_URL+"/rest/v1/tournaments?select=id,name&is_published=eq.true&order=name.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
-        fetch(SUPABASE_URL+"/rest/v1/ranking_categories?select=id,season_id,tournament_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
+        fetch(SUPABASE_URL+"/rest/v1/ranking_categories?select=id,season_id,tournament_id,category_key,label,sort_order,display_limit,decimal_places,value_suffix&enabled=eq.true&order=sort_order.asc",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}}),
+        fetch(SUPABASE_URL+"/rest/v1/player_rankings?select=category_id",{headers:{apikey:SUPABASE_PUBLISHABLE_KEY}})
       ]);
-      if(!sr.ok)throw new Error("Season request failed: "+sr.status);if(!tr.ok)throw new Error("Tournament request failed: "+tr.status);if(!cr.ok)throw new Error("Category request failed: "+cr.status);
-      const [seasons,tournaments,cats]=await Promise.all([sr.json(),tr.json(),cr.json()]);
-      playerRankingCategories=Array.isArray(cats)?cats:[];
-      playerRankingSeasons=(Array.isArray(seasons)?seasons:[]).filter(s=>s.league_id).sort((a,b)=>{if(!!a.is_current!==!!b.is_current)return a.is_current?-1:1;if(!!a.is_archived!==!!b.is_archived)return a.is_archived?1:-1;return String(b.start_date||"").localeCompare(String(a.start_date||""));});
+      if(!sr.ok)throw new Error("Season request failed: "+sr.status);if(!tr.ok)throw new Error("Tournament request failed: "+tr.status);if(!cr.ok)throw new Error("Category request failed: "+cr.status);if(!pr.ok)throw new Error("Player ranking data request failed: "+pr.status);
+      const [seasons,tournaments,cats,rankingRows]=await Promise.all([sr.json(),tr.json(),cr.json(),pr.json()]);
+      const populatedCategoryIds=new Set((Array.isArray(rankingRows)?rankingRows:[]).map(row=>String(row.category_id)));
+      playerRankingCategories=(Array.isArray(cats)?cats:[]).filter(category=>populatedCategoryIds.has(String(category.id)));
+      const rankedSeasonIds=new Set(playerRankingCategories.map(category=>String(category.season_id||"")).filter(Boolean));
+      const rankedTournamentIds=new Set(playerRankingCategories.map(category=>String(category.tournament_id||"")).filter(Boolean));
+      playerRankingSeasons=(Array.isArray(seasons)?seasons:[]).filter(s=>s.league_id&&rankedSeasonIds.has(String(s.id))).sort((a,b)=>{if(!!a.is_current!==!!b.is_current)return a.is_current?-1:1;if(!!a.is_archived!==!!b.is_archived)return a.is_archived?1:-1;return String(b.start_date||"").localeCompare(String(a.start_date||""));});
       const leagues=Array.from(new Map(playerRankingSeasons.map(s=>[String(s.league_id),{id:String(s.league_id),name:s.leagues?.name||String(s.league_id),type:"league"}])).values());
-      const tourneys=(Array.isArray(tournaments)?tournaments:[]).map(t=>({id:String(t.id),name:t.name,type:"tournament"}));
+      const tourneys=(Array.isArray(tournaments)?tournaments:[]).filter(t=>rankedTournamentIds.has(String(t.id))).map(t=>({id:String(t.id),name:t.name,type:"tournament"}));
       playerRankingEvents=[...leagues,...tourneys].sort((a,b)=>a.type===b.type?String(a.name).localeCompare(String(b.name)):a.type==="league"?-1:1);
       const previous=eventSelect.value;eventSelect.replaceChildren();
       const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent=prompts[currentLang];eventSelect.appendChild(placeholder);
