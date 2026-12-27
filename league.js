@@ -618,7 +618,7 @@
 
         }
 
-        if (value != null) {
+        if (value != null && !element.classList.contains("eyebrow")) {
 
           element.textContent =
             value;
