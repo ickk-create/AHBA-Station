@@ -63,3 +63,6 @@ $function$;
 
 revoke all on function public.create_team_player_with_new_identity(uuid,uuid,text,text,text,text,text,text,text,text,boolean,text,integer) from public;
 grant execute on function public.create_team_player_with_new_identity(uuid,uuid,text,text,text,text,text,text,text,text,boolean,text,integer) to authenticated;
+
+
+grant select (acquisition_type, draft_round) on table public.team_players to anon, authenticated;
