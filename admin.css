@@ -1165,6 +1165,9 @@ main {
 .hero-slides-admin-panel .hero-slide-admin-list{display:grid;gap:10px;margin:18px 0 28px}
 .hero-slide-admin-item{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(8,17,29,.55)}
 .hero-slide-admin-order{font:700 18px Orbitron,sans-serif;color:var(--accent);text-align:center}
+.hero-slide-design-grid input[type="color"]{width:100%;min-height:42px;padding:4px;cursor:pointer}
+.hero-slide-design-grid input[type="range"]{width:100%;accent-color:var(--accent)}
+.hero-slide-design-grid small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
 .hero-slide-admin-copy{min-width:0;display:grid;gap:4px}
 .hero-slide-admin-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hero-slide-admin-copy small{color:var(--muted);font-size:11px}
