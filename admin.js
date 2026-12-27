@@ -2469,8 +2469,8 @@ async function openCommunication() {
 
   function setLeagueMessage(message, isError = false) {
     const node = $("leagueManagementMessage");
-    node.textContent = message;
-    node.dataset.state = isError ? "error" : "normal";
+    if (node) { node.textContent = message; node.dataset.state = isError ? "error" : "normal"; }
+    if (getAdminRoles(currentProfile).includes("league_admin")) operationMessage(message, isError);
   }
 
   function resetLeagueForm() {
@@ -2862,6 +2862,8 @@ async function openCommunication() {
     if (!canManageLeagueOperations()) { operationMessage(t("noPermission"), true); return; }
     operationMessage(t("loadingLeague"));
     const isSuper = getAdminRoles(currentProfile).includes("super_admin");
+    const assignedInfoPanel = $("assignedLeagueInfoPanel");
+    if (assignedInfoPanel) assignedInfoPanel.hidden = isSuper;
     assignedLeagueIds = [];
     let query = client.from("leagues").select("id,name,short_name,region,description,public_info,status,is_published,ranking_method,win_points,draw_points,loss_points,tie_breaker_order").order("name");
     if (!isSuper) {
