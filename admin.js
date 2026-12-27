@@ -3159,12 +3159,19 @@ async function openCommunication() {
     }
     if (selectedId && globalPlayers.some(p => p.id === selectedId)) select.value = selectedId;
   }
-  function syncGlobalPlayerName(selectId, inputId) {
+  function syncGlobalPlayerName(selectId, inputId, nationalityInputId = null) {
     const select = $(selectId), input = $(inputId);
     if (!select || !input) return;
     const p = globalPlayers.find(x => x.id === select.value);
     if (p) { input.value = p.display_name; input.readOnly = true; }
     else input.readOnly = false;
+    if (nationalityInputId) {
+      const nationalityInput = $(nationalityInputId);
+      if (nationalityInput) {
+        nationalityInput.value = p?.nationality || "";
+        nationalityInput.readOnly = !!p;
+      }
+    }
   }
   function normalizedPlayerName(value) {
     return String(value || "").normalize("NFKC").trim().toLocaleLowerCase().replace(/[\s　]+/g, "");
@@ -3224,7 +3231,7 @@ async function openCommunication() {
       const b = $("rankingGlobalPlayerSelect")?.value || "";
       populateGlobalPlayerSelect($("playerGlobalSelect"), a);
       populateGlobalPlayerSelect($("rankingGlobalPlayerSelect"), b);
-      if (a) syncGlobalPlayerName("playerGlobalSelect", "playerName");
+      if (a) syncGlobalPlayerName("playerGlobalSelect", "playerName", "playerNationality");
       if (b) syncGlobalPlayerName("rankingGlobalPlayerSelect", "rankingPlayerName");
       await loadGlobalPlayerPositionOptions();
       renderGlobalPlayers();
@@ -3785,7 +3792,7 @@ async function openCommunication() {
     if (!teamId || !seasonId) { rosterMessage(t("selectTeamSeason")); return; }
     rosterMessage(t("loadingRoster"));
     const [players, staff] = await Promise.all([
-      client.from("team_players").select("id,player_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,is_active").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name"),
+      client.from("team_players").select("id,player_id,name,jersey_number,position,nationality,batting_hand,throwing_hand,profile,notes,is_active,acquisition_type").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name"),
       client.from("team_staff").select("id,player_id,name,role_title,assignment,profile,is_active,sort_order").eq("team_id",teamId).eq("season_id",seasonId).order("sort_order").order("name")
     ]);
     if (players.error || staff.error) { rosterMessage(art("dataFetchError") + (players.error || staff.error).message, true); return; }
@@ -3794,7 +3801,7 @@ async function openCommunication() {
       [p.jersey_number || "—",p.name,p.position || "—",p.notes ? "あり" : "—",p.is_active ? t("registered") : t("notRegistered")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td);});
       const td=document.createElement("td"), edit=document.createElement("button"), del=document.createElement("button");
       edit.type=del.type="button";edit.className=del.className="outline-button";edit.textContent=t("edit");del.textContent=t("delete");del.style.marginLeft="6px";
-      edit.addEventListener("click",()=>{editingPlayerId=p.id;populateGlobalPlayerSelect($("playerGlobalSelect"),p.player_id||"");$("playerName").value=p.name||"";$("playerName").readOnly=!!p.player_id;$("playerNumber").value=p.jersey_number||"";$("playerPosition").value=p.position||"";$("playerNationality").value=p.nationality||"";$("playerBatting").value=p.batting_hand||"";$("playerThrowing").value=p.throwing_hand||"";$("playerProfile").value=p.profile||"";$("playerNotes").value=p.notes||"";$("playerActive").checked=!!p.is_active;$("playerFormHeading").textContent=t("playerEdit");$("savePlayerButton").textContent=t("saveChanges");$("cancelPlayerEdit").hidden=false;$("playerForm").scrollIntoView({behavior:"smooth",block:"start"});});
+      edit.addEventListener("click",()=>{editingPlayerId=p.id;populateGlobalPlayerSelect($("playerGlobalSelect"),p.player_id||"");$("playerName").value=p.name||"";$("playerName").readOnly=!!p.player_id;$("playerNumber").value=p.jersey_number||"";$("playerPosition").value=p.position||"";$("playerNationality").value=p.nationality||"";$("playerNationality").readOnly=!!p.player_id;$("playerAcquisitionType").value=p.acquisition_type||"sign";$("playerBatting").value=p.batting_hand||"";$("playerThrowing").value=p.throwing_hand||"";$("playerProfile").value=p.profile||"";$("playerNotes").value=p.notes||"";$("playerActive").checked=!!p.is_active;$("playerFormHeading").textContent=t("playerEdit");$("savePlayerButton").textContent=t("saveChanges");$("cancelPlayerEdit").hidden=false;$("playerForm").scrollIntoView({behavior:"smooth",block:"start"});});
       del.addEventListener("click",async()=>{if(!window.confirm(p.name+t("deletePlayerConfirm")))return;const r=await client.from("team_players").delete().eq("id",p.id).eq("team_id",teamId).eq("season_id",seasonId);if(r.error)rosterMessage(t("deleteError")+r.error.message,true);else await loadRosterRecords();});
       if (p.player_id && p.is_active && canManageLeagueOperations()) {
         const move=document.createElement("button");move.type="button";move.className="outline-button";move.textContent="移籍・退団";move.style.marginLeft="6px";
@@ -3819,10 +3826,25 @@ async function openCommunication() {
     event.preventDefault(); const teamId=$("rosterTeamSelect").value, seasonId=$("rosterSeasonSelect").value;
     if(!teamId||!seasonId||!canManageLeagueOperations())return;
     const linkedPlayer=globalPlayers.find(item=>item.id===$("playerGlobalSelect").value);
-    const payload={team_id:teamId,season_id:seasonId,player_id:linkedPlayer?.id||null,name:linkedPlayer?.display_name||$("playerName").value.trim(),jersey_number:$("playerNumber").value.trim()||null,position:$("playerPosition").value.trim()||null,nationality:$("playerNationality").value.trim()||null,batting_hand:$("playerBatting").value||null,throwing_hand:$("playerThrowing").value||null,profile:$("playerProfile").value.trim()||null,notes:$("playerNotes").value.trim()||null,is_active:$("playerActive").checked};
-    if(!payload.name)return;const button=$("savePlayerButton");button.disabled=true;
-    try{const result=editingPlayerId?await client.from("team_players").update({...payload,team_id:undefined,season_id:undefined}).eq("id",editingPlayerId).eq("team_id",teamId).eq("season_id",seasonId):await client.from("team_players").insert(payload);if(result.error)throw result.error;await loadGlobalPlayers();resetPlayerForm();await loadRosterRecords();}
-    catch(error){rosterMessage(t("savePlayerError")+error.message,true);}finally{button.disabled=false;}
+    const payload={team_id:teamId,season_id:seasonId,player_id:linkedPlayer?.id||null,name:linkedPlayer?.display_name||$("playerName").value.trim(),jersey_number:$("playerNumber").value.trim()||null,position:$("playerPosition").value.trim()||null,nationality:linkedPlayer?.nationality||$("playerNationality").value.trim()||null,batting_hand:$("playerBatting").value||null,throwing_hand:$("playerThrowing").value||null,profile:$("playerProfile").value.trim()||null,notes:$("playerNotes").value.trim()||null,is_active:$("playerActive").checked,acquisition_type:$("playerAcquisitionType").value};
+    if(!payload.name||!payload.acquisition_type)return;const button=$("savePlayerButton");button.disabled=true;
+    try{
+      if(!editingPlayerId&&!linkedPlayer){
+        const {error}=await client.rpc("create_team_player_with_new_identity",{
+          p_team_id:teamId,p_season_id:seasonId,p_name:payload.name,p_nationality:payload.nationality,
+          p_profile:payload.profile,p_jersey_number:payload.jersey_number,p_position:payload.position,
+          p_batting_hand:payload.batting_hand,p_throwing_hand:payload.throwing_hand,p_notes:payload.notes,
+          p_is_active:payload.is_active,p_acquisition_type:payload.acquisition_type
+        });
+        if(error)throw error;
+      }else{
+        const result=editingPlayerId
+          ?await client.from("team_players").update({...payload,team_id:undefined,season_id:undefined}).eq("id",editingPlayerId).eq("team_id",teamId).eq("season_id",seasonId)
+          :await client.from("team_players").insert(payload);
+        if(result.error)throw result.error;
+      }
+      await loadGlobalPlayers();resetPlayerForm();await loadRosterRecords();
+    }catch(error){rosterMessage(t("savePlayerError")+error.message,true);}finally{button.disabled=false;}
   }
   async function saveStaffRecord(event) {
     event.preventDefault(); const teamId=$("rosterTeamSelect").value, seasonId=$("rosterSeasonSelect").value;
@@ -6287,7 +6309,7 @@ $("messageForm").addEventListener(
       loadRosterRecords();
     });
     $("playerForm").addEventListener("submit", savePlayerRecord);
-    $("playerGlobalSelect").addEventListener("change",()=>syncGlobalPlayerName("playerGlobalSelect","playerName"));
+    $("playerGlobalSelect").addEventListener("change",()=>syncGlobalPlayerName("playerGlobalSelect","playerName","playerNationality"));
     $("rankingGlobalPlayerSelect").addEventListener("change",()=>syncGlobalPlayerName("rankingGlobalPlayerSelect","rankingPlayerName"));
     $("globalPlayerForm").addEventListener("submit",saveGlobalPlayer);
     $("refreshGlobalPlayers").addEventListener("click",loadGlobalPlayers);
