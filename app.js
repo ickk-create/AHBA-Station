@@ -1697,6 +1697,12 @@ playerProfileClose: "關閉",
       const slide = carousel.querySelector('[data-hero-slide="' + index + '"]');
       if (!slide) return;
       const eyebrow=slide.querySelector("[data-hero-eyebrow]"), title=slide.querySelector("[data-hero-title]"), description=slide.querySelector("[data-hero-description]"), link=slide.querySelector("[data-hero-link]");
+      const design = row.design_settings && typeof row.design_settings === "object" ? row.design_settings : {};
+      const accent = /^#[0-9a-f]{6}$/i.test(design.accent_color || "") ? design.accent_color : "#64d6ff";
+      slide.style.setProperty("--hero-accent-color", accent);
+      slide.style.setProperty("--hero-overlay-opacity", String(Math.min(0.9, Math.max(0.25, Number(design.overlay_opacity) || 0.72))));
+      slide.style.backgroundPosition = ({center:"center",top:"center top",bottom:"center bottom",left:"left center",right:"right center"}[design.image_position] || "center");
+      slide.classList.toggle("hero-text-centered", design.alignment === "center");
       if (eyebrow) eyebrow.textContent=heroSlideText(row.eyebrow);
       if (title) title.textContent=heroSlideText(row.title);
       if (description) description.textContent=heroSlideText(row.description);
@@ -1739,7 +1745,7 @@ playerProfileClose: "關閉",
   }
   async function loadPublicHeroSlides() {
     try{
-      const params=new URLSearchParams({select:"id,sort_order,variant,eyebrow,title,description,link_label,link_url,linked_news_id,image_url,is_active",is_active:"eq.true",order:"sort_order.asc,created_at.asc"});
+      const params=new URLSearchParams({select:"id,sort_order,variant,eyebrow,title,description,link_label,link_url,linked_news_id,image_url,design_settings,is_active",is_active:"eq.true",order:"sort_order.asc,created_at.asc"});
       const response=await fetch(SUPABASE_URL+"/rest/v1/hero_slides?"+params.toString(),{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:"Bearer "+SUPABASE_PUBLISHABLE_KEY}});
       if(!response.ok)throw new Error("Hero slide request failed: "+response.status);
       const rows=await response.json();
