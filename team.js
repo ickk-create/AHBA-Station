@@ -96,7 +96,7 @@
     const id=new URLSearchParams(location.search).get("id");
     if(!id){$("teamNotFound").hidden=false;$("teamName").textContent=text[lang].notFound;return;}
     try{
-      const teamParams=new URLSearchParams({select:"id,league_id,tournament_id,name,short_name,overview,overview_translations,discord_url,is_active",id:"eq."+id,is_active:"eq.true",limit:"1"});
+      const teamParams=new URLSearchParams({select:"id,league_id,tournament_id,name,short_name,overview,overview_translations,discord_url,is_active",id:"eq."+id,limit:"1"});
       const rows=await api("teams",teamParams);
       if(!rows.length){$("teamNotFound").hidden=false;$("teamName").textContent=text[lang].notFound;return;}
       team=rows[0];
@@ -109,13 +109,13 @@
         if(!leagues.length){$("teamNotFound").hidden=false;return;}
         $("teamLeagueName").textContent=leagues[0].name;
         $("teamBackLink").href="./league.html?id="+encodeURIComponent(team.league_id);
-        const seasonParams=new URLSearchParams({select:"id,name,is_current,start_date",league_id:"eq."+team.league_id,is_published:"eq.true",order:"start_date.desc"});
+        const seasonParams=new URLSearchParams({select:"id,name,is_current,is_archived,start_date,end_date",league_id:"eq."+team.league_id,is_published:"eq.true",order:"start_date.desc"});
         const seasonRows=await api("seasons",seasonParams);
         const membershipParams=new URLSearchParams({select:"season_id",team_id:"eq."+team.id});
         const memberships=await api("season_teams",membershipParams);
         const memberIds=new Set(memberships.map(row=>String(row.season_id)));
         const teamSeasons=seasonRows.filter(season=>memberIds.has(String(season.id)));
-        const current=teamSeasons.find(season=>season.is_current);
+        const today=new Date().toISOString().slice(0,10);\n        const current=teamSeasons.find(season=>season.is_current&&!season.is_archived&&(!season.end_date||season.end_date>=today));
         const chosenSeason=current || teamSeasons[0];
         teamSeasonId=chosenSeason ? String(chosenSeason.id) : "";
         teamSeasonName=chosenSeason ? chosenSeason.name : "";
