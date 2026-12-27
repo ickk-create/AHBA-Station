@@ -302,6 +302,12 @@
   }
 
 
+  function isCurrentSeason(season) {
+    if (!season || !season.is_current || season.is_archived) return false;
+    const today = new Date().toISOString().slice(0, 10);
+    return !season.end_date || String(season.end_date) >= today;
+  }
+
   function escapeHTML(value) {
 
     return String(value ?? "")
@@ -798,7 +804,7 @@
       if (seasonFilter) seasonFilter.hidden = seasons.length === 0;
       if (seasons.length) {
         if (!seasons.some(season => String(season.id) === String(selectedSeasonId))) {
-          const currentSeason = seasons.find(season => season.is_current);
+          const currentSeason = seasons.find(isCurrentSeason);
           selectedSeasonId = String((currentSeason || seasons[0]).id);
         }
         seasonSelect.value = selectedSeasonId;
@@ -834,7 +840,7 @@
       `;
     } else {
       teams.forEach((team, index) => {
-        const teamName = localized(team.name);
+        const teamName = team.name ?? "";
 
         teamsList.insertAdjacentHTML(
           "beforeend",
@@ -991,7 +997,7 @@
     const container = $("#leagueTodayGamesList");
     if (!section || !container) return;
     const seasons = Array.isArray(league.seasons) ? league.seasons : [];
-    const currentSeason = seasons.find(season => season.is_current) || seasons[0];
+    const currentSeason = seasons.find(isCurrentSeason) || seasons[0];
     const games = Array.isArray(league.games) ? league.games : [];
     if (!currentSeason) {
       section.hidden = true;
@@ -1056,7 +1062,7 @@
       });
       selectedGamesSeasonId = seasons.some(season => String(season.id) === String(previous))
         ? String(previous)
-        : String((seasons.find(season => season.is_current) || seasons[0]).id);
+        : String((seasons.find(isCurrentSeason) || seasons[0]).id);
       seasonSelect.value = selectedGamesSeasonId;
     }
 
@@ -1155,7 +1161,7 @@
       });
       selectedStandingsSeasonId = seasons.some(season => String(season.id) === String(previous))
         ? String(previous)
-        : String((seasons.find(season => season.is_current) || seasons[0]).id);
+        : String((seasons.find(isCurrentSeason) || seasons[0]).id);
       seasonSelect.value = selectedStandingsSeasonId;
     }
     const seasonId = selectedStandingsSeasonId;
@@ -1257,7 +1263,7 @@
       seasonSelect.appendChild(option);
     });
     selectedRankingSeasonId = seasons.some(season=>String(season.id)===String(previousSeason))
-      ? String(previousSeason) : String((seasons.find(season=>season.is_current)||seasons[0]).id);
+      ? String(previousSeason) : String((seasons.find(isCurrentSeason)||seasons[0]).id);
     seasonSelect.value=selectedRankingSeasonId;
     const requestId=++leagueRankingRequest;
     const labels=leagueTranslations[currentLanguage].games;
@@ -1336,14 +1342,14 @@
       if (!rows.length) { activeLeague = null; renderLeague(null); return; }
       const row = rows[0], fallback = getLeague() || {};
       const info = row.public_info && typeof row.public_info === "object" ? row.public_info : {};
-      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,overview,discord_url,is_active", league_id: `eq.${id}`, is_active: "eq.true", order: "name.asc" });
+      const teamParams = new URLSearchParams({ select: "id,league_id,name,short_name,overview,overview_translations,discord_url,is_active", league_id: `eq.${id}`, order: "name.asc" });
       const teamResponse = await fetch(`${SUPABASE_URL}/rest/v1/teams?${teamParams.toString()}`, {
         headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}` }
       });
       if (!teamResponse.ok) throw new Error(`Supabase teams request failed: ${teamResponse.status}`);
       const teamRows = await teamResponse.json();
       const seasonParams = new URLSearchParams({
-        select: "id,name,is_current,start_date,standings_mode,manual_standings,games_per_team",
+        select: "id,name,is_current,is_archived,start_date,end_date,standings_mode,manual_standings,games_per_team",
         league_id: `eq.${id}`,
         is_published: "eq.true",
         order: "start_date.desc"
@@ -1427,7 +1433,7 @@
         discord: { ...(fallback.discord || {}), ...discord },
         robloxCommunity: { ...(fallback.robloxCommunity || {}), ...robloxCommunity },
         news: newsRows || [],
-        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "", shortName: team.short_name, overview: team.overview, discordUrl: team.discord_url })) : (fallback.teams || []),
+        teams: teamRows.length ? teamRows.map(team => ({ id: team.id, name: team.name, country: info.country || fallback.country || "", shortName: team.short_name, overview: team.overview, overviewTranslations: team.overview_translations, discordUrl: team.discord_url })) : (fallback.teams || []),
         seasons: seasonRows || [],
         seasonTeams: seasonTeamRows || [],
         games: gameRows || [],
