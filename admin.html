@@ -806,7 +806,7 @@
           <div class="league-ops-grid">
             <section class="league-ops-card">
               <h4 id="playerSectionTitle">選手名簿</h4>
-              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>備考</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>加入方法</th><th>備考</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
               <form id="playerForm" class="admin-create-form league-form">
                 <h4 id="playerFormHeading">選手を追加</h4>
                 <label for="playerGlobalSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="playerGlobalSelect"></select>
@@ -814,6 +814,7 @@
                 <label id="playerNumberLabel" for="playerNumber">背番号</label><input id="playerNumber" maxlength="10">
                 <label id="playerPositionLabel" for="playerPosition">ポジション</label><input id="playerPosition" maxlength="50" placeholder="例：投手、捕手、内野手">
                 <label id="playerNationalityLabel" for="playerNationality">国籍</label><input id="playerNationality" maxlength="80">
+                <label for="playerAcquisitionType">加入方法</label><select id="playerAcquisitionType" required><option value="draft">Draft</option><option value="receive">Receive</option><option value="sign">Sign</option></select>
                 <label id="playerBattingLabel" for="playerBatting">打席</label><select id="playerBatting"><option value="">未設定</option><option value="R">右</option><option value="L">左</option><option value="S">両</option></select>
                 <label id="playerThrowingLabel" for="playerThrowing">投球</label><select id="playerThrowing"><option value="">未設定</option><option value="R">右</option><option value="L">左</option></select>
                 <label id="playerProfileLabel" for="playerProfile">プロフィール</label><textarea id="playerProfile" rows="2" maxlength="1000"></textarea>
@@ -1717,7 +1718,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261227-league-tabs-player-view"></script>
+<script src="./admin.js?v=20261227-player-auto-link-acquisition"></script>
 
 </body>
 </html>
