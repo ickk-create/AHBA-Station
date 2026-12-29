@@ -4299,6 +4299,11 @@ async function openCommunication() {
     select.value = selectedId || "";
   }
 
+  function updateHeroSlideCustomFields() {
+    const fields = $("heroSlideCustomDesignFields");
+    if (fields) fields.hidden = $("heroSlideVariant").value !== "custom";
+  }
+
   function resetHeroSlideForm() {
     editingHeroSlideId = null;
     $("heroSlideForm").reset();
@@ -4313,6 +4318,10 @@ async function openCommunication() {
     $("heroSlideTitleSize").value = "64";
     $("heroSlideOverlayOpacity").value = "78";
     $("heroSlideImagePosition").value = "center";
+    $("heroSlideCustomHeading").value = "AHBA";
+    $("heroSlideCustomHighlight").value = "FEATURE.";
+    $("heroSlideCustomSubtitle").value = "COMMUNITY / COMPETITION / CONNECTION";
+    updateHeroSlideCustomFields();
     $("heroSlideActive").checked = true;
     $("heroSlideImagePreview").hidden = true;
     $("heroSlideImagePreview").removeAttribute("src");
@@ -4335,6 +4344,10 @@ async function openCommunication() {
     $("heroSlideTitleSize").value = String(Math.min(76, Math.max(32, Number(design.title_size) || 64)));
     $("heroSlideOverlayOpacity").value = String(Math.min(90, Math.max(25, Number(design.overlay_opacity) || 78)));
     $("heroSlideImagePosition").value = ["center","top","bottom","left","right"].includes(design.background_position) ? design.background_position : "center";
+    $("heroSlideCustomHeading").value = String(design.custom_heading ?? "AHBA");
+    $("heroSlideCustomHighlight").value = String(design.custom_highlight ?? "FEATURE.");
+    $("heroSlideCustomSubtitle").value = String(design.custom_subtitle ?? "COMMUNITY / COMPETITION / CONNECTION");
+    updateHeroSlideCustomFields();
     ["eyebrow","title","description","linkLabel"].forEach(prefix => {
       const value = row[prefix === "linkLabel" ? "link_label" : prefix] || {};
       const fieldPrefix = heroSlidePrefixLabels[prefix];
@@ -4472,7 +4485,10 @@ async function openCommunication() {
           accent_color: $("heroSlideAccentColor").value,
           title_size: Math.min(76, Math.max(32, Number($("heroSlideTitleSize").value) || 64)),
           overlay_opacity: Math.min(90, Math.max(25, Number($("heroSlideOverlayOpacity").value) || 78)),
-          background_position: $("heroSlideImagePosition").value
+          background_position: $("heroSlideImagePosition").value,
+          custom_heading: $("heroSlideCustomHeading").value.trim() || "AHBA",
+          custom_highlight: $("heroSlideCustomHighlight").value.trim() || "FEATURE.",
+          custom_subtitle: $("heroSlideCustomSubtitle").value.trim() || "COMMUNITY / COMPETITION / CONNECTION"
         },
         eyebrow: heroSlideLocalizedInput("eyebrow"),
         title: heroSlideLocalizedInput("title"),
@@ -6271,6 +6287,7 @@ $("messageForm").addEventListener(
     $("refreshHeroSlides").addEventListener("click", loadHeroSlides);
     $("closeHeroSlides").addEventListener("click",()=>closeAdminPanel("heroSlidesPanel"));
     $("heroSlideForm").addEventListener("submit",saveHeroSlide);
+    $("heroSlideVariant").addEventListener("change",updateHeroSlideCustomFields);
     $("cancelHeroSlideEdit").addEventListener("click",resetHeroSlideForm);
     $("heroSlideImageUrl").addEventListener("input",()=>{const u=$("heroSlideImageUrl").value.trim();const p=$("heroSlideImagePreview");if(u){p.src=u;p.hidden=false;}else{p.removeAttribute("src");p.hidden=true;}});
     $("refreshOverview").addEventListener("click", loadOperationsOverview);
