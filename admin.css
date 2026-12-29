@@ -1303,3 +1303,28 @@ main {
 .roster-transfer-form>div:not([hidden]) label{margin:0}
 .roster-transfer-form>div:not([hidden]) select{min-width:0}
 @media(max-width:640px){.roster-transfer-form,.roster-transfer-form>div:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+
+/* League administration: use the full available width for team and season registers. */
+#leagueOperationsPanel .league-ops-grid > .league-ops-card[data-league-ops-page="teams"],
+#leagueOperationsPanel .league-ops-grid > .league-ops-card[data-league-ops-page="seasons"] {
+  grid-column: 1 / -1;
+}
+#leagueOperationsPanel .team-list-section-heading {
+  padding: 12px 14px;
+  color: var(--gold2);
+  background: rgba(215,181,109,.09);
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+#leagueOperationsPanel #playerGlobalSearch {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  margin: 0 0 8px;
+  padding: 9px 11px;
+  box-sizing: border-box;
+  border: 1px solid #31445a;
+  border-radius: 7px;
+  background: #081523;
+  color: var(--text);
+}
