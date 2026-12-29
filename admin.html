@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./admin.css?v=20261227-hero-design20261222-hero-form-layout">
+  <link rel="stylesheet" href="./admin.css?v=20261229-season-admin-ux">
   <style>
     .league-ranking-settings {
       margin: 18px 0;
@@ -678,7 +678,7 @@
         <section class="league-tournament-management tournament-team-manager">
           <h3>大会専用チーム管理</h3><p class="muted">この大会だけで使用するチーム、選手名簿、チームスタッフを登録します。</p>
           <label for="tournamentTeamSelect">管理する大会</label><select id="tournamentTeamSelect"></select>
-          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentTeamsBody"></tbody></table></div>
+          <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>チーム名</th><th>略称</th><th>所属シーズン</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentTeamsBody"></tbody></table></div>
           <form id="tournamentTeamForm" class="admin-create-form league-form">
             <h4 id="tournamentTeamFormHeading">大会チームを追加</h4>
             <label for="tournamentTeamName">チーム名</label><input id="tournamentTeamName" maxlength="120" required>
@@ -806,7 +806,7 @@
               <label class="league-publish-toggle"><input id="seasonCurrent" type="checkbox"> <span id="seasonCurrentLabel">現行シーズン</span></label>
               <label class="league-publish-toggle"><input id="seasonPublished" type="checkbox"> <span id="seasonPublishedLabel">公式サイトに公開する</span></label>
               <label class="league-publish-toggle"><input id="seasonArchived" type="checkbox"> <span id="seasonArchivedLabel">アーカイブ済みにする</span></label>
-              <p class="muted">新しいシーズンを登録すると、直近のアーカイブ済みシーズンからチーム・選手名簿・チームスタッフを自動で引き継ぎます。リーグスタッフは引き継ぎ操作不要です。</p>
+              <p class="muted">新しいシーズンには、前シーズンのチーム・選手名簿・チームスタッフは引き継がれません。チームを新規登録し、参加チームと名簿を設定してください。リーグスタッフはリーグ共通です。</p>
               <div class="league-panel-actions"><button type="submit" id="saveSeasonButton" class="primary-button">シーズンを登録</button><button type="button" id="cancelSeasonEdit" class="outline-button" hidden>キャンセル</button></div>
             </form>
           </section>
@@ -826,6 +826,7 @@
               <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>加入方法</th><th>備考</th><th>状態</th><th>操作</th></tr></thead><tbody id="playerManagementBody"></tbody></table></div>
               <form id="playerForm" class="admin-create-form league-form">
                 <h4 id="playerFormHeading">選手を追加</h4>
+                <label for="playerGlobalSearch">選手センターを検索</label><input id="playerGlobalSearch" type="search" placeholder="選手名・選手ID・旧姓で検索" autocomplete="off">
                 <label for="playerGlobalSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="playerGlobalSelect"></select>
                 <label id="playerNameLabel" for="playerName">選手名</label><input id="playerName" maxlength="100" required>
                 <label id="playerNumberLabel" for="playerNumber">背番号</label><input id="playerNumber" maxlength="10">
@@ -1735,7 +1736,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script src="./admin.js?v=20261229-custom-hero-text"></script>
+<script src="./admin.js?v=20261229-season-admin-ux"></script>
 
 </body>
 </html>
