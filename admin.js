@@ -2925,17 +2925,61 @@ async function openCommunication() {
     $("operationLossPoints").value = String(lr.data.loss_points ?? 0);
     setTieBreakerOrder("operationTieBreaker", lr.data.tie_breaker_order);
     const tb = $("teamManagementBody"); tb.replaceChildren();
-    for (const team of tr.data || []) {
-      const row = document.createElement("tr");
-      [team.name, team.short_name || "—", team.is_active ? t("active") : t("inactive")].forEach(v => { const td=document.createElement("td"); td.textContent=v; row.appendChild(td); });
-      const td=document.createElement("td"), btn=document.createElement("button"); btn.type="button"; btn.className="outline-button"; btn.textContent=t("edit");
-      btn.addEventListener("click",()=>{
-        editingTeamId=team.id; $("teamName").value=team.name||""; $("teamShortName").value=team.short_name||""; const overviewTranslations=team.overview_translations||{}; $("teamOverviewJa").value=overviewTranslations.ja||team.overview||""; $("teamOverviewKo").value=overviewTranslations.ko||""; $("teamOverviewZh").value=overviewTranslations.zh||""; $("teamOverviewEn").value=overviewTranslations.en||""; $("teamDiscordUrl").value=team.discord_url||""; $("teamActive").checked=!!team.is_active;
-        const assignedSeason=operationTeamSeasonMap.get(team.id); $("teamSeasonSelect").value=assignedSeason||$("teamSeasonSelect").value; $("teamSeasonSelect").disabled=!!assignedSeason;
-        $("teamFormHeading").textContent=t("teamEdit"); $("saveTeamButton").textContent=t("saveChanges"); $("cancelTeamEdit").hidden=false; $("teamForm").scrollIntoView({behavior:"smooth",block:"start"});
-      });
-      td.appendChild(btn); row.appendChild(td); tb.appendChild(row);
+    const seasonById = new Map((sr.data || []).map(season => [season.id, season]));
+    const appendTeamSection = (heading, teams) => {
+      if (!teams.length) return;
+      const sectionRow = document.createElement("tr");
+      const sectionCell = document.createElement("th");
+      sectionCell.colSpan = 5;
+      sectionCell.className = "team-list-section-heading";
+      sectionCell.scope = "rowgroup";
+      sectionCell.textContent = heading;
+      sectionRow.appendChild(sectionCell);
+      tb.appendChild(sectionRow);
+      for (const team of teams) {
+        const row = document.createElement("tr");
+        const seasonId = operationTeamSeasonMap.get(team.id);
+        const season = seasonById.get(seasonId);
+        [team.name, team.short_name || "—", season?.name || "未所属", team.is_active ? t("active") : t("inactive")].forEach(value => {
+          const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell);
+        });
+        const actionCell = document.createElement("td"), editButton = document.createElement("button");
+        editButton.type = "button"; editButton.className = "outline-button"; editButton.textContent = t("edit");
+        editButton.addEventListener("click", () => {
+          editingTeamId = team.id;
+          $("teamName").value = team.name || "";
+          $("teamShortName").value = team.short_name || "";
+          const overviewTranslations = team.overview_translations || {};
+          $("teamOverviewJa").value = overviewTranslations.ja || team.overview || "";
+          $("teamOverviewKo").value = overviewTranslations.ko || "";
+          $("teamOverviewZh").value = overviewTranslations.zh || "";
+          $("teamOverviewEn").value = overviewTranslations.en || "";
+          $("teamDiscordUrl").value = team.discord_url || "";
+          $("teamActive").checked = !!team.is_active;
+          $("teamSeasonSelect").value = seasonId || $("teamSeasonSelect").value;
+          $("teamSeasonSelect").disabled = !!seasonId;
+          $("teamFormHeading").textContent = t("teamEdit");
+          $("saveTeamButton").textContent = t("saveChanges");
+          $("cancelTeamEdit").hidden = false;
+          $("teamForm").scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        actionCell.appendChild(editButton); row.appendChild(actionCell); tb.appendChild(row);
+      }
+    };
+    const currentSeasons = (sr.data || []).filter(season => season.is_current && !season.is_archived);
+    const historicalSeasons = (sr.data || []).filter(season => !currentSeasons.some(current => current.id === season.id));
+    const assignedTeamIds = new Set();
+    for (const season of currentSeasons) {
+      const teams = (tr.data || []).filter(team => operationTeamSeasonMap.get(team.id) === season.id);
+      teams.forEach(team => assignedTeamIds.add(team.id));
+      appendTeamSection("現行シーズン · " + season.name, teams);
     }
+    for (const season of historicalSeasons) {
+      const teams = (tr.data || []).filter(team => operationTeamSeasonMap.get(team.id) === season.id);
+      teams.forEach(team => assignedTeamIds.add(team.id));
+      appendTeamSection((season.is_archived ? "過去シーズン" : "現行以外のシーズン") + " · " + season.name, teams);
+    }
+    appendTeamSection("シーズン未所属", (tr.data || []).filter(team => !assignedTeamIds.has(team.id)));
     const sb=$("seasonManagementBody"); sb.replaceChildren();
     for (const season of sr.data || []) {
       const row=document.createElement("tr"), period=(season.start_date||t("unset"))+" ～ "+(season.end_date||t("unset"));
@@ -3152,12 +3196,27 @@ async function openCommunication() {
     select.replaceChildren();
     const none = document.createElement("option");
     none.value = ""; none.textContent = t("noGlobalPlayerLink"); select.appendChild(none);
-    for (const p of globalPlayers.filter(player => !player.merged_into_player_id)) {
+    const sortedPlayers = globalPlayers
+      .filter(player => !player.merged_into_player_id)
+      .sort((a, b) => a.display_name.localeCompare(b.display_name, "ja", {sensitivity:"base"}) || a.id.localeCompare(b.id));
+    for (const p of sortedPlayers) {
       const o = document.createElement("option");
-      o.value = p.id; o.textContent = p.display_name + (p.is_active ? "" : " · " + t("globalPlayerInactive")) + " · " + p.id.slice(-6);
+      o.value = p.id;
+      o.textContent = p.display_name + (p.is_active ? "" : " · " + t("globalPlayerInactive")) + " · " + p.id.slice(-6);
+      o.dataset.searchText = [p.display_name, p.id, ...(p.former_names || [])].join(" ").normalize("NFKC").toLocaleLowerCase();
       select.appendChild(o);
     }
     if (selectedId && globalPlayers.some(p => p.id === selectedId)) select.value = selectedId;
+    if (select.id === "playerGlobalSelect") filterGlobalPlayerOptions();
+  }
+  function filterGlobalPlayerOptions() {
+    const select = $("playerGlobalSelect"), search = $("playerGlobalSearch");
+    if (!select || !search) return;
+    const query = search.value.normalize("NFKC").trim().toLocaleLowerCase();
+    for (const option of select.options) {
+      if (!option.value || option.value === select.value) { option.hidden = false; continue; }
+      option.hidden = !!query && !(option.dataset.searchText || option.textContent.normalize("NFKC").toLocaleLowerCase()).includes(query);
+    }
   }
   function syncGlobalPlayerName(selectId, inputId, nationalityInputId = null) {
     const select = $(selectId), input = $(inputId);
@@ -6349,6 +6408,7 @@ $("messageForm").addEventListener(
     });
     $("playerAcquisitionType").addEventListener("change",syncDraftRoundField); syncDraftRoundField();
     $("playerForm").addEventListener("submit", savePlayerRecord);
+    $("playerGlobalSearch").addEventListener("input", filterGlobalPlayerOptions);
     $("playerGlobalSelect").addEventListener("change",()=>syncGlobalPlayerName("playerGlobalSelect","playerName","playerNationality"));
     $("rankingGlobalPlayerSelect").addEventListener("change",()=>syncGlobalPlayerName("rankingGlobalPlayerSelect","rankingPlayerName"));
     $("globalPlayerForm").addEventListener("submit",saveGlobalPlayer);
