@@ -128,6 +128,57 @@ body{background:radial-gradient(ellipse at 50% 0%,#18344f 0,#071321 55%,#02060b 
 @media(max-width:900px){#stage{padding:1vw}.board{padding:1vw}.top-grid{grid-template-columns:minmax(0,1.8fr) minmax(210px,.8fr)}.team-name{font-size:clamp(18px,3vw,34px)}.big-score{font-size:clamp(42px,7vw,72px)}.lineup-table{font-size:clamp(9px,1vw,12px)}}
 @media(max-width:600px){#stage{padding:0}.board{border-width:4px;padding:6px}.top-grid{grid-template-columns:1fr;flex-basis:55%}.live-panel{display:none}.lineup-section{margin-top:5px}.lineups{gap:5px}.team-name{font-size:12px}.big-score{font-size:30px}.inning-table th,.inning-table td{padding:3px}.lineup-table{font-size:8px}}
 
+
+/* AHBA STADIUM VISION: edge-to-edge lineups with a central scoreboard */
+@media (min-width: 1000px) {
+  .board {
+    display:grid !important;
+    grid-template-columns:minmax(205px, .82fr) minmax(0, 2.25fr) minmax(205px, .82fr);
+    grid-template-rows:auto minmax(0,1fr) auto;
+    column-gap:clamp(10px,1.15vw,18px);
+    row-gap:10px;
+    align-items:stretch;
+  }
+  .board-head {grid-column:1/-1;grid-row:1;margin:0;min-width:0}
+  .top-grid {
+    grid-column:2;grid-row:2;
+    display:flex !important;flex-direction:column;gap:10px;
+    min-width:0;min-height:0;height:100%;flex:none !important;
+  }
+  .top-grid > section:first-child {flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .score-area {flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(10px,1.2vw,20px)}
+  .team-score {gap:clamp(6px,1vw,16px)}
+  .team-name {font-size:clamp(16px,2.1vw,34px)}
+  .big-score {font-size:clamp(38px,5vw,76px)}
+  .inning-table-wrap {margin-top:clamp(8px,1vw,16px)}
+  .inning-table th,.inning-table td {padding:clamp(4px,.55vw,9px) clamp(4px,.55vw,9px)}
+  .top-grid > .live-panel {flex:0 0 auto;min-height:0}
+  .live-panel {grid-template-columns:minmax(0,1fr) minmax(90px,.55fr);grid-template-rows:auto repeat(4,auto) auto}
+  .live-row {padding:clamp(5px,.55vw,9px) 10px;font-size:clamp(10px,.8vw,13px)}
+  .live-row b {font-size:clamp(11px,.9vw,14px)}
+  .live-panel>.field-wrap {grid-row:2/span 4}
+  .live-panel>.field-wrap .field-svg {width:min(100%,120px);max-height:100px}
+  .live-clock {padding:7px}
+  .clock-cell {padding:6px}
+  .lineup-section {display:contents}
+  .lineup-heading {display:none}
+  .lineups {display:contents}
+  .lineup-card {min-width:0;min-height:0;align-self:stretch;display:flex;flex-direction:column}
+  .lineup-card:first-child {grid-column:1;grid-row:2}
+  .lineup-card:last-child {grid-column:3;grid-row:2}
+  .lineup-title {padding:clamp(7px,.8vw,12px);font-size:clamp(12px,1vw,16px);gap:5px;flex-wrap:wrap}
+  .lineup-title span {overflow-wrap:anywhere}
+  .lineup-table {height:auto;flex:1;font-size:clamp(9px,.78vw,12px)}
+  .lineup-table th,.lineup-table td {padding:clamp(4px,.5vw,8px) clamp(3px,.35vw,6px)}
+  .lineup-table th:first-child,.lineup-table td:first-child {width:32px}
+  .lineup-table th:last-child,.lineup-table td:last-child {width:34px}
+  .board-foot {grid-column:1/-1;grid-row:3}
+}
+@media (max-width:999px) {
+  .board {display:flex;flex-direction:column}
+  .lineup-section {display:flex}
+  .lineups {display:grid;grid-template-columns:1fr 1fr}
+}
 </style></head><body>
 <div class="toolbar"><button id="broadcastBtn">BROADCAST</button><button id="stadiumBtn">STADIUM VISION</button><button id="fullBtn">全画面</button></div>
 <div id="stage"><div class="empty">試合操作画面と同じブラウザで開いてください。</div></div>
