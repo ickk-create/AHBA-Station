@@ -25,6 +25,56 @@
 body.transparent{background:transparent}.transparent #stage{background:transparent}.transparent .toolbar{display:none}
 @media(max-width:850px){#stage{padding:6px}.top-grid{grid-template-columns:minmax(0,1.5fr) minmax(190px,.8fr);gap:8px;flex-basis:43%}.live-panel{display:block}.lineups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.board{border-width:6px;padding:10px}.board-meta{gap:8px;font-size:10px}.lineup-table th,.lineup-table td{padding:3px 5px}}
 @media(max-width:560px){.live-panel{grid-template-columns:minmax(0,1fr) 90px}.live-panel>.field-wrap{grid-column:2;grid-row:2/span 5}.live-panel>.field-wrap .field-svg{width:85px;max-height:82px}.live-panel>.live-clock{grid-column:1/-1}#stage{padding:4px}.board{border-width:4px;padding:6px}.top-grid{flex-basis:43%;gap:5px}.board-head{gap:5px;padding-bottom:6px;margin-bottom:6px}.board-brand{font-size:12px}.team-score{gap:4px}.team-name{font-size:12px}.big-score{font-size:clamp(23px,6vw,39px)}.inning-table th,.inning-table td{padding:3px 4px}.panel-title{padding:5px 7px;font-size:9px}.live-row{padding:4px 7px;font-size:9px}.live-row b{font-size:10px}.count-row{padding:5px 2px}.lamp{width:7px;height:7px}.field-svg{width:min(100%,120px)}.live-clock{padding:5px;gap:4px}.clock-cell{padding:4px}.clock-cell b{font-size:12px}.lineup-section{margin-top:6px}.lineup-heading{padding:5px 7px;font-size:9px}.lineups{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;margin-top:5px}.lineup-title{padding:5px 7px;font-size:10px}.lineup-table{font-size:8px}.lineup-table th,.lineup-table td{padding:3px 4px}.board-foot{padding-top:5px;font-size:7px}.overlay{grid-template-columns:1fr 1fr}.ov-brand{grid-column:1/-1;padding:7px 12px}.ov-score{padding:9px}.ov-info{padding:8px;min-width:0}.ov-team{font-size:14px}.ov-runs{font-size:28px}.ov-count{gap:6px;font-size:11px}}
+
+/* AHBA Stadium Vision — classic Japanese ballpark scoreboard treatment */
+.board{background:linear-gradient(180deg,#071629 0%,#050c17 100%);border:clamp(7px,.85vw,13px) solid #303b49;box-shadow:0 0 0 2px #8994a0,0 18px 60px #000c,inset 0 0 0 2px #111b29;padding:clamp(12px,1.7vw,25px)}
+.board:before{opacity:.17;background:repeating-linear-gradient(0deg,transparent 0 2px,#8fa5bd 3px),repeating-linear-gradient(90deg,transparent 0 4px,#8fa5bd 5px)}
+.board-head{background:linear-gradient(90deg,#102c4b,#081a30 55%,#102c4b);border:1px solid #3d5874;border-bottom:3px solid #d5a83d;padding:10px 14px;margin-bottom:12px}
+.board-brand{font-family:Arial,"Noto Sans JP",sans-serif;letter-spacing:.13em;color:#f4f6fa;text-shadow:0 2px 4px #000}
+.board-brand span{color:#f4c34e}
+.board-meta{font-size:clamp(9px,.85vw,12px);color:#d6e0eb}
+.panel{background:#071321;border:1px solid #49617a;box-shadow:inset 0 0 0 1px #142a40,inset 0 0 22px #0009}
+.panel-title{background:linear-gradient(90deg,#173c60,#0c2239);border-bottom:2px solid #b18a37;color:#f1d68b;font-size:clamp(9px,.85vw,12px);letter-spacing:.13em}
+.score-area{background:linear-gradient(180deg,#08182a,#050e1b)}
+.team-score{padding:4px 8px 8px}
+.team-name{color:#f3f6fa;text-shadow:0 2px 5px #000;letter-spacing:.015em}
+.big-score{color:#ffe28a;text-shadow:0 0 9px #f5c75b55,0 2px 3px #000;font-weight:1000}
+.inning-table{border-collapse:separate;border-spacing:2px}
+.inning-table th,.inning-table td{border:1px solid #344b62;background:#09192a;padding:clamp(5px,.6vw,9px)}
+.inning-table th{background:#18334d;color:#c9d7e5;font-size:.9em}
+.inning-table td{color:#f4f6f8;font-size:1.08em}
+.inning-table td:first-child,.inning-table th:first-child{background:#132b43;color:#fff;font-weight:900}
+.inning-table .total{background:#263a50;color:#ffdc79;border:1px solid #b18a37}
+.live-panel{background:#071321}
+.live-row{border-bottom:1px solid #263d53}
+.live-row span{color:#9eb2c7;font-size:10px;letter-spacing:.08em}
+.live-row b{color:#f5f7fb}
+.count-row{background:#0b1c2e}
+.lamp{border-radius:2px;width:12px;height:12px;background:#26384a;border-color:#71849a}
+.lamp.on.ball{background:#66d17a;box-shadow:0 0 8px #66d17a}
+.lamp.on.strike{background:#f4c84d;box-shadow:0 0 8px #f4c84d}
+.lamp.on.out{background:#ed6262;box-shadow:0 0 8px #ed6262}
+.field-wrap{background:#071321}
+.field-svg .field-line{stroke:#c0d0df}
+.lineup-heading{background:linear-gradient(90deg,#173c60,#0b2238);border:1px solid #49617a;border-bottom:2px solid #b18a37;color:#f1d68b}
+.lineup-card{background:#071321;border:1px solid #49617a;box-shadow:inset 0 0 0 1px #142a40}
+.lineup-title{background:#142e48;border-bottom:2px solid #b18a37;color:#fff}
+.lineup-title small{color:#c1d0df}
+.lineup-table th{background:#0e2439;color:#aebfd0;border-bottom:1px solid #40566d}
+.lineup-table td{color:#e8eef5;border-bottom:1px solid #263b50}
+.lineup-table tr:nth-child(even):not(.current):not(.pitcher-row){background:#0a1a2a}
+.lineup-table tr.current{background:#57451c;color:#ffe69a;box-shadow:inset 4px 0 #f2c34e}
+.lineup-table tr.current td:first-child:before{color:#ffdc72}
+.pitcher-row{background:#102d43;color:#9de6f7;border-top:2px solid #4b91a8}
+.board-foot{border-top:1px solid #334a60;color:#91a4b8;letter-spacing:.11em}
+@media(max-width:560px){
+ .board{padding:6px}
+ .board-head{padding:5px 7px;border-bottom-width:2px}
+ .team-name{font-size:12px}
+ .inning-table{border-spacing:1px}
+ .inning-table th,.inning-table td{padding:3px 4px}
+ .lineup-title{background:#142e48}
+}
 </style></head><body>
 <div class="toolbar"><button id="broadcastBtn">BROADCAST</button><button id="stadiumBtn">STADIUM VISION</button><button id="fullBtn">全画面</button></div>
 <div id="stage"><div class="empty">試合操作画面と同じブラウザで開いてください。</div></div>
