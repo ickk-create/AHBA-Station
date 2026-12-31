@@ -179,6 +179,133 @@ body{background:radial-gradient(ellipse at 50% 0%,#18344f 0,#071321 55%,#02060b 
   .lineup-section {display:flex}
   .lineups {display:grid;grid-template-columns:1fr 1fr}
 }
+
+/* Premium English-only stadium typography and visual finish */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+.board {
+  font-family:'Inter','Arial',sans-serif !important;
+  color:#f4f8fc;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(25,91,143,.22),transparent 48%),
+    linear-gradient(145deg,#07111d 0%,#0a1725 52%,#050b13 100%) !important;
+  border:8px solid #263849 !important;
+  box-shadow:0 24px 70px #000c,inset 0 0 0 1px #7590a7 !important;
+}
+.board:before {
+  opacity:.045 !important;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#b8d5ec 4px) !important;
+}
+.board-head {
+  border-bottom:1px solid #34516a !important;
+  padding-bottom:12px !important;
+}
+.board-brand {
+  font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;
+  font-weight:900 !important;
+  letter-spacing:.22em !important;
+  text-transform:uppercase;
+  font-size:clamp(19px,2vw,30px) !important;
+}
+.board-brand span {color:#e4bd68 !important}
+.board-meta {
+  font-family:'Barlow Condensed',sans-serif !important;
+  font-size:clamp(11px,.9vw,14px) !important;
+  letter-spacing:.16em !important;
+}
+.panel,.lineup-card {
+  background:linear-gradient(155deg,#101f2e,#091521) !important;
+  border:1px solid #35516a !important;
+  box-shadow:0 8px 24px #0005,inset 0 1px #ffffff0a !important;
+}
+.panel-title,.lineup-title {
+  background:linear-gradient(90deg,#18334b,#102337 72%,#0d1b29) !important;
+  border-bottom:1px solid #3a5a74 !important;
+  color:#dceaf5 !important;
+  font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;
+  font-size:clamp(13px,1vw,17px) !important;
+  font-weight:800 !important;
+  letter-spacing:.16em !important;
+  text-transform:uppercase;
+}
+.score-area {background:linear-gradient(180deg,#0d1b29,#0a1521) !important}
+.team-name {
+  font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;
+  font-weight:800 !important;
+  letter-spacing:.035em !important;
+  text-transform:uppercase;
+}
+.big-score {
+  font-family:'Barlow Condensed',Impact,sans-serif !important;
+  font-weight:900 !important;
+  letter-spacing:.02em !important;
+  color:#fff !important;
+  text-shadow:0 0 24px #73c7ff30 !important;
+}
+.inning-table,.lineup-table {
+  font-family:'Inter','Arial',sans-serif !important;
+  font-variant-numeric:tabular-nums;
+}
+.inning-table th {
+  background:#1a3043 !important;
+  color:#a9c1d4 !important;
+  font-family:'Barlow Condensed',sans-serif !important;
+  letter-spacing:.1em;
+}
+.inning-table td {background:#0b1926}
+.inning-table .total {
+  background:#20364a !important;
+  color:#e9c778 !important;
+  font-weight:900;
+}
+.lineup-title small {
+  color:#9bb6cb !important;
+  font-family:'Inter',sans-serif !important;
+  letter-spacing:.12em !important;
+}
+.lineup-table th {
+  color:#8fa9bd !important;
+  background:#0c1b29;
+  font-family:'Barlow Condensed',sans-serif !important;
+  font-size:clamp(10px,.75vw,12px) !important;
+  letter-spacing:.1em !important;
+}
+.lineup-table td {color:#e6eef5}
+.lineup-table tr:nth-child(even) {background:#ffffff05}
+.lineup-table tr.current {
+  background:linear-gradient(90deg,#284d68,#17344b) !important;
+  color:#ffe2a0 !important;
+}
+.pitcher-row {
+  background:#142d40 !important;
+  color:#8edcff !important;
+  border-top:1px solid #4d8aaa !important;
+}
+.live-row span,.clock-cell span {
+  color:#8fa9bd !important;
+  font-family:'Barlow Condensed',sans-serif !important;
+  letter-spacing:.13em !important;
+  text-transform:uppercase;
+}
+.live-row b,.clock-cell b {
+  font-family:'Barlow Condensed',sans-serif !important;
+  font-weight:800 !important;
+  letter-spacing:.03em;
+}
+.count-dot em {
+  font-family:'Barlow Condensed',sans-serif !important;
+  color:#dceaf5 !important;
+  font-weight:800;
+}
+.clock-cell {
+  background:#07121d !important;
+  border:1px solid #2c4961 !important;
+}
+.board-foot {
+  color:#71899d !important;
+  font-family:'Barlow Condensed',sans-serif !important;
+  letter-spacing:.16em !important;
+  text-transform:uppercase;
+}
 </style></head><body>
 <div class="toolbar"><button id="broadcastBtn">BROADCAST</button><button id="stadiumBtn">STADIUM VISION</button><button id="fullBtn">全画面</button></div>
 <div id="stage"><div class="empty">試合操作画面と同じブラウザで開いてください。</div></div>
