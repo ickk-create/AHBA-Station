@@ -75,6 +75,59 @@ body.transparent{background:transparent}.transparent #stage{background:transpare
  .inning-table th,.inning-table td{padding:3px 4px}
  .lineup-title{background:#142e48}
 }
+
+/* AHBA Stadium Vision — full-scale ballpark scoreboard redesign */
+:root{--gold:#e8bd55;--cyan:#75c9ed}
+body{background:radial-gradient(ellipse at 50% 0%,#18344f 0,#071321 55%,#02060b 100%)}
+#stage{width:100vw;height:100vh;max-width:none;max-height:none;padding:2.2vw}
+.board{width:100%;height:100%;padding:1.35vw 1.6vw;gap:0;border:clamp(8px,.9vw,16px) solid #283746;border-radius:3px;background:linear-gradient(180deg,#061a2d 0%,#07111e 100%);box-shadow:0 0 0 2px #8392a1,0 24px 70px #000,inset 0 0 0 3px #14283b}
+.board:before{opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#9db6ce 4px),repeating-linear-gradient(90deg,transparent 0 5px,#9db6ce 6px)}
+.board-head{min-height:8%;margin:0 0 1.1%;padding:.6% 1.1%;border:0;border-bottom:4px solid var(--gold);background:linear-gradient(90deg,#123a5d,#0b2138 48%,#123a5d)}
+.board-brand{font-size:clamp(18px,2.15vw,36px);letter-spacing:.16em}
+.board-meta{font-size:clamp(11px,1vw,17px)}
+.top-grid{grid-template-columns:minmax(0,2.15fr) minmax(270px,.85fr);gap:1.1%;flex:0 0 48%;min-height:0}
+.panel{border:1px solid #42617c;border-radius:2px;background:#061526;box-shadow:inset 0 0 0 2px #102b43}
+.panel-title{padding:1.2% 1.6%;font-size:clamp(11px,1vw,17px);letter-spacing:.2em;background:#123653;border-bottom:3px solid #b78e3e}
+.score-area{height:calc(100% - 38px);display:flex;flex-direction:column;justify-content:center;padding:1.5% 2.2%}
+.team-score{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:2%;padding:1.2% 0 2%}
+.team-name{font-size:clamp(25px,3.2vw,58px);font-weight:1000;letter-spacing:.04em}
+.big-score{font-size:clamp(58px,8vw,142px);color:#fff;text-shadow:0 0 18px #ffffff22;font-weight:1000;letter-spacing:-.06em}
+.inning-table-wrap{margin-top:2%;overflow:visible}
+.inning-table{border-spacing:3px;font-size:clamp(13px,1.35vw,23px)}
+.inning-table th,.inning-table td{padding:1.2% .8%;border:1px solid #3b5871}
+.inning-table th{background:#173b59;color:#d5e4f1}
+.inning-table td{background:#091c30;font-weight:900}
+.inning-table td:first-child,.inning-table th:first-child{min-width:clamp(95px,10vw,180px);font-size:.9em}
+.inning-table .total{background:#263d53;color:#ffdc83;font-size:1.2em;border:2px solid #bd984c}
+.live-panel{grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(4,1fr) auto;align-content:stretch}
+.live-panel>.panel-title{grid-column:1/-1}
+.live-panel>.live-row{grid-column:1/-1;align-items:center;padding:1.4% 5%;font-size:clamp(12px,.95vw,16px);border-bottom:1px solid #233e56}
+.live-row span{font-size:.9em;letter-spacing:.13em}
+.live-row b{font-size:clamp(14px,1.15vw,20px)}
+.live-panel>.count-row{grid-column:1;grid-row:6;align-items:center;padding:4% 1%}
+.count-dot{font-size:clamp(11px,.95vw,16px);gap:6px}
+.lamp{width:clamp(9px,.8vw,14px);height:clamp(9px,.8vw,14px)}
+.live-panel>.field-wrap{grid-column:2;grid-row:6;align-self:center;padding:0}
+.live-panel>.field-wrap .field-svg{width:min(100%,150px);max-height:100px}
+.live-panel>.live-clock{display:none}
+.lineup-section{margin-top:1.1%;flex:1;min-height:0}
+.lineup-heading{padding:.7% 1.2%;font-size:clamp(12px,1vw,17px);letter-spacing:.18em;background:#123653;border:1px solid #42617c;border-bottom:3px solid var(--gold)}
+.lineups{gap:1.1%;margin-top:.7%}
+.lineup-card{border:1px solid #42617c;background:#061526}
+.lineup-title{padding:.65% 1.2%;font-size:clamp(14px,1.2vw,21px);background:#153650;border-bottom:2px solid #b78e3e}
+.lineup-title small{font-size:clamp(9px,.7vw,12px);letter-spacing:.15em}
+.lineup-table{height:calc(100% - 34px);font-size:clamp(11px,.95vw,16px)}
+.lineup-table th,.lineup-table td{padding:.38% 1.2%;border-bottom:1px solid #203b52}
+.lineup-table th{font-size:clamp(9px,.72vw,12px);background:#0c263e}
+.lineup-table th:first-child,.lineup-table td:first-child{width:7%}
+.lineup-table th:last-child,.lineup-table td:last-child{width:9%}
+.lineup-table tr.current{background:#55431c;color:#ffe6a0;box-shadow:inset 5px 0 var(--gold)}
+.pitcher-row{background:#102d43}
+.board-foot{padding:.45% .4% 0;font-size:clamp(8px,.65vw,11px);border-top:1px solid #29445d}
+.toolbar{opacity:.18;transition:opacity .2s}.toolbar:hover{opacity:1}
+@media(max-width:900px){#stage{padding:1vw}.board{padding:1vw}.top-grid{grid-template-columns:minmax(0,1.8fr) minmax(210px,.8fr)}.team-name{font-size:clamp(18px,3vw,34px)}.big-score{font-size:clamp(42px,7vw,72px)}.lineup-table{font-size:clamp(9px,1vw,12px)}}
+@media(max-width:600px){#stage{padding:0}.board{border-width:4px;padding:6px}.top-grid{grid-template-columns:1fr;flex-basis:55%}.live-panel{display:none}.lineup-section{margin-top:5px}.lineups{gap:5px}.team-name{font-size:12px}.big-score{font-size:30px}.inning-table th,.inning-table td{padding:3px}.lineup-table{font-size:8px}}
+
 </style></head><body>
 <div class="toolbar"><button id="broadcastBtn">BROADCAST</button><button id="stadiumBtn">STADIUM VISION</button><button id="fullBtn">全画面</button></div>
 <div id="stage"><div class="empty">試合操作画面と同じブラウザで開いてください。</div></div>
