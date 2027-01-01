@@ -4282,9 +4282,9 @@ async function openCommunication() {
       if (upload.error) throw upload.error;
       const publicUrl = client.storage.from("hero-slides").getPublicUrl(path).data.publicUrl;
       const field = $("newsImages");
-      const current = field.value.split(/\\r?\\n/).map(value => value.trim()).filter(Boolean);
+      const current = field.value.split(/\r?\n/).map(value => value.trim()).filter(Boolean);
       if (!current.includes(publicUrl)) current.push(publicUrl);
-      field.value = current.join("\\n");
+      field.value = current.join("\n");
       if (status) status.textContent = t("newsImageUploaded");
     } catch (error) {
       if (status) status.textContent = t("newsImageUploadError") + (error.message || String(error));
@@ -4386,6 +4386,8 @@ async function openCommunication() {
       $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return;
     }
     $("moduleNotice").hidden = true;
+    $("newsImageUploadLabel").hidden = !hasGlobalNewsPermission();
+    $("newsImageFile").disabled = !hasGlobalNewsPermission();
     hideAdminPanels();
     $("newsManagementPanel").hidden = false;
     try {
