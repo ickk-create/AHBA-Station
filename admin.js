@@ -4060,7 +4060,7 @@ async function openCommunication() {
     });
     const allowed = Array.from(select.options).some(option => option.value === selectedValue);
     select.value = allowed ? selectedValue : (globalAccess ? "ahba" : String(data?.[0]?.id || ""));
-    select.disabled = (data || []).length <= 1;
+    select.disabled = !globalAccess && (data || []).length <= 1;
   }
 
   function newsCategoryValue(value) {
