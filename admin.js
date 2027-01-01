@@ -2508,6 +2508,7 @@ async function openCommunication() {
       ? publicInfo.matchSchedule.map(item => item.day + " " + item.time).join("\n")
       : "";
     $("leagueOwner").value = publicInfo.owner || "";
+    $("leagueWebsiteUrl").value = publicInfo.websiteUrl || publicInfo.website_url || "";
     $("leagueDiscordUrl").value = publicInfo.discord?.url || "";
     $("leagueDiscordCode").value = publicInfo.robloxLeagueServerCode || publicInfo.discord?.code || "";
     $("leagueRobloxCommunityUrl").value = publicInfo.robloxCommunity?.url || "";
@@ -2725,6 +2726,12 @@ async function openCommunication() {
       try { new Intl.DateTimeFormat("en-US", { timeZone: timezone }).format(new Date()); }
       catch { throw new Error(art("timezoneFormatError")); }
     }
+    const websiteUrl = $("leagueWebsiteUrl").value.trim();
+    if (websiteUrl) {
+      let parsed;
+      try { parsed = new URL(websiteUrl); } catch { throw new Error("公式サイトURLの形式を確認してください。"); }
+      if (parsed.protocol !== "https:") throw new Error("公式サイトURLはhttps://から入力してください。");
+    }
     const discordUrl = $("leagueDiscordUrl").value.trim();
     if (discordUrl) {
       let parsed;
@@ -2748,6 +2755,7 @@ async function openCommunication() {
         zh: $("leagueDescriptionZh").value.trim()
       },
       owner: $("leagueOwner").value.trim(),
+      websiteUrl: $("leagueWebsiteUrl").value.trim(),
       discord: { url: discordUrl },
       robloxLeagueServerCode: $("leagueDiscordCode").value.trim(),
       robloxCommunity: { url: robloxCommunityUrl }
@@ -3204,7 +3212,7 @@ async function openCommunication() {
     none.value = ""; none.textContent = t("noGlobalPlayerLink"); select.appendChild(none);
     const sortedPlayers = globalPlayers
       .filter(player => !player.merged_into_player_id)
-      .sort((a, b) => a.display_name.localeCompare(b.display_name, "ja", {sensitivity:"base"}) || a.id.localeCompare(b.id));
+      .sort((a, b) => a.display_name.localeCompare(b.display_name, "en", {sensitivity:"base",numeric:true}) || a.id.localeCompare(b.id));
     for (const p of sortedPlayers) {
       const o = document.createElement("option");
       o.value = p.id;
@@ -3214,15 +3222,24 @@ async function openCommunication() {
     }
     if (selectedId && globalPlayers.some(p => p.id === selectedId)) select.value = selectedId;
     if (select.id === "playerGlobalSelect") filterGlobalPlayerOptions();
+    else filterPlayerSelectOptions(select, $(select.id.replace(/Select$/, "Search")));
   }
-  function filterGlobalPlayerOptions() {
-    const select = $("playerGlobalSelect"), search = $("playerGlobalSearch");
+  function filterPlayerSelectOptions(select, search) {
     if (!select || !search) return;
-    const query = search.value.normalize("NFKC").trim().toLocaleLowerCase();
+    const query = normalizedPlayerName(search.value);
     for (const option of select.options) {
       if (!option.value || option.value === select.value) { option.hidden = false; continue; }
-      option.hidden = !!query && !(option.dataset.searchText || option.textContent.normalize("NFKC").toLocaleLowerCase()).includes(query);
+      option.hidden = !!query && !normalizedPlayerName(option.dataset.searchText || option.textContent).includes(query);
     }
+  }
+  function filterGlobalPlayerOptions() {
+    filterPlayerSelectOptions($("playerGlobalSelect"), $("playerGlobalSearch"));
+  }
+  function bindPlayerSelectSearch(searchId, selectId) {
+    const search = $(searchId), select = $(selectId);
+    if (!search || !select) return;
+    search.addEventListener("input", () => filterPlayerSelectOptions(select, search));
+    select.addEventListener("change", () => filterPlayerSelectOptions(select, search));
   }
   function syncGlobalPlayerName(selectId, inputId, nationalityInputId = null) {
     const select = $(selectId), input = $(inputId);
@@ -3272,10 +3289,19 @@ async function openCommunication() {
     const previous = selectedId || select.value || "";
     select.replaceChildren();
     const blank = document.createElement("option"); blank.value = ""; blank.textContent = "選択しない（氏名を直接入力）"; select.appendChild(blank);
-    for (const player of globalPlayers.filter(p => p.is_active && !p.merged_into_player_id)) {
-      const option = document.createElement("option"); option.value = player.id; option.textContent = player.display_name + "（" + player.id.slice(0,8) + "）"; select.appendChild(option);
+    const sortedPlayers = globalPlayers
+      .filter(p => p.is_active && !p.merged_into_player_id)
+      .sort((a,b) => a.display_name.localeCompare(b.display_name,"en",{sensitivity:"base",numeric:true}) || a.id.localeCompare(b.id));
+    for (const player of sortedPlayers) {
+      const option = document.createElement("option");
+      option.value = player.id;
+      option.textContent = player.display_name + "（" + player.id.slice(0,8) + "）";
+      option.dataset.searchText = [player.display_name,player.id,...(player.former_names||[])].join(" ");
+      select.appendChild(option);
     }
     if ([...select.options].some(o => o.value === previous)) select.value = previous;
+    const searchId = select.id.replace(/Select$/, "Search");
+    filterPlayerSelectOptions(select, $(searchId));
   }
 
   async function loadGlobalPlayers() {
@@ -6455,6 +6481,10 @@ $("messageForm").addEventListener(
     $("playerAcquisitionType").addEventListener("change",syncDraftRoundField); syncDraftRoundField();
     $("playerForm").addEventListener("submit", savePlayerRecord);
     $("playerGlobalSearch").addEventListener("input", filterGlobalPlayerOptions);
+    bindPlayerSelectSearch("rankingGlobalPlayerSearch", "rankingGlobalPlayerSelect");
+    bindPlayerSelectSearch("staffPlayerSearch", "staffPlayerSelect");
+    bindPlayerSelectSearch("leagueStaffPlayerSearch", "leagueStaffPlayerSelect");
+    bindPlayerSelectSearch("tournamentStaffPlayerSearch", "tournamentStaffPlayerSelect");
     $("playerGlobalSelect").addEventListener("change",()=>syncGlobalPlayerName("playerGlobalSelect","playerName","playerNationality"));
     $("rankingGlobalPlayerSelect").addEventListener("change",()=>syncGlobalPlayerName("rankingGlobalPlayerSelect","rankingPlayerName"));
     $("globalPlayerForm").addEventListener("submit",saveGlobalPlayer);
