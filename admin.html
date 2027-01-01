@@ -363,7 +363,12 @@
           </div>
           <label for="newsImages" data-i18n="newsImages">画像（1行に1つ）</label>
           <textarea id="newsImages" rows="3" placeholder="./images/news/example.jpg&#10;https://example.com/image.jpg" data-i18n-placeholder="newsImagesPlaceholder"></textarea>
-          <p class="muted" data-i18n="newsImageHelp">画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。</p>
+          <div class="league-panel-actions">
+            <label class="outline-button" for="newsImageFile" id="newsImageUploadLabel" style="display:inline-flex;align-items:center;cursor:pointer;" data-i18n="newsImageChoose">画像を選択</label>
+            <input id="newsImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <span id="newsImageUploadStatus" class="muted" role="status"></span>
+          </div>
+          <p class="muted" data-i18n="newsImageHelp">画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。画像選択から直接アップロードできます。</p>
           <label class="league-publish-toggle"><input id="newsPublished" type="checkbox" checked> <span data-i18n="newsPublished">公開する</span></label>
           <div class="league-panel-actions"><button type="submit" id="saveNewsButton" class="primary-button" data-i18n="newsSave">ニュースを保存</button><button type="button" id="cancelNewsEdit" class="outline-button" hidden data-i18n="newsCancel">編集をキャンセル</button></div>
         </form>
