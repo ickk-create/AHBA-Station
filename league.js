@@ -53,7 +53,8 @@
         matchTime: "試合時間",
         region: "地域",
         teams: "参加チーム数",
-        owner: "運営"
+        owner: "運営",
+        website: "公式サイト"
       },
 
       teams: {
@@ -114,7 +115,8 @@
         matchTime: "경기 시간",
         region: "지역",
         teams: "참가 팀 수",
-        owner: "운영"
+        owner: "운영",
+        website: "공식 사이트"
       },
 
       teams: {
@@ -175,7 +177,8 @@
         matchTime: "比賽時間",
         region: "地區",
         teams: "參賽隊伍數",
-        owner: "營運"
+        owner: "營運",
+        website: "官方網站"
       },
 
       teams: {
@@ -236,7 +239,8 @@
         matchTime: "Match Time",
         region: "Region",
         teams: "Participating Teams",
-        owner: "Owner"
+        owner: "Owner",
+        website: "Official Website"
       },
 
       teams: {
@@ -753,6 +757,7 @@
     renderLeagueStandings(league);
     renderLeaguePlayerRankings(league);
     renderLeagueNews(league);
+    renderLeagueWebsite(league);
     renderRobloxCommunity(league);
 
 
@@ -923,6 +928,20 @@
 
   }
 
+
+  function renderLeagueWebsite(league) {
+    const card = $("#leagueWebsiteCard");
+    const link = $("#leagueWebsiteLink");
+    if (!card || !link) return;
+    let validUrl = "";
+    try {
+      const parsed = new URL(String(league.websiteUrl || ""));
+      if (parsed.protocol === "https:") validUrl = parsed.href;
+    } catch {}
+    card.hidden = !validUrl;
+    if (validUrl) link.href = validUrl;
+    else link.removeAttribute("href");
+  }
 
   function renderRobloxCommunity(league) {
     const section = $("#robloxCommunitySection");
@@ -1435,6 +1454,7 @@
         timezone: info.timezone || fallback.timezone || "Asia/Tokyo",
         matchSchedule: Array.isArray(info.matchSchedule) ? info.matchSchedule : (fallback.matchSchedule || []),
         owner: info.owner || fallback.owner || "",
+        websiteUrl: info.websiteUrl || info.website_url || fallback.websiteUrl || "",
         robloxLeagueServerCode: info.robloxLeagueServerCode || info.discord?.code || fallback.robloxLeagueServerCode || "",
         discord: { ...(fallback.discord || {}), ...discord },
         robloxCommunity: { ...(fallback.robloxCommunity || {}), ...robloxCommunity },
