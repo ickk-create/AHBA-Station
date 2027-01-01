@@ -1587,6 +1587,12 @@
       updateStaticTranslations();
 
       loadPublicLeague();
+      window.setInterval(() => {
+        if (document.visibilityState === "visible") loadPublicLeague();
+      }, 60000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") loadPublicLeague();
+      });
 
       document
         .querySelectorAll(
