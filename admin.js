@@ -4386,7 +4386,7 @@ async function openCommunication() {
       $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return;
     }
     $("moduleNotice").hidden = true;
-    $("newsImageUploadLabel").hidden = !hasGlobalNewsPermission();
+    $("newsImageUploadLabel").style.display = hasGlobalNewsPermission() ? "inline-flex" : "none";
     $("newsImageFile").disabled = !hasGlobalNewsPermission();
     hideAdminPanels();
     $("newsManagementPanel").hidden = false;
