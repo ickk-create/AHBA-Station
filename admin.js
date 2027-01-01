@@ -2452,9 +2452,14 @@ async function openCommunication() {
 
   let editingLeagueId = null;
 
-  function canManageNews() {
+  let newsManagedLeagueIds = [];
+  function hasGlobalNewsPermission() {
     const roles = getAdminRoles(currentProfile);
     return roles.includes("super_admin") || roles.includes("ahba_admin");
+  }
+  function canManageNews() {
+    return hasGlobalNewsPermission() ||
+      (getAdminRoles(currentProfile).includes("league_admin") && newsManagedLeagueIds.length > 0);
   }
 
   function canManageLeagueDirectory() {
@@ -2813,8 +2818,9 @@ async function openCommunication() {
         ? client.from("leagues").update(payload).eq("id", editingLeagueId)
         : client.from("leagues").insert(payload);
 
-      const { error } = await query;
+      const { data: savedRow, error } = await query.select("id").maybeSingle();
       if (error) throw error;
+      if (!savedRow?.id) throw new Error("保存対象が見つからないか、担当リーグの権限がありません。");
 
       resetLeagueForm();
       setLeagueMessage(t("leagueSaved"));
@@ -4020,32 +4026,40 @@ async function openCommunication() {
   async function loadNewsIssuerOptions() {
     const select = $("newsIssuerSelect");
     if (!select) return;
-    const { data, error } = await client.from("leagues")
-      .select("id,name,short_name")
-      .order("name", { ascending: true });
-    if (error) {
-      console.warn("News issuer league options could not be loaded:", error);
-      return;
+    const roles = getAdminRoles(currentProfile);
+    const globalAccess = roles.includes("super_admin") || roles.includes("ahba_admin");
+    newsManagedLeagueIds = [];
+    let query = client.from("leagues").select("id,name,short_name").order("name", { ascending: true });
+    if (!globalAccess) {
+      if (!roles.includes("league_admin")) throw new Error("ニュース管理の権限がありません。");
+      const { data: assignments, error: assignmentError } = await client
+        .from("league_admin_assignments").select("league_id").eq("user_id", currentProfile.id);
+      if (assignmentError) throw assignmentError;
+      newsManagedLeagueIds = [...new Set((assignments || []).map(row => String(row.league_id)))];
+      if (!newsManagedLeagueIds.length) throw new Error("担当リーグが割り当てられていません。");
+      query = query.in("id", newsManagedLeagueIds);
     }
-    const selectedValue = select.value || "ahba";
+    const { data, error } = await query;
+    if (error) throw error;
+    const selectedValue = select.value;
     select.replaceChildren();
-    const ahba = document.createElement("option");
-    ahba.value = "ahba";
-    ahba.textContent = "AHBA";
-    ahba.dataset.name = "AHBA";
-    select.appendChild(ahba);
+    if (globalAccess) {
+      const ahba = document.createElement("option");
+      ahba.value = "ahba";
+      ahba.textContent = "AHBA";
+      ahba.dataset.name = "AHBA";
+      select.appendChild(ahba);
+    }
     (data || []).forEach(league => {
       const option = document.createElement("option");
       option.value = String(league.id);
-      option.textContent = league.short_name
-        ? league.name + " (" + league.short_name + ")"
-        : league.name;
+      option.textContent = league.short_name ? league.name + " (" + league.short_name + ")" : league.name;
       option.dataset.name = league.name || league.short_name || String(league.id);
       select.appendChild(option);
     });
-    select.value = Array.from(select.options).some(option => option.value === selectedValue)
-      ? selectedValue
-      : "ahba";
+    const allowed = Array.from(select.options).some(option => option.value === selectedValue);
+    select.value = allowed ? selectedValue : (globalAccess ? "ahba" : String(data?.[0]?.id || ""));
+    select.disabled = !globalAccess || (data || []).length === 0;
   }
 
   function newsCategoryValue(value) {
@@ -4195,10 +4209,15 @@ async function openCommunication() {
   async function loadNewsArticles() {
     if (!client || !canManageNews()) return;
     newsMessage(t("newsLoading"));
-    const { data, error } = await client.from("news_articles")
+    let query = client.from("news_articles")
       .select("id,date,category,issuer,title,body,images,published,created_at,updated_at")
       .order("date", { ascending: false })
       .order("created_at", { ascending: false });
+    if (!hasGlobalNewsPermission()) {
+      if (!newsManagedLeagueIds.length) { newsMessage("担当リーグが確認できません。", true); return; }
+      query = query.in("issuer->>id", newsManagedLeagueIds);
+    }
+    const { data, error } = await query;
     if (error) {
       newsMessage(t("newsLoadError") + error.message, true);
       return;
@@ -4211,6 +4230,14 @@ async function openCommunication() {
   async function saveNewsArticle(event) {
     event.preventDefault();
     if (!canManageNews()) { newsMessage(t("noPermission"), true); return; }
+    const issuerId = $("newsIssuerSelect").value || "";
+    if (hasGlobalNewsPermission()) {
+      if (issuerId !== "ahba" && !newsManagedLeagueIds.includes(issuerId)) {
+        newsMessage("発信元のリーグを確認できません。", true); return;
+      }
+    } else if (!newsManagedLeagueIds.includes(issuerId)) {
+      newsMessage("担当リーグ以外にはニュースを登録できません。", true); return;
+    }
     const title = newsLocalizedInput("newsTitle");
     const body = newsLocalizedInput("newsBody");
     if (!$("newsDate").value) {
@@ -4249,9 +4276,10 @@ async function openCommunication() {
     newsMessage(t("newsSaving"), false);
     try {
       const result = editingNewsId
-        ? await client.from("news_articles").update(payload).eq("id", editingNewsId)
-        : await client.from("news_articles").insert({ id: "news-" + crypto.randomUUID(), ...payload });
+        ? await client.from("news_articles").update(payload).eq("id", editingNewsId).select("id").maybeSingle()
+        : await client.from("news_articles").insert({ id: "news-" + crypto.randomUUID(), ...payload }).select("id").single();
       if (result.error) throw result.error;
+      if (!result.data?.id) throw new Error("保存対象が見つからないか、担当リーグの権限がありません。");
       resetNewsForm();
       await loadNewsArticles();
       newsMessage(t("newsSaved"));
@@ -4265,8 +4293,14 @@ async function openCommunication() {
 
   async function deleteNewsArticle(row) {
     if (!canManageNews() || !window.confirm(t("newsDeleteConfirm"))) return;
-    const { error } = await client.from("news_articles").delete().eq("id", row.id);
+    const issuerId = String(row.issuer?.id || "");
+    if (!hasGlobalNewsPermission() && !newsManagedLeagueIds.includes(issuerId)) {
+      newsMessage("担当リーグ以外のニュースは削除できません。", true); return;
+    }
+    const { data, error } = await client.from("news_articles").delete()
+      .eq("id", row.id).select("id").maybeSingle();
     if (error) { newsMessage(t("newsDeleteError") + error.message, true); return; }
+    if (!data?.id) { newsMessage("削除対象が見つからないか、権限がありません。", true); return; }
     if (editingNewsId === row.id) resetNewsForm();
     await loadNewsArticles();
     newsMessage(t("newsDeleted"));
@@ -4279,13 +4313,24 @@ async function openCommunication() {
   }
 
   async function openNewsManagement() {
-    if (!canManageNews()) { $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return; }
+    const roles = getAdminRoles(currentProfile);
+    if (!roles.some(role => ["super_admin", "ahba_admin", "league_admin"].includes(role))) {
+      $("moduleNotice").textContent = t("noPermission"); $("moduleNotice").hidden = false; return;
+    }
     $("moduleNotice").hidden = true;
     hideAdminPanels();
     $("newsManagementPanel").hidden = false;
-    await loadNewsIssuerOptions();
-    resetNewsForm();
-    await loadNewsArticles();
+    try {
+      await loadNewsIssuerOptions();
+      if (!canManageNews()) throw new Error("ニュース管理の権限がありません。");
+      resetNewsForm();
+      await loadNewsArticles();
+      const isGlobal = hasGlobalNewsPermission();
+      const help = $("newsIssuerSelect")?.closest("label")?.nextElementSibling;
+      if (help && !isGlobal) help.textContent = "担当リーグのニュースのみ管理できます。";
+    } catch (error) {
+      newsMessage(error.message || t("newsLoadError"), true);
+    }
     $("newsManagementPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
