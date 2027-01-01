@@ -1542,6 +1542,12 @@
 
       await loadDatabaseGame();
       applyLanguage();
+      window.setInterval(() => {
+        if (document.visibilityState === "visible") loadDatabaseGame();
+      }, 60000);
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") loadDatabaseGame();
+      });
 
 
     }
