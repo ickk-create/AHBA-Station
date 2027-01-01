@@ -532,6 +532,9 @@
           <p class="muted">曜日は Monday〜Sunday、時刻は24時間表記（HH:MM）で入力してください。</p>
           <label for="leagueOwner">運営者・オーナー</label>
           <input id="leagueOwner" type="text" maxlength="100" placeholder="例：League Owner">
+          <label for="leagueWebsiteUrl">リーグ公式サイトURL</label>
+          <input id="leagueWebsiteUrl" type="url" maxlength="500" placeholder="https://example.com">
+          <p class="muted">登録すると、リーグページのリーグ情報に公式サイトへのリンクが表示されます。</p>
           <label for="leagueDiscordUrl">Discord招待URL</label>
           <input id="leagueDiscordUrl" type="url" maxlength="300" placeholder="https://discord.gg/...">
           <label for="leagueDiscordCode">Roblox リーグサーバーコード</label>
@@ -700,6 +703,7 @@
               <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>背番号</th><th>選手名</th><th>ポジション</th><th>状態</th><th>操作</th></tr></thead><tbody id="tournamentPlayersBody"></tbody></table></div>
             </section>
             <section><h4>チームスタッフ</h4>
+              <label for="tournamentStaffPlayerSearch">選手センターを検索</label><input id="tournamentStaffPlayerSearch" type="search" placeholder="選手名・選手ID・旧姓で検索" autocomplete="off">
               <label for="tournamentStaffPlayerSelect">スタッフ（選手マスターから選択）</label><select id="tournamentStaffPlayerSelect"><option value="">選択しない（氏名を直接入力）</option></select><label for="tournamentStaffName">氏名</label><input id="tournamentStaffName" maxlength="120"><label for="tournamentStaffRole">役職</label><input id="tournamentStaffRole" maxlength="100" placeholder="例：監督、コーチ、GM">
               <label for="tournamentStaffSortOrder">表示順（数字が小さいほど上）</label><input id="tournamentStaffSortOrder" type="number" min="0" step="1" value="1" required>
               <label for="tournamentStaffAssignment">担当</label><input id="tournamentStaffAssignment" maxlength="160"><label for="tournamentStaffProfile">プロフィール</label><textarea id="tournamentStaffProfile" rows="3"></textarea>
@@ -846,6 +850,7 @@
               <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>氏名</th><th>役職</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="staffManagementBody"></tbody></table></div>
               <form id="staffForm" class="admin-create-form league-form">
                 <h4 id="staffFormHeading">スタッフを追加</h4>
+                <label for="staffPlayerSearch">選手センターを検索</label><input id="staffPlayerSearch" type="search" placeholder="選手名・選手ID・旧姓で検索" autocomplete="off">
                 <label for="staffPlayerSelect">スタッフ（選手マスターから選択）</label><select id="staffPlayerSelect"><option value="">選択しない（氏名を直接入力）</option></select><label id="staffNameLabel" for="staffName">氏名</label><input id="staffName" maxlength="100" required>
                 <label id="staffRoleLabel" for="staffRole">役職名（自由記述）</label><input id="staffRole" maxlength="100" placeholder="役職名を自由に入力">
                 <label for="staffSortOrder">表示順（数字が小さいほど上）</label><input id="staffSortOrder" type="number" min="0" step="1" value="1" required>
@@ -874,6 +879,7 @@
           <div class="admin-table-wrap"><table class="admin-table" id="leagueStaffTable"><thead><tr><th>氏名</th><th>役職名</th><th>担当</th><th>状態</th><th>操作</th></tr></thead><tbody id="leagueStaffManagementBody"></tbody></table></div>
           <form id="leagueStaffForm" class="admin-create-form league-form">
             <h4 id="leagueStaffFormHeading">リーグスタッフを追加</h4>
+            <label for="leagueStaffPlayerSearch">選手センターを検索</label><input id="leagueStaffPlayerSearch" type="search" placeholder="選手名・選手ID・旧姓で検索" autocomplete="off">
             <label for="leagueStaffPlayerSelect">スタッフ（選手マスターから選択）</label><select id="leagueStaffPlayerSelect"><option value="">選択しない（氏名を直接入力）</option></select><label id="leagueStaffNameLabel" for="leagueStaffName">氏名</label><input id="leagueStaffName" maxlength="100" required>
             <label id="leagueStaffRoleLabel" for="leagueStaffRole">役職名（自由記述）</label><input id="leagueStaffRole" maxlength="120" placeholder="例：リーグ代表、運営責任者、審判統括">
             <label for="leagueStaffSortOrder">表示順（数字が小さいほど上）</label><input id="leagueStaffSortOrder" type="number" min="0" step="1" value="1" required>
@@ -1714,7 +1720,7 @@
           <form id="playerRankingRecordForm" class="admin-create-form league-form">
             <h4 id="playerRankingRecordFormHeading" data-i18n="rankingRecordNew">選手記録を新規登録</h4>
             <div class="league-ops-grid">
-              <div><label for="rankingGlobalPlayerSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="rankingGlobalPlayerSelect"></select></div>
+              <div><label for="rankingGlobalPlayerSearch">選手センターを検索</label><input id="rankingGlobalPlayerSearch" type="search" placeholder="選手名・選手ID・旧姓で検索" autocomplete="off"><label for="rankingGlobalPlayerSelect" data-i18n="linkGlobalPlayer">AHBA共通選手との紐付け</label><select id="rankingGlobalPlayerSelect"></select></div>
               <div><label for="rankingPlayerName" data-i18n="rankingPlayer">選手名</label><input id="rankingPlayerName" maxlength="100" required></div>
               <div><label for="rankingPlayerTeam" data-i18n="rankingTeam">チーム</label><select id="rankingPlayerTeam"></select></div>
               <div><label for="rankingPlayerValue" data-i18n="rankingValue">記録</label><input id="rankingPlayerValue" type="number" step="any" required></div>
