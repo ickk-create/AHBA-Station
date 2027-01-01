@@ -43,7 +43,7 @@
       news:"ニュース管理",
       newsDesc:"お知らせ・記事の管理",
       overviewPanelTitle:"運営概要",overviewPanelDesc:"公式サイトに公開されているリーグ・チーム・試合・ニュースの状況を確認します。",overviewReload:"再読み込み",overviewClose:"閉じる",overviewLoading:"集計しています...",overviewError:"運営情報を取得できませんでした: ",overviewMetricLeagues:"公開リーグ数",overviewMetricTeams:"公開リーグの有効チーム数",overviewMetricSeasons:"公開シーズン数",overviewMetricScheduled:"公開予定試合数",overviewMetricFinal:"公開終了試合数",overviewMetricPublishedNews:"公開ニュース数",
-      newsPanelTitle:"ニュース管理",newsPanelDesc:"公式サイトのお知らせを追加・編集・公開します。",newsReload:"再読み込み",newsClose:"閉じる",newsLoading:"ニュースを読み込んでいます...",newsLoadError:"ニュースを読み込めませんでした: ",newsDate:"掲載日",newsCategory:"カテゴリ",newsIssuer:"発信元",newsTitle:"タイトル",newsBody:"本文",newsImages:"画像（1行に1つ）",newsImageHelp:"画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。",newsPublished:"公開する",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"非公開",newsNew:"ニュースを新規作成",newsEdit:"ニュースを編集",newsSave:"ニュースを保存",newsCancel:"編集をキャンセル",newsDelete:"削除",newsDeleteConfirm:"このニュースを削除しますか？",newsNoRecords:"ニュースはまだありません。",newsSaved:"ニュースを保存しました。",newsDeleted:"ニュースを削除しました。",newsSaveError:"ニュースを保存できませんでした: ",newsDeleteError:"ニュースを削除できませんでした: ",newsValidation:"日本語のタイトルと本文を入力してください。",newsCategorySelectLabel:"カテゴリを選択",newsCategoryOther:"その他",newsIssuerSelectLabel:"掲載先・発信元を選択",newsIssuerHelp:"AHBAを選ぶと全体ニュース、リーグを選ぶとそのリーグ専用ニュースとして掲載されます。",newsImagesPlaceholder:"画像URLまたはパスを1行ずつ入力",newsDateRequired:"掲載日を入力してください。",newsSaving:"ニュースを保存しています...",newsSavingButton:"保存中...",newsExistingSuffix:"（既存データ）",
+      newsPanelTitle:"ニュース管理",newsPanelDesc:"公式サイトのお知らせを追加・編集・公開します。",newsReload:"再読み込み",newsClose:"閉じる",newsLoading:"ニュースを読み込んでいます...",newsLoadError:"ニュースを読み込めませんでした: ",newsDate:"掲載日",newsCategory:"カテゴリ",newsIssuer:"発信元",newsTitle:"タイトル",newsBody:"本文",newsImages:"画像（1行に1つ）",newsImageChoose:"画像を選択",newsImageUploading:"画像をアップロードしています...",newsImageUploaded:"画像を追加しました。",newsImageUploadError:"画像をアップロードできませんでした: ",newsImageHelp:"画像URLまたは images/news 内のファイル名・パスを1行ずつ入力します。画像選択から直接アップロードできます。",newsPublished:"公開する",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"非公開",newsNew:"ニュースを新規作成",newsEdit:"ニュースを編集",newsSave:"ニュースを保存",newsCancel:"編集をキャンセル",newsDelete:"削除",newsDeleteConfirm:"このニュースを削除しますか？",newsNoRecords:"ニュースはまだありません。",newsSaved:"ニュースを保存しました。",newsDeleted:"ニュースを削除しました。",newsSaveError:"ニュースを保存できませんでした: ",newsDeleteError:"ニュースを削除できませんでした: ",newsValidation:"日本語のタイトルと本文を入力してください。",newsCategorySelectLabel:"カテゴリを選択",newsCategoryOther:"その他",newsIssuerSelectLabel:"掲載先・発信元を選択",newsIssuerHelp:"AHBAを選ぶと全体ニュース、リーグを選ぶとそのリーグ専用ニュースとして掲載されます。",newsImagesPlaceholder:"画像URLまたはパスを1行ずつ入力",newsDateRequired:"掲載日を入力してください。",newsSaving:"ニュースを保存しています...",newsSavingButton:"保存中...",newsExistingSuffix:"（既存データ）",
       adminAccounts:"管理者アカウント",
       adminAccountsDesc:"アカウント・担当リーグ・権限",
       loginFailed:"ログインできませんでした。メールアドレスとパスワードを確認してください。",
@@ -129,7 +129,7 @@
       news:"News Management",
       newsDesc:"Notices and articles",
       overviewPanelTitle:"Operations Overview",overviewPanelDesc:"Review leagues, teams, games, and news currently visible on the public website.",overviewReload:"Refresh",overviewClose:"Close",overviewLoading:"Calculating overview...",overviewError:"Could not load overview: ",overviewMetricLeagues:"Published Leagues",overviewMetricTeams:"Active Teams in Published Leagues",overviewMetricSeasons:"Published Seasons",overviewMetricScheduled:"Scheduled Games in Published Seasons",overviewMetricFinal:"Completed Games in Published Seasons",overviewMetricPublishedNews:"Published News",
-      newsPanelTitle:"News Management",newsPanelDesc:"Create, edit, and publish notices on the official website.",newsReload:"Refresh",newsClose:"Close",newsLoading:"Loading news...",newsLoadError:"Could not load news: ",newsDate:"Date",newsCategory:"Category",newsIssuer:"Issued by",newsTitle:"Title",newsBody:"Body",newsImages:"Images (one per line)",newsImageHelp:"Enter image URLs or filenames/paths under images/news, one per line.",newsPublished:"Publish",newsActions:"Actions",newsStatusPublished:"Published",newsStatusDraft:"Draft",newsNew:"Create News Article",newsEdit:"Edit News Article",newsSave:"Save News",newsCancel:"Cancel Edit",newsDelete:"Delete",newsDeleteConfirm:"Delete this news article?",newsNoRecords:"No news articles yet.",newsSaved:"News article saved.",newsDeleted:"News article deleted.",newsSaveError:"Could not save news: ",newsDeleteError:"Could not delete news: ",newsValidation:"Enter a Japanese title and body in the Japanese fields.",newsCategorySelectLabel:"Select a category",newsCategoryOther:"Other",newsIssuerSelectLabel:"Select destination / issuer",newsIssuerHelp:"Choose AHBA for site-wide news, or a league for news shown only on that league page.",newsImagesPlaceholder:"Enter one image URL or path per line",newsDateRequired:"Please select a publication date.",newsSaving:"Saving news...",newsSavingButton:"Saving...",newsExistingSuffix:" (existing data)",
+      newsPanelTitle:"News Management",newsPanelDesc:"Create, edit, and publish notices on the official website.",newsReload:"Refresh",newsClose:"Close",newsLoading:"Loading news...",newsLoadError:"Could not load news: ",newsDate:"Date",newsCategory:"Category",newsIssuer:"Issued by",newsTitle:"Title",newsBody:"Body",newsImages:"Images (one per line)",newsImageChoose:"Choose image",newsImageUploading:"Uploading image...",newsImageUploaded:"Image added.",newsImageUploadError:"Could not upload image: ",newsImageHelp:"Enter image URLs or paths under images/news, one per line. You can also upload an image directly.",newsPublished:"Publish",newsActions:"Actions",newsStatusPublished:"Published",newsStatusDraft:"Draft",newsNew:"Create News Article",newsEdit:"Edit News Article",newsSave:"Save News",newsCancel:"Cancel Edit",newsDelete:"Delete",newsDeleteConfirm:"Delete this news article?",newsNoRecords:"No news articles yet.",newsSaved:"News article saved.",newsDeleted:"News article deleted.",newsSaveError:"Could not save news: ",newsDeleteError:"Could not delete news: ",newsValidation:"Enter a Japanese title and body in the Japanese fields.",newsCategorySelectLabel:"Select a category",newsCategoryOther:"Other",newsIssuerSelectLabel:"Select destination / issuer",newsIssuerHelp:"Choose AHBA for site-wide news, or a league for news shown only on that league page.",newsImagesPlaceholder:"Enter one image URL or path per line",newsDateRequired:"Please select a publication date.",newsSaving:"Saving news...",newsSavingButton:"Saving...",newsExistingSuffix:" (existing data)",
       adminAccounts:"Admin Accounts",
       adminAccountsDesc:"Accounts, league assignments and roles",
       loginFailed:"Sign-in failed. Check your email and password.",
@@ -215,7 +215,7 @@
       news:"뉴스 관리",
       newsDesc:"공지 및 기사 관리",
       overviewPanelTitle:"운영 개요",overviewPanelDesc:"공식 사이트에 공개된 리그·팀·경기·뉴스 현황을 확인합니다.",overviewReload:"새로고침",overviewClose:"닫기",overviewLoading:"현황을 집계하고 있습니다...",overviewError:"운영 정보를 불러오지 못했습니다: ",overviewMetricLeagues:"공개 리그 수",overviewMetricTeams:"공개 리그의 활성 팀 수",overviewMetricSeasons:"공개 시즌 수",overviewMetricScheduled:"공개 시즌의 예정 경기 수",overviewMetricFinal:"공개 시즌의 종료 경기 수",overviewMetricPublishedNews:"공개 뉴스 수",
-      newsPanelTitle:"뉴스 관리",newsPanelDesc:"공식 사이트의 공지사항을 추가·수정·공개합니다.",newsReload:"새로고침",newsClose:"닫기",newsLoading:"뉴스를 불러오는 중...",newsLoadError:"뉴스를 불러오지 못했습니다: ",newsDate:"게시일",newsCategory:"카테고리",newsIssuer:"발신처",newsTitle:"제목",newsBody:"본문",newsImages:"이미지 (한 줄에 하나씩)",newsImageHelp:"이미지 URL 또는 images/news 폴더 내 파일명·경로를 한 줄씩 입력하세요.",newsPublished:"공개",newsActions:"작업",newsStatusPublished:"공개 중",newsStatusDraft:"비공개",newsNew:"새 뉴스 작성",newsEdit:"뉴스 수정",newsSave:"뉴스 저장",newsCancel:"수정 취소",newsDelete:"삭제",newsDeleteConfirm:"이 뉴스를 삭제하시겠습니까?",newsNoRecords:"등록된 뉴스가 없습니다.",newsSaved:"뉴스를 저장했습니다.",newsDeleted:"뉴스를 삭제했습니다.",newsSaveError:"뉴스 저장 실패: ",newsDeleteError:"뉴스 삭제 실패: ",newsValidation:"일본어 입력란에 제목과 본문을 입력하세요.",newsCategorySelectLabel:"카테고리 선택",newsCategoryOther:"기타",newsIssuerSelectLabel:"게시 위치·발신처 선택",newsIssuerHelp:"AHBA를 선택하면 전체 뉴스, 리그를 선택하면 해당 리그 전용 뉴스로 게시됩니다.",newsImagesPlaceholder:"이미지 URL 또는 경로를 한 줄에 하나씩 입력하세요",newsDateRequired:"게시일을 선택하세요.",newsSaving:"뉴스를 저장하고 있습니다...",newsSavingButton:"저장 중...",newsExistingSuffix:" (기존 데이터)",
+      newsPanelTitle:"뉴스 관리",newsPanelDesc:"공식 사이트의 공지사항을 추가·수정·공개합니다.",newsReload:"새로고침",newsClose:"닫기",newsLoading:"뉴스를 불러오는 중...",newsLoadError:"뉴스를 불러오지 못했습니다: ",newsDate:"게시일",newsCategory:"카테고리",newsIssuer:"발신처",newsTitle:"제목",newsBody:"본문",newsImages:"이미지 (한 줄에 하나씩)",newsImageChoose:"이미지 선택",newsImageUploading:"이미지를 업로드하는 중...",newsImageUploaded:"이미지가 추가되었습니다.",newsImageUploadError:"이미지를 업로드할 수 없습니다: ",newsImageHelp:"이미지 URL 또는 경로를 한 줄씩 입력하세요. 이미지 선택으로 직접 업로드할 수도 있습니다.",newsPublished:"공개",newsActions:"작업",newsStatusPublished:"공개 중",newsStatusDraft:"비공개",newsNew:"새 뉴스 작성",newsEdit:"뉴스 수정",newsSave:"뉴스 저장",newsCancel:"수정 취소",newsDelete:"삭제",newsDeleteConfirm:"이 뉴스를 삭제하시겠습니까?",newsNoRecords:"등록된 뉴스가 없습니다.",newsSaved:"뉴스를 저장했습니다.",newsDeleted:"뉴스를 삭제했습니다.",newsSaveError:"뉴스 저장 실패: ",newsDeleteError:"뉴스 삭제 실패: ",newsValidation:"일본어 입력란에 제목과 본문을 입력하세요.",newsCategorySelectLabel:"카테고리 선택",newsCategoryOther:"기타",newsIssuerSelectLabel:"게시 위치·발신처 선택",newsIssuerHelp:"AHBA를 선택하면 전체 뉴스, 리그를 선택하면 해당 리그 전용 뉴스로 게시됩니다.",newsImagesPlaceholder:"이미지 URL 또는 경로를 한 줄에 하나씩 입력하세요",newsDateRequired:"게시일을 선택하세요.",newsSaving:"뉴스를 저장하고 있습니다...",newsSavingButton:"저장 중...",newsExistingSuffix:" (기존 데이터)",
       adminAccounts:"관리자 계정",
       adminAccountsDesc:"계정·담당 리그·권한",
       loginFailed:"로그인에 실패했습니다. 이메일과 비밀번호를 확인하세요.",
@@ -301,7 +301,7 @@
       news:"新聞管理",
       newsDesc:"公告與文章管理",
       overviewPanelTitle:"營運概況",overviewPanelDesc:"查看官方網站已公開的聯盟、球隊、賽事與公告狀況。",overviewReload:"重新載入",overviewClose:"關閉",overviewLoading:"正在統計資料...",overviewError:"無法取得營運資訊：",overviewMetricLeagues:"公開聯盟數",overviewMetricTeams:"公開聯盟的啟用球隊數",overviewMetricSeasons:"公開賽季數",overviewMetricScheduled:"公開賽季的預定比賽數",overviewMetricFinal:"公開賽季的已結束比賽數",overviewMetricPublishedNews:"公開公告數",
-      newsPanelTitle:"新聞管理",newsPanelDesc:"新增、編輯並發布官方網站公告。",newsReload:"重新載入",newsClose:"關閉",newsLoading:"正在載入公告...",newsLoadError:"無法載入公告：",newsDate:"發布日期",newsCategory:"類別",newsIssuer:"發布方",newsTitle:"標題",newsBody:"內文",newsImages:"圖片（每行一個）",newsImageHelp:"每行輸入圖片網址，或 images/news 資料夾中的檔名／路徑。",newsPublished:"公開",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"未公開",newsNew:"新增公告",newsEdit:"編輯公告",newsSave:"儲存公告",newsCancel:"取消編輯",newsDelete:"刪除",newsDeleteConfirm:"確定要刪除此公告嗎？",newsNoRecords:"目前沒有公告。",newsSaved:"公告已儲存。",newsDeleted:"公告已刪除。",newsSaveError:"無法儲存公告：",newsDeleteError:"無法刪除公告：",newsValidation:"請在日文欄位輸入標題與內文。",newsCategorySelectLabel:"選擇類別",newsCategoryOther:"其他",newsIssuerSelectLabel:"選擇刊登位置・發布方",newsIssuerHelp:"選擇 AHBA 會刊登為全站新聞；選擇聯盟則只顯示於該聯盟頁面。",newsImagesPlaceholder:"每行輸入一個圖片網址或路徑",newsDateRequired:"請選擇發布日期。",newsSaving:"正在儲存公告...",newsSavingButton:"儲存中...",newsExistingSuffix:"（既有資料）",
+      newsPanelTitle:"新聞管理",newsPanelDesc:"新增、編輯並發布官方網站公告。",newsReload:"重新載入",newsClose:"關閉",newsLoading:"正在載入公告...",newsLoadError:"無法載入公告：",newsDate:"發布日期",newsCategory:"類別",newsIssuer:"發布方",newsTitle:"標題",newsBody:"內文",newsImages:"圖片（每行一個）",newsImageChoose:"選擇圖片",newsImageUploading:"正在上傳圖片...",newsImageUploaded:"已新增圖片。",newsImageUploadError:"無法上傳圖片：",newsImageHelp:"每行輸入圖片網址或路徑，也可以直接選擇圖片上傳。",newsPublished:"公開",newsActions:"操作",newsStatusPublished:"公開中",newsStatusDraft:"未公開",newsNew:"新增公告",newsEdit:"編輯公告",newsSave:"儲存公告",newsCancel:"取消編輯",newsDelete:"刪除",newsDeleteConfirm:"確定要刪除此公告嗎？",newsNoRecords:"目前沒有公告。",newsSaved:"公告已儲存。",newsDeleted:"公告已刪除。",newsSaveError:"無法儲存公告：",newsDeleteError:"無法刪除公告：",newsValidation:"請在日文欄位輸入標題與內文。",newsCategorySelectLabel:"選擇類別",newsCategoryOther:"其他",newsIssuerSelectLabel:"選擇刊登位置・發布方",newsIssuerHelp:"選擇 AHBA 會刊登為全站新聞；選擇聯盟則只顯示於該聯盟頁面。",newsImagesPlaceholder:"每行輸入一個圖片網址或路徑",newsDateRequired:"請選擇發布日期。",newsSaving:"正在儲存公告...",newsSavingButton:"儲存中...",newsExistingSuffix:"（既有資料）",
       adminAccounts:"管理員帳戶",
       adminAccountsDesc:"帳戶、負責聯盟與權限",
       loginFailed:"登入失敗。請確認電子郵件與密碼。",
@@ -4254,6 +4254,47 @@ async function openCommunication() {
     newsMessage(newsRows.length ? "" : t("newsNoRecords"));
   }
 
+  async function uploadNewsImage(file) {
+    if (!file) return;
+    if (!hasGlobalNewsPermission()) {
+      throw new Error("画像の直接アップロードはAHBA管理者のみ利用できます。画像URLを入力してください。");
+    }
+    const allowed = {
+      "image/jpeg":"jpg",
+      "image/png":"png",
+      "image/webp":"webp",
+      "image/gif":"gif"
+    };
+    if (!allowed[file.type] || file.size > 8 * 1024 * 1024) {
+      throw new Error("JPEG・PNG・WebP・GIF形式で8MB以下の画像を選択してください。");
+    }
+    const status = $("newsImageUploadStatus");
+    const label = $("newsImageUploadLabel");
+    const originalLabel = t("newsImageChoose");
+    const extension = allowed[file.type];
+    const path = "news/" + crypto.randomUUID() + "." + extension;
+    if (status) status.textContent = t("newsImageUploading");
+    if (label) label.style.pointerEvents = "none";
+    try {
+      const upload = await client.storage.from("hero-slides").upload(path,file,{
+        cacheControl:"31536000",upsert:false,contentType:file.type
+      });
+      if (upload.error) throw upload.error;
+      const publicUrl = client.storage.from("hero-slides").getPublicUrl(path).data.publicUrl;
+      const field = $("newsImages");
+      const current = field.value.split(/\\r?\\n/).map(value => value.trim()).filter(Boolean);
+      if (!current.includes(publicUrl)) current.push(publicUrl);
+      field.value = current.join("\\n");
+      if (status) status.textContent = t("newsImageUploaded");
+    } catch (error) {
+      if (status) status.textContent = t("newsImageUploadError") + (error.message || String(error));
+      throw error;
+    } finally {
+      if (label) label.style.pointerEvents = "";
+      $("newsImageFile").value = "";
+    }
+  }
+
   async function saveNewsArticle(event) {
     event.preventDefault();
     if (!canManageNews()) { newsMessage(t("noPermission"), true); return; }
@@ -6426,6 +6467,12 @@ $("messageForm").addEventListener(
     $("refreshNews").addEventListener("click", loadNewsArticles);
     $("closeNews").addEventListener("click",()=>closeAdminPanel("newsManagementPanel"));
     $("newsForm").addEventListener("submit", saveNewsArticle);
+    $("newsImageFile").addEventListener("change", async event => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try { await uploadNewsImage(file); }
+      catch (error) { console.error("News image upload error:",error); }
+    });
     $("cancelNewsEdit").addEventListener("click", resetNewsForm);
 
     $("refreshGames").addEventListener("click", loadGameLeagues);
