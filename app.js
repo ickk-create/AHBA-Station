@@ -3757,6 +3757,14 @@ function createNoticeCard(notice) {
     loadPublicLeagues();
 
     loadPublicGames();
+    // Refresh public game states while the page is open; the database scheduler
+    // changes scheduled -> live -> final independently of browser sessions.
+    window.setInterval(() => {
+      if (document.visibilityState === "visible") loadPublicGames();
+    }, 60000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadPublicGames();
+    });
 
     renderStandings();
 
