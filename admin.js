@@ -4041,6 +4041,7 @@ async function openCommunication() {
     }
     const { data, error } = await query;
     if (error) throw error;
+    newsManagedLeagueIds = (data || []).map(league => String(league.id));
     const selectedValue = select.value;
     select.replaceChildren();
     if (globalAccess) {
@@ -4059,7 +4060,7 @@ async function openCommunication() {
     });
     const allowed = Array.from(select.options).some(option => option.value === selectedValue);
     select.value = allowed ? selectedValue : (globalAccess ? "ahba" : String(data?.[0]?.id || ""));
-    select.disabled = !globalAccess || (data || []).length === 0;
+    select.disabled = (data || []).length <= 1;
   }
 
   function newsCategoryValue(value) {
@@ -4141,7 +4142,7 @@ async function openCommunication() {
     const localDate = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     $("newsDate").value = localDate;
     $("newsCategorySelect").value = "NEWS";
-    $("newsIssuerSelect").value = "ahba";
+    $("newsIssuerSelect").value = hasGlobalNewsPermission() ? "ahba" : String(newsManagedLeagueIds[0] || "");
     $("newsPublished").checked = true;
     $("newsFormHeading").textContent = t("newsNew");
     $("saveNewsButton").textContent = t("newsSave");
